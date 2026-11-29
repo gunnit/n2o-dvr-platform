@@ -326,7 +326,8 @@ def test_level_cell_colours_risk_and_priority():
     table = docx_utils.add_data_table(doc, ["Livello"], [["P = 2; D = 3; I = 8; GRAVE"], ["?"]])
     docx_utils.level_cell(table.rows[1].cells[0], "grave")
     cell = table.rows[1].cells[0]
-    assert _cell_fill(cell) == "F97316"
+    # Grave is red (N2O, 20 Nov 2026), no longer orange.
+    assert _cell_fill(cell) == "EF4444"
     assert _run_colours(cell) == {"FFFFFF"}
     assert all(r.font.bold for p in cell.paragraphs for r in p.runs)
     docx_utils.level_cell(table.rows[2].cells[0], "sconosciuto")  # unknown: untouched, no crash
@@ -958,3 +959,65 @@ def test_other_modules_use_only_the_kits_public_names():
                 if name.startswith("_") and not name.startswith("__") and name not in _PRE_REDESIGN_PRIVATE
             ]
     assert offenders == []
+
+
+def test_risk_levels_follow_n2o_colours_and_stay_distinct():
+    """20 Nov 2026 call: accettabile green, modesto orange, grave red; the
+    first two are the fills of N2O's model of 20 Oct 2026. Gravissimo must
+    not share grave's red."""
+    colours = {k: str(docx_utils.RISK_COLORS[k]) for k in ("ACCETTABILE", "MODESTO", "GRAVE", "GRAVISSIMO")}
+    assert colours == {
+        "ACCETTABILE": "15BE53",
+        "MODESTO": "F59E0B",
+        "GRAVE": "EF4444",
+        "GRAVISSIMO": "B91C1C",
+    }
+    assert len(set(colours.values())) == 4
+    assert str(docx_utils.DEFERRED_ASSESSMENT_FILL) not in set(colours.values())
+
+
+def test_deferred_assessment_cell_fills_the_cell_not_the_text():
+    doc = _kit_doc()
+    table = docx_utils.add_data_table(doc, ["I"], [["Come da valutazione allegata"]])
+    cell = table.rows[1].cells[0]
+    docx_utils.deferred_assessment_cell(cell)
+    assert _cell_fill(cell) == "8B5CF6"
+    assert _run_colours(cell) == {"FFFFFF"}
+    assert all(r.font.bold for p in cell.paragraphs for r in p.runs)
+    assert cell.text == "Come da valutazione allegata"
+
+
+def test_kit_tables_have_cell_padding_and_airy_line_spacing():
+    """N2O, 20 Nov 2026: the tables looked compressed next to their model."""
+    doc = _kit_doc()
+    tables = [
+        docx_utils.add_data_table(doc, ["A", "B"], [["uno", "due"]]),
+        docx_utils.add_kv_table(doc, [("Chiave", "Valore")]),
+        docx_utils.add_role_band(doc, "RSPP", "Mario Rossi"),
+        docx_utils.add_signature_grid(doc, [("Datore di lavoro", "Mario Rossi")]),
+    ]
+    for table in tables:
+        tbl_pr = table._tbl.tblPr
+        mars = tbl_pr.findall(qn("w:tblCellMar"))
+        assert len(mars) == 1
+        widths = {el.tag.split("}")[1]: int(el.get(qn("w:w"))) for el in mars[0]}
+        assert widths == docx_utils.CELL_MARGIN_TWIPS
+        # Schema order inside tblPr: tblBorders before tblCellMar before tblLook.
+        tags = [child.tag.split("}")[1] for child in tbl_pr]
+        assert tags.index("tblBorders") < tags.index("tblCellMar")
+        if "tblLook" in tags:
+            assert tags.index("tblCellMar") < tags.index("tblLook")
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    if paragraph.text:
+                        assert paragraph.paragraph_format.line_spacing == pytest.approx(docx_utils.CELL_LINE_SPACING)
+                        assert paragraph.paragraph_format.space_after == 0
+
+
+def test_set_table_cell_margins_replaces_existing_padding():
+    doc = _kit_doc()
+    table = docx_utils.add_data_table(doc, ["A"], [["x"]])
+    docx_utils.set_table_cell_margins(table, {"top": 10, "bottom": 10})
+    docx_utils.set_table_borders(table)
+    assert len(table._tbl.tblPr.findall(qn("w:tblCellMar"))) == 1

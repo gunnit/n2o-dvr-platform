@@ -28,6 +28,7 @@ from app.services.document_generator.docx_utils import (  # noqa: E402
     BRAND_NAVY_HEX,
     BRAND_SURFACE_HEX,
     BRAND_TABLE_HEADER_HEX,
+    DEFERRED_ASSESSMENT_FILL,
     FONT_FAMILY,
     RISK_COLORS,
     TYPE_SCALE,
@@ -916,7 +917,7 @@ _THEME_FONT_SLOTS = ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:csthe
 # and light-label surface, the signature grid's navy and the risk levels.
 _KIT_FILLS = {BRAND_TABLE_HEADER_HEX, BRAND_SURFACE_HEX, BRAND_NAVY_HEX} | {
     str(colour) for colour in RISK_COLORS.values()
-}
+} | {str(DEFERRED_ASSESSMENT_FILL)}
 
 
 def _font_parts(doc: Document) -> list[tuple[str, object]]:

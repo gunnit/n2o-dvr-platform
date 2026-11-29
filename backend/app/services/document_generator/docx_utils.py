@@ -64,6 +64,9 @@ TYPE_SCALE = {
     "body": 12,
     "table": 10,
     "table_header": 10,
+    # The Part III index column: one point under "table" so the widest
+    # score holds on one line (N2O, 20 Nov 2026).
+    "risk_index": 9,
     "section_title": 25,
     "sub_title": 12,
     "part_label": 9,
@@ -81,13 +84,16 @@ TYPE_SCALE = {
     "small": 8.5,
 }
 
-# Risk scale = the app's risk chips (--color-risk-*), so a GRAVE cell in the
-# document is the same orange as the GRAVE chip on screen.
+# Risk scale, as N2O asked on the 20 Nov 2026 call: accettabile green,
+# modesto orange, grave red. Green and modesto are the fills of N2O's own
+# model of 20 Oct 2026 (pp. 45, 49); grave moved from orange to red, so
+# gravissimo takes a darker red to stay distinct from it. The app's on-screen
+# chips (--color-risk-* in globals.css) still show grave orange.
 RISK_COLORS = {
     "ACCETTABILE": RGBColor(0x15, 0xBE, 0x53),
     "MODESTO": RGBColor(0xF5, 0x9E, 0x0B),
-    "GRAVE": RGBColor(0xF9, 0x73, 0x16),
-    "GRAVISSIMO": RGBColor(0xEF, 0x44, 0x44),
+    "GRAVE": RGBColor(0xEF, 0x44, 0x44),
+    "GRAVISSIMO": RGBColor(0xB9, 0x1C, 0x1C),
     "BASSO": RGBColor(0x15, 0xBE, 0x53),
     "MEDIO": RGBColor(0xF5, 0x9E, 0x0B),
     "ALTO": RGBColor(0xEF, 0x44, 0x44),
@@ -95,6 +101,18 @@ RISK_COLORS = {
     "GIALLO": RGBColor(0xF5, 0x9E, 0x0B),
     "ROSSO": RGBColor(0xEF, 0x44, 0x44),
 }
+
+# A risk row scored in its own allegato ("Come da valutazione allegata",
+# "Come da documento allegato: ...") prints that reference in the index
+# column on a violet fill (20 Nov 2026 call: the cell behind, not the text).
+DEFERRED_ASSESSMENT_FILL = RGBColor(0x8B, 0x5C, 0xF6)
+
+# Cell padding and line spacing of every kit table. N2O found the tables
+# "too compressed" next to their model (20 Nov 2026): text touched the
+# borders and lines sat at Normal's 1.08. Twips: 57 = 0.1 cm, 108 = 0.19 cm
+# (Word's default side margin, kept).
+CELL_MARGIN_TWIPS = {"top": 57, "bottom": 57, "left": 108, "right": 108}
+CELL_LINE_SPACING = 1.15
 
 
 # ---------------------------------------------------------------------------
@@ -528,13 +546,37 @@ def _apply_cell_borders_all(table) -> None:
                 tc_borders.append(b)
 
 
+def set_table_cell_margins(table, margins: dict[str, int] | None = None) -> None:
+    """Default cell padding for the whole table (``w:tblCellMar``), in twips:
+    ``CELL_MARGIN_TWIPS`` unless ``margins`` says otherwise. Replaces any
+    padding the table already declares."""
+    from docx.oxml import OxmlElement
+    margins = CELL_MARGIN_TWIPS if margins is None else margins
+    tbl_pr = table._tbl.tblPr
+    for existing in tbl_pr.findall(qn("w:tblCellMar")):
+        tbl_pr.remove(existing)
+    cell_mar = OxmlElement("w:tblCellMar")
+    # CT_TblCellMar is a sequence: top, left (start), bottom, right (end).
+    for edge in ("top", "left", "bottom", "right"):
+        if edge not in margins:
+            continue
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:w"), str(int(margins[edge])))
+        el.set(qn("w:type"), "dxa")
+        cell_mar.append(el)
+    insert_in_order(tbl_pr, cell_mar, ("tblLook", "tblCaption", "tblDescription", "tblPrChange"))
+
+
 def set_table_borders(table, color_hex: str = TABLE_BORDER_HEX, size: int = TABLE_BORDER_SIZE) -> None:
     """Single borders on every edge, inside and out: ½ pt black by default,
     the Table Grid look of N2O's model. ``size`` is in eighths of a point.
+    Also gives the table the kit's cell padding (``set_table_cell_margins``):
+    every kit table ends here, so this is where the padding is guaranteed.
 
     Written on the table itself so the grid survives a document whose
     template defines Table Grid differently (or not at all).
     """
+    set_table_cell_margins(table)
     from docx.oxml import OxmlElement
     tbl_pr = table._tbl.tblPr
     for existing in tbl_pr.findall(qn("w:tblBorders")):
@@ -593,13 +635,15 @@ def write_cell(
     """Replace a cell's content with ``text`` in the kit's table type.
 
     Line breaks in ``text`` become ``w:br`` inside the one run. Cell
-    paragraphs carry no spacing of their own, so rows stay as compact as the
-    model's whatever the Normal style says.
+    paragraphs carry no space before or after and ``CELL_LINE_SPACING``
+    between lines, whatever the Normal style says; the air around the text
+    comes from the table's cell padding (``set_table_cell_margins``).
     """
     cell.text = text
     for paragraph in cell.paragraphs:
         paragraph.paragraph_format.space_before = Pt(0)
         paragraph.paragraph_format.space_after = Pt(0)
+        paragraph.paragraph_format.line_spacing = CELL_LINE_SPACING
         if align is not None:
             paragraph.alignment = align
         for run in paragraph.runs:
@@ -746,6 +790,18 @@ def level_cell(cell, level: str) -> None:
             set_run_font(run, bold=True, color=HEADER_TEXT)
 
 
+def deferred_assessment_cell(cell) -> None:
+    """Colour an index cell that defers to an allegato ("Come da valutazione
+    allegata"): ``DEFERRED_ASSESSMENT_FILL`` behind white bold centred text,
+    like a ``level_cell``."""
+    for paragraph in cell.paragraphs:
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    shade_cell(cell, str(DEFERRED_ASSESSMENT_FILL))
+    for paragraph in cell.paragraphs:
+        for run in paragraph.runs:
+            set_run_font(run, bold=True, color=HEADER_TEXT)
+
+
 def add_body_paragraph(doc: Document, text: str):
     """A justified body paragraph. Justification lives here, not on the
     Normal style, so table cells (which inherit Normal) stay left-aligned."""
@@ -804,6 +860,7 @@ def add_bullets(container, items: list[str], *, size_pt: float | None = None) ->
         if in_cell:
             paragraph.paragraph_format.space_before = Pt(0)
             paragraph.paragraph_format.space_after = Pt(0)
+            paragraph.paragraph_format.line_spacing = CELL_LINE_SPACING
         paragraphs.append(paragraph)
     return paragraphs
 
