@@ -874,7 +874,7 @@ def _audit_effective_risks(doc: Document, fixture: dict) -> bool:
             "Condizione",
             "Rischio",
             "Misura",
-            "P = 2; D = 3; I = 8; GRAVE",
+            "P = 2; D = 3; I = 8;\nGRAVE",
         ]]
     )
 

@@ -67,6 +67,7 @@ from app.services.document_generator.docx_utils import (
     add_kv_table,
     add_role_band,
     add_signature_grid,
+    deferred_assessment_cell,
     insert_in_order,
     keep_row_together,
     level_cell,
@@ -910,6 +911,22 @@ _PICTURE_BORDER_HEX = "BFBFBF"
 # Priority words an operator may type in the improvement grid, mapped to the
 # colour scale (the model's own rows say "MEDIA").
 _PRIORITY_LEVELS = {"ALTA": "ALTO", "MEDIA": "MEDIO", "BASSA": "BASSO"}
+
+# Part III risk tables. N2O (20 Nov 2026): the evaluation must not wrap
+# mid-value ("P = 1; D = 3; I =" / "7; GRAVE"), one point smaller if need be.
+# At TYPE_SCALE["risk_index"] (9 pt) bold Arial the widest score, "P = 4; D = 4; I = 12;", is 2.81 cm;
+# the index column is 3.5 cm less 2 × 0.19 cm padding = 3.12 cm. The level
+# goes on its own line, as in N2O's model of 20 Oct 2026 (p. 45). The 0.5 cm
+# comes from the measures column, the widest. Sum unchanged: 16.5 cm.
+_RISK_TABLE_WIDTHS_CM = (3.0, 3.3, 2.9, 3.8, 3.5)
+# Sentinel level: the row is scored in its own allegato.
+_DEFERRED = object()
+
+
+def _risk_index_text(p_val: int, d_val: int, indice: int, livello: str) -> str:
+    """The index column of a risk row: the score on one line, the level on
+    the next (``write_cell`` turns the newline into a ``w:br``)."""
+    return f"P = {p_val}; D = {d_val}; I = {indice};\n{livello}"
 
 _CENTER = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -3358,9 +3375,9 @@ class DVRMasterGenerator(BaseDocumentGenerator):
             if p_val is not None and d_val is not None:
                 result = calculate_risk_index(p_val, d_val)
                 livello = result["livello_rischio"]
-                indice_text = f"P = {p_val}; D = {d_val}; I = {result['indice_i']}; {livello}"
+                indice_text = _risk_index_text(p_val, d_val, result["indice_i"], livello)
             elif riferimento:
-                livello = None
+                livello = _DEFERRED
                 indice_text = riferimento
             else:
                 livello = None
@@ -3375,14 +3392,20 @@ class DVRMasterGenerator(BaseDocumentGenerator):
             levels.append(livello)
 
         table = self._add_data_table(
-            doc, headers, rows, widths=[3.0, 3.3, 2.9, 4.3, 3.0], v_center=False
+            doc, headers, rows, widths=_RISK_TABLE_WIDTHS_CM, v_center=False
         )
         for row, livello in zip(table.rows[1:], levels):
             index_cell = row.cells[4]
             index_cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             for paragraph in index_cell.paragraphs:
                 paragraph.alignment = _CENTER
-            if livello:
+                # One point under the table type (N2O, 20 Nov 2026), so
+                # "P = 4; D = 4; I = 12;" holds on one line.
+                for run in paragraph.runs:
+                    run.font.size = Pt(TYPE_SCALE["risk_index"])
+            if livello is _DEFERRED:
+                deferred_assessment_cell(index_cell)
+            elif livello:
                 level_cell(index_cell, livello)
 
     # ------------------------------------------------------------------

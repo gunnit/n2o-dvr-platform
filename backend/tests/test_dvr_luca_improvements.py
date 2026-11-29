@@ -739,7 +739,7 @@ def test_improvement_table_has_four_portrait_columns_in_saved_order():
         ["P3", "S3", "A3", "MEDIA"],
     ]
     fills = [row.cells[3]._tc.xpath("./w:tcPr/w:shd/@w:fill") for row in table.rows[1:]]
-    assert fills == [["F97316"], ["F59E0B"], ["F59E0B"]]
+    assert fills == [["EF4444"], ["F59E0B"], ["F59E0B"]]
     # Portrait: no landscape section is opened for the table.
     assert len(doc.sections) == 1
 
@@ -1178,3 +1178,64 @@ def test_declaration_audit_rejects_swapped_rspp_and_medico_cells():
     assert not luca_fixture_verifier._audit_declaration_signatures(
         doc, fixture
     )
+
+
+def _risk_row(pericolo, p=None, d=None, riferimento=None):
+    return SimpleNamespace(
+        pericolo=pericolo,
+        applicabile=True,
+        condizioni_esposizione="COND",
+        rischio="RISK",
+        misure_prevenzione="MEASURE",
+        probabilita_p=p,
+        danno_d=d,
+        valutazione_riferimento=riferimento,
+    )
+
+
+def test_risk_index_cell_one_line_score_level_colour_and_deferred_violet():
+    """20 Nov 2026 call: the score never wraps mid-value, one point smaller;
+    accettabile green, modesto orange, grave red; "come da valutazione
+    allegata" on a violet cell."""
+    from PIL import ImageFont
+
+    rows = [
+        _risk_row("ACC", 1, 1),
+        _risk_row("MOD", 2, 2),
+        _risk_row("GRA", 1, 3),
+        _risk_row("GRAV", 4, 4),
+        _risk_row("DEF", riferimento="Come da valutazione allegata"),
+        _risk_row("NONE"),
+    ]
+    parent = SimpleNamespace(categoria_rischio="Macchine", applicabile=True, pericoli=rows)
+    doc = Document()
+    _new_generator()._add_env_risk_tables(doc, SimpleNamespace(valutazioni_rischio=[parent]))
+    table = doc.tables[-1]
+    cells = [row.cells[4] for row in table.rows[1:]]
+    assert [c.text for c in cells] == [
+        "P = 1; D = 1; I = 3;\nACCETTABILE",
+        "P = 2; D = 2; I = 6;\nMODESTO",
+        "P = 1; D = 3; I = 7;\nGRAVE",
+        "P = 4; D = 4; I = 12;\nGRAVISSIMO",
+        "Come da valutazione allegata",
+        "—",
+    ]
+    fills = [c._tc.xpath("./w:tcPr/w:shd/@w:fill") for c in cells]
+    assert fills[:5] == [["15BE53"], ["F59E0B"], ["EF4444"], ["B91C1C"], ["8B5CF6"]]
+    assert fills[5] != [["8B5CF6"]]
+    sizes = {r.font.size for c in cells for p in c.paragraphs for r in p.runs}
+    assert sizes == {Pt(9)}
+
+    # The widest score fits the column on one line in Arial metrics
+    # (Liberation Sans is metric-compatible), bold, at 9 pt.
+    width_cm = table.columns[4].width.cm
+    assert width_cm == pytest.approx(3.5, abs=0.01)
+    font_path = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
+    if not font_path.exists():
+        pytest.skip("Liberation Sans not installed")
+    font = ImageFont.truetype(str(font_path), 900)
+    text_cm = font.getlength("P = 4; D = 4; I = 12;") / 100 / 72 * 2.54
+    padding_cm = 2 * docx_utils.CELL_MARGIN_TWIPS["left"] / 1440 * 2.54
+    assert text_cm < width_cm - padding_cm
+    # Total width unchanged: the table still spans the text block.
+    assert sum(col.width.cm for col in table.columns) == pytest.approx(16.5, abs=0.02)

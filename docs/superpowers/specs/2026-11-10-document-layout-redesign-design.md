@@ -73,7 +73,8 @@ table, which the model turned back to portrait.
 | Titles, labels, header | navy `003D74` |
 | Table header rows | `4F81BD` with white text (149 cells) |
 | Zebra rows | `F6F9FC` |
-| Risk levels (accettabile, modesto, grave, gravissimo) | `15BE53`, `F59E0B`, `F97316`, `EF4444` |
+| Risk levels (accettabile, modesto, grave, gravissimo) | `15BE53`, `F59E0B`, `EF4444`, `B91C1C` (grave red since the 20 Nov 2026 call; was `F97316`, `EF4444`) |
+| Index cell deferring to an allegato ("Come da valutazione allegata") | `8B5CF6`, white bold text |
 | Notes | `666666` italic |
 
 Table borders come from the Table Grid style: thin black.
