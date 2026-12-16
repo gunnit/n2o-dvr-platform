@@ -158,7 +158,7 @@ def test_dvr_cover_art_has_fixed_pixels_dimensions_and_no_metadata():
     assert sha256(content).hexdigest() == luca_fixture_verifier._VERA_COVER_SHA256
     with Image.open(BytesIO(content)) as image:
         image.load()
-        assert image.size == (1054, 1491)
+        assert image.size == luca_fixture_verifier._VERA_COVER_DIMENSIONS
         assert image.mode == "RGB"
         assert not image.getexif()
         assert set(image.info) <= {

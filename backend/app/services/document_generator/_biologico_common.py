@@ -69,6 +69,7 @@ async def build_biologico_document(
     # kit's art cover and back cover (spec 2026-11-10 §4.4).
     add_cover(
         doc,
+        art_key="cover_biologico",
         title=DOC_TITLE,
         subtitle=f"Settore {settore_label}",
         legal_basis="ai sensi del D.Lgs. 81/2008 Titolo X (artt. 266-286) e Allegati XLIV-XLVI",

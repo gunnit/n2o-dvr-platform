@@ -153,6 +153,7 @@ class AllegatoStressGenerator(BaseDocumentGenerator):
         # Arial at the donor's own sizes, the back cover.
         insert_kit_cover_at_top(
             doc,
+            art_key="cover_stress",
             azienda=azienda,
             branding=self.branding,
             version=version,

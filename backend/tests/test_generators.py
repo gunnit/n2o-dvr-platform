@@ -910,6 +910,16 @@ CODE_BUILT_ATTACHMENTS = (
     "ALLEGATO_BIOLOGICO_ASILO",
     "ALLEGATO_BIOLOGICO_DENTISTI",
 )
+# N2O's per-attachment covers of 2026-12-15 (design.TITLED_COVERS).
+ATTACHMENT_COVERS = {
+    "ALLEGATO_MMC": "cover_mmc",
+    "ALLEGATO_VDT": "cover_vdt",
+    "ALLEGATO_MICROCLIMA": "cover_microclima",
+    "ALLEGATO_MICROCLIMA_SEVERO": "cover_microclima",
+    "ALLEGATO_BIOLOGICO_ALIMENTARE": "cover_biologico",
+    "ALLEGATO_BIOLOGICO_ASILO": "cover_biologico",
+    "ALLEGATO_BIOLOGICO_DENTISTI": "cover_biologico",
+}
 
 _FONT_SLOTS = ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs")
 _THEME_FONT_SLOTS = ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme")
@@ -948,9 +958,11 @@ def test_attachments_use_kit(generated_outputs, tipo):
 
     # Cover and back cover are the kit's art pages.
     firsts = design.section_first_blocks(doc)
-    assert design.art_marker(firsts[0]) == "vera-art:cover:cover_vera"
+    assert design.art_marker(firsts[0]) == f"vera-art:cover:{ATTACHMENT_COVERS[tipo]}"
     assert design.art_marker(firsts[-1]) == "vera-art:back_cover:back_vera"
     assert len(doc.sections) >= 2
+    # The titled cover stands alone: the title block opens the next page.
+    assert design.is_page_break_only(firsts[0].getnext())
 
     # No run, paragraph mark or style names a font other than Arial, and no
     # theme font slips back in through a theme attribute.

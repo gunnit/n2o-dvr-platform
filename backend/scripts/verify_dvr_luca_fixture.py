@@ -52,12 +52,13 @@ _H1_HEADINGS = [
     "PARTE III — VALUTAZIONE DEI RISCHI PER AMBIENTE DI LAVORO",
     "PARTE IV — PROGRAMMA DI MIGLIORAMENTO",
 ]
-# The DVR cover is the VERA artwork of N2O's model (cover_dvr.jpg): pinned
+# The DVR cover is N2O's VERA artwork (cover_dvr.jpg, the "RISCHIO MASTER"
+# cover of 2026-12-15 with the new VERA ITALIA logo): pinned
 # by hash, so swapping the asset file and its embedding together still fails.
 _VERA_COVER_SHA256 = (
-    "c2aba6d2c7b38ee3aed5b65b3c34b9636b0c4f76633d40056aa7abae2eb0b07a"
+    "d0575f79062b74dc1c502ec977915ac3daaa8d7e42be8428924a1e6c8585f69c"
 )
-_VERA_COVER_DIMENSIONS = (1054, 1491)
+_VERA_COVER_DIMENSIONS = (1055, 1491)
 _REPORT_KEYS = (
     "acme_regression",
     "vera_cover",
