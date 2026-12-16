@@ -19,6 +19,7 @@ from app.api.v1.haccp import router as haccp_router
 from app.api.v1.incendio_valutazioni import router as incendio_router
 from app.api.v1.lookups import router as lookups_router
 from app.api.v1.microclima_valutazioni import router as microclima_router
+from app.api.v1.rischio_chimico import router as rischio_chimico_router
 from app.api.v1.misure_miglioramento import router as misure_miglioramento_router
 from app.api.v1.mmc import router as mmc_router
 from app.api.v1.organizations import router as organizations_router
@@ -62,6 +63,7 @@ api_router.include_router(incendio_router)
 api_router.include_router(pee_procedures_router)
 api_router.include_router(lookups_router)
 api_router.include_router(microclima_router)
+api_router.include_router(rischio_chimico_router)
 api_router.include_router(misure_miglioramento_router)
 api_router.include_router(mmc_router)
 api_router.include_router(duvri_router)

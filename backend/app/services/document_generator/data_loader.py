@@ -22,6 +22,7 @@ from app.models.microclima_valutazione import MicroclimaValutazione
 from app.models.mmc_valutazione import MmcValutazione
 from app.models.pee_plan import PeePlan
 from app.models.pos import Pos
+from app.models.rischio_chimico_esposizione import RischioChimicoEsposizione
 from app.models.stress_valutazione import StressValutazione
 from app.models.vdt_valutazione import VdtValutazione
 
@@ -62,6 +63,17 @@ async def load_incendio(db: AsyncSession, azienda_id: uuid.UUID) -> list[Incendi
         select(IncendioValutazione)
         .where(IncendioValutazione.azienda_id == azienda_id)
         .order_by(IncendioValutazione.created_at, IncendioValutazione.id)
+    )
+    return list(r.scalars().all())
+
+
+async def load_rischio_chimico(db: AsyncSession, azienda_id: uuid.UUID) -> list[RischioChimicoEsposizione]:
+    # Same order as the list endpoint, so the schede print in the order the
+    # operator entered them.
+    r = await db.execute(
+        select(RischioChimicoEsposizione)
+        .where(RischioChimicoEsposizione.azienda_id == azienda_id)
+        .order_by(RischioChimicoEsposizione.created_at, RischioChimicoEsposizione.id)
     )
     return list(r.scalars().all())
 

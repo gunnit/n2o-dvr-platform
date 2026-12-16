@@ -119,6 +119,16 @@ const allAssessmentTypes: AssessmentType[] = [
     accent: "navy",
   },
   {
+    // N2O's chemical-risk annex (WeTransfer of 2026-12-15).
+    slug: "rischio-chimico",
+    docTypes: ["allegato_rischio_chimico"],
+    title: "Rischio Chimico",
+    metodo: "Titolo IX Capo I · MoVaRisCh",
+    description: "Una scheda per prodotto · Rinal, Rcute, Rcum · livello salute e sicurezza.",
+    icon: FlaskConical,
+    accent: "amber",
+  },
+  {
     slug: "gestanti",
     docTypes: ["allegato_gestanti"],
     title: "Gestanti, Puerpere, Allattamento",

@@ -48,7 +48,7 @@ class Plan(Base):
     ai_credits_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     # Canonical (lowercase) tipo_documento strings this plan may generate.
-    # NULL = all 17, which is every Model A plan. An explicit subset is the
+    # NULL = all 18, which is every Model A plan. An explicit subset is the
     # channel-conflict contract for Model B (plan §6, INV-9) — POS and HACCP
     # stay out of every B plan until OPEN-DECISION-1 is resolved.
     allowed_doc_types: Mapped[list[str] | None] = mapped_column(JSONB, nullable=True)

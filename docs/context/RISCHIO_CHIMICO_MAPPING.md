@@ -157,3 +157,13 @@ Matching note: a substance's `frasi_h` (e.g. `"H315"`) must map to the seed key;
 2. **`Matrice 1bis/2bis`** (process-generated agents: welding, hot plastics) — needed for v1, or defer?
 3. **Results grouping** — his examples assign every operaio the *same full* substance list. Confirm: do we tailor substances per worker (via `persone_ambienti` / mansione), or list all azienda substances per exposed worker?
 4. Confirm this allegato is **in-contract** (servizi aggiuntivi).
+
+## 11. Build of 2026-12-16 (N2O's model of 10.2026)
+
+On 2026-12-15 Luca asked for the annex "ex novo come allegato" and sent a newer model, `templates/luca_2026-12-15/Rischio_ChimTel_00546_10.2026.docx`. What was built, and where it departs from §5–§7:
+
+- **One scheda per product, not per worker × product.** The 10.2026 model prints one scheda per product and, in the classification table, declares each exposed worker "esposto a tutte le sostanze e prodotti chimici sopra elencati". A row may still be bound to one worker (`persona_id`) or one ambiente (`ambiente_id`): bound to a worker it covers that worker, bound to an ambiente the workers assigned to it, unbound every employee except the employer (as in the model). Logic: `allegato_rischio_chimico.exposed_workers`.
+- **Static chapters** (premessa, both methodology chapters with all score tables and matrices, misure generali, immagazzinamento, incompatibilità, manutenzione) are extracted verbatim by `backend/scripts/extract_rischio_chimico_testi.py` into `backend/app/data/rischio_chimico_testi.json`, Symbol-font glyphs fixed (`³` → `≥`). The volatility chart is `backend/assets/rischio_chimico/volatilita_liquidi.png`. The model is never loaded as a donor: it is a real client's assessment.
+- **API** `/api/v1/aziende/{id}/rischio-chimico` (CRUD, recompute on every save via `app/services/rischio_chimico_service.py`) and `POST .../suggerisci` (AI proposal, `reasoning` credit, nothing persisted).
+- **Plans:** Model A plans include it (they allow every type). No Model B plan lists it until it is priced.
+- Still open with Luca: §10 items 1 and 2.

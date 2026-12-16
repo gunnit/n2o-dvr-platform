@@ -33,11 +33,12 @@ def normalize_doc_type(tipo: str | None) -> str:
 
 ALL_DOC_TYPES: frozenset[str] = frozenset(normalize_doc_type(t) for t in ALL_DOCUMENT_TYPES)
 
-# Canary: if a generator is added or removed, the plan catalogue's per-plan
+# Canary (18 since ALLEGATO_RISCHIO_CHIMICO, 2026-12-16; it is left out of
+# every Model B plan until Gregor prices it): if a generator is added or removed, the plan catalogue's per-plan
 # doc-type maps (plan §6) need revisiting. Fail loudly at import rather than
 # silently entitling/withholding a new document type.
-assert len(ALL_DOC_TYPES) == 17, (
-    f"Expected 17 document types from the dispatcher registry, got {len(ALL_DOC_TYPES)}. "
+assert len(ALL_DOC_TYPES) == 18, (
+    f"Expected 18 document types from the dispatcher registry, got {len(ALL_DOC_TYPES)}. "
     "A generator was added or removed — review the per-plan allowed_doc_types maps "
     "(docs/build/MONETIZATION-BUILD-PLAN.md §6) before shipping."
 )

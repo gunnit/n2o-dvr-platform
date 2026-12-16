@@ -1,5 +1,5 @@
 """Validation harness: run every generator in-memory (no DB) against a
-minimal Acme-like fixture, and verify all 17 .docx (16 documents + HACCP forms
+minimal Acme-like fixture, and verify all 18 .docx (17 documents + HACCP forms
 zip) files are produced and structurally valid.
 
 Usage:
@@ -103,6 +103,26 @@ def build_fixture() -> dict:
         mk(nome_prodotto="Olio da taglio", produttore="ChemCo", pittogrammi=["GHS07"], frasi_h=["H315"], frasi_p=["P264"], stato_miscela="Liquido"),
         mk(nome_prodotto="Disinfettante mensa", produttore="FoodSafe", pittogrammi=["GHS07"], frasi_h=["H319"], frasi_p=["P305+P351+P338"], stato_miscela="Liquido"),
     ]
+
+    # Chemical-risk schede (MoVaRisCh): one bound to the tornitore, one for
+    # every employee; scored through the same service the API uses.
+    from app.services.rischio_chimico_service import recompute
+    chimico_rows = [
+        mk(sostanza_id=sostanze[0].id, persona_id=persone[3].id, ambiente_id=officina.id,
+           proprieta_fisiche="Bassa Volatilità", quantita_classe="1 - 10 Kg",
+           tipologia_uso="Uso controllato", tipologia_controllo="Aspirazione localizzata",
+           tempo_esposizione="2 - 4 ore", distanza_classe="< 1 m",
+           via_cutanea_applicabile=True, contatto_cutaneo="Contatto discontinuo",
+           is_cancerogeno=False),
+        mk(sostanza_id=sostanze[1].id, persona_id=None, ambiente_id=None,
+           proprieta_fisiche="Media / Alta volatilità e Polveri fini", quantita_classe="< 0,1 Kg",
+           tipologia_uso="Uso controllato", tipologia_controllo="Ventilazione generale",
+           tempo_esposizione="< 15 minuti", distanza_classe="< 1 m",
+           via_cutanea_applicabile=True, contatto_cutaneo="Contatto accidentale",
+           is_cancerogeno=False),
+    ]
+    for row in chimico_rows:
+        recompute(row, next(s.frasi_h for s in sostanze if s.id == row.sostanza_id))
 
     # Assessment rows
     mmc_rows = [
@@ -299,6 +319,7 @@ def build_fixture() -> dict:
         "sostanze_chimiche": sostanze,
         "ufficio": ufficio, "officina": officina, "mensa": mensa,
         "mmc": mmc_rows,
+        "rischio_chimico": chimico_rows,
         "vdt": vdt_rows,
         "stress": stress_row,
         "incendio": incendio_rows,
@@ -389,6 +410,7 @@ def _apply_patches(patches: _Patches, fixture: dict, output_dir: str) -> None:
     import app.services.document_generator.pos as g_pos
     import app.services.document_generator.haccp_manuale as g_haccp
     import app.services.document_generator.haccp_forms as g_haccpf
+    import app.services.document_generator.allegato_rischio_chimico as g_chim
 
     async def fake_load_data(self):
         return {
@@ -437,7 +459,8 @@ def _apply_patches(patches: _Patches, fixture: dict, output_dir: str) -> None:
                 g_micro.AllegatoMicroclimaGenerator, g_micros.AllegatoMicroclimaSeveroGenerator,
                 g_peea.PeeAziendaGenerator, g_peec.PeeComuneGenerator,
                 g_duvri.DuvriGenerator, g_pos.PosGenerator,
-                g_haccp.HaccpManualeGenerator, g_haccpf.HaccpFormsGenerator]:
+                g_haccp.HaccpManualeGenerator, g_haccpf.HaccpFormsGenerator,
+                g_chim.AllegatoRischioChimicoGenerator]:
         patches.set(mod, "_next_version", v1)
     # DVR Master already uses its own _get_next_version
     patches.set(DVRMasterGenerator, "_get_next_version", v1)
@@ -464,6 +487,7 @@ def _apply_patches(patches: _Patches, fixture: dict, output_dir: str) -> None:
         return fixture["pee_azienda"] if tipo == "azienda" else fixture["pee_comune"]
     async def ld(db, aid): return fixture["duvri"]
     async def lp(db, aid): return fixture["pos"]
+    async def lchim(db, aid): return fixture.get("rischio_chimico", [])
 
     async def lsa(db, aid):
         if fixture.get("stress_all") is not None:
@@ -476,7 +500,7 @@ def _apply_patches(patches: _Patches, fixture: dict, output_dir: str) -> None:
         ("load_stress_all", lsa), ("load_incendio", li), ("load_microclima", lmc),
         ("load_gestanti", lg), ("load_gestanti_mansioni", lgm),
         ("load_biologico", lb), ("load_haccp", lh), ("load_pee", lpee),
-        ("load_duvri", ld), ("load_pos", lp),
+        ("load_duvri", ld), ("load_pos", lp), ("load_rischio_chimico", lchim),
     ]:
         patches.set(data_loader, attr, fn)
     # Also patch the module-level imports in each generator that did `from ... import load_X`
@@ -489,6 +513,7 @@ def _apply_patches(patches: _Patches, fixture: dict, output_dir: str) -> None:
         (g_pos, ("load_pos", lp)), (g_haccp, ("load_haccp", lh)),
         (g_haccpf, ("load_haccp", lh)), (g_peea, ("load_pee", lpee)),
         (g_peec, ("load_pee", lpee)),
+        (g_chim, ("load_rischio_chimico", lchim)),
     ]:
         patches.set(mod, attr, fn)
     # For biologico common

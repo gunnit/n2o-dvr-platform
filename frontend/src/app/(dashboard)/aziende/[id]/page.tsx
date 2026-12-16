@@ -189,6 +189,7 @@ export default function AziendaDetailPage() {
             "allegato_biologico_alimentare",
             "allegato_biologico_asilo",
             "allegato_biologico_dentisti",
+            "allegato_rischio_chimico",
             "pee_azienda",
             "pee_comune",
             "haccp",

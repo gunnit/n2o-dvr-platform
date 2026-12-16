@@ -10,15 +10,15 @@ from app.services.document_generator.dispatcher import (
 )
 
 
-def test_all_17_tipi_map_to_distinct_classes():
+def test_all_18_tipi_map_to_distinct_classes():
     instances = {}
     az_id = uuid.uuid4()
     for tipo in ALL_DOCUMENT_TYPES:
         gen = get_generator_for(tipo, az_id, db=None)
         assert gen is not None
         instances[tipo] = type(gen).__name__
-    # All 17 distinct
-    assert len(set(instances.values())) == 17
+    # All 18 distinct
+    assert len(set(instances.values())) == 18
 
 
 def test_dispatcher_case_insensitive():

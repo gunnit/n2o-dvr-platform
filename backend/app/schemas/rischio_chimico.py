@@ -57,6 +57,10 @@ class RischioChimicoEsposizioneBase(BaseModel):
     via_cutanea_applicabile: bool = False
     contatto_cutaneo: ContattoCutaneo | None = None
 
+    # Set by the UI when the inputs came from the AI proposal; the operator
+    # saving them is the review.
+    ai_suggested: bool = False
+    human_reviewed: bool = False
     note: str | None = Field(None, max_length=2000)
 
 
@@ -76,6 +80,7 @@ class RischioChimicoEsposizioneUpdate(BaseModel):
     distanza_classe: DistanzaClasse | None = None
     via_cutanea_applicabile: bool | None = None
     contatto_cutaneo: ContattoCutaneo | None = None
+    ai_suggested: bool | None = None
     human_reviewed: bool | None = None
     note: str | None = Field(None, max_length=2000)
 
@@ -137,3 +142,14 @@ class RischioChimicoSuggestion(BaseModel):
     contatto_cutaneo: ContattoCutaneo
     motivazione: str = Field(..., description="Breve motivazione in italiano")
     confidence: float = Field(..., ge=0, le=1)
+
+
+class RischioChimicoSuggestRequest(BaseModel):
+    """Which product, and optionally which worker / ambiente, to propose for.
+
+    Only the worker's mansione reaches the model, never the name or the
+    codice fiscale (see app.services.ai.rischio_chimico_suggester)."""
+
+    sostanza_id: uuid.UUID
+    persona_id: uuid.UUID | None = None
+    ambiente_id: uuid.UUID | None = None

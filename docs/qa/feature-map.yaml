@@ -22,13 +22,13 @@
 
 version: 1
 totals:
-  endpoints: 223
-  areas: 35
-  frontend_pages: 35
-  ui_api_call_sites: 95
-  capability_gated: 133
+  endpoints: 229
+  areas: 36
+  frontend_pages: 36
+  ui_api_call_sites: 98
+  capability_gated: 137
   billing_gated: 10
-  ai_metered: 16
+  ai_metered: 17
 endpoints_by_area:
   - area: "admin-backups"
     endpoints: 2
@@ -84,6 +84,8 @@ endpoints_by_area:
     endpoints: 7
   - area: "rischi-misure-libreria"
     endpoints: 4
+  - area: "rischio-chimico"
+    endpoints: 6
   - area: "sorveglianza"
     endpoints: 1
   - area: "sostanze-chimiche"
@@ -2738,6 +2740,113 @@ endpoints:
       - "reasoning"
     called_by_ui: false
     in_openapi: true
+  - id: "rischio_chimico.list_esposizioni"
+    method: "GET"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "list_esposizioni"
+    auth: "required"
+    capabilities: []
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits: []
+    called_by_ui: true
+    in_openapi: true
+  - id: "rischio_chimico.create_esposizione"
+    method: "POST"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "create_esposizione"
+    auth: "required"
+    capabilities:
+      - "assessments:write"
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits: []
+    called_by_ui: true
+    in_openapi: true
+  - id: "rischio_chimico.suggerisci_esposizione"
+    method: "POST"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico/suggerisci"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "suggerisci_esposizione"
+    auth: "required"
+    capabilities:
+      - "assessments:write"
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits:
+      - "reasoning"
+    called_by_ui: true
+    in_openapi: true
+  - id: "rischio_chimico.delete_esposizione"
+    method: "DELETE"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico/{esposizione_id}"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "delete_esposizione"
+    auth: "required"
+    capabilities:
+      - "assessments:write"
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits: []
+    called_by_ui: true
+    in_openapi: true
+  - id: "rischio_chimico.get_esposizione"
+    method: "GET"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico/{esposizione_id}"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "get_esposizione"
+    auth: "required"
+    capabilities: []
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits: []
+    called_by_ui: true
+    in_openapi: true
+  - id: "rischio_chimico.update_esposizione"
+    method: "PATCH"
+    path: "/api/v1/aziende/{azienda_id}/rischio-chimico/{esposizione_id}"
+    area: "rischio-chimico"
+    source: "backend/app/api/v1/rischio_chimico.py"
+    function: "update_esposizione"
+    auth: "required"
+    capabilities:
+      - "assessments:write"
+    roles_allowed:
+      - "admin"
+      - "operatore_campo"
+      - "operatore_ufficio"
+    platform_admin: false
+    billing_gates: []
+    ai_credits: []
+    called_by_ui: true
+    in_openapi: true
   - id: "aziende.sector_summary"
     method: "GET"
     path: "/api/v1/aziende/{azienda_id}/sector-summary"
@@ -4138,6 +4247,8 @@ frontend_pages:
     file: "frontend/src/app/(dashboard)/assessments/pos/[aziendaId]/page.tsx"
   - route: "/assessments/protocollo-sanitario/[aziendaId]"
     file: "frontend/src/app/(dashboard)/assessments/protocollo-sanitario/[aziendaId]/page.tsx"
+  - route: "/assessments/rischio-chimico/[aziendaId]"
+    file: "frontend/src/app/(dashboard)/assessments/rischio-chimico/[aziendaId]/page.tsx"
   - route: "/assessments/risk/[aziendaId]"
     file: "frontend/src/app/(dashboard)/assessments/risk/[aziendaId]/page.tsx"
   - route: "/assessments/stress/[aziendaId]"
