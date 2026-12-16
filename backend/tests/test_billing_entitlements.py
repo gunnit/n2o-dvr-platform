@@ -91,10 +91,10 @@ def _resolve(row: Any) -> Entitlements:
 # --- constants -------------------------------------------------------------
 
 
-def test_all_doc_types_is_the_seventeen_lowercase_wire_forms():
+def test_all_doc_types_is_the_eighteen_lowercase_wire_forms():
     # The canary in constants.py already asserts the count at import; this
     # pins the *form*, which is what entitlement comparisons depend on.
-    assert len(ALL_DOC_TYPES) == 17
+    assert len(ALL_DOC_TYPES) == 18
     assert all(t == t.lower() for t in ALL_DOC_TYPES)
     assert "dvr_master" in ALL_DOC_TYPES
     assert "DVR_MASTER" not in ALL_DOC_TYPES
@@ -131,7 +131,7 @@ def test_model_a_plan_resolves_with_no_doc_type_restriction():
     assert ent.max_companies == 60
     assert ent.ai_credits_year == 9000
     assert ent.features == {"api": "read"}
-    # NULL allowed_doc_types means all 17, not "none".
+    # NULL allowed_doc_types means all 18, not "none".
     assert ent.allowed_doc_types is None
     assert all(ent.allows_doc_type(t) for t in ALL_DOC_TYPES)
     # Meters key on the subscription period, not the calendar month.

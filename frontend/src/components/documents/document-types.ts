@@ -1,4 +1,4 @@
-// Shared catalog of the 17 generatable document types. Lifted out of
+// Shared catalog of the 18 generatable document types. Lifted out of
 // documents/page.tsx so the inline editor route (documents/[documentId])
 // can resolve tipo_documento -> Italian display name without duplicating
 // the mapping. Card-only concerns (icons, category chrome) live here too
@@ -105,6 +105,7 @@ export const documentTypes: DocType[] = [
   { key: "allegato_biologico_alimentare", name: "Biologico Alimentare", fullName: "Allegato Biologico Alimentare", pages: "~25", complexity: "Media", category: "allegati", icon: Paperclip },
   { key: "allegato_biologico_asilo", name: "Biologico Asilo", fullName: "Allegato Biologico Asilo", pages: "~20", complexity: "Media", category: "allegati", icon: Paperclip },
   { key: "allegato_biologico_dentisti", name: "Biologico Dentisti", fullName: "Allegato Biologico Dentisti", pages: "~30", complexity: "Alta", category: "allegati", icon: Paperclip },
+  { key: "allegato_rischio_chimico", name: "Rischio Chimico", fullName: "Allegato Valutazione Rischio Chimico", pages: "~70", complexity: "Media", category: "allegati", icon: Paperclip },
   { key: "pee_azienda", name: "PEE Aziendale", fullName: "Piano Emergenza Aziendale", pages: "~25", complexity: "Media", category: "emergenza", icon: Siren },
   { key: "pee_comune", name: "PEE Edificio/Comune", fullName: "Piano Emergenza Edificio/Comune", pages: "~40", complexity: "Media", category: "emergenza", icon: Siren },
   { key: "haccp", name: "HACCP Manuale", fullName: "Manuale HACCP", pages: "~90", complexity: "Media", category: "haccp", icon: Utensils },

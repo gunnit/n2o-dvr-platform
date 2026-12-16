@@ -50,7 +50,7 @@ class Entitlements:
     # None = this organization owns no subscription row (never bought anything).
     # Callers must not treat it as a plan lookup key; see `subscribed`.
     plan_code: str | None
-    # None = all 17 document types (every Model A plan).
+    # None = all 18 document types (every Model A plan).
     allowed_doc_types: frozenset[str] | None
     seats: int
     max_companies: int | None

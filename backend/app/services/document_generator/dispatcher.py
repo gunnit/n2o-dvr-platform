@@ -24,7 +24,7 @@ def get_generator_for(
       DVR_MASTER, ALLEGATO_MMC, ALLEGATO_VDT, ALLEGATO_STRESS, ALLEGATO_GESTANTI,
       ALLEGATO_INCENDIO, ALLEGATO_MICROCLIMA, ALLEGATO_MICROCLIMA_SEVERO,
       ALLEGATO_BIOLOGICO_ALIMENTARE, ALLEGATO_BIOLOGICO_ASILO,
-      ALLEGATO_BIOLOGICO_DENTISTI, PEE_AZIENDA, PEE_COMUNE, HACCP,
+      ALLEGATO_BIOLOGICO_DENTISTI, ALLEGATO_RISCHIO_CHIMICO, PEE_AZIENDA, PEE_COMUNE, HACCP,
       HACCP_FORMS, DUVRI, POS.
 
     The optional ``options`` dict is forwarded to the generator so per-run
@@ -82,6 +82,10 @@ def get_generator_for(
         from app.services.document_generator.allegato_biologico_dentisti import AllegatoBiologicoDentistiGenerator
         return AllegatoBiologicoDentistiGenerator(azienda_id, db, version=version)
 
+    if t == "ALLEGATO_RISCHIO_CHIMICO":
+        from app.services.document_generator.allegato_rischio_chimico import AllegatoRischioChimicoGenerator
+        return AllegatoRischioChimicoGenerator(azienda_id, db, version=version)
+
     if t == "PEE_AZIENDA":
         from app.services.document_generator.pee_azienda import PeeAziendaGenerator
         return PeeAziendaGenerator(azienda_id, db, version=version)
@@ -110,7 +114,8 @@ def get_generator_for(
     raise ValueError(f"Unknown tipo_documento: {tipo_documento}")
 
 
-# The 17 document types exposed on the dashboard (16 documents + HACCP_FORMS bundle as one deliverable).
+# The 18 document types exposed on the dashboard (17 documents + HACCP_FORMS bundle as one deliverable).
+# ALLEGATO_RISCHIO_CHIMICO joined on N2O's request of 2026-12-15.
 ALL_DOCUMENT_TYPES: list[str] = [
     "DVR_MASTER",
     "ALLEGATO_MMC",
@@ -123,6 +128,7 @@ ALL_DOCUMENT_TYPES: list[str] = [
     "ALLEGATO_BIOLOGICO_ALIMENTARE",
     "ALLEGATO_BIOLOGICO_ASILO",
     "ALLEGATO_BIOLOGICO_DENTISTI",
+    "ALLEGATO_RISCHIO_CHIMICO",
     "PEE_AZIENDA",
     "PEE_COMUNE",
     "HACCP",

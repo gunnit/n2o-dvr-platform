@@ -18,7 +18,7 @@ Prices are **annual, in euro cents, excluding IVA 22%**. First-year setup fees
 Network +€3,500) are one-time Checkout line items, not plan fields.
 
 ``None`` means "unlimited / not metered" in every limit field, and
-``allowed_doc_types=None`` means all 17 document types.
+``allowed_doc_types=None`` means all 18 document types.
 """
 
 from typing import Any
@@ -63,7 +63,7 @@ _B_MULTISEDE_DOCS = _B_PLUS_DOCS + ["pee_comune"]
 # --- The catalogue ---------------------------------------------------------
 
 PLAN_CATALOGUE: list[dict[str, Any]] = [
-    # --- Model A: consultants and studios. All 17 doc types, always. -------
+    # --- Model A: consultants and studios. All 18 doc types, always. -------
     {
         "plan_code": "A_SOLO",
         "model": "A",

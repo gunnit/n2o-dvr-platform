@@ -130,10 +130,10 @@ def generated_outputs(tmp_path_factory):
     return results
 
 
-def test_all_17_generators_pass(generated_outputs):
+def test_all_18_generators_pass(generated_outputs):
     failed = {k: v for k, v in generated_outputs.items() if not v[0]}
     assert not failed, f"Failed generators: {failed}"
-    assert len(generated_outputs) == 17
+    assert len(generated_outputs) == 18
 
 
 def test_dvr_master_has_acme_name(generated_outputs):
@@ -899,7 +899,7 @@ def test_dvr_parte_iii_env_block_structure(generated_outputs):
 # Design kit adoption (spec 2026-11-10 §4.4)
 # ---------------------------------------------------------------------------
 
-# The seven attachments built in code: cover, tables, notes and back cover all
+# The eight attachments built in code: cover, tables, notes and back cover all
 # come from the design kit.
 CODE_BUILT_ATTACHMENTS = (
     "ALLEGATO_MMC",
@@ -909,6 +909,7 @@ CODE_BUILT_ATTACHMENTS = (
     "ALLEGATO_BIOLOGICO_ALIMENTARE",
     "ALLEGATO_BIOLOGICO_ASILO",
     "ALLEGATO_BIOLOGICO_DENTISTI",
+    "ALLEGATO_RISCHIO_CHIMICO",
 )
 # N2O's per-attachment covers of 2026-12-15 (design.TITLED_COVERS).
 ATTACHMENT_COVERS = {
@@ -919,6 +920,7 @@ ATTACHMENT_COVERS = {
     "ALLEGATO_BIOLOGICO_ALIMENTARE": "cover_biologico",
     "ALLEGATO_BIOLOGICO_ASILO": "cover_biologico",
     "ALLEGATO_BIOLOGICO_DENTISTI": "cover_biologico",
+    "ALLEGATO_RISCHIO_CHIMICO": "cover_chimico",
 }
 
 _FONT_SLOTS = ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs")
@@ -985,3 +987,34 @@ def test_attachments_use_kit(generated_outputs, tipo):
         text = "".join(run.xpath("./w:t/text()"))
         if text.strip():
             assert run.xpath("./w:rPr/w:sz/@w:val") == [table_size], text
+
+
+# N2O's chemical-risk annex (2026-12-15): the model's chapters, one scheda per
+# exposure row, the computed Rcum and the volatility chart.
+def test_rischio_chimico_annex_follows_the_model(generated_outputs):
+    ok, path, message = generated_outputs["ALLEGATO_RISCHIO_CHIMICO"]
+    assert ok, message
+    doc = Document(path)
+    text = "\n".join(p.text for p in doc.paragraphs)
+    for heading in (
+        "Premessa",
+        "Modello per la valutazione del rischio per la salute",
+        "Modello per la valutazione del rischio per la sicurezza",
+        "Anagrafica Aziendale",
+        "Dati occupazionali",
+        "Organizzazione Aziendale della Sicurezza",
+        "Elenco delle sostanze e prodotti utilizzati",
+        "Classificazione del livello di rischio",
+        "Misure e principi generali per la prevenzione dei rischi",
+        "Incompatibilità di alcune sostanze",
+        "Attività di manutenzione",
+        "Dichiarazione del Datore di Lavoro",
+        "Allegati",
+    ):
+        assert heading in text, heading
+    # One scheda per exposure row of the fixture, with its computed Rcum.
+    assert text.count("SCHEDA DI RISCHIO") == 2
+    cells = {c.text for t in doc.tables for r in t.rows for c in r.cells}
+    assert "24,75" in cells
+    # The volatility chart from the model is embedded.
+    assert doc.inline_shapes

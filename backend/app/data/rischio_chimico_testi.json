@@ -1,0 +1,8390 @@
+{
+ "source": "Rischio_ChimTel_00546_10.2026.docx",
+ "chapters": {
+  "premessa": [
+   {
+    "kind": "p",
+    "text": "Il presente documento è il risultato di un’indagine, in materia di igiene e sicurezza dei lavoratori, condotta presso gli ambienti di lavoro presso cui si svolgono le attività della azienda."
+   },
+   {
+    "kind": "p",
+    "text": "Tale indagine è stata effettuata al fine di valutare l’esposizione dei lavoratori al rischio da agenti chimici, ed indicare le idonee misure per ridurre al minimo i rischi derivanti da tale esposizione, attraverso l’attuazione di misure preventive e protettive (ove ve ne fosse bisogno), nonché allo scopo di ottemperare a quanto previsto dal D.Lgs. 81/2008 e s.m.i (D.Lgs. 106/09)."
+   },
+   {
+    "kind": "p",
+    "text": "Dopo aver verificato l’eventuale presenza di agenti chimici pericolosi sul luogo di lavoro, il datore di lavoro nella valutazione dei rischi per la sicurezza e la salute dei lavoratori derivanti dalla presenza di tali agenti, ha preso in considerazione in particolare, per gli agenti chimici:"
+   },
+   {
+    "kind": "bullet",
+    "text": "le loro proprietà pericolose;"
+   },
+   {
+    "kind": "bullet",
+    "text": "le informazioni sulla salute e sicurezza comunicate dal responsabile dell’immissione sul mercato tramite la relativa scheda di sicurezza predisposta ai sensi dei decreti legislativi 3 febbraio 1997, n. 52, e 14 marzo 2003, n. 65, e successive modifiche;"
+   },
+   {
+    "kind": "bullet",
+    "text": "il livello, il modo e la durata della esposizione;"
+   },
+   {
+    "kind": "bullet",
+    "text": "le circostanze in cui viene svolto il lavoro in presenza di tali agenti tenuto conto della quantità delle sostanze e dei preparati che li contengono o li possono generare;"
+   },
+   {
+    "kind": "bullet",
+    "text": "i valori limite di esposizione professionale o i valori limite biologici; di cui un primo elenco è riportato negli allegati XXXVIII e XXXIX del D.Lgs. 81/2008 e s.m.i (D.Lgs. 106/09);"
+   },
+   {
+    "kind": "bullet",
+    "text": "gli effetti delle misure preventive e protettive adottate o da adottare;"
+   },
+   {
+    "kind": "bullet",
+    "text": "le conclusioni tratte da eventuali azioni di sorveglianza sanitaria già intraprese."
+   },
+   {
+    "kind": "p",
+    "text": "In alternativa alla misurazione dell’agente chimico è possibile, e largamente praticato, l’uso di sistemi di valutazione del rischio basati su relazioni matematiche (o su modelli grafici) denominati algoritmi (letteralmente: procedure di calcolo). Gli algoritmi (o i modelli) sono procedure che assegnano un valore numerico ad una serie di fattori o parametri che intervengono nella determinazione del rischio pesando, per ognuno di essi in modo diverso, l’importanza assoluta e reciproca sul risultato valutativo finale. Ovviamente un algoritmo (o un modello) risulta tanto più efficiente quanto più i fattori individuati e il loro “peso” sono pertinenti alla tipologia di rischio trattato."
+   },
+   {
+    "kind": "p",
+    "text": "I fattori individuati vengono quindi inseriti in una relazione matematica semplice (o in un modello grafico) la quale fornisce un indice numerico che assegna, non tanto un valore assoluto del rischio, quanto permette di inserire il valore trovato in una \"scala numerica del rischio\" individuando, per la situazione analizzata una graduazione dell’importanza del valore dell’indice calcolato."
+   },
+   {
+    "kind": "p",
+    "text": "Assume quindi importanza nella costruzione di un algoritmo:"
+   },
+   {
+    "kind": "bullet",
+    "text": "l’individuazione puntuale dei parametri che determinano il rischio;"
+   },
+   {
+    "kind": "bullet",
+    "text": "l’individuazione del “peso” dei fattori di compensazione nei confronti del rischio;"
+   },
+   {
+    "kind": "bullet",
+    "text": "l’individuazione della relazione numerica che lega i parametri fra di loro (fattori additivi, moltiplicativi, esponenziali, … );"
+   },
+   {
+    "kind": "bullet",
+    "text": "l’individuazione della scala dei valori dell’indice in relazione al rischio (per esempio: molto basso, basso, medio, medio-alto, alto … )."
+   },
+   {
+    "kind": "p",
+    "text": "Il modello impiegato, proposto dalle Regioni Toscana, Emilia Romagna e Lombardia è una modalità di analisi che consente di effettuare la valutazione del rischio secondo quanto previsto dall’articolo 223 comma 1. del D.Lgs. 81/08 (Titolo IX Capo I “Protezione da agenti chimici”): nel modello è infatti prevista l’identificazione e il peso da assegnare ai parametri indicati dall’articolo di legge e dai quali non è possibile prescindere."
+   },
+   {
+    "kind": "p",
+    "text": "Il modello va inteso come un percorso atto a consentire la classificazione al di sopra o al di sotto della soglia del rischio irrilevante per salute."
+   },
+   {
+    "kind": "p",
+    "text": "Sono state raccolte le seguenti informazioni:"
+   },
+   {
+    "kind": "bullet",
+    "text": "elenco di tutti gli agenti chimici pericolosi da considerare: materie prime, intermedi, prodotti finiti, rifiuti;"
+   },
+   {
+    "kind": "bullet",
+    "text": "quantitativi di agenti utilizzati o prodotti;"
+   },
+   {
+    "kind": "bullet",
+    "text": "quantitativi massimi di agenti chimici presenti in azienda;"
+   },
+   {
+    "kind": "bullet",
+    "text": "proprietà chimico-fisiche per ciascun agente;"
+   },
+   {
+    "kind": "bullet",
+    "text": "classificazione di pericolo, per ciascun agente: etichettatura, frasi di rischio e consigli di prudenza;"
+   },
+   {
+    "kind": "bullet",
+    "text": "limiti di esposizione e valori limite biologici (se pertinenti), per ciascun agente;"
+   },
+   {
+    "kind": "bullet",
+    "text": "Interazioni pericolose possibili tra i diversi prodotti."
+   },
+   {
+    "kind": "p",
+    "text": "Al fine di raccogliere tali informazioni sono state raccolte le schede di sicurezza degli agenti identificati."
+   },
+   {
+    "kind": "p",
+    "text": "Per quanto riguarda i valori limite di esposizione professionale o i valori limite biologici (se pertinenti) si è fatto riferimento alle stesse schede di sicurezza ed agli allegati XXXVIII e XXXIX del D.Lgs. 81/2008 e s.m.i (D.Lgs. 106/09)."
+   }
+  ],
+  "modello_salute": [
+   {
+    "kind": "p",
+    "text": "Il rischio R per le valutazioni del rischio derivanti dall’esposizione ad agenti chimici pericolosi è il prodotto del pericolo P per l’esposizione E (Hazard x Exposure):"
+   },
+   {
+    "kind": "formula",
+    "text": "R = P x E"
+   },
+   {
+    "kind": "p",
+    "text": "Il pericolo P rappresenta l’indice di pericolosità intrinseca di una sostanza o di una miscela che nell’applicazione di questo modello viene identificato con le frasi o indicazioni di pericolo H che sono utilizzate nella classificazione secondo i criteri dell’Allegato I del Regolamento (CE) 1272/2008 e successive modificazioni (Regolamento CLP), o in alternativa quando non disponibili con le frasi di rischio R, come previste dai Decreto Legislativo 3 febbraio 1997, n.52 e s.m.i. e Decreto Legislativo 14 marzo 2003, n.65 e s.m.i. Ad ogni Hazard Statement (Frase o Codice di pericolo H o R) è stato assegnato un punteggio (score) tenendo conto del significato delle disposizioni relative alla classificazione e all’etichettatura delle sostanze e delle miscele pericolose."
+   },
+   {
+    "kind": "p",
+    "text": "Il pericolo P rappresenta quindi la potenziale pericolosità di una sostanza indipendentemente dai livelli a cui le persone sono esposte (pericolosità intrinseca)."
+   },
+   {
+    "kind": "p",
+    "text": "L’esposizione E rappresenta il livello di esposizione dei soggetti nella specifica attività lavorativa."
+   },
+   {
+    "kind": "p",
+    "text": "Il rischio R, determinato secondo questo modello, tiene conto dei parametri di cui all’articolo 223 comma 1 del D.Lgs. 81/08:"
+   },
+   {
+    "kind": "bullet",
+    "text": "per il pericolo P sono tenuti in considerazione le proprietà pericolose e l’assegnazione di un valore limite professionale, mediante il punteggio assegnato;"
+   },
+   {
+    "kind": "bullet",
+    "text": "per l’esposizione E si sono presi in considerazione: tipo, durata dell’esposizione, le modalità con cui avviene l’esposizione, le quantità in uso, gli effetti delle misure preventive e protettive adottate."
+   },
+   {
+    "kind": "p",
+    "text": "Il rischio R, in questo modello, può essere calcolato separatamente per esposizioni inalatorie e per esposizioni cutanee:"
+   },
+   {
+    "kind": "formula",
+    "text": "Rinal = P x Einal"
+   },
+   {
+    "kind": "formula",
+    "text": "Rcute = P x Ecute"
+   },
+   {
+    "kind": "p",
+    "text": "Nel caso in cui per un agente chimico pericoloso siano previste contemporaneamente entrambe le vie di assorbimento il rischio R cumulativo (Rcum) è ottenuto tramite il seguente calcolo:"
+   },
+   {
+    "kind": "formula",
+    "text": "Rcum = (Rinal^2 + Rcute^2)^1/2"
+   },
+   {
+    "kind": "p",
+    "text": "Gli intervalli di variazione di R sono:"
+   },
+   {
+    "kind": "formula",
+    "text": "0,1 < Rinal < 100"
+   },
+   {
+    "kind": "formula",
+    "text": "1 < Rcute < 100"
+   },
+   {
+    "kind": "formula",
+    "text": "1 < Rcum < 141"
+   },
+   {
+    "kind": "h2",
+    "text": "Identificazione dell’indice di pericolosità P"
+   },
+   {
+    "kind": "p",
+    "text": "La metodologia, che si basa su quanto proposto dalle Regioni Toscana, Emilia Romagna e Lombardia, è in grado di valutare il rischio chimico in relazione alla valutazione dei pericoli per la salute dei lavoratori e cioè sulla base della conoscenza delle proprietà tossicologiche intrinseche a breve, a medio e a lungo termine degli agenti chimici pericolosi impiegati o che si liberano nel luogo di lavoro in funzione dell’esposizione dei lavoratori, la quale a sua volta dipenderà dalle quantità dell’agente chimico impiegato o prodotto, dalle modalità d’impiego e dalla frequenza dell’esposizione."
+   },
+   {
+    "kind": "p",
+    "text": "Il metodo indicizzato vuole essere uno strumento in cui le proprietà tossicologiche degli agenti chimici presenti nelle attività produttive vengono valutate e studiate al fine di attribuire ad ogni proprietà, singola o combinata, una graduazione del pericolo e di conseguenza un punteggio espresso in numeri da 1 a 10 (score) che rappresentano il pericolo P. In altre parole, l’indice di pericolo P ha l’obiettivo di sintetizzare in un numero i pericoli per la salute di un agente chimico."
+   },
+   {
+    "kind": "p",
+    "text": "Si precisa che fra le proprietà tossicologiche valutate non vi sono le proprietà cancerogene e/o mutagene, le quali vengono considerate esclusivamente nel Titolo IX Capo II D.Lgs.81/08; infatti, giuridicamente, per gli agenti cancerogeni e/o mutageni non è possibile individuare una soglia del rischio al di sotto della quale il rischio risulta irrilevante per la salute."
+   },
+   {
+    "kind": "p",
+    "text": "Inoltre, si ribadisce che, per gli agenti cancerogeni e/o mutageni, quando si parla di valutazione del rischio in realtà ci si riferisce sempre ad una valutazione dell’esposizione."
+   },
+   {
+    "kind": "p",
+    "text": "Il metodo per l’individuazione di un indice di pericolo P si basa sul significato delle disposizioni relative alla classificazione delle sostanze e delle miscele pericolose di cui all’Allegato I del Regolamento (CE) 1272/2008 e successive modificazioni, ed in alternative del Decreto Legislativo 3 febbraio 1997, n.52 e s.m.i. e Decreto Legislativo 14 marzo 2003, n.65 e s.m.i."
+   },
+   {
+    "kind": "p",
+    "text": "La classificazione dei pericoli per la salute, sia essa armonizzata che in auto-classificazione, tende ad identificare tutte le proprietà tossicologiche delle sostanze e delle miscele che possono presentare un pericolo all’atto della normale manipolazione o utilizzazione."
+   },
+   {
+    "kind": "p",
+    "text": "I pericoli intrinseci delle sostanze e delle miscele pericolose sono segnalati in indicazioni di pericolo tipo (Frasi o Codici di indicazione di pericolo H e/o R). Queste frasi H e/o R sono riportate nell’etichettatura di pericolo e nella scheda dati di sicurezza. Mediante l’assegnazione di un valore alla frase di pericolo (Frase H o R) attribuito alla proprietà più pericolosa e di conseguenza alla classificazione più pericolosa è possibile avere a disposizione un indice numerico (score) di pericolo per ogni agente chimico pericoloso impiegato."
+   },
+   {
+    "kind": "p",
+    "text": "La scelta dello score più elevato dell’agente chimico pericoloso impiegato moltiplicato per l’indice d’esposizione fornisce la possibilità di valutare il rischio chimico per ogni lavoratore esposto ad agenti chimici pericolosi in qualsiasi circostanza lavorativa. È evidente che il risultato dell’applicazione risente dei limiti propri dei criteri di classificazione."
+   },
+   {
+    "kind": "p",
+    "text": "La determinazione dello score di pericolo è effettuata in maniera pesata in funzione della graduatoria di pericolosità assegnata alle singole classi di pericolo per la salute ed ai criteri per la scelta dei pittogrammi, delle avvertenze e della scelta delle frasi indicanti i pericoli relativi alle proprietà tossicologiche degli agenti chimici pericolosi in relazione alle vie d’esposizioni più rilevanti per il lavoratore sul luogo di lavoro (Via d’assorbimento per via inalatoria, Via d’assorbimento per via cutanea/mucose; Via d’assorbimento per via ingestiva)."
+   },
+   {
+    "kind": "p",
+    "text": "Pertanto, il modello nel suo complesso fa riferimento sia alle caratteristiche intrinseche di pericolosità degli agenti chimici che alle concrete situazioni d’uso, in quanto l’obiettivo del metodo è quello di valutare il rischio chimico per la salute. La pericolosità intrinseca di un’agente chimico pericoloso è una sua caratteristica invariabile, indipendente dalle condizioni in cui viene utilizzata; le condizioni d’uso vengono infatti a determinare il rischio reale, esprimibile come il prodotto tra pericolosità intrinseca e grado di esposizione dei lavoratori."
+   },
+   {
+    "kind": "p",
+    "text": "Si ribadisce che il grado d’esposizione dipende da molti fattori quali la quantità dell’agente chimico impiegato o prodotto, dalle modalità d’impiego e dalla frequenza dell’esposizione, cioè dal tipo di impianto di processo, dalle misure di prevenzione e protezione adottate, dalla mansione, ecc..."
+   },
+   {
+    "kind": "h2",
+    "text": "Attribuzione dei coefficienti (score) per l’indice di pericolosità P"
+   },
+   {
+    "kind": "p",
+    "text": "Come è stato suindicato le proprietà tossicologiche di un agente chimico vengono desunte dalla classificazione armonizzata o all’auto-classificazione delle sostanze e delle miscele (Frasi H / R), così come previsto dal metodo proposto dalle Regioni Toscana, Emilia Romagna e Lombardia. Si riportano nel seguito le tabelle di corrispondenza."
+   },
+   {
+    "kind": "p",
+    "text": "In assenza di classificazione armonizzata, poiché coloro che immettono sul mercato sostanze tal quali o contenute in miscele o in articoli, possono procedere nella realtà, ad auto-classificazioni differenti, sarebbe cautelativo utilizzare la classificazione provvisoria adottata da fornitori di prodotti chimici che prevede lo score P più alto. I coefficienti (score) attribuiti alle proprietà intrinseche degli agenti chimici sono riportati nelle Tabella allegata."
+   },
+   {
+    "kind": "p",
+    "text": "Nell’attribuzione dei punteggi alle indicazioni di pericolo H / R riferite alle proprietà tossicologiche si è valutato essenzialmente l’entità delle manifestazioni cliniche indicate come criteri nel Regolamento CLP."
+   },
+   {
+    "kind": "p",
+    "text": "In considerazione della bassa probabilità di accadimento, si è scelto di dare un punteggio abbastanza basso, ma non nullo, nei riguardi della valutazione della pericolosità intrinseca nel caso di effetti dovuti ad ingestione."
+   },
+   {
+    "kind": "p",
+    "text": "Se un agente chimico esplica la sua pericolosità esclusivamente per ingestione si ritiene che negli ambienti di lavoro il rischio legato a questa via di assorbimento possa essere eliminato alla radice, adottando corrette misure igieniche e comportamentali; quindi, si è ritenuto di non considerare in questo modello il rischio per ingestione, pur mantenendo i relativi valori degli score all’interno della tabella. Si è poi assunto una disuguaglianza tra le altre vie di introduzione (cutanea e inalatoria) attribuendo un “peso” maggiore alla via inalatoria rispetto a quella"
+   },
+   {
+    "kind": "p",
+    "text": "cutanea e si è fatto in modo che per ciascun effetto relativo ad ogni categoria fosse diversificato all’interno di ogni classe di pericolo."
+   },
+   {
+    "kind": "p",
+    "text": "Alle indicazioni di pericolo codificate in H370 (Provoca danni agli organi/organo specifico per esposizione singola), H371 (Può provocare danni agli organi/organo specifico per esposizione singola), H372 (Provoca danni agli organi/organo specifico per esposizione ripetuta) e H373 (Può provocare danni agli organi/organo specifico per esposizione ripetuta) si è ritenuto opportuno attribuire un peso molto elevato, proprio perché le relative classi di pericolo rappresentano una novità degna di attenzione ai fini di tutela della salute per un effetto tossicologico irreversibile dopo un’unica esposizione o dopo un’esposizione ripetuta, anche se sono indicazioni di pericolo relative ad un effetto irreversibile comunque diverso rispetto agli effetti canonici a breve e lungo termine."
+   },
+   {
+    "kind": "p",
+    "text": "Nella tabella allegata è stato attribuito un punteggio anche alle miscele non classificate pericolose per la salute, ma che contengono almeno una sostanza pericolosa in concentrazione individuale superiore all’1% in peso rispetto al peso della miscela non gassosa, o superiore allo 0,2 % in volume rispetto al volume della miscela gassosa o contenenti una sostanza per la quale esistono valori limite europei di esposizione professionale, cioè in riferimento a quelle miscele di cui è possibile accedere alla scheda dati di sicurezza (SDS) compilata attualmente secondo i dettati del Regolamento (UE) n.453/2010, che ha recato modifiche all’Allegato II del Regolamento (CE) n.1907/2006, al fine della conoscenza della composizione degli ingredienti della miscela."
+   },
+   {
+    "kind": "p",
+    "text": "Si sottolinea che dal 2015 si potrà ottenere una SDS anche per miscele contenenti sostanze appartenenti a talune categorie di pericolo, come i cancerogeni di categoria 2, sensibilizzanti per la pelle e per le vie respiratorie, i tossici per la riproduzione di categoria 2, ecc. e contenute in concentrazione ≥ 0,1%. È stato attribuito un punteggio anche per quelle sostanze non classificate pericolose in maniera armonizzata, ma alle quali è stato assegnato un valore limite d’esposizione professionale europeo (ad esempio il clorodifluorometano, l’1- metossi-2-propanolo, 1,2,3-trimetilbenzene, acetato di 1-metilbutile, acetato di 3-amile, seleniuro di idrogeno, 2-metossimetiletossi-propanolo, acetato di terz-amile ecc…)."
+   },
+   {
+    "kind": "p",
+    "text": "È stato inoltre attribuito un punteggio minore a quelle sostanze non classificabili come pericolose per via inalatoria e/o per contatto con la pelle/mucose e/o per ingestione, ma in possesso di un valore limite d’esposizione professionale (ad esempio biossido di carbonio). Infine, è stato attribuito un punteggio anche per le sostanze e i preparati non classificati come pericolosi, ma che nel processo di lavorazione si trasformano o si"
+   },
+   {
+    "kind": "p",
+    "text": "decompongono emettendo tipicamente degli agenti chimici pericolosi (ad es. nelle lavorazioni metalmeccaniche, nelle saldature, nelle lavorazioni con materie plastiche, ecc…)."
+   },
+   {
+    "kind": "p",
+    "text": "Questa modalità di attribuzione di un punteggio a sostanze o preparati inseriti in un processo risulta chiaramente più complessa ed indeterminata. Questo è un caso in cui non è possibile dare un peso certo alle proprietà tossicologiche di queste sostanze e miscele (polimeri, elastomeri, leghe, ecc..), le quali, di per sé stesse, non presentano un pericolo all’atto della normale manipolazione o utilizzazione."
+   },
+   {
+    "kind": "p",
+    "text": "La difficoltà di attribuzione di un punteggio a questi impieghi è dovuto all’impossibilità di prevedere con certezza quali agenti chimici pericolosi si sviluppino durante il processo, per il fatto che la termodinamica e le cinetiche di reazione relative alla trasformazione siano poco conosciute o le reazioni non siano facilmente controllabili."
+   },
+   {
+    "kind": "p",
+    "text": "Tuttavia, è stato deciso di attribuire comunque un punteggio anche in questa fattispecie, diversificandolo in funzione della conoscenza degli agenti chimici che si prevede possano svilupparsi nel processo, dando ovviamente un punteggio più elevato per quelli pericolosi per via inalatoria rispetto alle altre vie d’assorbimento."
+   },
+   {
+    "kind": "p",
+    "text": "È stato fornito un punteggio maggiore per i processi ad elevata emissione di agenti chimici rispetto a quelli a bassa emissione."
+   },
+   {
+    "kind": "p",
+    "text": "Infatti, la saldatura è caratterizzata da una emissione di agenti chimici pericolosi presenti nei fumi molto più elevata rispetto allo stampaggio delle materie plastiche; a sua volta lo stampaggio delle materie plastiche può avvenire sia ad alte temperature (260°C) che a basse temperature (80°C) con diverse velocità di emissione."
+   },
+   {
+    "kind": "p",
+    "text": "Il punteggio minimo non nullo è stato attribuito alle sostanze e ai preparati non classificati e non classificabili in alcun modo come pericolosi e non contenenti nessuna sostanza pericolosa neanche come impurezza."
+   },
+   {
+    "kind": "p",
+    "text": "TABELLA DEI COEFFICIENTI P (SCORE) - Regolamento 1272/2008/CE (CLP)"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "CODICI H"
+      },
+      {
+       "t": "TESTO"
+      },
+      {
+       "t": "SCORE"
+      }
+     ],
+     [
+      {
+       "t": "H200"
+      },
+      {
+       "t": "Esplosivo instabile"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H201"
+      },
+      {
+       "t": "Esplosivo; pericolo di esplosione di massa"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H202"
+      },
+      {
+       "t": "Esplosivo; grave pericolo di proiezione."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H203"
+      },
+      {
+       "t": "Esplosivo; pericolo di incendio, di spostamento d'aria o di proiezione."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H204"
+      },
+      {
+       "t": "Pericolo di incendio o di proiezione."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H205"
+      },
+      {
+       "t": "Pericolo di esplosione di massa in caso d'incendio."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H220"
+      },
+      {
+       "t": "Gas altamente infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H221"
+      },
+      {
+       "t": "Gas infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H222"
+      },
+      {
+       "t": "Aerosol altamente infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H223"
+      },
+      {
+       "t": "Aerosol infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H224"
+      },
+      {
+       "t": "Liquido e vapori altamente infiammabili."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H225"
+      },
+      {
+       "t": "Liquido e vapori facilmente infiammabili."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H226"
+      },
+      {
+       "t": "Liquido e vapori infiammabili."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H228"
+      },
+      {
+       "t": "Solido infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H240"
+      },
+      {
+       "t": "Rischio di esplosione per riscaldamento."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H241"
+      },
+      {
+       "t": "Rischio d'incendio o di esplosione per riscaldamento."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H242"
+      },
+      {
+       "t": "Rischio d’incendio per riscaldamento."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H250"
+      },
+      {
+       "t": "Spontaneamente infiammabile all'aria."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H251"
+      },
+      {
+       "t": "Autoriscaldante; può infiammarsi."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H252"
+      },
+      {
+       "t": "Autoriscaldante in grandi quantità; può infiammarsi."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H260"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas infiammabili che possono infiammarsi spontaneamente."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H261"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas infiammabili."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H270"
+      },
+      {
+       "t": "Può provocare o aggravare un incendio; comburente."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H271"
+      },
+      {
+       "t": "Può provocare un incendio o un'esplosione; molto comburente."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H272"
+      },
+      {
+       "t": "Può aggravare un incendio; comburente."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H280"
+      },
+      {
+       "t": "Contiene gas sotto pressione; può esplodere se riscaldato."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H281"
+      },
+      {
+       "t": "Contiene gas refrigerato; può provocare ustioni o lesioni criogeniche."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H290"
+      },
+      {
+       "t": "Può essere corrosivo per i metalli."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H300 cat.1"
+      },
+      {
+       "t": "Letale se ingerito"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "H300 cat.2"
+      },
+      {
+       "t": "Letale se ingerito"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": "H301"
+      },
+      {
+       "t": "Tossico se ingerito"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": "H302"
+      },
+      {
+       "t": "Nocivo se ingerito"
+      },
+      {
+       "t": "2,00"
+      }
+     ],
+     [
+      {
+       "t": "H304"
+      },
+      {
+       "t": "Può essere letale in caso di ingestione e di penetrazione nelle vie respiratorie"
+      },
+      {
+       "t": "5,00"
+      }
+     ],
+     [
+      {
+       "t": "H310 cat.1"
+      },
+      {
+       "t": "Letale a contatto con la pelle"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "H310 cat.2"
+      },
+      {
+       "t": "Letale a contatto con la pelle"
+      },
+      {
+       "t": "5,50"
+      }
+     ],
+     [
+      {
+       "t": "H311"
+      },
+      {
+       "t": "Tossico a contatto con la pelle"
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "H312"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1A"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "6,25"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1B"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "5,75"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1C"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "5,50"
+      }
+     ],
+     [
+      {
+       "t": "H315"
+      },
+      {
+       "t": "Provoca irritazione cutanea"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": "H317 cat.1A"
+      },
+      {
+       "t": "Può provocare una reazione allergica della pelle"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "H317 cat.1B"
+      },
+      {
+       "t": "Può provocare una reazione allergica della pelle"
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "H318"
+      },
+      {
+       "t": "Provoca gravi lesioni oculari"
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "H319"
+      },
+      {
+       "t": "Provoca grave irritazione oculare"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "H330 cat.1"
+      },
+      {
+       "t": "Letale se inalato"
+      },
+      {
+       "t": "8,50"
+      }
+     ],
+     [
+      {
+       "t": "H330 cat.2"
+      },
+      {
+       "t": "Letale se inalato"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "H331"
+      },
+      {
+       "t": "Tossico se inalato"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "H332"
+      },
+      {
+       "t": "Nocivo se inalato"
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "H334 cat.1A"
+      },
+      {
+       "t": "Può provocare sintomi allergici o asmatici o difficoltà respiratorie se inalato"
+      },
+      {
+       "t": "9,00"
+      }
+     ],
+     [
+      {
+       "t": "H334 cat.1B"
+      },
+      {
+       "t": "Può provocare sintomi allergici o asmatici o difficoltà respiratorie se inalato"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H335"
+      },
+      {
+       "t": "Può irritare le vie respiratorie"
+      },
+      {
+       "t": "3,25"
+      }
+     ],
+     [
+      {
+       "t": "H336"
+      },
+      {
+       "t": "Può provocare sonnolenza o vertigini"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "H340"
+      },
+      {
+       "t": "Può provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H341"
+      },
+      {
+       "t": "Sospettato di provocare alterazioni genetiche"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H350"
+      },
+      {
+       "t": "Può provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H350i"
+      },
+      {
+       "t": "Può provocare il cancro se inalato"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H351"
+      },
+      {
+       "t": "Sospettato di provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H360"
+      },
+      {
+       "t": "Può nuocere alla fertilità o al feto"
+      },
+      {
+       "t": "10,00"
+      }
+     ],
+     [
+      {
+       "t": "H360D"
+      },
+      {
+       "t": "Può nuocere al feto."
+      },
+      {
+       "t": "9,50"
+      }
+     ],
+     [
+      {
+       "t": "H360Df"
+      },
+      {
+       "t": "Può nuocere al feto. Sospettato di nuocere alla fertilità"
+      },
+      {
+       "t": "9,75"
+      }
+     ],
+     [
+      {
+       "t": "H360F"
+      },
+      {
+       "t": "Può nuocere alla fertilità"
+      },
+      {
+       "t": "9,50"
+      }
+     ],
+     [
+      {
+       "t": "H360FD"
+      },
+      {
+       "t": "Può nuocere alla fertilità. Può nuocere al feto"
+      },
+      {
+       "t": "10,00"
+      }
+     ],
+     [
+      {
+       "t": "H360Fd"
+      },
+      {
+       "t": "Può nuocere alla fertilità. Sospettato di nuocere al feto"
+      },
+      {
+       "t": "10,00"
+      }
+     ],
+     [
+      {
+       "t": "H361"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità o al feto"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H361d"
+      },
+      {
+       "t": "Sospettato di nuocere al feto"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "H361f"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "H361fd"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità. Sospettato di nuocere al feto"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H362"
+      },
+      {
+       "t": "Può essere nocivo per i lattanti allattati al seno"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "H370"
+      },
+      {
+       "t": "Provoca danni agli organi"
+      },
+      {
+       "t": "9,50"
+      }
+     ],
+     [
+      {
+       "t": "H371"
+      },
+      {
+       "t": "Può provocare danni agli organi"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H372"
+      },
+      {
+       "t": "Provoca danni agli organi"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "H373"
+      },
+      {
+       "t": "Può provocare danni agli organi"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "H400"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H411"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H412"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "H413"
+      },
+      {
+       "t": "Può essere nocivo per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH001"
+      },
+      {
+       "t": "Esplosivo allo stato secco."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH006"
+      },
+      {
+       "t": "Esplosivo a contatto o senza contatto con l’aria."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH014"
+      },
+      {
+       "t": "Reagisce violentemente con l'acqua."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH018"
+      },
+      {
+       "t": "Durante l'uso può formarsi una miscela vapore-aria esplosiva/infiammabile."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH019"
+      },
+      {
+       "t": "Può formare perossidi esplosivi."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH029"
+      },
+      {
+       "t": "A contatto con l’acqua libera un gas tossico"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH031"
+      },
+      {
+       "t": "A contatto con acidi libera gas tossico"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH032"
+      },
+      {
+       "t": "A contatto con acidi libera gas molto tossico"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH044"
+      },
+      {
+       "t": "Rischio di esplosione per riscaldamento in ambiente confinato."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH059"
+      },
+      {
+       "t": "Pericoloso per lo strato di ozono."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH066"
+      },
+      {
+       "t": "L’esposizione ripetuta può provocare secchezza e screpolature della pelle"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH070"
+      },
+      {
+       "t": "Tossico per contatto oculare"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH071"
+      },
+      {
+       "t": "Corrosivo per le vie respiratorie"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH201"
+      },
+      {
+       "t": "Contiene Piombo. Non utilizzare su oggetti che possono essere masticati o succhiati dai bambini"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH201A"
+      },
+      {
+       "t": "Attenzione! Contiene Piombo"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH202"
+      },
+      {
+       "t": "Cianoacrilato. Pericolo. Incolla la pelle e gli occhi in pochi secondi. Tenere fuori dalla portata dei bambini."
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH203"
+      },
+      {
+       "t": "Contiene Cromo (VI). Può provocare una reazione allergica."
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH204"
+      },
+      {
+       "t": "Contiene Isocianati. Può provocare una reazione allergica"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH205"
+      },
+      {
+       "t": "Contiene Composti Epossidici. Può provocare una reazione allergica."
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "EUH206"
+      },
+      {
+       "t": "Attenzione! Non utilizzare in combinazione con altri prodotti. Possono formarsi gas pericolosi (cloro)"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH207"
+      },
+      {
+       "t": "Attenzione! Contiene Cadmio. Durante l’uso si sviluppano fumi pericolosi. Leggere le informazioni fornite dal fabbricante. Rispettare le disposizioni di sicurezza."
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH208"
+      },
+      {
+       "t": "Contiene Nome sostanza sensibilizzante. Può provocare una reazione allergica."
+      },
+      {
+       "t": "5,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH209"
+      },
+      {
+       "t": "Può diventare facilmente infiammabile durante l'uso."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH209A"
+      },
+      {
+       "t": "Può diventare infiammabile durante l'uso."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH210"
+      },
+      {
+       "t": "Scheda dati di sicurezza disponibile su richiesta."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "EUH401"
+      },
+      {
+       "t": "Per evitare rischi per la salute umana e per l'ambiente, seguire le istruzioni per l'uso."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa appartenente ad una qualsiasi classe di pericolo con score ≥ 8"
+      },
+      {
+       "t": "5,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa esclusivamente per via inalatoria appartenente ad una qualsiasi classe di pericolo diversa dalla tossicità di categoria 4 e dalle categorie relative all’irritazione con score < 8"
+      },
+      {
+       "t": "4,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa esclusivamente per via inalatoria appartenente alla classe di pericolo della tossicità di categoria 4 e alle categorie dell’irritazione"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa solo per via cutanea e/o solo per ingestione appartenente ad una qualsiasi classe di pericolo relativa ai soli effetti acuti"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza non pericolosa alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non autoclassificata come pericolosa, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "4,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificabile come pericolosa, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50"
+      },
+      {
+       "t": "5,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score > a 6,50"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "2,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 3,00 e > a 2,00"
+      },
+      {
+       "t": "1,75"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "2,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "1,75"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione appartenente ad una qualsiasi categoria di pericolo"
+      },
+      {
+       "t": "1,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose e non contenenti nessuna sostanza pericolosa"
+      },
+      {
+       "t": "1,00"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "p",
+    "text": "TABELLA DEI COEFFICIENTI P (SCORE) - Decreto Legislativo 3 febbraio 1997, n.52 e s.m.i. e Decreto Legislativo 14 marzo 2003, n.65 e s.m.i."
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "FRASI R"
+      },
+      {
+       "t": "TESTO"
+      },
+      {
+       "t": "SCORE"
+      }
+     ],
+     [
+      {
+       "t": "1"
+      },
+      {
+       "t": "Esplosivo allo stato secco"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "2"
+      },
+      {
+       "t": "Rischio di esplosione per urto, sfregamento, fuoco o altre sorgenti d'ignizione"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "3"
+      },
+      {
+       "t": "Grande rischio d'esplosione per urto, attrito, in presenza di fuoco o altre fonti d'infiammazione"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "4"
+      },
+      {
+       "t": "Forma dei composti metallici esplosivi molto sensibili"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "5"
+      },
+      {
+       "t": "Rischio d'esplosione in presenza di calore"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "6"
+      },
+      {
+       "t": "Rischio d'esplosione a contatto o meno con l'aria"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "7"
+      },
+      {
+       "t": "Può provocare incendio"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "8"
+      },
+      {
+       "t": "Favorisce l'infiammazione di sostanze combustibili"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "9"
+      },
+      {
+       "t": "Può esplodere componendosi con sostanze combustibili"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "10"
+      },
+      {
+       "t": "Infiammabile"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "11"
+      },
+      {
+       "t": "Facilmente infiammabile"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "12"
+      },
+      {
+       "t": "Estremamente infiammabile"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "13"
+      },
+      {
+       "t": "Gas liquefatto estremamente infiammabile"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "14"
+      },
+      {
+       "t": "Reagisce violentemente a contatto con l'acqua"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "15"
+      },
+      {
+       "t": "A contatto con l'acqua sviluppa gas molto infiammabili"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "14/15"
+      },
+      {
+       "t": "Reagisce violentemente con l'acqua liberando gas estremamente infiammabili"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "15/29"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas tossici estremamente infiammabili"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "16"
+      },
+      {
+       "t": "Può esplodere componendosi con sostanze comburenti"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "17"
+      },
+      {
+       "t": "Infiammabile spontaneamente in presenza di aria"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "18"
+      },
+      {
+       "t": "Con l'uso, formazione possibile di miscela vapore / aria infiammabile / esplosivi"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "19"
+      },
+      {
+       "t": "Può formare perossidi esplosivi"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "20"
+      },
+      {
+       "t": "Nocivo per inalazione"
+      },
+      {
+       "t": "4,00"
+      }
+     ],
+     [
+      {
+       "t": "20/21"
+      },
+      {
+       "t": "Nocivo per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "4,35"
+      }
+     ],
+     [
+      {
+       "t": "20/21/22"
+      },
+      {
+       "t": "Nocivo per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "4,50"
+      }
+     ],
+     [
+      {
+       "t": "20/22"
+      },
+      {
+       "t": "Nocivo per inalazione e ingestione"
+      },
+      {
+       "t": "4,15"
+      }
+     ],
+     [
+      {
+       "t": "21"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle"
+      },
+      {
+       "t": "3,25"
+      }
+     ],
+     [
+      {
+       "t": "21/22"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "3,40"
+      }
+     ],
+     [
+      {
+       "t": "22"
+      },
+      {
+       "t": "Nocivo per ingestione"
+      },
+      {
+       "t": "1,75"
+      }
+     ],
+     [
+      {
+       "t": "23"
+      },
+      {
+       "t": "Tossico per inalazione"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "23/24"
+      },
+      {
+       "t": "Tossico per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "7,75"
+      }
+     ],
+     [
+      {
+       "t": "23/24/25"
+      },
+      {
+       "t": "Tossico per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "23/25"
+      },
+      {
+       "t": "Tossico per inalazione e ingestione"
+      },
+      {
+       "t": "7,25"
+      }
+     ],
+     [
+      {
+       "t": "24"
+      },
+      {
+       "t": "Tossico a contatto con la pelle"
+      },
+      {
+       "t": "6,00"
+      }
+     ],
+     [
+      {
+       "t": "24/25"
+      },
+      {
+       "t": "Tossico a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "6,25"
+      }
+     ],
+     [
+      {
+       "t": "25"
+      },
+      {
+       "t": "Tossico per ingestione"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": "26"
+      },
+      {
+       "t": "Molto tossico per inalazione"
+      },
+      {
+       "t": "8,50"
+      }
+     ],
+     [
+      {
+       "t": "26/27"
+      },
+      {
+       "t": "Molto tossico per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "9,25"
+      }
+     ],
+     [
+      {
+       "t": "26/27/28"
+      },
+      {
+       "t": "Molto tossico per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "9,50"
+      }
+     ],
+     [
+      {
+       "t": "26/28"
+      },
+      {
+       "t": "Molto tossico per inalazione e per ingestione"
+      },
+      {
+       "t": "8,75"
+      }
+     ],
+     [
+      {
+       "t": "27"
+      },
+      {
+       "t": "Molto tossico a contatto con la pelle"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "27/28"
+      },
+      {
+       "t": "Molto tossico a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "7,25"
+      }
+     ],
+     [
+      {
+       "t": "28"
+      },
+      {
+       "t": "Molto tossico per ingestione"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "29"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas tossici"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "30"
+      },
+      {
+       "t": "Può diventare molto infiammabile in esercizio"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "31"
+      },
+      {
+       "t": "A contatto con acidi libera gas tossico"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "32"
+      },
+      {
+       "t": "A contatto con acidi libera gas molto tossico"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "33"
+      },
+      {
+       "t": "Pericolo di effetti cumulativi"
+      },
+      {
+       "t": "4,75"
+      }
+     ],
+     [
+      {
+       "t": "34"
+      },
+      {
+       "t": "Provoca ustioni"
+      },
+      {
+       "t": "4,85"
+      }
+     ],
+     [
+      {
+       "t": "35"
+      },
+      {
+       "t": "Provoca gravi ustioni"
+      },
+      {
+       "t": "5,85"
+      }
+     ],
+     [
+      {
+       "t": "36"
+      },
+      {
+       "t": "Irritante per gli occhi"
+      },
+      {
+       "t": "2,50"
+      }
+     ],
+     [
+      {
+       "t": "36/37"
+      },
+      {
+       "t": "Irritante per gli occhi e le vie respiratorie"
+      },
+      {
+       "t": "3,30"
+      }
+     ],
+     [
+      {
+       "t": "36/37/38"
+      },
+      {
+       "t": "Irritante per gli occhi, le vie respiratorie e la pelle"
+      },
+      {
+       "t": "3,40"
+      }
+     ],
+     [
+      {
+       "t": "36/38"
+      },
+      {
+       "t": "Irritante per gli occhi e la pelle"
+      },
+      {
+       "t": "2,75"
+      }
+     ],
+     [
+      {
+       "t": "37"
+      },
+      {
+       "t": "Irritante per le vie respiratorie"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": "37/38"
+      },
+      {
+       "t": "Irritante per le vie respiratorie e la pelle"
+      },
+      {
+       "t": "3,20"
+      }
+     ],
+     [
+      {
+       "t": "38"
+      },
+      {
+       "t": "Irritante per la pelle"
+      },
+      {
+       "t": "2,25"
+      }
+     ],
+     [
+      {
+       "t": "39"
+      },
+      {
+       "t": "Pericolo di effetti irreversibili molto gravi"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "39/23"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione"
+      },
+      {
+       "t": "7,35"
+      }
+     ],
+     [
+      {
+       "t": "39/23/24"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione e a conta contatto con la pelle"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "39/23/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "8,25"
+      }
+     ],
+     [
+      {
+       "t": "39/23/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione ed ingestione"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "39/24"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle"
+      },
+      {
+       "t": "6,25"
+      }
+     ],
+     [
+      {
+       "t": "39/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "39/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per ingestione"
+      },
+      {
+       "t": "2,75"
+      }
+     ],
+     [
+      {
+       "t": "39/26"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione"
+      },
+      {
+       "t": "9,35"
+      }
+     ],
+     [
+      {
+       "t": "39/26/27"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione e a conta contatto con la pelle"
+      },
+      {
+       "t": "9,50"
+      }
+     ],
+     [
+      {
+       "t": "39/26/27/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "9,75"
+      }
+     ],
+     [
+      {
+       "t": "39/26/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione ed ingestione"
+      },
+      {
+       "t": "9,00"
+      }
+     ],
+     [
+      {
+       "t": "39/27"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle"
+      },
+      {
+       "t": "7,25"
+      }
+     ],
+     [
+      {
+       "t": "39/27/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "39/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per ingestione"
+      },
+      {
+       "t": "3,25"
+      }
+     ],
+     [
+      {
+       "t": "40"
+      },
+      {
+       "t": "Possibilità di effetti cancerogeni -prove insufficienti"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "41"
+      },
+      {
+       "t": "Rischio di gravi lesioni oculari"
+      },
+      {
+       "t": "3,40"
+      }
+     ],
+     [
+      {
+       "t": "42"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per inalazione"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "42/43"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "6,90"
+      }
+     ],
+     [
+      {
+       "t": "43"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per contatto con la pelle"
+      },
+      {
+       "t": "4,00"
+      }
+     ],
+     [
+      {
+       "t": "44"
+      },
+      {
+       "t": "Rischio d'esplosione se riscaldato in ambiente chiuso."
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "45"
+      },
+      {
+       "t": "Può provocare il cancro."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "46"
+      },
+      {
+       "t": "Può provocare alterazioni genetiche ereditarie."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "47"
+      },
+      {
+       "t": "Può procurare malformazioni congenite."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "48"
+      },
+      {
+       "t": "Pericolo di gravi danni per la salute in caso di esposizione prolungata"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "48/20"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni per la salute in caso di esposizione prolungata per inalazione"
+      },
+      {
+       "t": "4,35"
+      }
+     ],
+     [
+      {
+       "t": "48/20/21"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "4,60"
+      }
+     ],
+     [
+      {
+       "t": "48/20/21/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "4,75"
+      }
+     ],
+     [
+      {
+       "t": "48/20/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e ingestione"
+      },
+      {
+       "t": "4,40"
+      }
+     ],
+     [
+      {
+       "t": "48/21"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "48/21/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "3,60"
+      }
+     ],
+     [
+      {
+       "t": "48/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per ingestione"
+      },
+      {
+       "t": "2,00"
+      }
+     ],
+     [
+      {
+       "t": "48/23"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione"
+      },
+      {
+       "t": "7,35"
+      }
+     ],
+     [
+      {
+       "t": "48/23/24"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "8,00"
+      }
+     ],
+     [
+      {
+       "t": "48/23/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "8,25"
+      }
+     ],
+     [
+      {
+       "t": "48/23/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione ed ingestione"
+      },
+      {
+       "t": "7,50"
+      }
+     ],
+     [
+      {
+       "t": "48/24"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle"
+      },
+      {
+       "t": "6,25"
+      }
+     ],
+     [
+      {
+       "t": "48/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "6,50"
+      }
+     ],
+     [
+      {
+       "t": "48/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per ingestione"
+      },
+      {
+       "t": "2,75"
+      }
+     ],
+     [
+      {
+       "t": "49"
+      },
+      {
+       "t": "Può provocare il cancro per inalazione"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "50"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "50/53"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "51"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "51/53"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "52"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "52/53"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "53"
+      },
+      {
+       "t": "Può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "54"
+      },
+      {
+       "t": "Tossico per la flora"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "55"
+      },
+      {
+       "t": "Tossico per la fauna"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "56"
+      },
+      {
+       "t": "Tossico per gli organismi del terreno"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "57"
+      },
+      {
+       "t": "Tossico per le api"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "58"
+      },
+      {
+       "t": "Può provocare a lungo termine effetti negativi per l'ambiente"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "59"
+      },
+      {
+       "t": "Pericoloso per lo strato di ozono"
+      },
+      {
+       "t": "1,00"
+      }
+     ],
+     [
+      {
+       "t": "60"
+      },
+      {
+       "t": "Può ridurre la fertilità"
+      },
+      {
+       "t": "10,00"
+      }
+     ],
+     [
+      {
+       "t": "61"
+      },
+      {
+       "t": "Può danneggiare i bambini non ancora nati"
+      },
+      {
+       "t": "10,00"
+      }
+     ],
+     [
+      {
+       "t": "62"
+      },
+      {
+       "t": "Possibile rischio di ridotta fertilità"
+      },
+      {
+       "t": "6,90"
+      }
+     ],
+     [
+      {
+       "t": "63"
+      },
+      {
+       "t": "Possibile rischio di danni ai bambini non ancora nati"
+      },
+      {
+       "t": "6,90"
+      }
+     ],
+     [
+      {
+       "t": "64"
+      },
+      {
+       "t": "Possibile rischio per i bambini allattati al seno"
+      },
+      {
+       "t": "5,00"
+      }
+     ],
+     [
+      {
+       "t": "65"
+      },
+      {
+       "t": "Nocivo: può causare danni ai polmoni in caso di ingestione"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "66"
+      },
+      {
+       "t": "L'esposizione ripetuta può provocare secchezza e screpolature della pelle"
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": "67"
+      },
+      {
+       "t": "L'inalazione dei vapori può provocare sonnolenza e vertigini"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "68"
+      },
+      {
+       "t": "Possibilità di effetti irreversibili"
+      },
+      {
+       "t": "7,00"
+      }
+     ],
+     [
+      {
+       "t": "68/20"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione"
+      },
+      {
+       "t": "4,35"
+      }
+     ],
+     [
+      {
+       "t": "68/20/21"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "4,60"
+      }
+     ],
+     [
+      {
+       "t": "68/20/21/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "4,75"
+      }
+     ],
+     [
+      {
+       "t": "68/20/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione e ingestione"
+      },
+      {
+       "t": "4,40"
+      }
+     ],
+     [
+      {
+       "t": "68/21"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili a contatto con la pelle"
+      },
+      {
+       "t": "3,50"
+      }
+     ],
+     [
+      {
+       "t": "68/21/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "3,60"
+      }
+     ],
+     [
+      {
+       "t": "68/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per ingestione"
+      },
+      {
+       "t": "2,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza pericolosa per via inalatoria appartenente ad una qualsiasi categoria di pericolo diversa dall’irritante"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza pericolosa solo per via cutanea e/o solo per ingestione appartenente ad una qualsiasi categoria di pericolo e/o contenenti almeno una sostanza classificata irritante"
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza non pericolosa alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificata ufficialmente come pericolosa per via inalatoria e/o per contatto con la pelle/mucose e/o per ingestione appartenente ad una qualsiasi categoria di pericolo, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "4,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificabile come pericolosa per via inalatoria e/o per contatto con la pelle/mucose e/o per ingestione appartenente ad una qualsiasi categoria di pericolo, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50."
+      },
+      {
+       "t": "5,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "1,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score > a 6,50."
+      },
+      {
+       "t": "3,00"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "1,75"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "1,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50."
+      },
+      {
+       "t": "2,10"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "1,75"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "1,50"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "1,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione appartenente ad una qualsiasi categoria di pericolo"
+      },
+      {
+       "t": "1,25"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi e non contenenti nessuna sostanza pericolosa"
+      },
+      {
+       "t": "1,00"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Determinazione dell’indice di esposizione per via inalatoria (Einal)"
+   },
+   {
+    "kind": "p",
+    "text": "L’indice di esposizione per via inalatoria Einal viene determinato attraverso il prodotto di un Sub-indice I (Intensità dell’esposizione) per un Sub-indice d (distanza del lavoratore dalla sorgente di intensità I):"
+   },
+   {
+    "kind": "formula",
+    "text": "Einal = I x d"
+   },
+   {
+    "kind": "p",
+    "text": "a) DETERMINAZIONE DEL SUB-INDICE I DELL’INTENSITÀ DI ESPOSIZIONE"
+   },
+   {
+    "kind": "p",
+    "text": "Il calcolo del Sub-indice I comporta l’uso delle seguenti 5 variabili :"
+   },
+   {
+    "kind": "p",
+    "text": "1. Proprietà chimico-fisiche"
+   },
+   {
+    "kind": "p",
+    "text": "2. Quantità in uso"
+   },
+   {
+    "kind": "p",
+    "text": "3. Tipologia d’uso"
+   },
+   {
+    "kind": "p",
+    "text": "4. Tipologia di controllo"
+   },
+   {
+    "kind": "p",
+    "text": "5. Tempo di esposizione"
+   },
+   {
+    "kind": "h3",
+    "text": "1. PROPRIETÀ CHIMICO-FISICHE"
+   },
+   {
+    "kind": "p",
+    "text": "Vengono individuati quattro livelli, in ordine crescente relativamente alla possibilità della sostanza di rendersi disponibile in aria, in funzione della volatilità del liquido e della ipotizzabile o conosciuta granulometria delle polveri:"
+   },
+   {
+    "kind": "bullet",
+    "text": "stato solido/nebbie (largo spettro granulometrico),"
+   },
+   {
+    "kind": "bullet",
+    "text": "liquidi a bassa volatilità (bassa tensione di vapore),"
+   },
+   {
+    "kind": "bullet",
+    "text": "liquidi a alta e media volatilità (alta tensione di vapore) o polveri fini,"
+   },
+   {
+    "kind": "bullet",
+    "text": "stato gassoso."
+   },
+   {
+    "kind": "p",
+    "text": "Per assegnare alle sostanze il corrispondente livello si è utilizzato il criterio individuato in: S.C: Maidment “Occupational Hygiene Considerations in the Devolepment of a Structured Approach to Select Chemical Control Strategies” Ann. Occup. Hyg. Vol. 42, No 6 pp. 391-400, 1998 che viene di seguito riassunto."
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "LIVELLI DI DISPONIBILITÀ - POLVERI"
+      }
+     ],
+     [
+      {
+       "t": "Stato solido / nebbie - largo spettro granulometrico"
+      }
+     ],
+     [
+      {
+       "t": "Basso: pellet e similari, solidi non friabili, bassa evidenza di polverosità osservata durante l’uso. Per esempio: pellets di PVC cere e paraffine.\nMedio: solidi granulari o cristallini. Durante l’impiego la polverosità e visibile, ma la polvere si deposita rapidamente. Dopo l’uso la polvere è visibile sulle superfici. Per esempio:sapone in polvere, zucchero granulare."
+      }
+     ],
+     [
+      {
+       "t": "Polveri fini"
+      }
+     ],
+     [
+      {
+       "t": "Alto: polvere fine e leggera. Durante l’impiego si può vedere formarsi una nuvola di polvere che rimane aerosospesa per diversi minuti. Per esempio: cemento, Diossido di Titanio, toner di fotocopiatrice."
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "caption",
+    "text": "LIVELLI DI DISPONIBILITÀ - SOSTANZE LIQUIDE"
+   },
+   {
+    "kind": "image",
+    "name": "volatilita_liquidi"
+   },
+   {
+    "kind": "h3",
+    "text": "2. QUANTITÀ IN USO"
+   },
+   {
+    "kind": "p",
+    "text": "Per quantità in uso si intende la quantità di agente chimico o del preparato effettivamente presente e destinato, con qualunque modalità, all’uso nell’ambiente di lavoro su base giornaliera."
+   },
+   {
+    "kind": "p",
+    "text": "Vengono identificate 5 classi come di seguito distinte:"
+   },
+   {
+    "kind": "bullet",
+    "text": "< 0,1 Kg"
+   },
+   {
+    "kind": "bullet",
+    "text": "0,1 – 1 Kg"
+   },
+   {
+    "kind": "bullet",
+    "text": "1 –10 Kg"
+   },
+   {
+    "kind": "bullet",
+    "text": "10 – 100Kg"
+   },
+   {
+    "kind": "bullet",
+    "text": "> 100 Kg"
+   },
+   {
+    "kind": "h3",
+    "text": "3. TIPOLOGIA D’USO"
+   },
+   {
+    "kind": "p",
+    "text": "Vengono individuati quattro livelli, sempre in ordine crescente relativamente alla possibilità di dispersione in aria, della tipologia d’uso della sostanza, che identificano la sorgente della esposizione."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso in sistema chiuso: la sostanza è usata e/o conservata in reattori o contenitori a tenuta stagna e trasferita da un contenitore all’altro attraverso tubazioni stagne. Questa categoria non può essere applicata a situazioni in cui, in una qualsiasi sezione del processo produttivo, possano aversi rilasci nell’ambiente. In altre parole, il sistema chiuso deve essere tale in tutte le sue parti."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso in inclusione in matrice: la sostanza viene incorporata in materiali o prodotti da cui è impedita o limitata la dispersione nell’ambiente. Questa categoria include l’uso di materiali in “pellet”, la dispersione di solidi in acqua con limitazione del rilascio di polveri e in genere l’inglobamento della sostanza in esame in matrici che tendano a trattenerla."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso controllato e non dispersivo: questa categoria include le lavorazioni in cui sono coinvolti solo limitati gruppi selezionati di lavoratori, adeguatamente esperti dello specifico processo, e in cui sono disponibili sistemi di controllo adeguati a controllare e contenere l’esposizione."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso con dispersione significativa: questa categoria include lavorazioni ed attività che possono comportare un’esposizione sostanzialmente incontrollata non solo degli addetti, ma anche di altri lavoratori ed eventualmente della popolazione generale. Possono essere classificati in questa categoria processi come l’irrorazione di prodotti fitosanitari, l’uso di vernici ed altre analoghe attività."
+   },
+   {
+    "kind": "h3",
+    "text": "4. TIPOLOGIA DI CONTROLLO"
+   },
+   {
+    "kind": "p",
+    "text": "Vengono individuate, per grandi categorie, le misure che possono essere previste e predisposte per evitare che il lavoratore sia esposto alla sostanza; l’ordine è decrescente per efficacia di controllo."
+   },
+   {
+    "kind": "bullet",
+    "text": "Contenimento completo: corrisponde ad una situazione a ciclo chiuso. Dovrebbe, almeno teoricamente, rendere trascurabile l’esposizione, ove si escluda il caso di anomalie, incidenti, errori."
+   },
+   {
+    "kind": "bullet",
+    "text": "Ventilazione - aspirazione locale degli scarichi e delle emissioni (LEV): questo sistema rimuove il contaminante alla sua sorgente di rilascio, impedendone la dispersione nelle aree con presenza umana, dove potrebbe essere inalato."
+   },
+   {
+    "kind": "bullet",
+    "text": "Segregazione - separazione: il lavoratore è separato dalla sorgente di rilascio del contaminante da un appropriato spazio di sicurezza, o vi sono adeguati intervalli di tempo fra la presenza del contaminante nell’ambiente e la presenza del personale nella stessa area. Questa procedura si riferisce soprattutto all’adozione di metodi e comportamenti appropriati, controllati in modo adeguato, piuttosto che ad una separazione fisica effettiva (come nel caso del contenimento completo). Il fattore dominante diviene quindi il comportamento finalizzato alla prevenzione dell’esposizione. L’adeguato controllo di questo comportamento è di primaria importanza."
+   },
+   {
+    "kind": "bullet",
+    "text": "Diluizione - ventilazione: questa può essere naturale o meccanica. Questo metodo è applicabile nei casi in cui esso consenta di minimizzare l’esposizione e renderla trascurabile in rapporto alla pericolosità intrinseca del fattore di rischio. Richiede generalmente un adeguato monitoraggio continuativo."
+   },
+   {
+    "kind": "bullet",
+    "text": "Manipolazione diretta (con sistemi di protezione individuale): in questo caso il lavoratore opera a diretto contatto con il materiale pericoloso, adottando unicamente maschera, guanti o altre analoghe attrezzature. Si può assumere che in queste condizioni le esposizioni possano essere anche relativamente elevate."
+   },
+   {
+    "kind": "h3",
+    "text": "5. TEMPO DI ESPOSIZIONE"
+   },
+   {
+    "kind": "p",
+    "text": "Vengono individuati cinque intervalli per definire il tempo di esposizione alla sostanza o al preparato:"
+   },
+   {
+    "kind": "bullet",
+    "text": "Inferiore a 15 minuti,"
+   },
+   {
+    "kind": "bullet",
+    "text": "tra 15 minuti e le due ore,"
+   },
+   {
+    "kind": "bullet",
+    "text": "tra le due ore e le quattro ore,"
+   },
+   {
+    "kind": "bullet",
+    "text": "tra le quattro ore e le sei ore,"
+   },
+   {
+    "kind": "bullet",
+    "text": "più di sei ore."
+   },
+   {
+    "kind": "p",
+    "text": "L’identificazione del tempo di esposizione deve essere effettuata su base giornaliera, indipendentemente dalla frequenza d’uso dell’agente su basi temporali più ampie, quali la settimana, il mese o l’anno. Si considera la peggiore."
+   },
+   {
+    "kind": "p",
+    "text": "Se la lavorazione interessa l’uso di diversi agenti chimici pericolosi al fine dell’individuazione del tempo d’esposizione dei lavoratori si considera il tempo che complessivamente espone a tutti gli agenti chimici pericolosi."
+   },
+   {
+    "kind": "p",
+    "text": "Le cinque variabili individuate permettono la determinazione del sub-indice I attraverso un sistema di matrici a punteggio secondo la seguente procedura:"
+   },
+   {
+    "kind": "bullet",
+    "text": "attraverso l’identificazione delle proprietà chimico-fisiche della sostanza o del preparato e delle quantità in uso, inserite nella matrice 1, viene stabilito un primo indicatore D su quattro livelli di crescente potenziale disponibilità all’ aerodispersione;"
+   },
+   {
+    "kind": "bullet",
+    "text": "ottenuto l’indicatore D ed identificata la tipologia d’uso, secondo la definizione di cui al punto 3, è possibile attraverso la matrice 2 ottenere il successivo indicatore U su tre livelli di crescente effettiva disponibilità all’aerodispersione;"
+   },
+   {
+    "kind": "bullet",
+    "text": "ottenuto l’indicatore U ed identificata la “Tipologia di controllo”, secondo la definizione di cui al punto 4, attraverso la matrice 3 è possibile ricavare un successivo indicatore C che tiene conto dei fattori di compensazione, relativi alle misure di prevenzione o protezione adottate nell’ambiente di lavoro;"
+   },
+   {
+    "kind": "bullet",
+    "text": "infine, dall’indicatore C ottenuto e dal tempo di effettiva esposizione del lavoratore/i è possibile attribuire, attraverso la matrice 4, il valore del sub-indice I, distribuito su quattro diversi gradi, che corrispondono a diverse “intensità di esposizione”, indipendentemente dalla distanza dalla sorgente dei lavoratori esposti."
+   },
+   {
+    "kind": "p",
+    "text": "b) IDENTIFICAZIONE DEL SUB-INDICE D DELLA DISTANZA DEGLI ESPOSTI DALLA SORGENTE"
+   },
+   {
+    "kind": "p",
+    "text": "Il sub-indice d tiene conto della distanza fra una sorgente di intensità I e il lavoratore/i esposto/i; nel caso che questi siano prossimi alla sorgente ( < 1 metro) il sub-indice I rimane inalterato ( d =1 ); via via che il lavoratore risulta lontano dalla sorgente il sub-indice di intensità di esposizione I deve essere ridotto proporzionalmente fino ad arrivare ad un valore di 1/10 di I per distanze maggiori di 10 metri."
+   },
+   {
+    "kind": "p",
+    "text": "I valori di d da utilizzare sono indicati nella seguente tabella:"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Distanza in metri"
+      },
+      {
+       "t": "Valori di d"
+      }
+     ],
+     [
+      {
+       "t": "Inferiore ad 1"
+      },
+      {
+       "t": "1"
+      }
+     ],
+     [
+      {
+       "t": "Da 1 a inferiore a 3"
+      },
+      {
+       "t": "0,75"
+      }
+     ],
+     [
+      {
+       "t": "Da 3 a inferiore a 5"
+      },
+      {
+       "t": "0,50"
+      }
+     ],
+     [
+      {
+       "t": "Da 5 a inferiore a 10"
+      },
+      {
+       "t": "0,25"
+      }
+     ],
+     [
+      {
+       "t": "Maggiore o uguale a 10"
+      },
+      {
+       "t": "0,1"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Schema semplificato per il calcolo di Einal"
+   },
+   {
+    "kind": "p",
+    "text": "Per facilitare l’applicazione del modello per la valutazione dell’esposizione inalatoria (Einal) viene proposto uno schema semplificato che consente:"
+   },
+   {
+    "kind": "bullet",
+    "text": "di avere il quadro complessivo di tutte le variabili che concorrono all’esposizione inalatoria;"
+   },
+   {
+    "kind": "bullet",
+    "text": "di individuare, per ognuna delle variabili, l’opzione scelta barrando l’apposita casella;"
+   },
+   {
+    "kind": "bullet",
+    "text": "di individuare, attraverso il sistema delle quattro matrici, gli indicatori D, U, C ed I;"
+   },
+   {
+    "kind": "bullet",
+    "text": "di calcolare, attraverso il valore della distanza dalla sorgente d, il valore di Einal."
+   },
+   {
+    "kind": "p",
+    "text": "Lo schema debitamente compilato con: l’assegnazione delle variabili, gli indicatori D, U, C, I, ricavati, la distanza d e il calcolo di Einal ,va applicato per ogni posto di lavoro e per ogni sostanza o preparato pericoloso."
+   },
+   {
+    "kind": "p",
+    "text": "Lo schema, con la data di compilazione, può essere direttamente inserito nel documento di valutazione del rischio per l’assegnazione del livello delle esposizioni."
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 1"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Proprietà chimico – fisiche",
+       "vmerge": "restart"
+      },
+      {
+       "t": "Quantità in uso (q)",
+       "span": 5
+      }
+     ],
+     [
+      {
+       "t": "",
+       "vmerge": "continue"
+      },
+      {
+       "t": "q < 0,1 Kg"
+      },
+      {
+       "t": "0,1 ≤ q < 1 Kg"
+      },
+      {
+       "t": "1 ≤ q < 10 Kg"
+      },
+      {
+       "t": "10 ≤ q < 100 Kg"
+      },
+      {
+       "t": "≥ 100 Kg"
+      }
+     ],
+     [
+      {
+       "t": "Solido - Nebbia"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      }
+     ],
+     [
+      {
+       "t": "Bassa Volatilità"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ],
+     [
+      {
+       "t": "Media / Alta volatilità e Polveri fini"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ],
+     [
+      {
+       "t": "Stato gassoso"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori dell’indicatore di disponibilità (D)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "D = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "D = 2"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "D = 3"
+      }
+     ],
+     [
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "D = 4"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 2"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "",
+       "vmerge": "restart"
+      },
+      {
+       "t": "Tipologia d’uso",
+       "span": 4
+      }
+     ],
+     [
+      {
+       "t": "",
+       "vmerge": "continue"
+      },
+      {
+       "t": "Sistema chiuso"
+      },
+      {
+       "t": "Inclusione in matrice"
+      },
+      {
+       "t": "Uso controllato"
+      },
+      {
+       "t": "Uso dispersivo"
+      }
+     ],
+     [
+      {
+       "t": "D = 1"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      }
+     ],
+     [
+      {
+       "t": "D = 2"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "D = 3"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "D = 4"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori dell’indicatore d’uso (U)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "U = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "U = 2"
+      }
+     ],
+     [
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "U = 3"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 3"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "",
+       "vmerge": "restart"
+      },
+      {
+       "t": "Tipologia di controllo",
+       "span": 5
+      }
+     ],
+     [
+      {
+       "t": "",
+       "vmerge": "continue"
+      },
+      {
+       "t": "Contenimento completo"
+      },
+      {
+       "t": "Aspirazione localizzata"
+      },
+      {
+       "t": "Segregazione / Separazione"
+      },
+      {
+       "t": "Ventilazione generale"
+      },
+      {
+       "t": "Manipolazione diretta"
+      }
+     ],
+     [
+      {
+       "t": "U = 1"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Medio"
+      }
+     ],
+     [
+      {
+       "t": "U = 2"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "U = 3"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori dell’indicatore di Compensazione (C)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "C = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "C = 2"
+      }
+     ],
+     [
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "C = 3"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 4"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "",
+       "vmerge": "restart"
+      },
+      {
+       "t": "Tempo di esposizione (Te)",
+       "span": 5
+      }
+     ],
+     [
+      {
+       "t": "",
+       "vmerge": "continue"
+      },
+      {
+       "t": "< 15 minuti"
+      },
+      {
+       "t": "15 min ≤ Te <2 ore"
+      },
+      {
+       "t": "2 ore ≤ Te < 4 ore"
+      },
+      {
+       "t": "4 ore ≤ Te < 6 ore"
+      },
+      {
+       "t": "Te ≥ 6 ore"
+      }
+     ],
+     [
+      {
+       "t": "C = 1"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      }
+     ],
+     [
+      {
+       "t": "C = 2"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ],
+     [
+      {
+       "t": "C = 3"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori del sub-indice di Intensità (I)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "I = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "I = 3"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "I = 7"
+      }
+     ],
+     [
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "I = 10"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Modello per la valutazione del rischio da agenti chimici pericolosi derivanti da attività lavorative"
+   },
+   {
+    "kind": "p",
+    "text": "Il modello può essere applicato anche all’esposizione di agenti chimici pericolosi che derivano da un’attività lavorativa."
+   },
+   {
+    "kind": "p",
+    "text": "In tal caso occorre una grande cautela nell’utilizzare l’algoritmo sia per la scelta del punteggio P sia nel calcolo dell’esposizione E, inoltre bisogna anche tenere in considerazione che non sempre il modello può essere specifico per tutte le attività in cui si possono sviluppare agenti chimici."
+   },
+   {
+    "kind": "p",
+    "text": "In particolare, nell’applicazione del modello per poter scegliere il punteggio P è assolutamente importante conoscere se l’entità dello sviluppo degli inquinanti dall’attività lavorativa sia elevato o basso e quale classificazione possa essere attribuita agli agenti chimici che si sviluppano."
+   },
+   {
+    "kind": "p",
+    "text": "Per esempio, in linea generale la saldatura ad arco sono attività lavorative ad elevata emissione, mentre la saldatura TIG o alcuni tipi di saldobrasatura possono essere considerati a bassa emissione; invece, nel caso delle materie plastiche risulta molto importante valutare la temperatura operativa a cui queste sono sottoposte durante la lavorazione."
+   },
+   {
+    "kind": "p",
+    "text": "Dopo aver scelto l’entità dell’emissione, per attribuire il punteggio P è necessario identificare gli agenti chimici che si sviluppano, assegnare la rispettiva classificazione (molto tossico, tossico, nocivo, irritante per l’inalazione) ed utilizzare, per il calcolo di R, il valore di P più elevato."
+   },
+   {
+    "kind": "p",
+    "text": "Per l’attribuzione del valore di Einal occorre utilizzare un sistema di matrici modificato:"
+   },
+   {
+    "kind": "bullet",
+    "text": "nella matrice 1/bis si utilizzano le quantità in uso, giornaliera e complessiva, del materiale di partenza dal quale si possono sviluppare gli agenti chimici pericolosi, per esempio: Kg di materia plastica utilizzata, Kg di materiale utilizzato per la saldatura (elettrodo, filo continuo od altro), materiale in uso in cui avvenga una degradazione termica; l’altra variabile che si utilizza nella matrice è costituita dalla “tipologia di controllo” , precedentemente definita ma con l’esclusione della “manipolazione diretta”."
+   },
+   {
+    "kind": "bullet",
+    "text": "nella matrice 2/bis viene utilizzato il valore dell’indice ricavato dalla matrice 1/bis e il tempo di esposizione, secondo i criteri precedentemente definiti, ricavando il valore del sub-indice di intensità I da moltiplicare per la distanza d che ,come nel modello precedente, segnala la distanza del lavoratore esposto dalla sorgente di emissione."
+   },
+   {
+    "kind": "p",
+    "text": "Il rischio R per inalazione di agenti chimici pericolosi sviluppatesi da attività lavorative è da considerarsi ancora una volta una valutazione conservativa e si calcola:"
+   },
+   {
+    "kind": "formula",
+    "text": "R = P x Einal"
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 1/bis"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Tipologia di controllo",
+       "span": 4
+      }
+     ],
+     [
+      {
+       "t": "Quantità in uso"
+      },
+      {
+       "t": "Contenimento completo"
+      },
+      {
+       "t": "Aspirazione localizzata"
+      },
+      {
+       "t": "Segregazione / Separazione"
+      },
+      {
+       "t": "Ventilazione generale"
+      }
+     ],
+     [
+      {
+       "t": "< 10 Kg"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      }
+     ],
+     [
+      {
+       "t": "10 – 100 Kg"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "> 100 Kg"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori dell’indicatore di compensazione (C)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "C = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "C = 2"
+      }
+     ],
+     [
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "C = 3"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "p",
+    "text": "Matrice 2/bis"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "",
+       "vmerge": "restart"
+      },
+      {
+       "t": "Tempo di esposizione (Te)",
+       "span": 5
+      }
+     ],
+     [
+      {
+       "t": "",
+       "vmerge": "continue"
+      },
+      {
+       "t": "< 15 minuti"
+      },
+      {
+       "t": "15 min ≤ Te <2 ore"
+      },
+      {
+       "t": "2 ore ≤ Te < 4 ore"
+      },
+      {
+       "t": "4 ore ≤ Te < 6 ore"
+      },
+      {
+       "t": "Te ≥ 6 ore"
+      }
+     ],
+     [
+      {
+       "t": "C = 1"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      }
+     ],
+     [
+      {
+       "t": "C = 2"
+      },
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ],
+     [
+      {
+       "t": "C = 3"
+      },
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "Alta"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori del sub-indice di Intensità (I)",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Bassa"
+      },
+      {
+       "t": "I = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Bassa"
+      },
+      {
+       "t": "I = 3"
+      }
+     ],
+     [
+      {
+       "t": "Medio / Alta"
+      },
+      {
+       "t": "I = 7"
+      }
+     ],
+     [
+      {
+       "t": "Alta"
+      },
+      {
+       "t": "I = 10"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Determinazione dell’indice di esposizione per via cutanea (Ecute)"
+   },
+   {
+    "kind": "p",
+    "text": "Lo schema proposto considera esclusivamente il contatto diretto con solidi o liquidi, mentre l’esposizione cutanea per gas e vapori viene considerata in generale bassa e soprattutto in relazione ai valori di esposizione per via inalatoria: in tale contesto il modello considera esclusivamente la variabile “livelli di contatto cutaneo”."
+   },
+   {
+    "kind": "p",
+    "text": "L’indice di esposizione per via cutanea Ecute viene determinato attraverso una semplice matrice che tiene conto di due variabili:"
+   },
+   {
+    "kind": "h3",
+    "text": "1. TIPOLOGIA D’USO"
+   },
+   {
+    "kind": "p",
+    "text": "Vengono individuati quattro livelli, sempre in ordine crescente relativamente alla possibilità di dispersione in aria, della tipologia d’uso della sostanza, che identificano la sorgente della esposizione."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso in sistema chiuso: la sostanza è usata e/o conservata in reattori o contenitori a tenuta stagna e trasferita da un contenitore all’altro attraverso tubazioni stagne. Questa categoria non può essere applicata a situazioni in cui, in una qualsiasi sezione del processo produttivo, possano aversi rilasci nell’ambiente. In altre parole, il sistema chiuso deve essere tale in tutte le sue parti."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso in inclusione in matrice: la sostanza viene incorporata in materiali o prodotti da cui è impedita o limitata la dispersione nell’ambiente. Questa categoria include l’uso di materiali in “pellet”, la dispersione di solidi in acqua con limitazione del rilascio di polveri e in genere l’inglobamento della sostanza in esame in matrici che tendano a trattenerla."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso controllato e non dispersivo: questa categoria include le lavorazioni in cui sono coinvolti solo limitati gruppi selezionati di lavoratori, adeguatamente esperti dello specifico processo, e in cui sono disponibili sistemi di controllo adeguati a controllare e contenere l’esposizione."
+   },
+   {
+    "kind": "bullet",
+    "text": "Uso con dispersione significativa: questa categoria include lavorazioni ed attività che possono comportare un’esposizione sostanzialmente incontrollata non solo degli addetti, ma anche di altri lavoratori ed eventualmente della popolazione generale. Possono essere classificati in questa categoria processi come l’irrorazione di pesticidi, l’uso di vernici ed altre analoghe attività."
+   },
+   {
+    "kind": "h3",
+    "text": "2. LIVELLI DI CONTATTO CUTANEO"
+   },
+   {
+    "kind": "p",
+    "text": "I livelli di contatto cutaneo vengono individuati con una scala di quattro gradi in ordine crescente:"
+   },
+   {
+    "kind": "bullet",
+    "text": "1. Nessun contatto."
+   },
+   {
+    "kind": "bullet",
+    "text": "2. Contatto accidentale; non più di un evento al giorno, dovuto a spruzzi o rilasci occasionali (come, per esempio, nel caso della preparazione di una vernice)."
+   },
+   {
+    "kind": "bullet",
+    "text": "3. Contatto discontinuo; da due a dieci eventi al giorno, dovuti alle caratteristiche proprie del processo."
+   },
+   {
+    "kind": "bullet",
+    "text": "4. Contatto esteso; il numero di eventi giornalieri è superiore a dieci."
+   },
+   {
+    "kind": "p",
+    "text": "Dopo aver attribuito le ipotesi relative alle due variabili sopra indicate e con l’ausilio della matrice per la valutazione cutanea è possibile assegnare il valore dell’indice Ecute."
+   },
+   {
+    "kind": "p",
+    "text": "Matrice per la valutazione dell’esposizione cutanea"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Nessun contatto"
+      },
+      {
+       "t": "Contatto accidentale"
+      },
+      {
+       "t": "Contatto discontinuo"
+      },
+      {
+       "t": "Contatto esteso"
+      }
+     ],
+     [
+      {
+       "t": "Sistema chiuso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "Inclusione in matrice"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      }
+     ],
+     [
+      {
+       "t": "Uso controllato"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Molto Alto"
+      }
+     ],
+     [
+      {
+       "t": "Uso dispersivo"
+      },
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Molto Alto"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori da assegnare ad Ecute",
+       "span": 2
+      }
+     ],
+     [
+      {
+       "t": "Basso"
+      },
+      {
+       "t": "Ecute = 1"
+      }
+     ],
+     [
+      {
+       "t": "Medio"
+      },
+      {
+       "t": "Ecute = 3"
+      }
+     ],
+     [
+      {
+       "t": "Alto"
+      },
+      {
+       "t": "Ecute = 7"
+      }
+     ],
+     [
+      {
+       "t": "Molto Alto"
+      },
+      {
+       "t": "Ecute = 10"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Criterio per la valutazione del rischio per la salute"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Valori di Rischio (R)"
+      },
+      {
+       "t": "Classificazione"
+      },
+      {
+       "t": "Misure di prevenzione e protezione"
+      }
+     ],
+     [
+      {
+       "t": "0,1 ≤ R < 15"
+      },
+      {
+       "t": "Rischio irrilevante per la salute\nZONA VERDE"
+      },
+      {
+       "t": "Adozione delle misure generali di prevenzione protezione previste dall’art. 224 D.Lgs. 81/2008 e s.m.i (D.Lgs. 106/09)\nConsultazione comunque il medico competente"
+      }
+     ],
+     [
+      {
+       "t": "15 < R < 21"
+      },
+      {
+       "t": "Rischio irrilevante per la salute\nZONA ARANCIO\n(Zona di incertezza)"
+      },
+      {
+       "t": "È necessario, prima della classificazione in rischio irrilevante per la salute, rivedere con scrupolo l’assegnazione dei vari punteggi, rivedere le misure di prevenzione e protezione adottate e consultare il medico competente per la decisione finale.\nAdozione delle misure generali di prevenzione protezione previste dall’art. 224 D.Lgs. 81/2008 e s.m.i (D.Lgs. 106/09)\nConsultazione comunque il medico competente"
+      }
+     ],
+     [
+      {
+       "t": "21 ≤ R ≤ 40"
+      },
+      {
+       "t": "Rischio superiore al rischio chimico\nirrilevante per la salute.\nZONA GIALLO"
+      },
+      {
+       "t": "Applicare gli articoli\n225, 226, 229 e 230 D.Lgs.81/08 e s.m.i (D.Lgs. 106/09)"
+      }
+     ],
+     [
+      {
+       "t": "40 <R ≤ 80"
+      },
+      {
+       "t": "Rischio superiore al rischio chimico\nirrilevante per la salute.\nZONA ROSSA\n(Zona di rischio elevato)"
+      },
+      {
+       "t": "Applicare gli articoli\n225, 226, 229 e 230 D.Lgs.81/08 e s.m.i (D.Lgs. 106/09)"
+      }
+     ],
+     [
+      {
+       "t": "R > 80"
+      },
+      {
+       "t": "Rischio superiore al rischio chimico\nirrilevante per la salute.\nZONA NERA\n(Zona di grave rischio)"
+      },
+      {
+       "t": "Riconsiderare il percorso dell’identificazione delle misure di prevenzione e protezione ai fini di una loro eventuale implementazione.\nIntensificare i controlli quali la sorveglianza sanitaria, la misurazione degli agenti chimici e la periodicità della\nmanutenzione.\nApplicare gli articoli\n225, 226, 229 e 230 D.Lgs.81/08 e s.m.i (D.Lgs. 106/09)"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "h2",
+    "text": "Indicazioni per l’uso del modello"
+   },
+   {
+    "kind": "p",
+    "text": "1. Il rischio R deve essere calcolato per ogni posto di lavoro e per ogni sostanza e preparato pericoloso utilizzato."
+   },
+   {
+    "kind": "p",
+    "text": "2. La classificazione in rischio moderato ovvero in superiore a moderato deve essere effettuata tramite il valore del rischio R che è risultato più elevato."
+   },
+   {
+    "kind": "p",
+    "text": "3. Quando una sostanza o preparato presentano più frasi R per l’individuazione del punteggio P da introdurre nella formula deve essere utilizzato il valore più elevato fra quelli identificati."
+   },
+   {
+    "kind": "p",
+    "text": "4. Per esempio per un posto di lavoro di verniciatura vengono usati più prodotti vernicianti (Preparati) per ognuno di essi deve essere applicato il modello di calcolo individuando quantità utilizzate e tempi di esposizione relativi. Ad ognuno dei prodotti vernicianti deve essere assegnato il proprio maggior punteggio di P e quindi calcolato il rischio R per ognuno dei prodotti vernicianti. La classificazione del posto di lavoro avverrà mediante il confronto del rischio R risultato più alto, con il criterio proposto da questo modello, se questo supera la soglia del rischio irrilevante per la salute."
+   },
+   {
+    "kind": "p",
+    "text": "5. Tuttavia nel caso di attività lavorative che comportano l’esposizione a più agenti chimici pericolosi, il rischio R per ogni lavoratore esposto ai singoli agenti chimici pericolosi è comunque valutato in base al rischio che comporta la combinazione di tutti gli agenti chimici secondo il criterio proposto dal modello e nel rispetto dell’art.223 comma 3. D.Lgs.81/08."
+   },
+   {
+    "kind": "p",
+    "text": "6. La valutazione dell’esposizione cutanea è obbligatoria quando:"
+   },
+   {
+    "kind": "bullet",
+    "text": "La frase di rischio (H o R) prevede espressamente un pericolo per la via di assorbimento cutaneo,"
+   },
+   {
+    "kind": "bullet",
+    "text": "La scheda di sicurezza della sostanza o del preparato indica il pericolo di assorbimento per via cutanea,"
+   },
+   {
+    "kind": "bullet",
+    "text": "Una sostanza contenuta nel preparato presenti, congiuntamente ad un valore limite di esposizione professionale, la nota che è possibile l’assorbimento cutaneo,"
+   },
+   {
+    "kind": "bullet",
+    "text": "Sia individuata nell’attività lavorativa, la possibilità di contatto diretto con la sostanza o il preparato."
+   },
+   {
+    "kind": "p",
+    "text": "Il modello nel caso di contemporanea presenza della possibilità di assorbimento per le vie inalatoria e cutanea prevede una penalizzazione del calcolo del rischio R."
+   },
+   {
+    "kind": "p",
+    "text": "7. Nella valutazione del sub-indice esposizione E è implicito che nella valutazione delle variabili deve essere usata una accurata analisi del ciclo tecnologico e dell’attività lavorativa, in particolare:"
+   },
+   {
+    "kind": "bullet",
+    "text": "Nella variabile “tipologia di controllo” è evidente che l’esistenza di un’aspirazione localizzata non è di per sé sufficiente ad identificare quella casella, ma è necessario che tale presidio obbedisca alle caratteristiche tecniche che ne garantiscano efficienza ed efficacia,"
+   },
+   {
+    "kind": "bullet",
+    "text": "Sempre nella “tipologia di controllo” l’individuazione della manipolazione diretta presuppone che l’analisi relativa alle misure di prevenzione e protezione sia stata compiuta e che non esistono altre possibilità che non la manipolazione diretta della sostanza con le opportune protezioni individuali e misure procedurali ( per es. certe lavorazioni in edilizia o in agricoltura), · Nelle variabili quantitative, quali “la quantità in uso” e “i tempi di esposizione” è indispensabile compiere un’attenta analisi dell’attività lavorativa per individuare le reali quantità su base giornaliera e gli effettivi tempi in cui i lavoratori risultano esposti alla sostanza o al preparato: in ogni caso deve guidare un’analisi di tipo cosiddetto conservativo, che nell’incertezza del dato privilegia le condizioni che portano alla situazione peggiore per l’esposizione dei lavoratori."
+   },
+   {
+    "kind": "bullet",
+    "text": "Nel caso specifico dell’attribuzione del tempo di esposizione, questo è indipendente dalla frequenza d’uso, con ciò si intende che anche per agenti chimici utilizzati per periodi temporali limitati nel corso dell’anno (per esempio due mesi all’anno o un giorno alla settimana) devono essere prese in considerazione, relativamente al periodo temporale pari ad una giornata lavorativa (otto ore), le condizioni di maggiore esposizione."
+   },
+   {
+    "kind": "bullet",
+    "text": "Con queste modalità l’uso dell’algoritmo valuta il rischio nella situazione peggiore, in analogia con la misurazione dell’agente chimico per la determinazione dell’esposizione giornaliera e confronto con il relativo valore limite, calcolato sull’esposizione giornaliera (convenzionalmente di otto ore)."
+   },
+   {
+    "kind": "bullet",
+    "text": "Il sub-indice d consente di valutare le esposizioni anche per lavoratori che pur non essendo direttamente a contatto con la sostanza o preparato permangono nello stesso ambiente di lavoro e possono risultare potenzialmente esposti. In ogni caso oltre i 10 metri di distanza il valore di d uguale a 0,1 classifica il lavoratore nel rischio moderato ( Rmax = 100 x 0,1 = 10 ),"
+   },
+   {
+    "kind": "bullet",
+    "text": "Qualora il lavoratore svolga la sua attività alla distanza d da una sorgente, in cui vengono utilizzati agenti chimici pericolosi, che contemporaneamente, a sua volta, utilizzi una sostanza o preparato pericoloso nella valutazione del rischio attinente a quel posto di lavoro si dovrà tenere conto, in termini additivi, del rischio derivante da entrambe le sorgenti. In altri termini, per il lavoratore sottoposto durante la propria attività lavorativa all’influenza di una esposizione diretta e di un’esposizione di una sorgente ad una distanza d si dovrà, nella valutazione del rischio, sommare i due risultati R ottenuti."
+   },
+   {
+    "kind": "p",
+    "text": "8. Una raccomandazione generale per l’utilizzo del modello riguarda la sua facilità di applicazione: lo sforzo compiuto per semplificare il processo di valutazione consente di calcolare velocemente il rischio R per un numero anche alto di posti di lavoro e di sostanze e preparati."
+   },
+   {
+    "kind": "p",
+    "text": "Questa possibilità non deve far cadere in un’applicazione meccanica del modello, ma si devono sempre e comunque, dietro al calcolo del rischio R, effettuare un’attenta analisi dei cicli e delle attività lavorative, una valutazione dei tempi di esposizione legati alle attività svolte dagli esposti, all’uso e alla classificazione di pericolo delle sostanze, in modo tale da far corrispondere, ad ogni rischio R calcolato, un preciso ed effettivo processo di valutazione del rischio."
+   }
+  ],
+  "modello_sicurezza": [
+   {
+    "kind": "p",
+    "text": "Per quanto concerne la valutazione del rischio per la sicurezza, in base ai codici H o frasi R si distinguono le sostanze che non presentano rischi per la sicurezza da quelle che generano un rischio basso o non basso in funzione della gravità delle caratteristiche di pericolosità della sostanza stessa. La classificazione viene riportata nella tabella seguente:"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "CODICI H"
+      },
+      {
+       "t": "TESTO"
+      },
+      {
+       "t": "LIVELLO RISCHIO PER LA SICUREZZA"
+      }
+     ],
+     [
+      {
+       "t": "H200"
+      },
+      {
+       "t": "Esplosivo instabile"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H201"
+      },
+      {
+       "t": "Esplosivo; pericolo di esplosione di massa"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H201"
+      },
+      {
+       "t": "Esplosivo; pericolo di esplosione di massa"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H202"
+      },
+      {
+       "t": "Esplosivo; grave pericolo di proiezione."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H202"
+      },
+      {
+       "t": "Esplosivo; grave pericolo di proiezione."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H203"
+      },
+      {
+       "t": "Esplosivo; pericolo di incendio, di spostamento d'aria o di proiezione."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H203"
+      },
+      {
+       "t": "Esplosivo; pericolo di incendio, di spostamento d'aria o di proiezione."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H204"
+      },
+      {
+       "t": "Pericolo di incendio o di proiezione."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H205"
+      },
+      {
+       "t": "Pericolo di esplosione di massa in caso d'incendio."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H220"
+      },
+      {
+       "t": "Gas altamente infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H221"
+      },
+      {
+       "t": "Gas infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H222"
+      },
+      {
+       "t": "Aerosol altamente infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H223"
+      },
+      {
+       "t": "Aerosol infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H224"
+      },
+      {
+       "t": "Liquido e vapori altamente infiammabili."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H225"
+      },
+      {
+       "t": "Liquido e vapori facilmente infiammabili."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H226"
+      },
+      {
+       "t": "Liquido e vapori infiammabili."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H228"
+      },
+      {
+       "t": "Solido infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H240"
+      },
+      {
+       "t": "Rischio di esplosione per riscaldamento."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H241"
+      },
+      {
+       "t": "Rischio d'incendio o di esplosione per riscaldamento."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H242"
+      },
+      {
+       "t": "Rischio d’incendio per riscaldamento."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H250"
+      },
+      {
+       "t": "Spontaneamente infiammabile all'aria."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H251"
+      },
+      {
+       "t": "Autoriscaldante; può infiammarsi."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H252"
+      },
+      {
+       "t": "Autoriscaldante in grandi quantità; può infiammarsi."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H260"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas infiammabili che possono infiammarsi spontaneamente."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H261"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas infiammabili."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H270"
+      },
+      {
+       "t": "Può provocare o aggravare un incendio; comburente."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H271"
+      },
+      {
+       "t": "Può provocare un incendio o un'esplosione; molto comburente."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H272"
+      },
+      {
+       "t": "Può aggravare un incendio; comburente."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H280"
+      },
+      {
+       "t": "Contiene gas sotto pressione; può esplodere se riscaldato."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H281"
+      },
+      {
+       "t": "Contiene gas refrigerato; può provocare ustioni o lesioni criogeniche."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H290"
+      },
+      {
+       "t": "Può essere corrosivo per i metalli."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H300 cat.1"
+      },
+      {
+       "t": "Letale se ingerito"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H300 cat.2"
+      },
+      {
+       "t": "Letale se ingerito"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H301"
+      },
+      {
+       "t": "Tossico se ingerito"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H302"
+      },
+      {
+       "t": "Nocivo se ingerito"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H304"
+      },
+      {
+       "t": "Può essere letale in caso di ingestione e di penetrazione nelle vie respiratorie"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H310 cat.1"
+      },
+      {
+       "t": "Letale a contatto con la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H310 cat.2"
+      },
+      {
+       "t": "Letale a contatto con la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H311"
+      },
+      {
+       "t": "Tossico a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H312"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1A"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1B"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H314 cat.1C"
+      },
+      {
+       "t": "Provoca gravi ustioni cutanee e gravi lesioni oculari"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H315"
+      },
+      {
+       "t": "Provoca irritazione cutanea"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H317 cat.1A"
+      },
+      {
+       "t": "Può provocare una reazione allergica della pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H317 cat.1B"
+      },
+      {
+       "t": "Può provocare una reazione allergica della pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H318"
+      },
+      {
+       "t": "Provoca gravi lesioni oculari"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H319"
+      },
+      {
+       "t": "Provoca grave irritazione oculare"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H330 cat.1"
+      },
+      {
+       "t": "Letale se inalato"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H330 cat.2"
+      },
+      {
+       "t": "Letale se inalato"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "H331"
+      },
+      {
+       "t": "Tossico se inalato"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H332"
+      },
+      {
+       "t": "Nocivo se inalato"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H334 cat.1A"
+      },
+      {
+       "t": "Può provocare sintomi allergici o asmatici o difficoltà respiratorie se inalato"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H334 cat.1B"
+      },
+      {
+       "t": "Può provocare sintomi allergici o asmatici o difficoltà respiratorie se inalato"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H335"
+      },
+      {
+       "t": "Può irritare le vie respiratorie"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H336"
+      },
+      {
+       "t": "Può provocare sonnolenza o vertigini"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H340"
+      },
+      {
+       "t": "Può provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H341"
+      },
+      {
+       "t": "Sospettato di provocare alterazioni genetiche"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H350"
+      },
+      {
+       "t": "Può provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H350i"
+      },
+      {
+       "t": "Può provocare il cancro se inalato"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H351"
+      },
+      {
+       "t": "Sospettato di provocare il cancro"
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "H360"
+      },
+      {
+       "t": "Può nuocere alla fertilità o al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H360D"
+      },
+      {
+       "t": "Può nuocere al feto."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H360Df"
+      },
+      {
+       "t": "Può nuocere al feto. Sospettato di nuocere alla fertilità"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H360F"
+      },
+      {
+       "t": "Può nuocere alla fertilità"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H360FD"
+      },
+      {
+       "t": "Può nuocere alla fertilità. Può nuocere al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H360Fd"
+      },
+      {
+       "t": "Può nuocere alla fertilità. Sospettato di nuocere al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H361"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità o al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H361d"
+      },
+      {
+       "t": "Sospettato di nuocere al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H361f"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H361fd"
+      },
+      {
+       "t": "Sospettato di nuocere alla fertilità. Sospettato di nuocere al feto"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H362"
+      },
+      {
+       "t": "Può essere nocivo per i lattanti allattati al seno"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H370"
+      },
+      {
+       "t": "Provoca danni agli organi"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H371"
+      },
+      {
+       "t": "Può provocare danni agli organi"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H372"
+      },
+      {
+       "t": "Provoca danni agli organi"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H373"
+      },
+      {
+       "t": "Può provocare danni agli organi"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H400"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H411"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H412"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "H413"
+      },
+      {
+       "t": "Può essere nocivo per gli organismi acquatici con effetti di lunga durata."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH001"
+      },
+      {
+       "t": "Esplosivo allo stato secco."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH006"
+      },
+      {
+       "t": "Esplosivo a contatto o senza contatto con l’aria."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH014"
+      },
+      {
+       "t": "Reagisce violentemente con l'acqua."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH018"
+      },
+      {
+       "t": "Durante l'uso può formarsi una miscela vapore-aria esplosiva/infiammabile."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH019"
+      },
+      {
+       "t": "Può formare perossidi esplosivi."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH029"
+      },
+      {
+       "t": "A contatto con l’acqua libera un gas tossico"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH031"
+      },
+      {
+       "t": "A contatto con acidi libera gas tossico"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH032"
+      },
+      {
+       "t": "A contatto con acidi libera gas molto tossico"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH044"
+      },
+      {
+       "t": "Rischio di esplosione per riscaldamento in ambiente confinato."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH059"
+      },
+      {
+       "t": "Pericoloso per lo strato di ozono."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH066"
+      },
+      {
+       "t": "L’esposizione ripetuta può provocare secchezza e screpolature della pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH070"
+      },
+      {
+       "t": "Tossico per contatto oculare"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH071"
+      },
+      {
+       "t": "Corrosivo per le vie respiratorie"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH201"
+      },
+      {
+       "t": "Contiene Piombo. Non utilizzare su oggetti che possono essere masticati o succhiati dai bambini"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH201A"
+      },
+      {
+       "t": "Attenzione! Contiene Piombo"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH202"
+      },
+      {
+       "t": "Cianoacrilato. Pericolo. Incolla la pelle e gli occhi in pochi secondi. Tenere fuori dalla portata dei bambini."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH203"
+      },
+      {
+       "t": "Contiene Cromo (VI). Può provocare una reazione allergica."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH204"
+      },
+      {
+       "t": "Contiene Isocianati. Può provocare una reazione allergica"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH205"
+      },
+      {
+       "t": "Contiene Composti Epossidici. Può provocare una reazione allergica."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH206"
+      },
+      {
+       "t": "Attenzione! Non utilizzare in combinazione con altri prodotti. Possono formarsi gas pericolosi (cloro)"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH207"
+      },
+      {
+       "t": "Attenzione! Contiene Cadmio. Durante l’uso si sviluppano fumi pericolosi. Leggere le informazioni fornite dal fabbricante. Rispettare le disposizioni di sicurezza."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH208"
+      },
+      {
+       "t": "Contiene Nome sostanza sensibilizzante. Può provocare una reazione allergica."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH209"
+      },
+      {
+       "t": "Può diventare facilmente infiammabile durante l'uso."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH209A"
+      },
+      {
+       "t": "Può diventare infiammabile durante l'uso."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH210"
+      },
+      {
+       "t": "Scheda dati di sicurezza disponibile su richiesta."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "EUH401"
+      },
+      {
+       "t": "Per evitare rischi per la salute umana e per l'ambiente, seguire le istruzioni per l'uso."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa appartenente ad una qualsiasi classe di pericolo con score ≥ 8"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa esclusivamente per via inalatoria appartenente ad una qualsiasi classe di pericolo diversa dalla tossicità di categoria 4 e dalle categorie relative all’irritazione con score < 8"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa esclusivamente per via inalatoria appartenente alla classe di pericolo della tossicità di categoria 4 e alle categorie dell’irritazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza pericolosa solo per via cutanea e/o solo per ingestione appartenente ad una qualsiasi classe di pericolo relativa ai soli effetti acuti"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Miscele non classificabili come pericolose ma contenenti almeno una sostanza non pericolosa alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non autoclassificata come pericolosa, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificabile come pericolosa, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score > a 6,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 3,00 e > a 2,00"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione appartenente ad una qualsiasi categoria di pericolo"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e miscele non classificate pericolose e non contenenti nessuna sostanza pericolosa"
+      },
+      {
+       "t": "Basso"
+      }
+     ]
+    ]
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "FRASI R"
+      },
+      {
+       "t": "TESTO"
+      },
+      {
+       "t": "LIVELLO RISCHIO PER LA SICUREZZA"
+      }
+     ],
+     [
+      {
+       "t": "1"
+      },
+      {
+       "t": "Esplosivo allo stato secco"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "2"
+      },
+      {
+       "t": "Rischio di esplosione per urto, sfregamento, fuoco o altre sorgenti d'ignizione"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "3"
+      },
+      {
+       "t": "Grande rischio d'esplosione per urto, attrito, in presenza di fuoco o altre fonti d'infiammazione"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "4"
+      },
+      {
+       "t": "Forma dei composti metallici esplosivi molto sensibili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "5"
+      },
+      {
+       "t": "Rischio d'esplosione in presenza di calore"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "6"
+      },
+      {
+       "t": "Rischio d'esplosione a contatto o meno con l'aria"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "7"
+      },
+      {
+       "t": "Può provocare incendio"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "8"
+      },
+      {
+       "t": "Favorisce l'infiammazione di sostanze combustibili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "9"
+      },
+      {
+       "t": "Può esplodere componendosi con sostanze combustibili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "10"
+      },
+      {
+       "t": "Infiammabile"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "11"
+      },
+      {
+       "t": "Facilmente infiammabile"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "12"
+      },
+      {
+       "t": "Estremamente infiammabile"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "13"
+      },
+      {
+       "t": "Gas liquefatto estremamente infiammabile"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "14"
+      },
+      {
+       "t": "Reagisce violentemente a contatto con l'acqua"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "15"
+      },
+      {
+       "t": "A contatto con l'acqua sviluppa gas molto infiammabili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "14/15"
+      },
+      {
+       "t": "Reagisce violentemente con l'acqua liberando gas estremamente infiammabili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "15/29"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas tossici estremamente infiammabili"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "16"
+      },
+      {
+       "t": "Può esplodere componendosi con sostanze comburenti"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "17"
+      },
+      {
+       "t": "Infiammabile spontaneamente in presenza di aria"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "18"
+      },
+      {
+       "t": "Con l'uso, formazione possibile di miscela vapore / aria infiammabile / esplosivi"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "19"
+      },
+      {
+       "t": "Può formare perossidi esplosivi"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "20"
+      },
+      {
+       "t": "Nocivo per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "20/21"
+      },
+      {
+       "t": "Nocivo per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "20/21/22"
+      },
+      {
+       "t": "Nocivo per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "20/22"
+      },
+      {
+       "t": "Nocivo per inalazione e ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "21"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "21/22"
+      },
+      {
+       "t": "Nocivo a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "22"
+      },
+      {
+       "t": "Nocivo per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "23"
+      },
+      {
+       "t": "Tossico per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "23/24"
+      },
+      {
+       "t": "Tossico per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "23/24/25"
+      },
+      {
+       "t": "Tossico per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "23/25"
+      },
+      {
+       "t": "Tossico per inalazione e ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "24"
+      },
+      {
+       "t": "Tossico a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "24/25"
+      },
+      {
+       "t": "Tossico a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "25"
+      },
+      {
+       "t": "Tossico per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "26"
+      },
+      {
+       "t": "Molto tossico per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "26/27"
+      },
+      {
+       "t": "Molto tossico per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "26/27/28"
+      },
+      {
+       "t": "Molto tossico per inalazione, contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "26/28"
+      },
+      {
+       "t": "Molto tossico per inalazione e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "27"
+      },
+      {
+       "t": "Molto tossico a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "27/28"
+      },
+      {
+       "t": "Molto tossico a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "28"
+      },
+      {
+       "t": "Molto tossico per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "29"
+      },
+      {
+       "t": "A contatto con l'acqua libera gas tossici"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "30"
+      },
+      {
+       "t": "Può diventare molto infiammabile in esercizio"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "31"
+      },
+      {
+       "t": "A contatto con acidi libera gas tossico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "32"
+      },
+      {
+       "t": "A contatto con acidi libera gas molto tossico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "33"
+      },
+      {
+       "t": "Pericolo di effetti cumulativi"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "34"
+      },
+      {
+       "t": "Provoca ustioni"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "35"
+      },
+      {
+       "t": "Provoca gravi ustioni"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "36"
+      },
+      {
+       "t": "Irritante per gli occhi"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "36/37"
+      },
+      {
+       "t": "Irritante per gli occhi e le vie respiratorie"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "36/37/38"
+      },
+      {
+       "t": "Irritante per gli occhi, le vie respiratorie e la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "36/38"
+      },
+      {
+       "t": "Irritante per gli occhi e la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "37"
+      },
+      {
+       "t": "Irritante per le vie respiratorie"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "37/38"
+      },
+      {
+       "t": "Irritante per le vie respiratorie e la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "38"
+      },
+      {
+       "t": "Irritante per la pelle"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "39"
+      },
+      {
+       "t": "Pericolo di effetti irreversibili molto gravi"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/23"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/23/24"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione e a conta contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/23/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/23/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per inalazione ed ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/24"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/25"
+      },
+      {
+       "t": "Tossico: pericolo di effetti irreversibili molto gravi per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/26"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/26/27"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione e a conta contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/26/27/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/26/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per inalazione ed ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/27"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/27/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "39/28"
+      },
+      {
+       "t": "Molto tossico: pericolo di effetti irreversibili molto gravi per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "40"
+      },
+      {
+       "t": "Possibilità di effetti cancerogeni -prove insufficienti"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "41"
+      },
+      {
+       "t": "Rischio di gravi lesioni oculari"
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "42"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "42/43"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per inalazione e contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "43"
+      },
+      {
+       "t": "Può provocare sensibilizzazione per contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "44"
+      },
+      {
+       "t": "Rischio d'esplosione se riscaldato in ambiente chiuso."
+      },
+      {
+       "t": "Non Basso"
+      }
+     ],
+     [
+      {
+       "t": "45"
+      },
+      {
+       "t": "Può provocare il cancro."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "46"
+      },
+      {
+       "t": "Può provocare alterazioni genetiche ereditarie."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "47"
+      },
+      {
+       "t": "Può procurare malformazioni congenite."
+      },
+      {
+       "t": "CANCEROGENO"
+      }
+     ],
+     [
+      {
+       "t": "48"
+      },
+      {
+       "t": "Pericolo di gravi danni per la salute in caso di esposizione prolungata"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/20"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni per la salute in caso di esposizione prolungata per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/20/21"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/20/21/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/20/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/21"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/21/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/22"
+      },
+      {
+       "t": "Nocivo: pericolo di gravi danni alla salute in caso di esposizione prolungata per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/23"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/23/24"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/23/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/23/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per inalazione ed ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/24"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/24/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "48/25"
+      },
+      {
+       "t": "Tossico: pericolo di gravi danni alla salute in caso di esposizione prolungata per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "49"
+      },
+      {
+       "t": "Può provocare il cancro per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "50"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "50/53"
+      },
+      {
+       "t": "Altamente tossico per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "51"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "51/53"
+      },
+      {
+       "t": "Tossico per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "52"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "52/53"
+      },
+      {
+       "t": "Nocivo per gli organismi acquatici, può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "53"
+      },
+      {
+       "t": "Può provocare a lungo termine effetti negativi per l'ambiente acquatico"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "54"
+      },
+      {
+       "t": "Tossico per la flora"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "55"
+      },
+      {
+       "t": "Tossico per la fauna"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "56"
+      },
+      {
+       "t": "Tossico per gli organismi del terreno"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "57"
+      },
+      {
+       "t": "Tossico per le api"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "58"
+      },
+      {
+       "t": "Può provocare a lungo termine effetti negativi per l'ambiente"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "59"
+      },
+      {
+       "t": "Pericoloso per lo strato di ozono"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "60"
+      },
+      {
+       "t": "Può ridurre la fertilità"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "61"
+      },
+      {
+       "t": "Può danneggiare i bambini non ancora nati"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "62"
+      },
+      {
+       "t": "Possibile rischio di ridotta fertilità"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "63"
+      },
+      {
+       "t": "Possibile rischio di danni ai bambini non ancora nati"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "64"
+      },
+      {
+       "t": "Possibile rischio per i bambini allattati al seno"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "65"
+      },
+      {
+       "t": "Nocivo: può causare danni ai polmoni in caso di ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "66"
+      },
+      {
+       "t": "L'esposizione ripetuta può provocare secchezza e screpolature della pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "67"
+      },
+      {
+       "t": "L'inalazione dei vapori può provocare sonnolenza e vertigini"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68"
+      },
+      {
+       "t": "Possibilità di effetti irreversibili"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/20"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/20/21"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione e a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/20/21/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione, a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/20/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per inalazione e ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/21"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili a contatto con la pelle"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/21/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili a contatto con la pelle e per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": "68/22"
+      },
+      {
+       "t": "Nocivo: possibilità di effetti irreversibili per ingestione"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza pericolosa per via inalatoria appartenente ad una qualsiasi categoria di pericolo diversa dall’irritante"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza pericolosa solo per via cutanea e/o solo per ingestione appartenente ad una qualsiasi categoria di pericolo e/o contenenti almeno una sostanza classificata irritante"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Preparati non classificabili come pericolosi ma contenenti almeno una sostanza non pericolosa alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificata ufficialmente come pericolosa per via inalatoria e/o per contatto con la pelle/mucose e/o per ingestione appartenente ad una qualsiasi categoria di pericolo, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanza non classificabile come pericolosa per via inalatoria e/o per contatto con la pelle/mucose e/o per ingestione appartenente ad una qualsiasi categoria di pericolo, ma alla quale è stato assegnato un valore limite d’esposizione professionale"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score > a 6,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta un’elevata emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score > a 6,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 6,50 e > a 4,50."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 4,50 e > a 3,00."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via inalatoria con score < a 3,00 e > a 2,10."
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi il cui impiego e tecnologia comporta una bassa emissione di almeno un agente chimico pericoloso per via cutanea e/o per ingestione appartenente ad una qualsiasi categoria di pericolo"
+      },
+      {
+       "t": "Basso"
+      }
+     ],
+     [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sostanze e preparati non classificati pericolosi e non contenenti nessuna sostanza pericolosa"
+      },
+      {
+       "t": "Basso"
+      }
+     ]
+    ]
+   }
+  ],
+  "misure_generali": [
+   {
+    "kind": "p",
+    "text": "Al fine di ridurre al minimo i rischi derivanti da agenti chimici pericolosi vengono adottate le seguenti misure generali per la prevenzione dei rischi:"
+   },
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Progettazione e organizzazione dei sistemi di lavorazione sul luogo di lavoro"
+      },
+      {
+       "t": "I LAVORATORI SONO ADDESTRATI SUL CORRETTO USO DELLE SOSTANZE CHIMICHE."
+      }
+     ],
+     [
+      {
+       "t": "Fornitura di attrezzature idonee per il lavoro specifico e relative procedure di manutenzione adeguate"
+      },
+      {
+       "t": "IL CONTATTO CON LE SOSTANZE E PRODOTTI CHIMICI PUO’ AVVENIRE SOLO IN MANIERA ACCIDENTALE IN QUANTO I LAVORATORI UTILIZZANO I DISPOSITIVI DI PROTEZIONE INDIVIDUALE COME: GUANTI E MASCHERINE."
+      }
+     ],
+     [
+      {
+       "t": "Riduzione al minimo del numero di lavoratori che sono o potrebbero essere esposti"
+      },
+      {
+       "t": "VENGONO IMPIEGATI SOLO IL NUMERO MINIMO DI LAVORATORI PER OGNI FASE CHE RICHIEDA L' UTILIZZO DI SOSTANZE CHIMICHE."
+      }
+     ],
+     [
+      {
+       "t": "Riduzione al minimo della durata e dell’intensità dell’esposizione"
+      },
+      {
+       "t": "VENGONO USATI I PRODOTTI E SOSTANZE CHIMICHE SOLO QUANDO E’ STRETTAMENTE NECESSARIO E COMUNQUE PER BREVI PERIODI."
+      }
+     ],
+     [
+      {
+       "t": "Misure igieniche adeguate"
+      },
+      {
+       "t": "I LAVORATORI SEGUONO LE INSTUZIONI SULLE MISURE IGIENICHE RIPORTATE DALLE SCHEDE SDS DEI PRODOTTI."
+      }
+     ],
+     [
+      {
+       "t": "Riduzione al minimo della quantità di agenti presenti sul luogo di lavoro in funzione delle necessità della lavorazione"
+      },
+      {
+       "t": "VENGONO ACQUISTATI E STOCCATI SOLO LE QUANTITA’ STRETTAMENTE NECESSARIE PER LE LAVORAZIONI."
+      }
+     ],
+     [
+      {
+       "t": "Sorveglianza sanitaria"
+      },
+      {
+       "t": "LA SORVEGLIANZA SANITARIA, VIENE ESEGUITA SECONDO LE DISPOSIZIONI DI LEGGE."
+      }
+     ],
+     [
+      {
+       "t": "Metodi di lavoro appropriati comprese le disposizioni che garantiscono la sicurezza nella manipolazione, nell’immagazzinamento e nel trasporto sul luogo di lavoro di agenti chimici pericolosi nonchè dei rifiuti che contengono detti agenti chimici"
+      },
+      {
+       "t": "I DIPENDENTI NON HANNO UN CONTATTO DIRETTO CON LE SOSTANZE E I PRODOTTI CHIMICI MA, MANIPOLANO SOLO I RECIPENTI CONTENENTI QUEST’ULTIME. PERTANTO IL CONTATTO PUO’ AVVENIRE SOLO IN MANIERA ACCIDENTALE."
+      }
+     ],
+     [
+      {
+       "t": "Formazione ed informazione dei lavoratori"
+      },
+      {
+       "t": "TUTTI I DIPENDENTI HANNO PARTECIPATO AL CORSO DI FORMAZIONE BASATO SUGLI ART. 36-37 DEL D.LGS 81/08 E OGNI 05 ANNI PARTECIPANO AL RELATIVO CORSO DI AGGIORNAMENTO."
+      }
+     ]
+    ]
+   }
+  ],
+  "immagazzinamento": [
+   {
+    "kind": "h3",
+    "text": "DOVE IMMAGAZZINARLI"
+   },
+   {
+    "kind": "p",
+    "text": "Le scorte devono essere immagazzinate in locali separati, meglio se esterni, adeguatamente compartimentati, dotati di adeguata aerazione (finestre, sistemi di ventilazione forzata);"
+   },
+   {
+    "kind": "p",
+    "text": "Gli armadi devono essere posizionati lontano da corridoi, da aree di lavoro, dagli accessi al locale, da uscite di sicurezza, da fiamme libere (fornelli, ecc.) e non dovrebbero ostacolare il raggiungimento di dispositivi di emergenza (estintori, cassetta del pronto soccorso, ecc.). Presso il deposito (temporaneo presso le committenze) dovrebbe essere disponibile il materiale per l’assorbimento e la neutralizzazione di eventuali versamenti, così come indicato nelle Schede di Sicurezza."
+   },
+   {
+    "kind": "h3",
+    "text": "COME IMMAGAZZINARLI"
+   },
+   {
+    "kind": "p",
+    "text": "È preferibile che i prodotti chimici utilizzati siano stoccati in armadi idonei del tipo a ripiani, per particolari categorie di prodotti (sostanze infiammabili e/o tossiche), dotato di porte che ne permettano la chiusura; inoltre deve essere dotato di:"
+   },
+   {
+    "kind": "bullet",
+    "text": "ripiani con bordo esterno rialzato per evitare lo scivolamento dei contenitori e per contenere eventuali perdite o versamenti;"
+   },
+   {
+    "kind": "bullet",
+    "text": "vasca di raccolta almeno alla base della pila di ripiani"
+   },
+   {
+    "kind": "bullet",
+    "text": "indicazione dei pericoli dei prodotti contenuti, mediante apposita segnaletica di sicurezza"
+   },
+   {
+    "kind": "bullet",
+    "text": "particolari caratteristiche di resistenza al fuoco."
+   },
+   {
+    "kind": "p",
+    "text": "All’interno dell’armadio, i prodotti dovrebbero essere disposti in modo tale che:"
+   },
+   {
+    "kind": "bullet",
+    "text": "i corrosivi, i caustici e gli irritanti si trovino al di sotto del livello degli occhi;"
+   },
+   {
+    "kind": "bullet",
+    "text": "nei ripiani inferiori trovino posto i contenitori più grandi e le sostanze più pericolose;"
+   },
+   {
+    "kind": "bullet",
+    "text": "i contenitori non siano ammassati uno sopra l’altro e non sovraccarichino troppo il ripiano;"
+   },
+   {
+    "kind": "bullet",
+    "text": "i contenitori rechino idonea etichetta con indicazione almeno del nome chimico della sostanza o del preparato, della classe e del simbolo di pericolo;"
+   },
+   {
+    "kind": "bullet",
+    "text": "siano rispettate le eventuali indicazioni particolari indicate nella Scheda di Sicurezza (voce Manipolazione e Stoccaggio);"
+   },
+   {
+    "kind": "bullet",
+    "text": "siano rispettate le reciproche incompatibilità (vedi schede di sicurezza e tabella allegata);"
+   },
+   {
+    "kind": "bullet",
+    "text": "siano separati i solidi dai liquidi;"
+   },
+   {
+    "kind": "bullet",
+    "text": "siano al riparo dall’azione diretta dei raggi solari e da altre fonti di calore."
+   },
+   {
+    "kind": "p",
+    "text": "Nel caso siano impiegati scaffali, questi devono essere adeguatamente fissati."
+   },
+   {
+    "kind": "p",
+    "text": "N.B. Lo stato fisico-chimico dei prodotti immagazzinati e l’integrità dei contenitori non sono immutabili nel tempo."
+   },
+   {
+    "kind": "p",
+    "text": "Dovrebbero essere istituite procedure di verifica periodica (almeno una volta l’anno) dei prodotti chimici immagazzinati; quelli non identificabili, deteriorati o molto vecchi dovrebbero essere eliminati."
+   },
+   {
+    "kind": "h3",
+    "text": "COSA NON FARE"
+   },
+   {
+    "kind": "bullet",
+    "text": "immagazzinare i prodotti chimici sul pavimento, sui banchi di lavoro, sotto cappa;"
+   },
+   {
+    "kind": "bullet",
+    "text": "effettuare operazioni di travaso nello stesso locale di deposito o all’interno di ambienti con elevato rischio di incendio ."
+   }
+  ],
+  "incompatibilita": [
+   {
+    "kind": "table",
+    "rows": [
+     [
+      {
+       "t": "Prodotto"
+      },
+      {
+       "t": "Immagazzinare separatamente da:"
+      }
+     ],
+     [
+      {
+       "t": "Acetilene"
+      },
+      {
+       "t": "Cloro, bromo, rame, fluoro, argento, mercurio"
+      }
+     ],
+     [
+      {
+       "t": "Acetone"
+      },
+      {
+       "t": "Acido nitrico, acido solforico, perossido di idrogeno, cloroformio, bromoformio, metalli alcalini"
+      }
+     ],
+     [
+      {
+       "t": "Acidi forti"
+      },
+      {
+       "t": "Basi forti"
+      }
+     ],
+     [
+      {
+       "t": "Acido acetico"
+      },
+      {
+       "t": "Acido cromico, acido nitrico, acido perclorico, perossidi, permanganati, glicole etilenico"
+      }
+     ],
+     [
+      {
+       "t": "Acido cianidrico"
+      },
+      {
+       "t": "Acido nitrico, alcali"
+      }
+     ],
+     [
+      {
+       "t": "Acido cromico"
+      },
+      {
+       "t": "Acido acetico, canfora, naftalina, glicerina, trementina, alcool, liquidi infiammabili"
+      }
+     ],
+     [
+      {
+       "t": "Acido fluoridrico"
+      },
+      {
+       "t": "Ammoniaca"
+      }
+     ],
+     [
+      {
+       "t": "Acido nitrico concentrato"
+      },
+      {
+       "t": "Acetone, anilina, acido acetico, acido cromico, acido cianidrico, idrogeno solforato, liquidi e gas infiammabili"
+      }
+     ],
+     [
+      {
+       "t": "Acido ossalico"
+      },
+      {
+       "t": "Argento, mercurio"
+      }
+     ],
+     [
+      {
+       "t": "Acido perclorico"
+      },
+      {
+       "t": "Anidride acetica, bismuto e sue leghe, sostanze organiche combustibili"
+      }
+     ],
+     [
+      {
+       "t": "Acido solforico"
+      },
+      {
+       "t": "Clorati, perclorati, permanganati di metalli alcalini"
+      }
+     ],
+     [
+      {
+       "t": "Ammoniaca (anidra)"
+      },
+      {
+       "t": "Mercurio, cloro, ipoclorito di calcio, iodio, bromo, acido fluoridrico"
+      }
+     ],
+     [
+      {
+       "t": "Ammonio nitrato"
+      },
+      {
+       "t": "Acidi, polveri metalliche, liquidi infiammabili, clorati, nitriti, zolfo, sostanze organiche combustibili finemente suddivise"
+      }
+     ],
+     [
+      {
+       "t": "Anilina"
+      },
+      {
+       "t": "Acido nitrico, perossido di idrogeno"
+      }
+     ],
+     [
+      {
+       "t": "Argento"
+      },
+      {
+       "t": "Acetilene, acido ossalico, composti ammoniacali, acido tartarico, acido fulminico"
+      }
+     ],
+     [
+      {
+       "t": "Bromo, cloro"
+      },
+      {
+       "t": "Acetilene, ammoniaca, butadiene, butano, metano, propano (e altri gas di petrolio), idrogeno, carburo di sodio, trementina, benzene, metalli finemente suddivisi"
+      }
+     ],
+     [
+      {
+       "t": "Calcio ossido"
+      },
+      {
+       "t": "Acqua"
+      }
+     ],
+     [
+      {
+       "t": "Carbone attivo"
+      },
+      {
+       "t": "Ipoclorito di calcio, tutti gli agenti ossidanti"
+      }
+     ],
+     [
+      {
+       "t": "Clorati e perclorati"
+      },
+      {
+       "t": "Sali di ammonio, acidi, polveri metalliche, zolfo, sostanze combustibili finemente suddivise"
+      }
+     ],
+     [
+      {
+       "t": "Cloroformio"
+      },
+      {
+       "t": "Acetone, alcali, fluoro, metalli, metanolo"
+      }
+     ],
+     [
+      {
+       "t": "Fluoro"
+      },
+      {
+       "t": "Ogni sostanza"
+      }
+     ],
+     [
+      {
+       "t": "Fosforo (bianco)"
+      },
+      {
+       "t": "Aria, ossigeno"
+      }
+     ],
+     [
+      {
+       "t": "Idrazina"
+      },
+      {
+       "t": "Perossido di idrogeno, acido nitrico, agenti ossidanti"
+      }
+     ],
+     [
+      {
+       "t": "Idrocarburi"
+      },
+      {
+       "t": "Fluoro, cloro, bromo, acido cromico, perossidi"
+      }
+     ],
+     [
+      {
+       "t": "Idrogeno solforato"
+      },
+      {
+       "t": "Acido nitrico fumante, sostanze ossidanti"
+      }
+     ],
+     [
+      {
+       "t": "Iodio"
+      },
+      {
+       "t": "Acetilene, ammoniaca (anidra o acquosa), idrogeno"
+      }
+     ],
+     [
+      {
+       "t": "Liquidi infiammabili"
+      },
+      {
+       "t": "Nitrato di ammonio, acidi inorganici, perossido di idrogeno, alogeni, sodio perossido"
+      }
+     ],
+     [
+      {
+       "t": "Mercurio"
+      },
+      {
+       "t": "Acetilene, acido fulminico, ammoniaca"
+      }
+     ],
+     [
+      {
+       "t": "Ossigeno"
+      },
+      {
+       "t": "Idrogeno, tutte le sostanze combustibili o infiammabili"
+      }
+     ],
+     [
+      {
+       "t": "Perossidi organici"
+      },
+      {
+       "t": "Acidi (organici o minerali)"
+      }
+     ],
+     [
+      {
+       "t": "Perossido di idrogeno"
+      },
+      {
+       "t": "Rame, cromo, ferro, la maggior parte dei metalli e loro sali, alcool, acetone, anilina, sostanze combustibili o infiammabili"
+      }
+     ],
+     [
+      {
+       "t": "Potassio permanganato"
+      },
+      {
+       "t": "Glicerina, glicole etilenico, benzaldeide, acido solforico"
+      }
+     ],
+     [
+      {
+       "t": "Rame"
+      },
+      {
+       "t": "Acetilene, perossido di idrogeno"
+      }
+     ],
+     [
+      {
+       "t": "Sodio nitrito"
+      },
+      {
+       "t": "Sali di ammonio"
+      }
+     ],
+     [
+      {
+       "t": "Sodio perossido"
+      },
+      {
+       "t": "Tutte le sostanze ossidabili (alcoli, acido acetico glaciale, benzaldeide, solfuro di carbonio, ecc.)"
+      }
+     ]
+    ]
+   }
+  ],
+  "manutenzione": [
+   {
+    "kind": "p",
+    "text": "L’attività di manutenzione di macchine ed impianti è particolarmente critica anche sotto il profilo della protezione da agenti chimici, per tanto ogni singola operazione dovrà essere regolamentata da apposite procedure che prevedano:"
+   },
+   {
+    "kind": "bullet",
+    "text": "permessi di lavoro;"
+   },
+   {
+    "kind": "bullet",
+    "text": "cautele da impiegare;"
+   },
+   {
+    "kind": "bullet",
+    "text": "DPI;"
+   },
+   {
+    "kind": "bullet",
+    "text": "permessi di fuoco;"
+   },
+   {
+    "kind": "bullet",
+    "text": "ripristino delle condizioni iniziali dopo l’intervento manutentivo."
+   },
+   {
+    "kind": "p",
+    "text": "I lavoratori addetti ed i preposti incaricati dai permessi di lavoro dovranno essere responsabilizzati, formati, informati ed addestrati a tanto."
+   },
+   {
+    "kind": "p",
+    "text": "Nel caso le operazioni di manutenzione vengano affidate ad imprese esterne alle stesse devono essere fornite copia delle schede di sicurezza delle sostanze utilizzate in quel determinato reparto, macchina e/o impianto."
+   },
+   {
+    "kind": "p",
+    "text": "Per interventi su apparecchiature complesse dovranno essere previste specifiche procedure e relative check - list operative."
+   },
+   {
+    "kind": "p",
+    "text": "In dette procedure dovrà tenersi in considerazione il contenuto delle schede di sicurezza delle sostanze utilizzate ed in particolare che durante tali lavori stante la possibilità del verificarsi di eventi di esposizione ad agenti chimici più elevati del solito, dovranno prevedersi sistemi di captazione o misure di prevenzione equipollenti."
+   },
+   {
+    "kind": "p",
+    "text": "In particolare, è doveroso sottolineare che ogni intervento di saldatura dovrà essere effettuato con l’ausilio di appositi sistemi di captazione localizzata."
+   }
+  ]
+ }
+}
