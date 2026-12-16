@@ -35,7 +35,7 @@ def test_committed_mark_is_web_sized_with_its_transparency():
     with Image.open(BytesIO(content)) as image:
         assert image.format == "PNG"
         assert image.mode == "RGBA"
-        assert image.size == (extract_document_art.MARK_WIDTH, 127)
+        assert image.size == (extract_document_art.MARK_WIDTH, 123)  # N2O's 2026-12-15 logo
         alpha_low, alpha_high = image.getchannel("A").getextrema()
     assert (alpha_low, alpha_high) == (0, 255)
     # 86 600 bytes as extracted from the model; about 26 KB at 360 px.

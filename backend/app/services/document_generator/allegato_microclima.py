@@ -94,6 +94,7 @@ class AllegatoMicroclimaGenerator(BaseDocumentGenerator):
         # the kit's art cover and back cover (spec 2026-11-10 §4.4).
         add_cover(
             doc,
+            art_key="cover_microclima",
             title=DOC_TITLE,
             subtitle="Ambienti termici moderati — indici PMV/PPD",
             legal_basis="ai sensi del D.Lgs. 81/2008 Titolo VIII, art. 180 e UNI EN ISO 7730:2006",

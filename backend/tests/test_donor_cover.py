@@ -137,6 +137,29 @@ def _blocks(doc) -> list:
     return [el for el in doc.element.body if el.tag != qn("w:sectPr")]
 
 
+# N2O's per-attachment covers of 2026-12-15 (design.TITLED_COVERS).
+DONOR_COVERS = {
+    "ALLEGATO_GESTANTI": "cover_gestanti",
+    "ALLEGATO_INCENDIO": "cover_incendio",
+    "ALLEGATO_STRESS": "cover_stress",
+    "DUVRI": "cover_duvri",
+    "POS": "cover_pos",
+    "PEE_AZIENDA": "cover_pee",
+    "PEE_COMUNE": "cover_pee",
+    "HACCP": "cover_haccp",
+}
+
+
+def _title_block_start(doc):
+    """The first block of the cover's title block: after the art and, for a
+    titled cover, the page break that gives the art its own page."""
+    blocks = _blocks(doc)
+    index = 1
+    while design.is_page_break_only(blocks[index]):
+        index += 1
+    return blocks[index]
+
+
 def _w_text(element) -> str:
     return "".join(t.text or "" for t in element.iter(qn("w:t")))
 
@@ -477,7 +500,7 @@ def test_generated_pee_comune_cover_title_starts_below_its_header(generated):
     section = doc.sections[0]
     assert section.top_margin < Cm(1.0)  # the donor's own small margin
     body_top = max(section.top_margin, section.header_distance + Cm(0.5))
-    lead = Paragraph(_blocks(doc)[1], doc._body).paragraph_format.space_before
+    lead = Paragraph(_title_block_start(doc), doc._body).paragraph_format.space_before
     assert abs(lead + body_top - Cm(4.5)) < Cm(0.01)
 
 
@@ -634,8 +657,9 @@ def test_donor_attachments_get_kit_cover_and_back_cover(generated, tipo):
     # comes before the cover.
     firsts = design.section_first_blocks(doc)
     assert firsts[0] is blocks[0]
-    assert design.art_marker(firsts[0]) == "vera-art:cover:cover_vera"
+    assert design.art_marker(firsts[0]) == f"vera-art:cover:{DONOR_COVERS[tipo]}"
     assert design.art_marker(firsts[-1]) == "vera-art:back_cover:back_vera"
+    assert design.is_page_break_only(blocks[1])  # the art has its page
     first = doc.sections[0]
     extent = blocks[0].find(f".//{qn('wp:anchor')}").find(qn("wp:extent"))
     assert (int(extent.get("cx")), int(extent.get("cy"))) == (first.page_width, first.page_height)

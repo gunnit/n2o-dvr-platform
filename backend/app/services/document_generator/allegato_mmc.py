@@ -218,6 +218,7 @@ class AllegatoMmcGenerator(BaseDocumentGenerator):
         # cover and back cover are the kit's art pages (spec 2026-11-10 §4.4).
         add_cover(
             doc,
+            art_key="cover_mmc",
             title=DOC_TITLE,
             subtitle="Movimentazione Manuale dei Carichi — Azioni di Sollevamento",
             legal_basis="ai sensi del Titolo VI D.Lgs. 81/2008 e UNI EN ISO 11228-1 (NIOSH)",

@@ -208,6 +208,7 @@ class AllegatoVdtGenerator(BaseDocumentGenerator):
         # 2026-11-10 §4.4) — and "Revisione 00" for a first issue like the DVR.
         add_cover(
             doc,
+            art_key="cover_vdt",
             title=DOC_TITLE,
             subtitle="Valutazione del Rischio da Videoterminali",
             legal_basis="ai sensi del Titolo VII D.Lgs. 81/2008 e s.m.i. (D.Lgs. 106/09)",

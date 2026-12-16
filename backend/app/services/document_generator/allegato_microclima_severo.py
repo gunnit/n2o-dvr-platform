@@ -152,6 +152,7 @@ class AllegatoMicroclimaSeveroGenerator(BaseDocumentGenerator):
         # so the running structure reads on the page.
         add_cover(
             doc,
+            art_key="cover_microclima",
             title=DOC_TITLE,
             subtitle="Ambienti severi caldi e freddi — indici PHS e IREQ",
             legal_basis="ai sensi del D.Lgs. 81/2008 Titolo VIII, art. 180, UNI EN ISO 7933:2023 e UNI EN ISO 11079:2008",

@@ -1021,3 +1021,53 @@ def test_set_table_cell_margins_replaces_existing_padding():
     docx_utils.set_table_cell_margins(table, {"top": 10, "bottom": 10})
     docx_utils.set_table_borders(table)
     assert len(table._tbl.tblPr.findall(qn("w:tblCellMar"))) == 1
+
+
+# ---------------------------------------------------------------------------
+# Titled attachment covers (N2O's artwork of 2026-12-15)
+# ---------------------------------------------------------------------------
+
+TITLED_ATTACHMENT_COVERS = {
+    "cover_biologico", "cover_chimico", "cover_duvri", "cover_gestanti", "cover_haccp",
+    "cover_incendio", "cover_microclima", "cover_mmc", "cover_pee", "cover_pos",
+    "cover_stress", "cover_vdt",
+}
+
+
+def test_titled_covers_are_the_per_attachment_art():
+    assert design.TITLED_COVERS == TITLED_ATTACHMENT_COVERS
+    for key in TITLED_ATTACHMENT_COVERS:
+        assert (design.ART_DIR / design.ART[key]).is_file(), key
+
+
+def _add_titled_cover(doc, art_key):
+    design.add_cover(
+        doc,
+        title="Valutazione del Rischio MMC",
+        azienda=_azienda(),
+        branding=Branding(firm_name="Studio Sentinella"),
+        version=0,
+        generated_at=GENERATED_AT,
+        art_key=art_key,
+    )
+
+
+def test_titled_cover_gets_its_own_page_and_the_title_block_the_next():
+    doc = _kit_doc("attachment")
+    _add_titled_cover(doc, "cover_mmc")
+    paragraphs = _paragraph_elements(doc)
+    assert design.art_marker(paragraphs[0]) == "vera-art:cover:cover_mmc"
+    assert design.is_page_break_only(paragraphs[1])
+    assert any("Valutazione del Rischio MMC" in _w_text(p) for p in paragraphs[2:5])
+    assert "ACME MECCANICA SRL" in "\n".join(_w_text(p) for p in paragraphs[2:])
+    assert doc.sections[0].different_first_page_header_footer
+
+
+def test_titled_cover_without_its_file_falls_back_to_the_vera_art(monkeypatch):
+    monkeypatch.setitem(design.ART, "cover_mmc", "missing_cover.jpg")
+    doc = _kit_doc("attachment")
+    _add_titled_cover(doc, "cover_mmc")
+    paragraphs = _paragraph_elements(doc)
+    # The generic art, with the title block on it as before: no page break.
+    assert design.art_marker(paragraphs[0]) == "vera-art:cover:cover_vera"
+    assert not design.is_page_break_only(paragraphs[1])

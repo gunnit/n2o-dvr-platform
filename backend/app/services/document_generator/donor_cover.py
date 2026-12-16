@@ -232,7 +232,11 @@ def insert_kit_cover_at_top(doc: Document, *, revision_table: bool = False, **co
 
     # The title block starts COVER_BLOCK_TOP_CM from the top edge of the
     # cover's own page (add_cover measured it on the last section).
-    lead = added[1] if art is not None else added[0]
+    # A titled cover's art stands alone, then a page break: skip both.
+    start = 1 if art is not None else 0
+    while start < cover_blocks - 1 and is_page_break_only(added[start]):
+        start += 1
+    lead = added[start]
     Paragraph(lead, doc._body).paragraph_format.space_before = cover_block_lead(first)
 
     page_break = added[cover_blocks - 1]

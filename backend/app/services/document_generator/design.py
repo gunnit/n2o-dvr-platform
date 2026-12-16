@@ -119,6 +119,20 @@ ART: dict[str, str] = {
     "cover_dvr": "cover_dvr.jpg",
     "back_vera": "back_vera.jpg",
     "cover_vera": "back_vera.jpg",
+    # One cover per attachment, N2O's artwork of 2026-12-15: the title,
+    # "D.LGS. 81/08" and the VERA mark are in the picture (TITLED_COVERS).
+    "cover_biologico": "cover_biologico.jpg",
+    "cover_chimico": "cover_chimico.jpg",
+    "cover_duvri": "cover_duvri.jpg",
+    "cover_gestanti": "cover_gestanti.jpg",
+    "cover_haccp": "cover_haccp.jpg",
+    "cover_incendio": "cover_incendio.jpg",
+    "cover_microclima": "cover_microclima.jpg",
+    "cover_mmc": "cover_mmc.jpg",
+    "cover_pee": "cover_pee.jpg",
+    "cover_pos": "cover_pos.jpg",
+    "cover_stress": "cover_stress.jpg",
+    "cover_vdt": "cover_vdt.jpg",
     "div_servizi_igienici": "div_servizi_igienici.jpg",
     "div_macchine": "div_macchine.jpg",
     "div_sostanze": "div_sostanze.jpg",
@@ -148,6 +162,13 @@ ART: dict[str, str] = {
     "sign_antincendio": "sign_antincendio.jpg",
     "vera_italia_mark": "vera_italia_mark.png",
 }
+
+
+# Covers whose artwork carries the document's title: :func:`add_cover`
+# prints them alone and moves the live title block to the next page.
+TITLED_COVERS: frozenset[str] = frozenset(
+    key for key in ART if key.startswith("cover_") and key not in ("cover_dvr", "cover_vera")
+)
 
 
 def resolve_art(key: str, *, role: str = "divider") -> tuple[str, Path] | None:
@@ -699,9 +720,16 @@ def add_cover(
     eyebrow: str | None = "Allegato al Documento di Valutazione dei Rischi",
     logo_width_cm: float = 5.0,
     show_consultancy: bool = True,
+    art_key: str = "cover_vera",
 ) -> None:
-    """The cover every attachment shares: the VERA artwork (``cover_vera``)
-    behind a live title block in the upper part of the page.
+    """An attachment's cover: its artwork and a live title block.
+
+    ``art_key`` names the artwork. A titled cover (:data:`TITLED_COVERS`,
+    N2O's per-attachment covers of 2026-12-15) already prints the title, so
+    it gets the page to itself, like the DVR's, and the title block opens
+    the next page on white. Otherwise (the default ``cover_vera``, or a
+    titled cover whose file is missing, which falls back to it) the block
+    sits on the artwork in the upper part of the page.
 
     Top to bottom: eyebrow, title, subtitle, legal basis, a short rule, the
     assessed company's identity (name, seat, P.IVA, ATECO), revision and date
@@ -715,9 +743,13 @@ def add_cover(
     """
     del logo_width_cm
     section = doc.sections[-1]
-    resolved = _usable_art("cover_vera", role="cover")
+    resolved = _usable_art(art_key, role="cover")
+    if resolved is None and art_key != "cover_vera":
+        resolved = _usable_art("cover_vera", role="cover")
     if resolved is not None and _add_art_paragraph(doc, *resolved, role="cover", section=section) is not None:
         section.different_first_page_header_footer = True
+        if resolved[0] in TITLED_COVERS:
+            doc.add_page_break()
     lead = cover_block_lead(section)
 
     if eyebrow:
