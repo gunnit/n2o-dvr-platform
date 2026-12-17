@@ -1,5 +1,6 @@
 import type { Building2 } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
+import { RISK_CHIP } from "@/lib/ui/risk";
 
 export type PanelAccent =
   | "navy"
@@ -191,18 +192,12 @@ export function PanelHeader({
   );
 }
 
-// Risk-level chip palette — navy for critical, green for accettabile,
-// per DESIGN.md §0 (no pink accents in safety domain except destructive).
-export const riskLevelStyles: Record<string, string> = {
-  ACCETTABILE:
-    "bg-[rgba(21,190,83,0.2)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
-  MODESTO:
-    "bg-[rgba(155,104,41,0.12)] text-[#9b6829] border border-[rgba(155,104,41,0.3)]",
-  GRAVE:
-    "bg-[rgba(0,61,116,0.12)] text-primary border border-[rgba(0,61,116,0.3)]",
-  GRAVISSIMO:
-    "bg-[rgba(234,34,97,0.08)] text-[#b51648] border border-[rgba(234,34,97,0.3)]",
-};
+// Risk-level chip palette: the shared N2O ramp (lib/ui/risk.ts), the same
+// colours the documents print (GRAVE red, GRAVISSIMO dark red). It used to
+// show GRAVE in brand navy.
+export const riskLevelStyles: Record<string, string> = Object.fromEntries(
+  Object.entries(RISK_CHIP).map(([level, chip]) => [level, `border ${chip}`]),
+);
 
 // Document status labels/styles and the downloadable-status set used to live
 // here as well, duplicating (and drifting from) the copies in

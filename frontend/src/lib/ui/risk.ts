@@ -39,20 +39,29 @@ export const RISK_RANGE: Record<LivelloRischio, string> = {
   GRAVISSIMO: "9-12",
 };
 
+/**
+ * The upper two steps follow the documents (N2O, 20 Nov 2026 call, PR #93):
+ * GRAVE is red #EF4444 and GRAVISSIMO dark red #B91C1C, so the screen and
+ * the printed DVR read the same. The generic SCALE_* ramp keeps its orange
+ * third step for the other bands (basso / medio / alto).
+ */
+const GRAVE_CHIP = "border-[rgba(239,68,68,0.32)] bg-[rgba(239,68,68,0.16)] text-[#b01e2e]";
+const GRAVISSIMO_CHIP = "border-[rgba(185,28,28,0.45)] bg-[rgba(185,28,28,0.24)] text-[#7f1d1d]";
+
 /** Tinted pill: fill + hairline + label, sized by the caller. */
 export const RISK_CHIP: Record<LivelloRischio, string> = {
   ACCETTABILE: SCALE_CHIP[0],
   MODESTO: SCALE_CHIP[1],
-  GRAVE: SCALE_CHIP[2],
-  GRAVISSIMO: SCALE_CHIP[3],
+  GRAVE: GRAVE_CHIP,
+  GRAVISSIMO: GRAVISSIMO_CHIP,
 };
 
 /** Solid fill for meter bars and legend dots — no text sits on these. */
 export const RISK_BAR: Record<LivelloRischio, string> = {
   ACCETTABILE: SCALE_BAR[0],
   MODESTO: SCALE_BAR[1],
-  GRAVE: SCALE_BAR[2],
-  GRAVISSIMO: SCALE_BAR[3],
+  GRAVE: "bg-[#ef4444]",
+  GRAVISSIMO: "bg-[#b91c1c]",
 };
 
 /**
