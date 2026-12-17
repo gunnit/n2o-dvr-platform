@@ -10,6 +10,7 @@ import {
   StatTile,
 } from "@/components/aziende/tabs/_shared";
 import type { Ambiente, LivelloRischio, ValutazioneRischio } from "@/types";
+import { RISK_BAR } from "@/lib/ui/risk";
 
 interface RischiTabProps {
   aziendaId: string;
@@ -37,12 +38,9 @@ const LIVELLO_LABEL: Record<LivelloRischio, string> = {
   GRAVISSIMO: "Gravissimo",
 };
 
-const LIVELLO_BAR: Record<LivelloRischio, string> = {
-  ACCETTABILE: "bg-[#15be53]",
-  MODESTO: "bg-[#9b6829]",
-  GRAVE: "bg-[#003d74]",
-  GRAVISSIMO: "bg-[#b51648]",
-};
+// The shared ramp, so this tab matches the editor and the documents (it
+// printed GRAVE in brand navy).
+const LIVELLO_BAR: Record<LivelloRischio, string> = RISK_BAR;
 
 const LIVELLO_DOT: Record<LivelloRischio, string> = LIVELLO_BAR;
 
