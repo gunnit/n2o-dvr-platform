@@ -1,23 +1,36 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FormProvider,
   useFieldArray,
   useForm,
-  useFormContext,
   type UseFormReturn,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Plus } from "lucide-react";
 import { z } from "zod";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { TONE_CHIP } from "@/lib/ui/tones";
 
 import type { Ambiente } from "@/types";
-import { IncendioAreaCard } from "./incendio-area-card";
+import { IncendioArea } from "./incendio-area";
+import {
+  areaRowView,
+  areeLabel,
+  initialOpenArea,
+  openAfterRemove,
+  toggleArea,
+} from "./incendio-areas";
 
 // ---------------------------------------------------------------------------
 // Domain model — mirrors backend/app/services/risk_calculator.py::calculate_fire_risk.
@@ -35,6 +48,8 @@ export interface AreaResult {
   totale: number | null;
   livello: FireLivello | null;
   complete: boolean;
+  /** Whether every field of the area passes the form schema. */
+  valid: boolean;
 }
 
 export interface IncendioResult {
@@ -54,7 +69,7 @@ export function computeArea(values: {
   inf?: number;
   si?: number;
   pi?: number;
-}): AreaResult {
+}): Omit<AreaResult, "valid"> {
   const { nome, inf, si, pi } = values;
   if (inf === undefined || si === undefined || pi === undefined) {
     return {
@@ -142,16 +157,13 @@ export const DEFAULT_AREA: IncendioFormValues["areas"][number] = {
 };
 
 // ---------------------------------------------------------------------------
-// Band color tokens (shared across page/measures/banner — keep in sync with
-// cross-cutting palette emerald/amber/rose).
+// Level chips: the app's success / warning / danger tones, nothing local.
 // ---------------------------------------------------------------------------
 
-export const BAND_CLASS: Record<FireLivello, string> = {
-  Basso:
-    "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
-  Medio:
-    "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-  Alto: "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+export const FIRE_CHIP: Record<FireLivello, string> = {
+  Basso: TONE_CHIP.success,
+  Medio: TONE_CHIP.warning,
+  Alto: TONE_CHIP.danger,
 };
 
 // ---------------------------------------------------------------------------
@@ -179,7 +191,10 @@ export function useIncendioForm(
 // ---------------------------------------------------------------------------
 
 export function computeIncendioResult(values: IncendioFormValues): IncendioResult {
-  const areas = values.areas.map((a) => computeArea(a));
+  const areas = values.areas.map((a) => ({
+    ...computeArea(a),
+    valid: areaSchema.safeParse(a).success,
+  }));
   const levels = areas
     .map((a) => a.livello)
     .filter((l): l is FireLivello => l !== null);
@@ -195,7 +210,7 @@ export function computeIncendioResult(values: IncendioFormValues): IncendioResul
 }
 
 // ---------------------------------------------------------------------------
-// Main form
+// Main form: the areas as folding rows, one open at a time.
 // ---------------------------------------------------------------------------
 
 export interface IncendioFormProps {
@@ -204,12 +219,23 @@ export interface IncendioFormProps {
   ambienti?: Ambiente[];
 }
 
+/** Where the keyboard focus goes after the list of areas has changed. */
+type FocusTarget = { kind: "field" | "header"; index: number } | null;
+
 export function IncendioForm({ form, onResultChange, ambienti = [] }: IncendioFormProps) {
   const { control, watch } = form;
   const { fields, append, remove } = useFieldArray({
     control,
     name: "areas",
   });
+  // The page mounts this form once the saved areas are in it, so the count
+  // at mount is the real one: a single area opens, a saved set of several
+  // opens as a list of rows.
+  const [openIndex, setOpenIndex] = useState<number | null>(() =>
+    initialOpenArea(fields.length),
+  );
+  const [removeIndex, setRemoveIndex] = useState<number | null>(null);
+  const pendingFocus = useRef<FocusTarget>(null);
 
   const watched = watch();
   const result = useMemo(() => computeIncendioResult(watched), [watched]);
@@ -228,7 +254,7 @@ export function IncendioForm({ form, onResultChange, ambienti = [] }: IncendioFo
       result.allComplete ? "1" : "0",
       ...result.areas.map(
         (a) =>
-          `${a.nome}|${a.inf ?? ""}|${a.si ?? ""}|${a.pi ?? ""}|${a.totale ?? ""}|${a.livello ?? ""}`,
+          `${a.nome}|${a.inf ?? ""}|${a.si ?? ""}|${a.pi ?? ""}|${a.totale ?? ""}|${a.livello ?? ""}|${a.valid ? "1" : "0"}`,
       ),
     ];
     return parts.join("§");
@@ -243,142 +269,141 @@ export function IncendioForm({ form, onResultChange, ambienti = [] }: IncendioFo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultHash, onResultChange]);
 
-  const handleAdd = () => {
-    append({ ...DEFAULT_AREA, nome: "" });
+  // A new area opens with the keyboard in its first field; after a removal
+  // the focus lands on a row that still exists, not on the page body. The
+  // target is taken only once its element is on screen: the row may reach the
+  // DOM one render after the click that asked for it.
+  useEffect(() => {
+    const target = pendingFocus.current;
+    if (!target) return;
+    const el =
+      target.kind === "header"
+        ? document.getElementById(`incendio-area-${target.index}-header`)
+        : document
+            .getElementById(`incendio-area-${target.index}-panel`)
+            ?.querySelector<HTMLElement>("select, input");
+    if (!el || el.offsetParent === null) return;
+    pendingFocus.current = null;
+    el.focus();
+  });
+
+  const openNew = () => {
+    // `fields.length` is the index the appended area is about to take.
+    setOpenIndex(fields.length);
+    pendingFocus.current = { kind: "field", index: fields.length };
   };
 
+  const handleAdd = () => {
+    append({ ...DEFAULT_AREA, nome: "" }, { shouldFocus: false });
+    openNew();
+  };
+
+  // The copy takes the three scores and nothing else: name, quantities and
+  // notes belong to the room they were written for.
   const handleDuplicate = (index: number) => {
     const current = watched.areas[index];
     if (!current) return;
-    append({
-      ...DEFAULT_AREA,
-      nome: "",
-      inf: current.inf,
-      si: current.si,
-      pi: current.pi,
-    });
+    append(
+      {
+        ...DEFAULT_AREA,
+        nome: "",
+        inf: current.inf,
+        si: current.si,
+        pi: current.pi,
+      },
+      { shouldFocus: false },
+    );
+    openNew();
   };
 
-  const handleRemove = (index: number) => {
-    if (fields.length <= 1) return;
-    const areaName = watched.areas[index]?.nome || `#${index + 1}`;
-    const ok = window.confirm(
-      `Rimuovere l'area "${areaName}"? L'operazione non può essere annullata.`,
-    );
-    if (ok) remove(index);
+  const confirmRemove = () => {
+    if (removeIndex === null || fields.length <= 1) return;
+    remove(removeIndex);
+    setOpenIndex((open) => openAfterRemove(open, removeIndex));
+    pendingFocus.current = {
+      kind: "header",
+      index: Math.min(removeIndex, fields.length - 2),
+    };
+    setRemoveIndex(null);
   };
+
+  const removing =
+    removeIndex === null ? null : result.areas[removeIndex] ?? null;
+  const removingRow =
+    removing && removeIndex !== null
+      ? areaRowView({ index: removeIndex, ...removing })
+      : null;
 
   return (
     <FormProvider {...form}>
-      <div className="space-y-6">
-        <IncendioOverview result={result} />
-
-        <div className="space-y-4">
-          {fields.map((field, index) => {
-            const area = result.areas[index];
-            return (
-              <IncendioAreaCard
-                key={field.id}
-                index={index}
-                totalAreas={fields.length}
-                result={area}
-                ambienti={ambienti}
-                onDuplicate={() => handleDuplicate(index)}
-                onRemove={() => handleRemove(index)}
-              />
-            );
-          })}
+      <section
+        aria-labelledby="incendio-aree"
+        className="rounded-md border border-border bg-white"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+          <h2 id="incendio-aree" className="type-h2">
+            Aree valutate
+          </h2>
+          <p className="text-13 text-muted-foreground">
+            <span className="tnum">{areeLabel(fields.length)}</span> · se ne
+            apre una alla volta
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-          <div className="text-13 text-muted-foreground">
-            {result.allComplete
-              ? `${fields.length} area/e compilate · livello massimo ${result.maxLivello ?? "-"}.`
-              : "Completa INF, SI e PI per ciascuna area per ottenere il livello."}
-          </div>
+        <ol className="border-t border-border">
+          {fields.map((field, index) => (
+            <IncendioArea
+              key={field.id}
+              index={index}
+              totalAreas={fields.length}
+              result={result.areas[index]}
+              ambienti={ambienti}
+              open={openIndex === index}
+              onToggle={() => setOpenIndex((open) => toggleArea(open, index))}
+              onDuplicate={() => handleDuplicate(index)}
+              onRemove={() => setRemoveIndex(index)}
+            />
+          ))}
+        </ol>
+
+        <div className="px-4 py-3">
           <Button type="button" variant="outline" onClick={handleAdd}>
+            <Plus aria-hidden strokeWidth={2} />
             Aggiungi area
           </Button>
         </div>
-      </div>
-    </FormProvider>
-  );
-}
+      </section>
 
-// ---------------------------------------------------------------------------
-// Overview card (sticky summary) — reads via useFormContext so children can
-// still trigger rerenders without prop-drilling.
-// ---------------------------------------------------------------------------
-
-function IncendioOverview({ result }: { result: IncendioResult }) {
-  useFormContext<IncendioFormValues>(); // ensure the hook is mounted
-
-  // Pinned only from `lg`, offset below the app header (`h-14` = 3.5rem plus
-  // a 1rem gap): at `top-4` it slid under the header, and below `lg` the
-  // pinned card plus the header took more than half of a phone viewport
-  // (UI/UX audit 2026-09-07, F1). The header's `z-30` stays above it.
-  return (
-    <Card className="shadow-sm lg:sticky lg:top-[4.5rem] lg:z-10">
-      <CardHeader className="border-b">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <CardTitle className="text-base">Livello di rischio incendio</CardTitle>
-            <p className="text-13 text-muted-foreground">
-              Formula: INF + SI + PI (ciascuno 1-3) · D.M. 03/09/2021
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="text-right">
-              <div className="text-2xl font-semibold tabular-nums">
-                {result.areas.length}
-              </div>
-              <div className="text-13 text-muted-foreground">
-                Aree
-              </div>
-            </div>
-            {result.maxLivello ? (
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-md px-3 py-1 text-sm font-medium ring-1",
-                  BAND_CLASS[result.maxLivello],
-                )}
-              >
-                livello massimo: {result.maxLivello}
-              </span>
-            ) : (
-              <Badge variant="secondary" className="px-3 py-1 text-sm">
-                incompleto
-              </Badge>
-            )}
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent className="pt-4">
-        <ul className="grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">
-          {result.areas.map((a, i) => (
-            <li
-              key={i}
-              className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2"
+      <Dialog
+        open={removeIndex !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setRemoveIndex(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Rimuovere l&apos;area?</DialogTitle>
+            <DialogDescription>
+              {removingRow
+                ? `${removingRow.ordinal}${removingRow.name ? ` «${removingRow.name}»` : ""} sarà tolta dalla valutazione, con punteggi, dotazioni e note. `
+                : ""}
+              Nel fascicolo la rimozione vale dal prossimo salvataggio.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setRemoveIndex(null)}
             >
-              <span className="truncate text-muted-foreground">
-                {a.nome || `Area ${i + 1}`}
-              </span>
-              {a.livello ? (
-                <span
-                  className={cn(
-                    "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
-                    BAND_CLASS[a.livello],
-                  )}
-                >
-                  {a.livello} · {a.totale}/9
-                </span>
-              ) : (
-                <span className="text-muted-foreground">incompleta</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+              Annulla
+            </Button>
+            <Button type="button" variant="destructive" onClick={confirmRemove}>
+              Rimuovi area
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </FormProvider>
   );
 }

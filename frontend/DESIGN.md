@@ -197,6 +197,18 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 - The first thing on the dashboard: overdue visits, visits coming due, open surveys, drafts, in that order (`lib/dashboard-todos.ts`). One row per item with a tone chip, the subject, the date and a chevron. No second list of the same things in a side column.
 - Folded at five rows. Unfolded it shows every visit and open survey but only ten drafts, with one line for the rest.
 
+### The folding list (`assessments/incendio/incendio-area.tsx`)
+
+- For a form that repeats per item (the areas of the Rischio incendio). Each item is a row in one outlined panel: chevron, "Area N", the name, a warning chip that says what is missing, the level chip, and a green check when nothing is missing. One item is open at a time; a single item opens by itself, several open folded.
+- The form under a row stays mounted while folded, so values and errors are kept, and a folded row with a problem keeps its warning chip. The line beside the save button names the rows that block the save (`incendio-areas.ts` `saveHint`).
+- Inside the open item: plain sections separated by hairlines, title and description on the left and controls on the right from `lg`. No box inside the box.
+- The open row is sticky under the app header from `lg` (`lg:top-14`), so the level chip stays in view while the scores below change. Nothing else on the page is sticky.
+- One results panel per page. Do not repeat the level in a pinned summary, a list of saved rows and an "azione consigliata" card.
+
+### Score group (`incendio-area.tsx` `ScoreGroup`)
+
+- A 1-2-3 choice is a real radio group: `role="radiogroup"` with a label, `role="radio"` and `aria-checked` on each option, one tab stop, arrows and Home/End move the choice. Options are 40px high, three across from `sm` and stacked below it.
+
 ### Tabs (`ui/tabs.tsx`)
 
 - `line` variant for page-level tabs (navy underline on the active one). The default pill variant is for switching a view inside a panel; it scrolls horizontally when it does not fit.

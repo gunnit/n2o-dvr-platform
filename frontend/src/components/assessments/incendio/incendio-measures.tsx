@@ -126,12 +126,10 @@ export function IncendioMeasures({
   const allItems = [...measures, ...customMeasures];
 
   return (
-    <div className="rounded-md border bg-background p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-13 font-medium">
-          Misure consigliate — livello {livello}
-        </div>
-        <div className="text-13 text-muted-foreground">
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="type-h3">Misure consigliate — livello {livello}</h4>
+        <div className="tnum text-13 text-muted-foreground">
           {selected.size} / {allItems.length} selezionate
         </div>
       </div>
@@ -212,11 +210,10 @@ export function IncendioMeasures({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={addCustom}
           disabled={!custom.trim()}
         >
-          <Plus className="mr-1 h-4 w-4" />
+          <Plus aria-hidden strokeWidth={2} />
           Aggiungi
         </Button>
       </div>

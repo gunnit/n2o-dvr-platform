@@ -3,15 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Callout } from "@/components/ui/callout";
 import {
   Dialog,
   DialogContent,
@@ -20,15 +13,24 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { TONE_CHIP } from "@/lib/ui/tones";
 import { cn } from "@/lib/utils";
 import { useUnsavedChangesGuard } from "@/hooks/use-unsaved-changes-guard";
 import {
-  BAND_CLASS,
+  FIRE_CHIP,
   IncendioForm,
   useIncendioForm,
   type IncendioResult,
-  type FireLivello,
 } from "@/components/assessments/incendio/incendio-form";
+import {
+  archivedLabel,
+  areaRowView,
+  areeLabel,
+  azioneConsigliata,
+  saveHint,
+  savedMessage,
+  type SaveMessage,
+} from "@/components/assessments/incendio/incendio-areas";
 import { IncendioVvfBanner } from "@/components/assessments/incendio/incendio-vvf-banner";
 import {
   incendioAreaFromServer,
@@ -37,23 +39,7 @@ import {
 } from "@/components/assessments/incendio/incendio-roundtrip";
 import type { Ambiente, Azienda } from "@/types";
 
-// Italian action text per livello (kept for the "Azione consigliata" summary
-// card — the per-area checklist lives inside `IncendioMeasures`).
-const AZIONE_PER_LIVELLO: Record<FireLivello, string> = {
-  Basso:
-    "Rischio incendio basso: mantenere in efficienza le misure di prevenzione e protezione esistenti, verificare periodicamente estintori, vie di esodo e segnaletica, e aggiornare la formazione antincendio del personale.",
-  Medio:
-    "Rischio incendio medio: adottare misure aggiuntive di prevenzione e protezione (rilevazione automatica, compartimentazione, controllo sorgenti di innesco), designare e formare gli addetti alla gestione dell'emergenza e aggiornare il piano di emergenza ed evacuazione.",
-  Alto:
-    "Rischio incendio alto: attivare immediatamente misure straordinarie di prevenzione e protezione, coinvolgere il professionista antincendio, presentare SCIA ai VV.F. ove dovuta, adottare impianti di rilevazione e spegnimento automatici e garantire formazione di livello 3 agli addetti all'emergenza.",
-};
-
-// Server livello (BASSO/MEDIO/ALTO) <-> UI livello (Basso/Medio/Alto).
 type ServerLivello = "BASSO" | "MEDIO" | "ALTO";
-function toUi(l: ServerLivello | null): FireLivello | null {
-  if (!l) return null;
-  return { BASSO: "Basso", MEDIO: "Medio", ALTO: "Alto" }[l] as FireLivello;
-}
 
 interface ServerRow {
   id: string;
@@ -91,8 +77,8 @@ async function authHeaders(): Promise<HeadersInit> {
 }
 
 // Saved rows arrive in creation order (the API sorts ascending) and are
-// sorted again here so the form, the "Valutazioni archiviate" card and the
-// allegato agree even against an older API. Newest-first reversed the areas
+// sorted again here so the form and the allegato agree even against an
+// older API. Newest-first reversed the areas
 // on every reload (UI/UX audit 2026-09-07, F2).
 function sortByCreation(rows: ServerRow[]): ServerRow[] {
   return [...rows].sort(
@@ -149,7 +135,7 @@ export default function IncendioAssessmentPage() {
     allComplete: false,
   });
   const [saving, setSaving] = useState(false);
-  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [saveMessage, setSaveMessage] = useState<SaveMessage | null>(null);
   // Read during render, not inside a `watch` callback: react-hook-form only
   // computes `isDirty` once something has subscribed to it, so the callback
   // version missed the first edit — a single changed note showed no badge and
@@ -295,18 +281,16 @@ export default function IncendioAssessmentPage() {
       }
 
       const fresh = await refetchExisting();
-      setSaveMessage(
-        staleLeft > 0
-          ? `Valutazione salvata (${fresh.length} aree), ma ${staleLeft} riga/he precedente/i non è stata rimossa — ricarica e verifica eventuali duplicati.`
-          : `Valutazione salvata: ${fresh.length} area/e archiviata/e.`,
-      );
+      setSaveMessage(savedMessage(fresh.length, staleLeft));
       form.reset(form.getValues()); // marks RHF as pristine
     } catch (err) {
-      setSaveMessage(
-        err instanceof Error
-          ? `Errore salvataggio: ${err.message}`
-          : "Errore salvataggio sconosciuto",
-      );
+      setSaveMessage({
+        tone: "danger",
+        text:
+          err instanceof Error
+            ? `Errore salvataggio: ${err.message}`
+            : "Errore salvataggio sconosciuto",
+      });
     } finally {
       setSaving(false);
     }
@@ -319,6 +303,10 @@ export default function IncendioAssessmentPage() {
   }, [azienda, aziendaId, loadState]);
 
   const vvfVisible = result.maxLivello === "Alto";
+  const rows = useMemo(
+    () => result.areas.map((area, index) => areaRowView({ index, ...area })),
+    [result.areas],
+  );
 
   return (
     <div className="space-y-6">
@@ -326,20 +314,21 @@ export default function IncendioAssessmentPage() {
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-13 text-muted-foreground">
-            <Badge variant="secondary">Allegato Rischio Incendio</Badge>
-            <span>D.Lgs. 81/2008 · D.M. 03/09/2021</span>
-          </div>
-          <h1 className="mt-2 type-h1">Valutazione Rischio Incendio</h1>
-          <p className="text-sm text-muted-foreground">{pageSubtitle}</p>
+          <p className="text-13 text-muted-foreground">
+            Allegato Rischio Incendio · D.Lgs. 81/2008 · D.M. 03/09/2021
+          </p>
+          <h1 className="mt-1 type-h1">Valutazione Rischio Incendio</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{pageSubtitle}</p>
         </div>
         {dirty && (
-          <Badge
-            variant="outline"
-            className="border-[rgba(155,104,41,0.34)] bg-[rgba(155,104,41,0.12)] text-[#8a5c23]"
+          <span
+            className={cn(
+              "inline-flex items-center rounded-sm border px-1.5 py-0.5 text-xs font-medium",
+              TONE_CHIP.warning,
+            )}
           >
             Modifiche non salvate
-          </Badge>
+          </span>
         )}
       </div>
 
@@ -350,20 +339,11 @@ export default function IncendioAssessmentPage() {
       )}
 
       {loadState === "error" && (
-        <Card
+        <Callout
+          tone="danger"
           role="alert"
-          className="border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)]"
-        >
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-            <div>
-              <p className="text-sm font-medium text-[#c72a3a]">
-                Impossibile caricare la valutazione
-              </p>
-              <p className="text-13 text-muted-foreground">
-                {loadError} Il modulo resta chiuso finché le aree archiviate
-                non sono leggibili, per non creare duplicati.
-              </p>
-            </div>
+          title="Impossibile caricare la valutazione."
+          action={
             <Button
               type="button"
               variant="outline"
@@ -371,123 +351,94 @@ export default function IncendioAssessmentPage() {
             >
               Riprova
             </Button>
-          </CardContent>
-        </Card>
+          }
+        >
+          {loadError} Il modulo resta chiuso finché le aree archiviate non
+          sono leggibili, per non creare duplicati.
+        </Callout>
       )}
 
       {loadState === "ready" && (
         <>
-          {existing.length > 0 && (
-            <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">
-                  Valutazioni archiviate ({existing.length})
-                </CardTitle>
-                <CardDescription className="text-13">
-                  Modifica i valori qui sotto e premi &quot;Salva valutazione&quot;
-                  per aggiornare il fascicolo.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">
-                  {existing.map((r) => {
-                    const livello = toUi(r.livello_rischio);
-                    return (
-                      <li
-                        key={r.id}
-                        className="flex items-center justify-between rounded-md bg-background px-3 py-2 ring-1 ring-border"
-                      >
-                        <span className="truncate">{r.nome_area || "—"}</span>
-                        {livello ? (
-                          <span
-                            className={cn(
-                              "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
-                              BAND_CLASS[livello],
-                            )}
-                          >
-                            {livello} · {r.punteggio_totale}/9
-                          </span>
-                        ) : (
-                          <Badge variant="secondary">—</Badge>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </CardContent>
-            </Card>
-          )}
+          {/* The one results panel: level, what to do about it, and what is
+              in the client's file. It replaces the list of archived rows, the
+              pinned summary and the "Azione consigliata" card, which said
+              the same thing three times (audit of 7 Sep 2026, F12). */}
+          <section
+            aria-labelledby="incendio-esito"
+            className="rounded-md border border-border bg-white"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
+              <div>
+                <h2 id="incendio-esito" className="type-h2">
+                  Livello di rischio incendio
+                </h2>
+                <p className="mt-0.5 text-13 text-muted-foreground">
+                  INF + SI + PI, ciascuno da 1 a 3 · D.M. 03/09/2021
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="tnum text-13 text-muted-foreground">
+                  {areeLabel(result.areas.length)}
+                </span>
+                <span
+                  className={cn(
+                    "inline-flex items-center rounded-sm border px-2 py-1 text-sm font-medium",
+                    result.maxLivello
+                      ? FIRE_CHIP[result.maxLivello]
+                      : TONE_CHIP.neutral,
+                  )}
+                >
+                  {result.maxLivello
+                    ? `Livello massimo: ${result.maxLivello}`
+                    : "Incompleto"}
+                </span>
+              </div>
+            </div>
+            <div className="space-y-1 border-t border-border px-4 py-3 text-13">
+              <p className="text-label">
+                <span className="font-medium text-foreground">
+                  Azione consigliata.
+                </span>{" "}
+                {azioneConsigliata(result.maxLivello)}
+              </p>
+              <p className="text-muted-foreground">
+                {archivedLabel(existing.length)}
+                {existing.length > 0 && dirty
+                  ? ": le modifiche qui sotto non sono ancora nel fascicolo."
+                  : "."}
+              </p>
+            </div>
+          </section>
 
           <IncendioForm form={form} onResultChange={setResult} ambienti={ambienti} />
 
-          {/* Azione consigliata riepilogo (livello massimo) */}
-          <Card>
-            <CardHeader className="border-b">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <CardTitle className="text-sm">
-                    Azione consigliata — livello massimo
-                  </CardTitle>
-                  <CardDescription className="text-13">
-                    {result.maxLivello
-                      ? AZIONE_PER_LIVELLO[result.maxLivello]
-                      : "Completa i tre parametri di almeno un'area per ottenere l'azione consigliata."}
-                  </CardDescription>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-13 text-muted-foreground">
-                    Livello max
-                  </span>
-                  {result.maxLivello ? (
-                    <span
-                      className={cn(
-                        "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
-                        BAND_CLASS[result.maxLivello],
-                      )}
-                    >
-                      {result.maxLivello}
-                    </span>
-                  ) : (
-                    <Badge variant="secondary">—</Badge>
+          <div className="flex flex-col gap-3 rounded-md border border-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="min-w-0 text-13 sm:flex-1">
+              <p className="text-label">{saveHint(rows)}</p>
+              {saveMessage && (
+                <p
+                  role="status"
+                  className={cn(
+                    "mt-1 font-medium",
+                    saveMessage.tone === "danger" && "text-destructive",
+                    saveMessage.tone === "warning" && "text-warning",
+                    saveMessage.tone === "success" && "text-success",
                   )}
-                </div>
-              </div>
-            </CardHeader>
-          </Card>
-
-          {/* Save */}
-          <Card className="border-primary/30 bg-primary/5">
-            <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-              <div>
-                <p className="text-sm font-medium">Salva valutazione</p>
-                <p className="text-13 text-muted-foreground">
-                  {saveAllowed
-                    ? `Tutte le aree (${result.areas.length}) sono compilate. La valutazione sarà archiviata nel fascicolo cliente.`
-                    : result.allComplete
-                      ? "Correggi i campi non validi prima di salvare la valutazione."
-                      : "Completa INF, SI e PI per ciascuna area per salvare la valutazione."}
+                >
+                  {saveMessage.text}
                 </p>
-                {saveMessage && (
-                  <p
-                    className={cn(
-                      "mt-1 text-13",
-                      saveMessage.startsWith("Errore") ||
-                        saveMessage.startsWith("Discrepanza")
-                        ? "text-destructive"
-                        : "text-[#0c6b2f]",
-                    )}
-                  >
-                    {saveMessage}
-                  </p>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <Button disabled={!saveAllowed || saving} onClick={save}>
-                  {saving ? "Salvataggio in corso…" : "Salva valutazione"}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+              )}
+            </div>
+            <Button
+              size="lg"
+              className="w-full sm:w-auto"
+              disabled={!saveAllowed || saving}
+              onClick={save}
+            >
+              {saving ? "Salvataggio in corso…" : "Salva valutazione"}
+            </Button>
+          </div>
         </>
       )}
 

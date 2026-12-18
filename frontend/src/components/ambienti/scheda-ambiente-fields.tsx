@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useApi } from "@/hooks/use-api";
+import { cn } from "@/lib/utils";
 import type { Ambiente } from "@/types";
 
 interface SchedaProposal {
@@ -61,11 +62,17 @@ export interface SchedaAmbienteFieldsProps {
   ambiente: Ambiente;
   /** Fires with the server's copy after a successful save. */
   onSaved?: (ambiente: Ambiente) => void;
+  /**
+   * No box of its own: for a host that already sets the block apart, such as
+   * a section of the incendio area.
+   */
+  plain?: boolean;
 }
 
 export function SchedaAmbienteFields({
   ambiente,
   onSaved,
+  plain = false,
 }: SchedaAmbienteFieldsProps) {
   const { apiFetch } = useApi();
   const [draft, setDraft] = useState<SchedaDraft>(() => draftFrom(ambiente));
@@ -183,11 +190,16 @@ export function SchedaAmbienteFields({
   const fieldId = (key: keyof SchedaDraft) => `scheda-${ambiente.id}-${key}`;
 
   return (
-    <div className="space-y-3 rounded-md border bg-muted/10 p-3">
+    <div
+      className={cn(
+        "space-y-3",
+        !plain && "rounded-md border bg-muted/10 p-3",
+      )}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-medium">Scheda ambiente</h4>
+            <h4 className="type-h3">Scheda ambiente</h4>
             <Badge variant="outline" className="text-13">
               Condivisa con Rischio Incendio e PEE
             </Badge>
