@@ -17,11 +17,13 @@ import { Button } from "@/components/ui/button";
 import { Meter, Notice, StatusPill, planDisplayName } from "@/components/billing/billing-ui";
 import { CreditTracker } from "@/components/billing/credit-tracker";
 import { CreditPacksPanel } from "@/components/billing/credit-packs-panel";
+import { BAND, isBandPlan } from "@/components/billing/plan-grid";
 import { PlanPriceList } from "@/components/billing/plan-price-list";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
 import { useApi } from "@/hooks/use-api";
 import { useCreditPacks, usePlans } from "@/hooks/use-entitlements";
 import { usePermissions } from "@/hooks/use-permissions";
+import { cn } from "@/lib/utils";
 import { useTenantVocabulary } from "@/hooks/use-tenant-vocabulary";
 import { BILLING_MANAGE } from "@/lib/permissions";
 import {
@@ -637,30 +639,39 @@ function PlanPicker({
         )}
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {plans.map((plan) => {
+          {plans.map((plan, index) => {
             const current = plan.plan_code === ent.plan_code;
             const highlighted = wanted?.plan_code === plan.plan_code;
+            const band = isBandPlan(index, plans.length);
             return (
               <div
                 key={plan.plan_code}
-                className={
-                  "flex flex-col rounded-lg border p-4 " +
-                  (current
+                className={cn(
+                  "flex flex-col rounded-lg border p-4",
+                  band && BAND.card,
+                  current
                     ? "border-[rgba(16,140,61,0.5)] bg-[rgba(16,140,61,0.05)]"
-                    : highlighted
-                      ? "border-primary ring-1 ring-primary/30"
-                      : "")
-                }
+                    : highlighted && "border-primary ring-1 ring-primary/30"
+                )}
               >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">{plan.display_name}</h3>
-                  {current && (
-                    <CheckCircle2 className="h-4 w-4 text-success-ink" aria-label="Piano attuale" />
-                  )}
+                <div className={cn(band && BAND.head)}>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold">{plan.display_name}</h3>
+                    {current && (
+                      <CheckCircle2 className="h-4 w-4 text-success-ink" aria-label="Piano attuale" />
+                    )}
+                  </div>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums">
+                    {formatEuro(plan.price_year_cents)}
+                  </p>
+                  <p className="text-13 text-muted-foreground">all&apos;anno, IVA esclusa</p>
                 </div>
-                <p className="mt-2 text-2xl font-semibold">{formatEuro(plan.price_year_cents)}</p>
-                <p className="text-13 text-muted-foreground">all&apos;anno, IVA esclusa</p>
-                <ul className="mt-3 flex-1 space-y-1 text-sm text-muted-foreground">
+                <ul
+                  className={cn(
+                    "mt-3 flex-1 space-y-1 text-sm text-muted-foreground",
+                    band && BAND.list
+                  )}
+                >
                   <li>{plan.seats} utenti</li>
                   {/* The two channels meter different things: a consultant plan
                       caps client companies, a direct plan caps the company's own
@@ -679,7 +690,7 @@ function PlanPicker({
                   </li>
                 </ul>
                 <Button
-                  className="mt-4"
+                  className={cn("mt-4", band && BAND.action)}
                   disabled={current || busy !== null}
                   onClick={() => void start(plan)}
                 >

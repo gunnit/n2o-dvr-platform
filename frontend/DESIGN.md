@@ -242,7 +242,8 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 
 - Spacing on a 4px grid; the common steps are 4, 8, 12, 16, 20, 24, 32.
 - Page padding 32px desktop, 16px phone. Gap between panels 20 to 24px.
-- Forms use a column of at most 768px; tables and dashboards use the full width.
+- Forms use a centred column of at most 768px (`mx-auto max-w-3xl`): Nuova azienda, Modifica azienda, Impostazioni. Tables and dashboards use the full width.
+- A grid of equal cards never leaves one card alone on its last row beside empty columns. The plan grids on Abbonamento turn that card into a full-width band from `xl` (`isBandPlan` and `BAND` in `components/billing/plan-grid.ts`).
 - One page title (24px), then content. A screen's main action sits at the top right of the title row.
 - Long screens fold: repeated sections (areas, phases) collapse to a row with a name and a status, one open at a time.
 

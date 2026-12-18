@@ -42,7 +42,7 @@ export default function SettingsPage() {
   const isAdmin = can(ADMIN_TOOLS);
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div>
         <h1 className="type-h1">Impostazioni</h1>
         <p className="type-body mt-2">Gestione account e preferenze</p>
