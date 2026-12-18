@@ -17,7 +17,16 @@ import {
   Pencil,
   Trash2,
   Target,
+  MoreHorizontal,
 } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { FigureStrip } from "@/components/ui/figure-strip";
 import {
   Tabs,
   TabsList,
@@ -33,6 +42,7 @@ import type {
   ValutazioneRischio,
 } from "@/types";
 import { apiCall } from "@/lib/api-client";
+import { cn } from "@/lib/utils";
 import { DeleteAziendaDialog } from "@/components/aziende/delete-azienda-dialog";
 import { NextStepsPanel } from "@/components/aziende/next-steps-panel";
 import { surveyStatusMeta } from "@/lib/ui/status-map";
@@ -45,6 +55,8 @@ import RischiTab from "@/components/aziende/tabs/rischi-tab";
 import DocumentiTab from "@/components/aziende/tabs/documenti-tab";
 import MiglioramentoTab from "@/components/aziende/tabs/miglioramento-tab";
 import { usePermissions } from "@/hooks/use-permissions";
+import { clientHeaderActions } from "@/lib/azienda-actions";
+import { clientFigures } from "@/lib/azienda-figures";
 import { AZIENDE_CREATE } from "@/lib/permissions";
 
 // Detail-page tab keys — shared between the trigger list and the
@@ -216,17 +228,12 @@ export default function AziendaDetailPage() {
     }
   };
 
-  // B1 — disable Genera Documenti while the sopralluogo hasn't been
-  // submitted at least once. Server-side gate is authoritative; this is
-  // just the UX guard so the button never looks clickable when it'd 409.
-  const generaDocsBlocked =
-    !azienda ||
-    azienda.survey_status === "draft" ||
-    azienda.survey_status?.startsWith("step_") === true ||
-    azienda.survey_status === "in_progress";
-  const generaDocsTitle = generaDocsBlocked
-    ? "Completa e firma il sopralluogo prima di generare i documenti"
-    : undefined;
+  // B1 — "Genera documenti" is disabled until the sopralluogo has been
+  // submitted at least once. The server-side gate is authoritative; this is
+  // the UX guard so the button never looks clickable when it would 409.
+  // Which of the two header buttons is the filled one, and what the survey
+  // button is called, is decided in lib/azienda-actions (unit-tested).
+  const headerActions = clientHeaderActions(azienda?.survey_status);
 
   // B4 — destructive action wired straight to the backend DELETE.
   // The dialog component handles the confirmation flow + spinner.
@@ -298,7 +305,7 @@ export default function AziendaDetailPage() {
     "Sede non specificata";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Breadcrumb back */}
       <Link
         href="/aziende"
@@ -308,7 +315,7 @@ export default function AziendaDetailPage() {
         Aziende
       </Link>
 
-      {/* Header. Stacks below `sm`: four action buttons and a ragione sociale
+      {/* Header. Stacks below `sm`: the action buttons and a ragione sociale
           cannot share a row on a phone, and `shrink-0` on the button group used
           to hold the whole page open at 596px. */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -345,48 +352,90 @@ export default function AziendaDetailPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-          {isAdmin && (
-            <>
-              <button
-                type="button"
-                onClick={() => router.push(`/aziende/${id}/edit`)}
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-white px-3.5 text-sm font-medium text-label transition-colors hover:bg-muted"
-                title="Modifica anagrafica azienda"
-              >
-                <Pencil className="h-4 w-4" strokeWidth={1.75} />
-                Modifica
-              </button>
-              <button
-                type="button"
-                onClick={() => setDeleteOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-[rgba(234,34,97,0.25)] bg-white px-3.5 text-sm font-medium text-[#b51648] transition-colors hover:bg-[rgba(234,34,97,0.06)]"
-                title="Elimina azienda"
-              >
-                <Trash2 className="h-4 w-4" strokeWidth={1.75} />
-                Elimina
-              </button>
-            </>
-          )}
-          <button
+          {/* The two buttons keep their places; the filled one is whichever
+              works right now, so the page never leads with a dead button. */}
+          <Button
             type="button"
+            size="lg"
+            variant={headerActions.primary === "survey" ? "default" : "outline"}
             onClick={() => router.push(`/survey/${id}`)}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-white px-4 text-sm font-medium text-label transition-colors hover:bg-muted"
           >
-            <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
-            Inizia Sopralluogo
-          </button>
-          <button
-            type="button"
-            onClick={handleGenerateDocs}
-            disabled={generatingDocs || generaDocsBlocked}
-            title={generaDocsTitle}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            <FileText className="h-4 w-4" strokeWidth={1.75} />
-            {generatingDocs ? "Avvio in corso..." : "Genera Documenti"}
-          </button>
+            <ClipboardList aria-hidden strokeWidth={1.75} />
+            {headerActions.surveyLabel}
+          </Button>
+          {/* The wrapper carries the tooltip: a disabled button takes no
+              pointer events, so a `title` on it would never show. */}
+          <span className="inline-flex" title={headerActions.generateHint}>
+            <Button
+              type="button"
+              size="lg"
+              variant={
+                headerActions.primary === "generate" ? "default" : "outline"
+              }
+              onClick={handleGenerateDocs}
+              disabled={generatingDocs || headerActions.generateBlocked}
+              aria-describedby={
+                headerActions.generateHint ? "genera-documenti-hint" : undefined
+              }
+            >
+              <FileText aria-hidden strokeWidth={1.75} />
+              {generatingDocs ? "Avvio in corso..." : "Genera documenti"}
+            </Button>
+            {headerActions.generateHint && (
+              <span id="genera-documenti-hint" className="sr-only">
+                {headerActions.generateHint}
+              </span>
+            )}
+          </span>
+          {isAdmin && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Altre azioni"
+                // `cn`, because the helper's raw string still carries the base
+                // `border-transparent`, which wins over the variant's border.
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "icon-lg" }),
+                )}
+              >
+                <MoreHorizontal aria-hidden strokeWidth={1.75} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem
+                  className="min-h-9"
+                  onClick={() => router.push(`/aziende/${id}/edit`)}
+                >
+                  <Pencil aria-hidden strokeWidth={1.75} />
+                  Modifica anagrafica
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="min-h-9"
+                  variant="destructive"
+                  onClick={() => setDeleteOpen(true)}
+                >
+                  <Trash2 aria-hidden strokeWidth={1.75} />
+                  Elimina azienda
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
+
+      {/* One strip of figures, on every tab. It replaces the six boxed tiles
+          and the "Composizione operativa" panel of the Panoramica tab. */}
+      <FigureStrip
+        label="Riepilogo azienda"
+        columns={6}
+        figures={clientFigures({
+          persone: persone.length,
+          ambienti: ambienti.length,
+          attrezzature: attrezzature.length,
+          rischi,
+          documenti: documenti.length,
+          dipendentiDichiarati: azienda.numero_dipendenti_dichiarati,
+          metraturaTotale: azienda.metratura_totale,
+        })}
+      />
 
       <DeleteAziendaDialog
         open={deleteOpen}
@@ -522,11 +571,6 @@ export default function AziendaDetailPage() {
         <TabsContent value="panoramica" className="mt-6">
           <PanoramicaTab
             azienda={azienda}
-            persone={persone}
-            ambienti={ambienti}
-            attrezzature={attrezzature}
-            rischi={rischi}
-            documenti={documenti}
             onDescriptionChange={handleDescriptionChange}
           />
         </TabsContent>

@@ -154,6 +154,12 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 - Do not nest an outlined box inside an outlined box. Inside a panel, separate groups with a hairline divider (`border-t`) or spacing.
 - A dark outline is reserved for the selected option in a choice group.
 
+### Figures (`ui/figure-strip.tsx`)
+
+- A row of numbers under a page header: no box, no icon, a hairline above and below, a hairline between figures from `lg`. Label 13px `muted-foreground`, value `text-figure` weight 600 with `tnum`, an optional 13px hint under it.
+- The value is `foreground`. `text-destructive` only on a figure the operator has to act on (critical risks, overdue visits), and only when it is not zero.
+- One strip per page. Do not repeat the same counts in a panel lower down.
+
 ### Badges (`ui/badge.tsx`, `StatusBadge`)
 
 - 12px weight 500, tinted fill with a matching hairline, radius 4px (status pills may be fully rounded). Colours from `TONE_CHIP` or `RISK_CHIP`.

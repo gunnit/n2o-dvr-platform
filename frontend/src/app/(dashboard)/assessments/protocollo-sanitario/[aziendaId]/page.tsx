@@ -23,6 +23,7 @@ import { Callout } from "@/components/ui/callout";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 import { useApi } from "@/hooks/use-api";
 import { PROTOCOLLO_SANITARIO_ENABLED } from "@/lib/features";
+import { cn } from "@/lib/utils";
 import type { Azienda } from "@/types";
 
 import { MansioneCard } from "@/components/assessments/protocollo-sanitario/mansione-card";
@@ -49,7 +50,7 @@ function ProtocolloSanitarioNonAttivo() {
         action={
           <Link
             href="/assessments"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
           >
             Torna alle valutazioni
           </Link>
@@ -181,7 +182,7 @@ function ProtocolloSanitarioContent() {
         </div>
         <Link
           href={`/aziende/${aziendaId}`}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
         >
           Torna all&apos;azienda
         </Link>
@@ -211,7 +212,7 @@ function ProtocolloSanitarioContent() {
           action={
             <Link
               href={`/aziende/${aziendaId}`}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
             >
               Vai all&apos;azienda
             </Link>

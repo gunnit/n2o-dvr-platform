@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  Briefcase,
   Building2,
   Calendar,
   ClipboardSignature,
-  Euro,
   FileCheck,
   FileText,
   Globe,
@@ -13,10 +11,6 @@ import {
   MapPin,
   Phone,
   Send,
-  ShieldAlert,
-  Users,
-  Warehouse,
-  Wrench,
 } from "lucide-react";
 
 import { DescriptionEditor } from "@/components/ai/description-editor";
@@ -27,27 +21,16 @@ import {
   InfoRow,
   Panel,
   PanelHeader,
-  StatTile,
   StatusPill,
 } from "@/components/aziende/tabs/_shared";
 import { formatScadenza, SCADENZA_TONE_CLASS } from "@/lib/ui/scadenza";
 import { surveyStatusMeta } from "@/lib/ui/status-map";
-import type {
-  Ambiente,
-  Attrezzatura,
-  Azienda,
-  DocumentoGenerato,
-  Persona,
-  ValutazioneRischio,
-} from "@/types";
+import type { Azienda } from "@/types";
 
+// The counts (persone, ambienti, rischi, documenti) are no longer shown here:
+// the client page prints them once, in the figure strip under its header.
 interface PanoramicaTabProps {
   azienda: Azienda;
-  persone: Persona[];
-  ambienti: Ambiente[];
-  attrezzature: Attrezzatura[];
-  rischi: ValutazioneRischio[];
-  documenti: DocumentoGenerato[];
   onDescriptionChange: (text: string) => Promise<void>;
 }
 
@@ -111,26 +94,8 @@ function fullAddress(
 
 export default function PanoramicaTab({
   azienda,
-  persone,
-  ambienti,
-  attrezzature,
-  rischi,
-  documenti,
   onDescriptionChange,
 }: PanoramicaTabProps) {
-  const personeCount = persone.length;
-  const ambientiCount = ambienti.length;
-  const attrezzatureCount = attrezzature.length;
-  const rischiApplicabili = rischi.filter((r) => r.applicabile);
-  const rischiCount = rischiApplicabili.length;
-  const rischiCritici = rischiApplicabili.filter(
-    (r) =>
-      r.livello_rischio === "GRAVE" || r.livello_rischio === "GRAVISSIMO",
-  ).length;
-  const criticiPercent =
-    rischiCount > 0 ? Math.round((rischiCritici / rischiCount) * 100) : 0;
-  const docCount = documenti.length;
-
   const statusMeta = surveyStatusMeta(azienda.survey_status);
   const scadenzaInfo = formatScadenza(azienda.data_scadenza_dvr);
   const firmaDate = formatItalianDate(azienda.firma_signed_at ?? null);
@@ -168,35 +133,6 @@ export default function PanoramicaTab({
     // its widest child wants to be, and one long unbreakable line (a panel
     // subtitle) held the whole page open at 587px on a 390px phone.
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-      {/* Snapshot KPI strip */}
-      <div className="md:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <StatTile label="Persone" value={personeCount} tone="navy" />
-        <StatTile label="Ambienti" value={ambientiCount} tone="navy" />
-        <StatTile label="Attrezzature" value={attrezzatureCount} tone="navy" />
-        <StatTile
-          label="Rischi applicabili"
-          value={rischiCount}
-          sublabel={
-            rischi.length > 0 ? `su ${rischi.length} valutati` : undefined
-          }
-        />
-        <StatTile
-          label="Documenti generati"
-          value={docCount}
-          tone={docCount > 0 ? "ok" : "default"}
-        />
-        <StatTile
-          label="Rischi critici"
-          value={`${criticiPercent}%`}
-          sublabel={
-            rischiCritici > 0
-              ? `${rischiCritici} GRAVE/GRAVISSIMO`
-              : "Nessun rischio elevato"
-          }
-          tone={rischiCritici > 0 ? "warn" : "ok"}
-        />
-      </div>
-
       {/* Stato del DVR */}
       <Panel accent="navy">
         <PanelHeader
@@ -467,126 +403,6 @@ export default function PanoramicaTab({
               </>
             )}
           </div>
-        </div>
-      </Panel>
-
-      {/* Composizione operativa — quick at-a-glance counts of ambienti/attrezzature
-          alongside the contact card to balance the grid visually. */}
-      <Panel accent="amber">
-        <PanelHeader icon={Briefcase} title="Composizione operativa" accent="amber" />
-        {/* Three columns only from `xl`. This panel is a half-width item of the
-            `md:grid-cols-2` outer grid, so from 768px to 1279px it is ~341px
-            wide — three tracks of 87px, and "Attrezzature" is a single
-            unbreakable 97px word that spilled past the panel's
-            `overflow-hidden`. `min-w-0` cannot help: nothing shrinks a word.
-            Two tracks of 138px fit it, and by `xl` the panel is wide enough
-            for three again. */}
-        <div className="grid gap-4 p-6 sm:grid-cols-2 xl:grid-cols-3">
-          <div className="flex items-start gap-2.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(0,61,116,0.08)]">
-              <Users className="h-4 w-4 text-primary" strokeWidth={1.75} />
-            </span>
-            <div>
-              <span className="type-eyebrow">Persone</span>
-              <p className="tnum text-base font-medium text-foreground">
-                {personeCount}
-              </p>
-              <p className="text-13 text-muted-foreground">
-                {azienda.numero_dipendenti_dichiarati != null
-                  ? `${azienda.numero_dipendenti_dichiarati} dichiarati`
-                  : "in organico"}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(5,150,105,0.1)]">
-              <Warehouse
-                className="h-4 w-4 text-[#059669]"
-                strokeWidth={1.75}
-              />
-            </span>
-            <div>
-              <span className="type-eyebrow">Ambienti</span>
-              <p className="tnum text-base font-medium text-foreground">
-                {ambientiCount}
-              </p>
-              <p className="text-13 text-muted-foreground">
-                {azienda.metratura_totale != null
-                  ? `${azienda.metratura_totale} mq totali`
-                  : "spazi censiti"}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(217,119,6,0.1)]">
-              <Wrench className="h-4 w-4 text-[#d97706]" strokeWidth={1.75} />
-            </span>
-            <div>
-              <span className="type-eyebrow">Attrezzature</span>
-              <p className="tnum text-base font-medium text-foreground">
-                {attrezzatureCount}
-              </p>
-              <p className="text-13 text-muted-foreground">
-                in dotazione
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5 sm:col-span-2 xl:col-span-3">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(234,34,97,0.08)]">
-              <ShieldAlert
-                className="h-4 w-4 text-[#b51648]"
-                strokeWidth={1.75}
-              />
-            </span>
-            <div className="flex-1">
-              <span className="type-eyebrow">Rischi valutati</span>
-              <p className="tnum text-base font-medium text-foreground">
-                {rischiCount}
-                {rischi.length > rischiCount && (
-                  <span className="ml-2 text-13 font-normal text-muted-foreground">
-                    su {rischi.length} totali
-                  </span>
-                )}
-              </p>
-              <p className="text-13 text-muted-foreground">
-                {rischiCritici > 0
-                  ? `${rischiCritici} richiedono attenzione (GRAVE / GRAVISSIMO)`
-                  : "Nessun rischio critico al momento"}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5 sm:col-span-2 xl:col-span-3">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(124,58,237,0.1)]">
-              <FileText
-                className="h-4 w-4 text-[#7c3aed]"
-                strokeWidth={1.75}
-              />
-            </span>
-            <div className="flex-1">
-              <span className="type-eyebrow">Documenti generati</span>
-              <p className="tnum text-base font-medium text-foreground">
-                {docCount}
-              </p>
-              <p className="text-13 text-muted-foreground">
-                {docCount > 0
-                  ? "Disponibili nella sezione Documenti"
-                  : "Nessun documento ancora generato"}
-              </p>
-            </div>
-          </div>
-          {azienda.capitale_sociale != null && (
-            <div className="flex items-start gap-2.5 sm:col-span-2 xl:col-span-3">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[rgba(0,61,116,0.08)]">
-                <Euro className="h-4 w-4 text-primary" strokeWidth={1.75} />
-              </span>
-              <div>
-                <span className="type-eyebrow">Capitale sociale</span>
-                <p className="tnum text-base font-medium text-foreground">
-                  {eurFmt.format(azienda.capitale_sociale)}
-                </p>
-              </div>
-            </div>
-          )}
         </div>
       </Panel>
 
