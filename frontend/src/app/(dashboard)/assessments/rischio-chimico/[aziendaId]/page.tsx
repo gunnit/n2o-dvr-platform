@@ -389,7 +389,7 @@ export default function RischioChimicoAssessmentPage() {
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {senzaScheda.map((s) => (
-              <Button key={s.id} variant="outline" size="sm" onClick={() => startNew(s.id)}>
+              <Button key={s.id} variant="outline" onClick={() => startNew(s.id)}>
                 <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
                 {s.nome_prodotto}
               </Button>
@@ -584,10 +584,10 @@ export default function RischioChimicoAssessmentPage() {
                         </span>
                       </td>
                       <td className="py-2 text-right whitespace-nowrap">
-                        <Button variant="ghost" size="sm" onClick={() => startEdit(r)} aria-label="Modifica">
+                        <Button variant="ghost" onClick={() => startEdit(r)} aria-label="Modifica">
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => remove(r.id)} aria-label="Elimina">
+                        <Button variant="ghost" onClick={() => remove(r.id)} aria-label="Elimina">
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </td>

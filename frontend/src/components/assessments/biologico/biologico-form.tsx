@@ -261,8 +261,9 @@ function AnswerButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
+        "inline-flex min-h-9 min-w-10 items-center justify-center rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
             ? "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]"
@@ -657,10 +658,9 @@ export function BiologicoForm({
             </div>
             <Button
               variant="ghost"
-              size="sm"
               onClick={resetDraft}
               disabled={Object.keys(risposte).length === 0}
-              className="h-7 px-2 text-13"
+              className="px-2.5"
             >
               Azzera risposte settore
             </Button>

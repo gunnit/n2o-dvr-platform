@@ -340,7 +340,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.niosh` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi NIOSH
@@ -350,7 +349,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.niosh` as const, { ...DEFAULT_NIOSH }, { shouldDirty: true })
             }
@@ -419,7 +417,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.rumore` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi Rumore
@@ -429,7 +426,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.rumore` as const, { ...DEFAULT_RUMORE }, { shouldDirty: true })
             }
@@ -488,7 +484,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.vibrazioni` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi Vibrazioni
@@ -498,7 +493,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.vibrazioni` as const, { ...DEFAULT_VIBRAZIONI }, { shouldDirty: true })
             }

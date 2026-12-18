@@ -612,7 +612,7 @@ export default function DuvriListPage() {
               title="Nessun DUVRI registrato"
               body="Serve un DUVRI per ogni contratto di appalto. I dati del committente sono già ereditati dall'azienda."
               action={
-                <Button onClick={openCreate} variant="outline" size="sm">
+                <Button onClick={openCreate} variant="outline">
                   <Plus className="h-4 w-4" />
                   Aggiungi appaltatore
                 </Button>
@@ -636,7 +636,6 @@ export default function DuvriListPage() {
                 <div className="flex gap-2">
                   <Button
                     variant="default"
-                    size="sm"
                     onClick={() => openAnalyze(d)}
                   >
                     <Search className="mr-1 h-3.5 w-3.5" />
@@ -644,7 +643,6 @@ export default function DuvriListPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => openEdit(d)}
                   >
                     <Pencil className="mr-1 h-3.5 w-3.5" />
@@ -652,7 +650,6 @@ export default function DuvriListPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => setDeleteTarget(d)}
                   >
                     <Trash2 className="mr-1 h-3.5 w-3.5" />
@@ -918,7 +915,6 @@ export default function DuvriListPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={generateAiInterferenze}
                     disabled={
                       aiLoading || form.attrezzature_appaltatore.length === 0
@@ -939,7 +935,6 @@ export default function DuvriListPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={addInterferenza}
                   >
                     <Plus className="mr-1 h-3 w-3" />
@@ -999,7 +994,6 @@ export default function DuvriListPage() {
                       <div className="flex gap-2 pt-1">
                         <Button
                           type="button"
-                          size="sm"
                           onClick={() => acceptAiSuggestion(idx)}
                         >
                           <Check className="mr-1 h-3.5 w-3.5" />
@@ -1007,7 +1001,6 @@ export default function DuvriListPage() {
                         </Button>
                         <Button
                           type="button"
-                          size="sm"
                           variant="ghost"
                           onClick={() => dismissAiSuggestion(idx)}
                         >
@@ -1038,7 +1031,6 @@ export default function DuvriListPage() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="sm"
                       onClick={() => removeInterferenza(idx)}
                       className="h-6 w-6 p-0"
                     >
@@ -1187,7 +1179,6 @@ export default function DuvriListPage() {
                     <div className="mt-2 flex gap-2">
                       {s.decision !== "accept" && (
                         <Button
-                          size="sm"
                           onClick={() => recordDecision(s.rule_id, "accept")}
                           disabled={isPending}
                         >
@@ -1201,7 +1192,6 @@ export default function DuvriListPage() {
                       )}
                       {s.decision !== "reject" && (
                         <Button
-                          size="sm"
                           variant="ghost"
                           onClick={() => recordDecision(s.rule_id, "reject")}
                           disabled={isPending}
@@ -1212,7 +1202,6 @@ export default function DuvriListPage() {
                       )}
                       {s.decision && (
                         <Button
-                          size="sm"
                           variant="ghost"
                           onClick={() =>
                             recordDecision(

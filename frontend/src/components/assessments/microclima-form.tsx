@@ -509,7 +509,6 @@ export function MicroclimaPmvForm({
             <Button
               key={p.id}
               variant="outline"
-              size="sm"
               onClick={() => applyPreset(p)}
               title={p.hint}
             >
@@ -724,8 +723,9 @@ function ChoiceButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
+        "inline-flex min-h-9 min-w-10 items-center justify-center rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? "bg-primary/10 text-primary ring-primary/40"
           : "bg-background text-muted-foreground ring-border hover:bg-muted",
@@ -1575,7 +1575,6 @@ export function MicroclimaIreqForm({
             <Button
               key={p.id}
               variant="outline"
-              size="sm"
               onClick={() => applyPreset(p)}
               title={p.hint}
             >

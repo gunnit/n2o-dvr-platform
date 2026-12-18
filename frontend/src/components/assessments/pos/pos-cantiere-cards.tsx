@@ -474,7 +474,6 @@ export function PosCantiereEditor({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     aria-label={`Rimuovi subappaltatore ${i + 1}`}
                     onClick={() =>
                       update({
@@ -490,7 +489,6 @@ export function PosCantiereEditor({
               ))}
               <Button
                 type="button"
-                size="sm"
                 variant="outline"
                 onClick={() =>
                   update({
@@ -566,7 +564,6 @@ export function PosCantiereEditor({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     aria-label={`Rimuovi sostanza ${i + 1}`}
                     onClick={() =>
                       update({
@@ -583,7 +580,6 @@ export function PosCantiereEditor({
               ))}
               <Button
                 type="button"
-                size="sm"
                 variant="outline"
                 onClick={() =>
                   update({

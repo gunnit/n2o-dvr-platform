@@ -70,7 +70,7 @@ export function DpiUtilizzatiCard({
               quelli mancanti. Compaiono nel documento generato.
             </CardDescription>
           </div>
-          <Button type="button" size="sm" variant="ghost" onClick={onRestore}>
+          <Button type="button" variant="ghost" onClick={onRestore}>
             <RotateCcw className="h-3.5 w-3.5" aria-hidden />
             Ripristina proposti
           </Button>
@@ -152,7 +152,7 @@ export function MalattieContraibiliCard({
               Medico Competente; compaiono nel documento generato.
             </CardDescription>
           </div>
-          <Button type="button" size="sm" variant="ghost" onClick={onRestore}>
+          <Button type="button" variant="ghost" onClick={onRestore}>
             <RotateCcw className="h-3.5 w-3.5" aria-hidden />
             Ripristina proposti
           </Button>
@@ -192,7 +192,6 @@ export function MalattieContraibiliCard({
               </div>
               <Button
                 type="button"
-                size="sm"
                 variant="ghost"
                 onClick={() => onChange(agenti.filter((_, j) => j !== i))}
                 aria-label={`Rimuovi ${a.patologia || a.nome || "agente"}`}
@@ -229,7 +228,6 @@ export function MalattieContraibiliCard({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={() => onChange([...agenti, { ...EMPTY_AGENTE }])}
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />

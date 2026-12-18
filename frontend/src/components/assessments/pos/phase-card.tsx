@@ -187,7 +187,6 @@ export function PhaseCard({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 disabled={aiLoading || !phase?.nome?.trim()}
                 onClick={generateWithAi}
                 title="Genera descrizione, rischi e DPI con AI"
@@ -222,7 +221,7 @@ export function PhaseCard({
             </Label>
             {candidates.length === 0 ? (
               <p className="text-13 text-muted-foreground">
-                Nessun'altra fase ancora definita.
+                Nessun&apos;altra fase ancora definita.
               </p>
             ) : (
               <div className="flex flex-wrap gap-2 pt-2">

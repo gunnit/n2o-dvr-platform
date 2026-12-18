@@ -213,7 +213,6 @@ export function SchedaAmbienteFields({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={extract}
           disabled={extracting || saving}
           title="Propone descrizione, materiali e sorgenti di innesco dalle foto caricate per questo ambiente (4 crediti AI). Persone max resta a cura dell'operatore."
@@ -253,12 +252,11 @@ export function SchedaAmbienteFields({
             <p className="italic text-muted-foreground">{proposal.motivazione}</p>
           )}
           <div className="flex gap-2 pt-1">
-            <Button type="button" size="sm" onClick={applyProposal}>
+            <Button type="button" onClick={applyProposal}>
               Inserisci nei campi
             </Button>
             <Button
               type="button"
-              size="sm"
               variant="ghost"
               onClick={() => setProposal(null)}
             >
@@ -340,7 +338,6 @@ export function SchedaAmbienteFields({
         )}
         <Button
           type="button"
-          size="sm"
           onClick={save}
           disabled={!dirty || saving || extracting}
         >

@@ -164,7 +164,7 @@ export default function RischiTab({
           <div className="flex justify-center">
             <Link
               href={editorHref}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
+              className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-4 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
             >
               <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
               Apri valutazione
@@ -204,7 +204,7 @@ export default function RischiTab({
           </div>
           <Link
             href={editorHref}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
+            className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
           >
             Apri valutazione
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />

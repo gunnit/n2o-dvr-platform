@@ -336,8 +336,9 @@ function AnswerButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
+        "inline-flex min-h-9 min-w-10 items-center justify-center rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
             ? "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]"
@@ -458,7 +459,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
     }
   }, [storageKey]);
 
-  const groups = useMemo(groupIndicators, []);
+  const groups = useMemo(() => groupIndicators(), []);
   const answeredCount = INDICATORS.length - result.unanswered.length;
   const progressPct = Math.round((answeredCount / INDICATORS.length) * 100);
   const unansweredSet = useMemo(
@@ -582,9 +583,9 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                   <LivelloBadge livello={score.badge} />
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => toggleCollapse(group.code)}
-                    className="h-7 px-2 text-13"
+                    aria-expanded={!isCollapsed}
+                    className="px-2.5"
                   >
                     {isCollapsed ? "Espandi" : "Comprimi"}
                   </Button>
@@ -606,12 +607,14 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                           flagged && "bg-[rgba(245,158,11,0.14)] -mx-3 rounded-md px-3",
                         )}
                       >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-13">
+                        {/* A 16rem basis, not 0: on a phone the answers wrap
+                            under the question instead of covering it. */}
+                        <div className="min-w-0 flex-[1_1_16rem]">
+                          <div className="flex items-baseline gap-2">
+                            <Badge variant="outline" className="shrink-0 text-13">
                               {ind.id}
                             </Badge>
-                            <span className="text-sm">{ind.text}</span>
+                            <span className="min-w-0 text-sm">{ind.text}</span>
                           </div>
                           {ind.note && (
                             <p className="mt-0.5 text-13 text-muted-foreground">
@@ -677,7 +680,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
           Bozza salvata automaticamente · {answeredCount}/{INDICATORS.length} risposte
         </div>
         <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={resetDraft}>
+          <Button variant="ghost" onClick={resetDraft}>
             Azzera bozza
           </Button>
           <Button
@@ -692,7 +695,6 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
             }}
             disabled={result.unanswered.length === 0}
             variant={result.unanswered.length === 0 ? "ghost" : "default"}
-            size="sm"
           >
             Evidenzia {result.unanswered.length} mancanti
           </Button>

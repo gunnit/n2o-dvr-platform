@@ -1280,7 +1280,6 @@ export function RischiEditor({
                       <div className="flex gap-2">
                         <Button
                           type="button"
-                          size="sm"
                           onClick={() => applyAIProposal(ambienteId)}
                         >
                           <Check className="mr-1 h-3.5 w-3.5" />
@@ -1288,7 +1287,6 @@ export function RischiEditor({
                         </Button>
                         <Button
                           type="button"
-                          size="sm"
                           variant="ghost"
                           onClick={() => discardAIProposal(ambienteId)}
                         >

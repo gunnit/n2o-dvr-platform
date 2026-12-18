@@ -167,7 +167,6 @@ export function MmcCpOverride({
           {!editing && (
             <Button
               type="button"
-              size="sm"
               variant="outline"
               onClick={() => setEditing(true)}
             >

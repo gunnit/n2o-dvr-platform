@@ -615,8 +615,7 @@ export function VdtForm({
                       )}
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 px-2 text-13"
+                        className="px-2.5"
                         onClick={() =>
                           setExpanded((e) => ({ ...e, [w.id]: !isExpanded }))
                         }
@@ -625,8 +624,7 @@ export function VdtForm({
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 px-2 text-13 text-muted-foreground hover:text-destructive"
+                        className="px-2.5 text-muted-foreground hover:text-destructive"
                         onClick={() => removeWorker(w.id)}
                       >
                         Rimuovi
@@ -765,7 +763,7 @@ export function VdtForm({
             })}
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <Button variant="outline" size="sm" onClick={addWorker}>
+            <Button variant="outline" onClick={addWorker}>
               + Aggiungi postazione
             </Button>
             <p className="text-13 text-muted-foreground">

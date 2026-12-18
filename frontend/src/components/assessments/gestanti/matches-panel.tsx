@@ -56,7 +56,7 @@ export function MatchesPanel({ data, onDecide }: Props) {
               <span className="font-medium text-foreground">
                 {data.worker_mansione ?? "—"}
               </span>{" "}
-              di {data.worker_nominativo} non presenta incompatibilita' con gli
+              di {data.worker_nominativo} non presenta incompatibilità con gli
               Allegati A, B o C del D.Lgs. 151/2001. Nessuna riallocazione
               necessaria.
             </p>
@@ -153,14 +153,12 @@ function MatchRow({
       </div>
       <div className="flex shrink-0 gap-2">
         <Button
-          size="sm"
           variant={match.decision === "accept" ? "default" : "outline"}
           onClick={() => onDecide(match, "accept")}
         >
           Accetta riallocazione
         </Button>
         <Button
-          size="sm"
           variant={match.decision === "reject" ? "default" : "outline"}
           onClick={() => onDecide(match, "reject")}
         >

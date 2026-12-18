@@ -50,7 +50,7 @@ function ProtocolloSanitarioNonAttivo() {
         action={
           <Link
             href="/assessments"
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            className={cn(buttonVariants({ variant: "outline" }))}
           >
             Torna alle valutazioni
           </Link>
@@ -182,7 +182,7 @@ function ProtocolloSanitarioContent() {
         </div>
         <Link
           href={`/aziende/${aziendaId}`}
-          className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+          className={cn(buttonVariants({ variant: "outline" }))}
         >
           Torna all&apos;azienda
         </Link>
@@ -212,7 +212,7 @@ function ProtocolloSanitarioContent() {
           action={
             <Link
               href={`/aziende/${aziendaId}`}
-              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+              className={cn(buttonVariants({ variant: "outline" }))}
             >
               Vai all&apos;azienda
             </Link>

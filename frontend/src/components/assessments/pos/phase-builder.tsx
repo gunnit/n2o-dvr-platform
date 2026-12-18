@@ -222,12 +222,11 @@ export function PhaseBuilder({
             </CardDescription>
           </div>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={addPhase}>
+            <Button type="button" variant="outline" onClick={addPhase}>
               <Plus className="mr-1 h-3 w-3" /> Aggiungi fase
             </Button>
             <Button
               type="submit"
-              size="sm"
               disabled={saving || !isDirty}
               aria-label="Salva fasi"
             >
@@ -279,7 +278,7 @@ export function PhaseBuilder({
             </CardTitle>
             <CardDescription className="text-13">
               Anteprima di come le fasi compariranno nel POS .docx. La colonna
-              "Dipende da" rispecchia i predecessori scelti per ogni fase.
+              «Dipende da» rispecchia i predecessori scelti per ogni fase.
             </CardDescription>
           </CardHeader>
           <CardContent>

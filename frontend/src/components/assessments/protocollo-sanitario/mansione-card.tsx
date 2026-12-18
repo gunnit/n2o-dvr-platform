@@ -252,7 +252,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={handleSuggest}
             disabled={suggesting}
           >
@@ -315,12 +314,11 @@ export function MansioneCard({
             title="Proposta AI"
             action={
               <div className="flex gap-2">
-                <Button type="button" size="sm" onClick={applyProposta}>
+                <Button type="button" onClick={applyProposta}>
                   Applica
                 </Button>
                 <Button
                   type="button"
-                  size="sm"
                   variant="ghost"
                   onClick={() => setProposta(null)}
                 >
@@ -412,7 +410,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="secondary"
-            size="sm"
             onClick={() =>
               edit((s) => ({
                 ...s,
@@ -549,7 +546,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="secondary"
-            size="sm"
             onClick={() =>
               edit((s) => ({
                 ...s,
@@ -588,7 +584,6 @@ export function MansioneCard({
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={handleDelete}
                 disabled={deleting}
               >
@@ -598,7 +593,6 @@ export function MansioneCard({
             )}
             <Button
               type="button"
-              size="sm"
               onClick={handleSave}
               disabled={saving || (!dirty && !!saved)}
             >

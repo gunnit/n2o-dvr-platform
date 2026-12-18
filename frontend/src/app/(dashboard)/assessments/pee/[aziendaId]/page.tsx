@@ -395,7 +395,7 @@ export default function PeeProceduresPage() {
               </CardDescription>
             </div>
             {!planEditing && (
-              <Button size="sm" variant="outline" onClick={startPlanEdit}>
+              <Button variant="outline" onClick={startPlanEdit}>
                 <Pencil className="mr-1 h-3.5 w-3.5" />
                 Modifica
               </Button>
@@ -555,7 +555,7 @@ export default function PeeProceduresPage() {
             <div className="flex items-center justify-between">
               <Label>Squadra di emergenza</Label>
               {planEditing && (
-                <Button size="sm" variant="ghost" onClick={addSquadraMember}>
+                <Button variant="ghost" onClick={addSquadraMember}>
                   <Plus className="mr-1 h-3.5 w-3.5" />
                   Aggiungi membro
                 </Button>
@@ -618,7 +618,7 @@ export default function PeeProceduresPage() {
             <div className="flex items-center justify-between">
               <Label>Numeri telefonici di emergenza</Label>
               {planEditing && (
-                <Button size="sm" variant="ghost" onClick={addTelefono}>
+                <Button variant="ghost" onClick={addTelefono}>
                   <Plus className="mr-1 h-3.5 w-3.5" />
                   Aggiungi numero
                 </Button>
@@ -762,7 +762,6 @@ export default function PeeProceduresPage() {
                         />
                         <div className="flex gap-2">
                           <Button
-                            size="sm"
                             onClick={() => saveEdit(evt.codice, proc.lettera)}
                             disabled={isSaving || !draftText.trim()}
                           >
@@ -774,7 +773,6 @@ export default function PeeProceduresPage() {
                             Salva
                           </Button>
                           <Button
-                            size="sm"
                             variant="ghost"
                             onClick={cancelEdit}
                             disabled={isSaving}
@@ -791,7 +789,6 @@ export default function PeeProceduresPage() {
                         </p>
                         <div className="mt-2 flex gap-2">
                           <Button
-                            size="sm"
                             variant="ghost"
                             onClick={() => startEdit(evt.codice, proc)}
                           >
@@ -800,7 +797,6 @@ export default function PeeProceduresPage() {
                           </Button>
                           {proc.personalizzata && (
                             <Button
-                              size="sm"
                               variant="ghost"
                               onClick={() =>
                                 setResetTarget({

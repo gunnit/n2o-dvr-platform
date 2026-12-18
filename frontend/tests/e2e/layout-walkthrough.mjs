@@ -135,6 +135,7 @@ const SCREENS = [
     ['pos', `/assessments/pos/${A}`],
     ['duvri', `/assessments/duvri/${A}`],
     ['haccp', `/assessments/haccp/${A}`],
+    ['protocollo-sanitario', `/assessments/protocollo-sanitario/${A}`],
     ['documents-client', `/documents?azienda=${A}`],
   ] : []),
   ['survey-list', '/survey'],
@@ -185,6 +186,28 @@ const measure = () => {
     }
     small.push(`${describe(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   });
+  // Controls under 36px on an assessment screen (DESIGN.md §5). A control in
+  // a table row may be 32px. Icon-only buttons fall under the 24px rule
+  // above, and so do actions written as a text link (underlined on hover).
+  const low = [];
+  if (/^\/assessments\/[^/]+\/[^/]+/.test(location.pathname)) {
+    document.querySelectorAll('main button, main a[href], main input, main select, main [role=tab], main [role=combobox]').forEach((el) => {
+      if (!visible(el)) return;
+      const tag = el.tagName;
+      if (tag === 'INPUT' && ['checkbox', 'radio', 'file', 'range', 'hidden'].includes(el.getAttribute('type'))) return;
+      const r = el.getBoundingClientRect();
+      if (r.height >= (el.closest('[role=row], tr') ? 32 : 36)) return;
+      if (tag !== 'INPUT' && tag !== 'SELECT' && (el.innerText || '').trim().length <= 1) return;
+      if (/underline/.test(String(el.className))) return;
+      if (tag === 'A') {
+        const cs = getComputedStyle(el);
+        const filled = !['rgba(0, 0, 0, 0)', 'transparent'].includes(cs.backgroundColor);
+        const bordered = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor !== 'rgba(0, 0, 0, 0)';
+        if (!filled && !bordered) return;
+      }
+      low.push(`${describe(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+    });
+  }
   // Text sizes.
   const sizes = {};
   let tiny = 0; let texts = 0;
@@ -202,7 +225,7 @@ const measure = () => {
     path: location.pathname + location.search,
     scrollWidth: document.documentElement.scrollWidth, vw,
     height: document.documentElement.scrollHeight,
-    small, tiny, tinySamples, texts, sizes,
+    small, low, tiny, tinySamples, texts, sizes,
     h1: h1 ? { text: h1.textContent.trim().slice(0, 50), size: h1s.fontSize, weight: h1s.fontWeight, family: h1s.fontFamily.split(',')[0] } : null,
   };
 };
@@ -242,6 +265,7 @@ try {
       await page.screenshot({ path: path.join(OUT, `${vpName}-${name}.png`), fullPage: true });
       check(`${id}.overflow`, m.scrollWidth <= m.vw + 1, `scrollWidth ${m.scrollWidth} on a ${m.vw}px viewport`);
       check(`${id}.targets`, m.small.length === 0, m.small.length ? `${m.small.length} under 24px: ${m.small.slice(0, 6).join(' | ')}` : 'every control is at least 24x24');
+      if (/^\/assessments\/[^/]+\/[^/]+/.test(route)) check(`${id}.controls`, m.low.length === 0, m.low.length ? `${m.low.length} under 36px: ${m.low.slice(0, 6).join(' | ')}` : 'buttons and fields are at least 36px (32px in a table row)');
       check(`${id}.text`, m.tiny === 0, m.tiny ? `${m.tiny} of ${m.texts} texts under 12px: ${m.tinySamples.join(' | ')}` : `${m.texts} texts, none under 12px`);
       check(`${id}.console`, errors.length === 0, errors.length ? errors.slice(0, 3).join(' | ') : 'no console errors');
       check(`${id}.requests`, failed.length === 0, failed.length ? failed.slice(0, 4).join(' | ') : 'no failed requests');

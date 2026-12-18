@@ -147,7 +147,8 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 
 ### Buttons (`ui/button.tsx`)
 
-- Height 36px (`h-9`) by default, 40px (`lg`) for the main action of a form or wizard, 28px (`sm`) only in dense toolbars and table rows.
+- Height 36px (`h-9`) by default, 40px (`lg`) for the main action of a form or wizard, 28px (`sm`) only in dense toolbars and table rows of list screens.
+- On the assessment screens (`/assessments/<tipo>/<azienda>`) nothing the operator presses is under 36px: buttons are the default size, answer toggles (SI / NO / N/A), preset chips and pill tabs have `min-h-9`. Two exceptions: a control inside a table row may be 32px, and an action written as a text link ("Azzera bozza") follows the 24px rule. `tests/e2e/layout-walkthrough.mjs` checks this on every assessment screen (`<screen>.controls`).
 - One primary (navy fill, white text) per screen or panel. Other actions are `outline` or `ghost`. Destructive actions use the `destructive` variant and sit in a "…" menu or a confirm dialog, not next to the primary action.
 - Text 14px weight 500. Radius 6px. No shadow.
 

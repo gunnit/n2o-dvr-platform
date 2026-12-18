@@ -662,7 +662,6 @@ export default function MmcAssessmentPage() {
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             onClick={cancelEditing}
             className="text-info hover:text-primary-hover"
           >

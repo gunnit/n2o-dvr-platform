@@ -608,7 +608,6 @@ export default function HaccpAssessmentPage() {
             <Button
               onClick={handleSave}
               disabled={saving || !dirty || loadFailed}
-              size="sm"
             >
               {saving ? (
                 <Loader2 className="mr-1 h-4 w-4 animate-spin" />
@@ -638,7 +637,6 @@ export default function HaccpAssessmentPage() {
             <div className="flex flex-shrink-0 gap-2">
               <Button
                 variant="outline"
-                size="sm"
                 onClick={() =>
                   setRegenDialog({ open: true, pendingSlug: null })
                 }
@@ -647,7 +645,7 @@ export default function HaccpAssessmentPage() {
                 <RefreshCcw className="mr-1 h-3.5 w-3.5" />
                 Rigenera dai default
               </Button>
-              <Button variant="outline" size="sm" onClick={addCustomCcp}>
+              <Button variant="outline" onClick={addCustomCcp}>
                 <Plus className="mr-1 h-3.5 w-3.5" />
                 Aggiungi CCP
               </Button>
@@ -696,7 +694,7 @@ export default function HaccpAssessmentPage() {
                         onChange={(e) =>
                           updateCcp(idx, { nome: e.target.value })
                         }
-                        className="h-8 flex-1 text-sm"
+                        className="h-9 flex-1 text-sm"
                         placeholder="Nome CCP"
                       />
                       <Input
@@ -704,12 +702,11 @@ export default function HaccpAssessmentPage() {
                         onChange={(e) =>
                           updateCcp(idx, { limite_critico: e.target.value })
                         }
-                        className="hidden h-8 flex-1 text-sm md:block"
+                        className="hidden h-9 flex-1 text-sm md:block"
                         placeholder="Limite critico"
                       />
                       <Button
                         variant="outline"
-                        size="sm"
                         onClick={() => generateCcpDetails(idx)}
                         disabled={
                           aiCcpCodice !== null || ccp.nome.trim() === ""
@@ -726,7 +723,6 @@ export default function HaccpAssessmentPage() {
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
                         onClick={() => deleteCcp(idx)}
                         aria-label={`Elimina ${ccp.codice}`}
                       >
@@ -742,7 +738,7 @@ export default function HaccpAssessmentPage() {
                             onChange={(e) =>
                               updateCcp(idx, { codice: e.target.value })
                             }
-                            className="h-8 text-sm"
+                            className="h-9 text-sm"
                           />
                         </div>
                         <div className="grid gap-1">
@@ -752,7 +748,7 @@ export default function HaccpAssessmentPage() {
                             onChange={(e) =>
                               updateCcp(idx, { fase: e.target.value })
                             }
-                            className="h-8 text-sm"
+                            className="h-9 text-sm"
                           />
                         </div>
                         <div className="grid gap-1 md:col-span-2">
@@ -810,7 +806,7 @@ export default function HaccpAssessmentPage() {
                             onChange={(e) =>
                               updateCcp(idx, { frequenza: e.target.value })
                             }
-                            className="h-8 text-sm"
+                            className="h-9 text-sm"
                           />
                         </div>
                       </div>
@@ -839,7 +835,6 @@ export default function HaccpAssessmentPage() {
             </div>
             <Button
               variant="outline"
-              size="sm"
               onClick={() => addAttrezzatura()}
               className="flex-shrink-0"
             >
@@ -864,7 +859,7 @@ export default function HaccpAssessmentPage() {
                   onClick={() => addAttrezzatura(sugg)}
                   disabled={already}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-13 transition-colors",
+                    "inline-flex min-h-9 items-center gap-1 rounded-md border px-3 py-1 text-13 transition-colors",
                     already
                       ? "cursor-not-allowed border-input bg-muted text-muted-foreground"
                       : "border-input hover:bg-muted",
@@ -894,7 +889,7 @@ export default function HaccpAssessmentPage() {
                     onChange={(e) =>
                       updateAttrezzatura(idx, { nome: e.target.value })
                     }
-                    className="h-8 flex-1 text-sm"
+                    className="h-9 flex-1 text-sm"
                     placeholder="Nome attrezzatura"
                   />
                   <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-13 text-foreground">
@@ -912,7 +907,6 @@ export default function HaccpAssessmentPage() {
                   </label>
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => deleteAttrezzatura(idx)}
                     aria-label={`Elimina ${a.nome || "attrezzatura"}`}
                     className="flex-shrink-0"
@@ -933,7 +927,7 @@ export default function HaccpAssessmentPage() {
             >
               {dirty ? "Modifiche non salvate" : "Tutto salvato"}
             </span>
-            <Button onClick={handleSave} disabled={saving || !dirty || loadFailed} size="sm">
+            <Button onClick={handleSave} disabled={saving || !dirty || loadFailed}>
               {saving ? (
                 <Loader2 className="mr-1 h-4 w-4 animate-spin" />
               ) : (

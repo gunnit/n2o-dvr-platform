@@ -528,7 +528,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                   <div className="flex gap-2">
                     {item.valutazione && item.num_persone === 0 && (
                       <Button
-                        size="sm"
                         variant="ghost"
                         disabled={busy}
                         onClick={() => removeValutazione(item)}
@@ -538,7 +537,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                       </Button>
                     )}
                     <Button
-                      size="sm"
                       variant="outline"
                       className={cn(
                         TONE_CHIP.ai,
@@ -564,7 +562,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                       )}
                     </Button>
                     <Button
-                      size="sm"
                       variant={isOpen ? "default" : "outline"}
                       onClick={() => (isOpen ? closeEditor() : openEditor(item))}
                     >
@@ -698,7 +695,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
 
                         <div className="flex gap-2">
                           <Button
-                            size="sm"
                             disabled={busy}
                             onClick={() => applyAiProposal(item)}
                           >
@@ -706,7 +702,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                             Applica
                           </Button>
                           <Button
-                            size="sm"
                             variant="outline"
                             disabled={busy}
                             onClick={clearAi}
@@ -845,14 +840,12 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                     )}
                     <div className="flex gap-2">
                       <Button
-                        size="sm"
                         disabled={busy || misureMissing}
                         onClick={() => save(item)}
                       >
                         {busy ? "Salvataggio…" : "Salva valutazione mansione"}
                       </Button>
                       <Button
-                        size="sm"
                         variant="outline"
                         disabled={busy}
                         onClick={closeEditor}
@@ -882,7 +875,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
             }}
           />
           <Button
-            size="sm"
             variant="outline"
             disabled={adding || newMansione.trim().length < 2}
             onClick={addMansione}

@@ -831,7 +831,7 @@ export default function StressAssessmentPage() {
               {addingMansione ? (
                 <div className="flex items-center gap-1.5">
                   <Input
-                    className="h-8 w-40 text-sm"
+                    className="h-9 w-40 text-sm"
                     placeholder="Nome mansione..."
                     value={newMansioneName}
                     onChange={(e) => setNewMansioneName((e.target as HTMLInputElement).value)}
@@ -844,13 +844,11 @@ export default function StressAssessmentPage() {
                     }}
                     autoFocus
                   />
-                  <Button size="sm" variant="outline" className="h-8" onClick={handleAddMansione}>
+                  <Button variant="outline" onClick={handleAddMansione}>
                     Aggiungi
                   </Button>
                   <Button
-                    size="sm"
                     variant="ghost"
-                    className="h-8"
                     onClick={() => {
                       setAddingMansione(false);
                       setNewMansioneName("");
@@ -866,9 +864,8 @@ export default function StressAssessmentPage() {
                       {mansioniDaRiaggiungere.map((m) => (
                         <Button
                           key={m}
-                          size="sm"
                           variant="outline"
-                          className="h-7 text-13"
+                          className="px-2.5"
                           onClick={() => {
                             setMansioni((prev) => [...prev, m]);
                           }}
@@ -879,9 +876,8 @@ export default function StressAssessmentPage() {
                     </div>
                   )}
                   <Button
-                    size="sm"
                     variant="ghost"
-                    className="h-7 text-13 gap-1"
+                    className="gap-1 px-2.5"
                     onClick={() => setAddingMansione(true)}
                   >
                     <Plus className="h-3 w-3" />
@@ -959,7 +955,6 @@ export default function StressAssessmentPage() {
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
-                size="sm"
                 onClick={suggestWithAI}
                 disabled={aiLoading}
                 title="Genera misure correttive con AI (gpt-5.4-mini) basate sulle risposte INAIL compilate"
@@ -1059,8 +1054,7 @@ export default function StressAssessmentPage() {
                       ) : null}
                       <Button
                         variant={dirty ? "default" : "ghost"}
-                        size="sm"
-                        className="h-7 px-2 text-13"
+                        className="px-2.5"
                         onClick={() => saveMisura(m.id)}
                         disabled={!dirty}
                       >
@@ -1068,8 +1062,7 @@ export default function StressAssessmentPage() {
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 px-2 text-13 text-muted-foreground hover:text-destructive"
+                        className="px-2.5 text-muted-foreground hover:text-destructive"
                         onClick={() => removeMisura(m.id)}
                       >
                         Rimuovi
@@ -1081,7 +1074,7 @@ export default function StressAssessmentPage() {
             })}
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <Button variant="outline" size="sm" onClick={addMisura}>
+            <Button variant="outline" onClick={addMisura}>
               + Aggiungi misura
             </Button>
             <p className="text-13 text-muted-foreground">
