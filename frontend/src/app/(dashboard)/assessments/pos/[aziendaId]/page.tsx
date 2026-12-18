@@ -813,11 +813,11 @@ export default function PosDpiMatrixPage() {
                                   {/* Feedback #61: visualizza "Non effettua"
                                       come stato distinto da "Nessun DPI". */}
                                   {isNonEffettua ? (
-                                    <span className="text-xs italic text-muted-foreground">
+                                    <span className="text-13 italic text-muted-foreground">
                                       Non effettua questa operazione
                                     </span>
                                   ) : realCodes.length === 0 ? (
-                                    <span className="text-xs italic text-muted-foreground">
+                                    <span className="text-13 italic text-muted-foreground">
                                       Nessun DPI
                                     </span>
                                   ) : (
@@ -825,7 +825,7 @@ export default function PosDpiMatrixPage() {
                                       <Badge
                                         key={c}
                                         variant="secondary"
-                                        className="text-[11px]"
+                                        className="text-13"
                                       >
                                         {catalog.dpi_catalog[c] ?? c}
                                       </Badge>
@@ -845,7 +845,7 @@ export default function PosDpiMatrixPage() {
                                     operazione". Quando attiva, la cella
                                     contiene solo il sentinel e le checkbox
                                     DPI sono disabilitate. */}
-                                <label className="mb-2 flex items-center gap-2 text-xs font-medium">
+                                <label className="mb-2 flex items-center gap-2 text-13 font-medium">
                                   <input
                                     type="checkbox"
                                     checked={isNonEffettua}
@@ -855,7 +855,7 @@ export default function PosDpiMatrixPage() {
                                   />
                                   <span>Non effettua questa operazione</span>
                                 </label>
-                                <div className="mb-1 border-t pt-2 text-xs font-medium text-muted-foreground">
+                                <div className="mb-1 border-t pt-2 text-13 font-medium text-muted-foreground">
                                   DPI richiesti
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -865,7 +865,7 @@ export default function PosDpiMatrixPage() {
                                       <label
                                         key={code}
                                         className={cn(
-                                          "flex items-center gap-2 text-xs",
+                                          "flex items-center gap-2 text-13",
                                           isNonEffettua &&
                                             "opacity-50",
                                         )}

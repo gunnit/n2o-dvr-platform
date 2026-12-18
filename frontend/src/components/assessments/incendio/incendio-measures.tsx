@@ -128,21 +128,21 @@ export function IncendioMeasures({
   return (
     <div className="rounded-md border bg-background p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-medium">
+        <div className="text-13 font-medium">
           Misure consigliate — livello {livello}
         </div>
-        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           {selected.size} / {allItems.length} selezionate
         </div>
       </div>
 
       {loading && (
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-2 text-13 text-muted-foreground">
           Caricamento misure…
         </p>
       )}
       {error && (
-        <p className="mt-2 text-[11px] text-destructive" role="alert">
+        <p className="mt-2 text-13 text-destructive" role="alert">
           {error}
         </p>
       )}
@@ -159,7 +159,7 @@ export function IncendioMeasures({
                 type="button"
                 onClick={() => toggle(m)}
                 aria-pressed={isSelected}
-                className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-1 text-left text-[12px] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-1 text-left text-13 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <span
                   aria-hidden="true"

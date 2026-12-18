@@ -51,7 +51,7 @@ export function MatchesPanel({ data, onDecide }: Props) {
             <p className="text-sm font-semibold text-emerald-950">
               Nessun rischio identificato
             </p>
-            <p className="text-xs text-[#0c6b2f]">
+            <p className="text-13 text-[#0c6b2f]">
               La mansione{" "}
               <span className="font-medium text-foreground">
                 {data.worker_mansione ?? "—"}
@@ -73,7 +73,7 @@ export function MatchesPanel({ data, onDecide }: Props) {
           <CardTitle className="text-sm">
             Rischi incompatibili rilevati ({data.matches.length})
           </CardTitle>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Lavoratrice:{" "}
             <span className="font-medium text-foreground">
               {data.worker_nominativo}
@@ -133,7 +133,7 @@ function MatchRow({
         </div>
         <p className="text-sm text-foreground">{match.descrizione}</p>
         {match.suggested_alternative_mansione && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Riallocazione suggerita:{" "}
             <span className="font-medium text-foreground">
               {match.suggested_alternative_mansione}
@@ -141,7 +141,7 @@ function MatchRow({
           </p>
         )}
         {hasDecision && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             <span className="font-medium">
               {match.decision === "accept" ? "Motivazione" : "Misura alternativa"}:
             </span>{" "}

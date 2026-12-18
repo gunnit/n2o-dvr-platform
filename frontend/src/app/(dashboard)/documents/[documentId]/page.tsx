@@ -207,13 +207,13 @@ export default function DocumentEditorPage() {
       <div className="space-y-6">
         <Link
           href="/documents"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-13 font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna ai documenti
         </Link>
-        <div className="rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] p-10 text-center shadow-stripe-ambient">
-          <p className="text-[14px] text-[#b51648]">
+        <div className="rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] p-10 text-center">
+          <p className="text-sm text-[#b51648]">
             {loadError || "Documento non trovato"}
           </p>
         </div>
@@ -238,7 +238,7 @@ export default function DocumentEditorPage() {
         {preview.stale_snapshot && (
           <div
             role="status"
-            className="flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-warning"
+            className="flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-13 text-warning"
           >
             <ShieldAlert className="mt-0.5 h-4 w-4 flex-shrink-0" />
             <span>
@@ -250,7 +250,7 @@ export default function DocumentEditorPage() {
         )}
 
         <div className="flex items-start gap-6">
-          <aside className="sticky top-[76px] hidden max-h-[calc(100vh-100px)] w-64 shrink-0 overflow-y-auto rounded-md border border-border bg-white p-3 shadow-stripe-ambient lg:block">
+          <aside className="sticky top-[76px] hidden max-h-[calc(100vh-100px)] w-64 shrink-0 overflow-y-auto rounded-md border border-border bg-white p-3 lg:block">
             <EditorToc entries={tocEntries} />
           </aside>
 

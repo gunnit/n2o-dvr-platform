@@ -14,12 +14,12 @@ export function MetaCell({
 }) {
   return (
     <div className="min-w-0">
-      <div className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
+      <div className="text-13 font-semibold text-[#94a3b8]">
         {label}
       </div>
       <div
         className={cn(
-          "mt-0.5 flex items-center gap-1 truncate text-[13px] font-semibold",
+          "mt-0.5 flex items-center gap-1 truncate text-13 font-semibold",
           tone === "default" && "text-label",
           tone === "danger" && "text-destructive",
           tone === "warn" && "text-warning",

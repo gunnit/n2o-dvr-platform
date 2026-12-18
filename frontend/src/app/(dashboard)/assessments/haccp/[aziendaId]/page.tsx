@@ -545,7 +545,7 @@ export default function HaccpAssessmentPage() {
               ))}
             </Select>
             {selectedActivity && (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {selectedActivity.descrizione}
               </p>
             )}
@@ -597,7 +597,7 @@ export default function HaccpAssessmentPage() {
           <div className="flex items-center justify-end gap-2 border-t pt-3">
             <span
               className={cn(
-                "text-xs",
+                "text-13",
                 dirty
                   ? "text-[#8a5c23]"
                   : "text-muted-foreground",
@@ -736,7 +736,7 @@ export default function HaccpAssessmentPage() {
                     {expanded && (
                       <div className="grid gap-3 border-t border-input bg-muted/20 p-3 md:grid-cols-2">
                         <div className="grid gap-1">
-                          <Label className="text-xs">Codice</Label>
+                          <Label className="text-13">Codice</Label>
                           <Input
                             value={ccp.codice}
                             onChange={(e) =>
@@ -746,7 +746,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1">
-                          <Label className="text-xs">Fase</Label>
+                          <Label className="text-13">Fase</Label>
                           <Input
                             value={ccp.fase}
                             onChange={(e) =>
@@ -756,7 +756,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1 md:col-span-2">
-                          <Label className="text-xs">Pericolo</Label>
+                          <Label className="text-13">Pericolo</Label>
                           <Textarea
                             value={ccp.pericolo}
                             onChange={(e) =>
@@ -767,7 +767,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1 md:col-span-2">
-                          <Label className="text-xs">Limite critico</Label>
+                          <Label className="text-13">Limite critico</Label>
                           <Textarea
                             value={ccp.limite_critico}
                             onChange={(e) =>
@@ -780,7 +780,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1">
-                          <Label className="text-xs">Monitoraggio</Label>
+                          <Label className="text-13">Monitoraggio</Label>
                           <Textarea
                             value={ccp.monitoraggio}
                             onChange={(e) =>
@@ -791,7 +791,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1">
-                          <Label className="text-xs">Azione correttiva</Label>
+                          <Label className="text-13">Azione correttiva</Label>
                           <Textarea
                             value={ccp.azione_correttiva}
                             onChange={(e) =>
@@ -804,7 +804,7 @@ export default function HaccpAssessmentPage() {
                           />
                         </div>
                         <div className="grid gap-1 md:col-span-2">
-                          <Label className="text-xs">Frequenza</Label>
+                          <Label className="text-13">Frequenza</Label>
                           <Input
                             value={ccp.frequenza}
                             onChange={(e) =>
@@ -864,7 +864,7 @@ export default function HaccpAssessmentPage() {
                   onClick={() => addAttrezzatura(sugg)}
                   disabled={already}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors",
+                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-13 transition-colors",
                     already
                       ? "cursor-not-allowed border-input bg-muted text-muted-foreground"
                       : "border-input hover:bg-muted",
@@ -897,7 +897,7 @@ export default function HaccpAssessmentPage() {
                     className="h-8 flex-1 text-sm"
                     placeholder="Nome attrezzatura"
                   />
-                  <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-xs text-foreground">
+                  <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-13 text-foreground">
                     <input
                       type="checkbox"
                       checked={a.sotto_controllo_haccp}
@@ -927,7 +927,7 @@ export default function HaccpAssessmentPage() {
           <div className="flex items-center justify-end gap-2 border-t pt-3">
             <span
               className={cn(
-                "text-xs",
+                "text-13",
                 dirty ? "text-[#8a5c23]" : "text-muted-foreground",
               )}
             >

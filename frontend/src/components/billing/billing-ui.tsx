@@ -43,7 +43,7 @@ export function StatusPill({
       className={cn(
         // Badge recipe from DESIGN.md §4: tinted fill, matching hairline, no
         // saturated block. Same three tones the callouts use.
-        "rounded-full border px-3 py-1 text-xs font-medium",
+        "rounded-full border px-3 py-1 text-13 font-medium",
         tone === "ok"
           ? "border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.14)] text-[#0f7a37]"
           : tone === "warn"
@@ -96,9 +96,9 @@ export function Meter({
         />
       </div>
       {total === null && (
-        <p className="text-xs text-muted-foreground">Nessun limite su questo piano.</p>
+        <p className="text-13 text-muted-foreground">Nessun limite su questo piano.</p>
       )}
-      {extra && <p className="text-xs text-muted-foreground">{extra}</p>}
+      {extra && <p className="text-13 text-muted-foreground">{extra}</p>}
     </div>
   );
 }

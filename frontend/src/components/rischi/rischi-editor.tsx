@@ -1132,7 +1132,7 @@ export function RischiEditor({
             </CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted-foreground">
+            <label className="flex cursor-pointer items-center gap-2 text-13 font-medium text-muted-foreground">
               <input
                 type="checkbox"
                 checked={mostraTutti}
@@ -1236,21 +1236,21 @@ export function RischiEditor({
                           {item.categoria_rischio}
                         </span>
                         {item.applicabile ? (
-                          <Badge variant="outline" className="text-[9px]">
+                          <Badge variant="outline" className="text-13">
                             P {item.probabilita_p} · D {item.danno_d} · I{" "}
                             {calcIndice(item.probabilita_p, item.danno_d)}
                           </Badge>
                         ) : (
-                          <Badge variant="secondary" className="text-[9px]">
+                          <Badge variant="secondary" className="text-13">
                             escluso
                           </Badge>
                         )}
                       </div>
                       {item.applicabile && item.pericolo && (
-                        <div className="text-[11px]">{item.pericolo}</div>
+                        <div className="text-13">{item.pericolo}</div>
                       )}
                       {item.motivazione && (
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-13 text-muted-foreground">
                           {item.motivazione}
                         </div>
                       )}
@@ -1260,7 +1260,7 @@ export function RischiEditor({
                 return (
                   <div
                     className={cn(
-                      "space-y-3 rounded-lg border p-3 text-xs",
+                      "space-y-3 rounded-lg border p-3 text-13",
                       TONE_SURFACE.ai,
                     )}
                   >
@@ -1271,7 +1271,7 @@ export function RischiEditor({
                           Proposta AI da confermare
                         </div>
                         {proposal.sintesi && (
-                          <p className="mt-0.5 text-[11px] text-muted-foreground">
+                          <p className="mt-0.5 text-13 text-muted-foreground">
                             {proposal.sintesi}
                           </p>
                         )}
@@ -1306,7 +1306,7 @@ export function RischiEditor({
                         <div className="mb-1 font-medium">
                           Rischi esclusi dall&apos;AI ({esclusi.length})
                         </div>
-                        <p className="mb-1 text-[11px] text-muted-foreground">
+                        <p className="mb-1 text-13 text-muted-foreground">
                           Spunta = accetti l&apos;esclusione. Togli la spunta per
                           ripristinare la categoria così com&apos;è oggi.
                         </p>
@@ -1321,14 +1321,14 @@ export function RischiEditor({
             {selectedAmbiente && aiSintesiByAmbiente[selectedAmbiente.id] && (
               <Callout
                 tone="info"
-                className={cn("text-xs", TONE_SURFACE.ai)}
+                className={cn("text-13", TONE_SURFACE.ai)}
                 icon={<Sparkles className="h-3.5 w-3.5" strokeWidth={1.9} />}
               >
                 {aiSintesiByAmbiente[selectedAmbiente.id]}
               </Callout>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3 py-2 text-13">
               <div className="font-medium">
                 {summary.selected} di {summary.total} rischi selezionati
               </div>
@@ -1414,7 +1414,7 @@ export function RischiEditor({
                                 <span
                                   title={tooltip}
                                   className={cn(
-                                    "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium",
+                                    "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
                                     TONE_CHIP.warning
                                   )}
                                 >
@@ -1489,7 +1489,7 @@ export function RischiEditor({
                         <TableCell className="text-center">
                           {val.applicabile ? (
                             <div className="flex flex-col items-center gap-1">
-                              <span className="text-lg font-bold">{indice}</span>
+                              <span className="text-base font-bold">{indice}</span>
                               <div className="h-1.5 w-full max-w-[60px] overflow-hidden rounded-full bg-muted">
                                 <div
                                   className={cn(
@@ -1504,9 +1504,9 @@ export function RischiEditor({
                               {hasChildren && (
                                 <span
                                   title="Calcolato come massimo dei pericoli di dettaglio"
-                                  className="text-[9px] uppercase tracking-wide text-muted-foreground"
+                                  className="text-13 text-muted-foreground"
                                 >
-                                  da pericoli
+                                  Da pericoli
                                 </span>
                               )}
                             </div>
@@ -1520,7 +1520,7 @@ export function RischiEditor({
                             <Badge
                               variant="outline"
                               className={cn(
-                                "text-xs font-semibold",
+                                "text-13 font-semibold",
                                 getLivelloStyle(livello),
                               )}
                             >
@@ -1563,7 +1563,7 @@ export function RischiEditor({
             </Table>
 
             {/* Legend */}
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-13 text-muted-foreground">
               <span className="font-medium">Legenda:</span>
               {RISK_ORDER.map((livello) => (
                 <span key={livello} className="flex items-center gap-1">
@@ -1665,7 +1665,7 @@ function PDSegmented({
 }
 
 function DashCell() {
-  return <div className="text-center text-xs text-muted-foreground">—</div>;
+  return <div className="text-center text-13 text-muted-foreground">—</div>;
 }
 
 interface SummaryChipProps {
@@ -1712,7 +1712,7 @@ function SaveStatusBadge({ status }: { status: SaveStatus }) {
   if (status.kind === "idle") return null;
   if (status.kind === "pending" || status.kind === "saving") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+      <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
         <Loader2 className="h-2.5 w-2.5 animate-spin" />
         Salvataggio…
       </span>
@@ -1723,7 +1723,7 @@ function SaveStatusBadge({ status }: { status: SaveStatus }) {
       <span
         title={status.message}
         className={cn(
-          "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium",
+          "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
           TONE_CHIP.danger
         )}
       >
@@ -1739,7 +1739,7 @@ function SaveStatusBadge({ status }: { status: SaveStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
         TONE_CHIP.success
       )}
     >

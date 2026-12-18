@@ -117,19 +117,18 @@ export function NextStepsPanel({
   const progress = Math.round((doneCount / total) * 100);
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-primary" />
+    <div className="relative overflow-hidden rounded-md border border-border bg-white">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[rgba(0,61,116,0.08)]">
             <Sparkles className="h-3.5 w-3.5 text-primary" strokeWidth={2} />
           </span>
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-foreground">
+          <h3 className="font-heading text-base font-semibold tracking-[-0.005em] text-foreground">
             Prossimi passi
           </h3>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="tnum text-[12.5px] text-muted-foreground">
+          <span className="tnum text-13 text-muted-foreground">
             {doneCount}/{total} completati
           </span>
           <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#f0f4f9]">
@@ -169,7 +168,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
     // it instead; above `sm` the row is nowhere near that tight and is
     // unchanged.
     <li className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 py-4">
-      <span className="tnum w-5 shrink-0 text-[12px] font-medium text-[#94a3b8]">
+      <span className="tnum w-5 shrink-0 text-13 font-medium text-[#94a3b8]">
         {index}
       </span>
       <span
@@ -184,7 +183,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={
-              "text-[14px] font-medium " +
+              "text-sm font-medium " +
               (step.status === "done"
                 ? "text-muted-foreground line-through decoration-[#cbd5e0]"
                 : step.status === "blocked"
@@ -197,7 +196,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
           {step.status !== "todo" && (
             <span
               className={
-                "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium " +
+                "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium " +
                 meta.pill
               }
             >
@@ -205,7 +204,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
             </span>
           )}
         </div>
-        <p className="mt-0.5 text-[13px] leading-[1.45] text-muted-foreground">
+        <p className="mt-0.5 text-13 leading-[1.45] text-muted-foreground">
           {step.detail}
         </p>
       </div>
@@ -214,9 +213,9 @@ function StepRow({ step, index }: { step: Step; index: number }) {
           type="button"
           onClick={step.cta.onClick}
           className={
-            "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3.5 text-[13px] font-medium transition-colors " +
+            "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3.5 text-13 font-medium transition-colors " +
             (step.cta.primary
-              ? "bg-primary text-white shadow-stripe-ambient hover:bg-primary-hover"
+              ? "bg-primary text-white hover:bg-primary-hover"
               : "border border-border bg-white text-label hover:bg-muted")
           }
         >

@@ -362,7 +362,7 @@ function PlanSummary({ ent }: { ent: Entitlements }) {
             <CreditCard className="h-4 w-4" strokeWidth={1.75} />
           </span>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-13 font-medium text-muted-foreground">
               Piano attuale
             </p>
             {/* `plan_code` is an internal identifier: the customer bought
@@ -421,7 +421,7 @@ function PlanSummary({ ent }: { ent: Entitlements }) {
           </Notice>
         )}
         {!ent.enforced && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             I limiti sono attualmente indicativi: nessuna operazione viene bloccata.
           </p>
         )}
@@ -445,7 +445,7 @@ function PlanLimits({ ent }: { ent: Entitlements }) {
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">Limiti del piano</h2>
+        <h2 className="font-heading text-base font-medium">Limiti del piano</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Quanto del piano stai usando, oltre ai crediti AI.
         </p>
@@ -524,7 +524,7 @@ function LimitRow({
         </span>
         <span className="tabular-nums text-muted-foreground">{value}</span>
       </div>
-      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-13 text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -615,7 +615,7 @@ function PlanPicker({
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">
+        <h2 className="font-heading text-base font-medium">
           {ent.subscribed ? "Cambia piano" : "Piani disponibili"}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -659,7 +659,7 @@ function PlanPicker({
                   )}
                 </div>
                 <p className="mt-2 text-2xl font-semibold">{formatEuro(plan.price_year_cents)}</p>
-                <p className="text-xs text-muted-foreground">all&apos;anno, IVA esclusa</p>
+                <p className="text-13 text-muted-foreground">all&apos;anno, IVA esclusa</p>
                 <ul className="mt-3 flex-1 space-y-1 text-sm text-muted-foreground">
                   <li>{plan.seats} utenti</li>
                   {/* The two channels meter different things: a consultant plan
@@ -703,7 +703,7 @@ function PlanPicker({
               {busy === "cancel" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Disdici abbonamento
             </Button>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-13 text-muted-foreground">
               Manterrai l&apos;accesso fino alla fine del periodo già pagato e potrai
               sempre scaricare i documenti già generati.
             </p>

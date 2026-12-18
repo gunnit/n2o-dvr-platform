@@ -394,7 +394,7 @@ export function VersionHistory({
                             {statusInfo.label}
                           </Badge>
                           {isCurrent && (
-                            <span className="text-xs font-medium text-primary">
+                            <span className="text-13 font-medium text-primary">
                               Versione corrente
                             </span>
                           )}
@@ -413,7 +413,7 @@ export function VersionHistory({
                           )}
                         </div>
 
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-13 text-muted-foreground">
                           Creato il {formatItalianDateTime(version.created_at)}
                           {version.generated_by_name
                             ? ` da ${version.generated_by_name}`
@@ -421,13 +421,13 @@ export function VersionHistory({
                         </p>
 
                         {diffSummary && (
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-13 text-muted-foreground">
                             {diffSummary}
                           </p>
                         )}
 
                         {version.status === "bozza" && version.error_message && (
-                          <p className="text-xs text-[#8a5c23]">
+                          <p className="text-13 text-[#8a5c23]">
                             {version.error_message}
                           </p>
                         )}
@@ -529,7 +529,7 @@ export function VersionHistory({
                 Nessuna differenza rilevata.
               </div>
             ) : (
-              <table className="w-full text-xs">
+              <table className="w-full text-13">
                 <thead className="sticky top-0 bg-muted">
                   <tr>
                     <th className="w-1/2 border-b px-2 py-1.5 text-left font-medium">

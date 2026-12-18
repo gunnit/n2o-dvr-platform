@@ -292,8 +292,8 @@ export function StepDpiRischi({
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
         <Stethoscope className="h-8 w-8 text-muted-foreground" strokeWidth={1.5} />
-        <p className="text-[14px] text-label">Nessuna persona definita.</p>
-        <p className="max-w-md text-[13px] text-muted-foreground">
+        <p className="text-sm text-label">Nessuna persona definita.</p>
+        <p className="max-w-md text-13 text-muted-foreground">
           Aggiungi persone nel passo Persone per abilitare la flaggatura dei DPI
           e dei rischi specifici per ciascun lavoratore.
         </p>
@@ -320,7 +320,7 @@ export function StepDpiRischi({
     <div className="space-y-6">
       {/* Heading */}
       <div>
-        <h3 className="font-heading text-xl font-bold text-foreground">
+        <h3 className="font-heading text-base font-semibold text-foreground">
           DPI & Rischi Specifici
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -358,7 +358,7 @@ export function StepDpiRischi({
                 <Badge
                   variant="outline"
                   className={cn(
-                    "h-4 rounded-sm px-1 text-[10px]",
+                    "h-4 rounded-sm px-1 text-xs",
                     isActive
                       ? "border-white/30 bg-white/10 text-white"
                       : "border-border bg-muted text-muted-foreground",
@@ -392,7 +392,7 @@ export function StepDpiRischi({
                   type="button"
                   onClick={() => flagWithAi(currentPersona.id)}
                   disabled={aiLoadingByPersona[currentPersona.id] === true}
-                  className="inline-flex h-8 items-center gap-2 rounded-md border border-[rgba(124,58,237,0.34)] bg-[rgba(124,58,237,0.06)] px-3 text-xs font-medium text-[#5b21b6] transition-colors hover:bg-[rgba(124,58,237,0.12)] disabled:opacity-60"
+                  className="inline-flex h-8 items-center gap-2 rounded-md border border-[rgba(124,58,237,0.34)] bg-[rgba(124,58,237,0.06)] px-3 text-13 font-medium text-[#5b21b6] transition-colors hover:bg-[rgba(124,58,237,0.12)] disabled:opacity-60"
                 >
                   {aiLoadingByPersona[currentPersona.id] ? (
                     <>
@@ -408,7 +408,7 @@ export function StepDpiRischi({
                 </button>
                 {otherPersone.length > 0 && (
                   <DropdownMenu>
-                    <DropdownMenuTrigger className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-white px-3 text-xs font-medium text-label transition-colors hover:bg-muted">
+                    <DropdownMenuTrigger className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-white px-3 text-13 font-medium text-label transition-colors hover:bg-muted">
                       <Copy className="h-3.5 w-3.5" />
                       Copia da altra persona
                     </DropdownMenuTrigger>
@@ -428,7 +428,7 @@ export function StepDpiRischi({
                             <span className="mr-2">{src.nominativo}</span>
                             <Badge
                               variant="outline"
-                              className="h-4 rounded-sm px-1 text-[10px]"
+                              className="h-4 rounded-sm px-1 text-xs"
                             >
                               {count}
                             </Badge>
@@ -471,7 +471,7 @@ export function StepDpiRischi({
                             toggleDpi(currentPersona.id, item.code)
                           }
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12.5px] transition-colors",
+                            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-13 transition-colors",
                             checked
                               ? "border-primary bg-[rgba(0,61,116,0.08)] text-primary"
                               : "border-border bg-white text-label hover:bg-muted",
@@ -541,7 +541,7 @@ export function StepDpiRischi({
                             toggleRischio(currentPersona.id, item.code)
                           }
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12.5px] transition-colors",
+                            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-13 transition-colors",
                             checked
                               ? "border-primary bg-[rgba(0,61,116,0.08)] text-primary"
                               : "border-border bg-white text-label hover:bg-muted",

@@ -62,7 +62,7 @@ export function StatusPill({
   return (
     <span
       className={
-        "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium " +
+        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium " +
         className
       }
     >
@@ -102,7 +102,7 @@ export function InfoRow({
       <span className="type-eyebrow">{label}</span>
       <span
         className={
-          "text-[14px] leading-[1.4] text-foreground " + (tnum ? "tnum" : "")
+          "text-sm leading-[1.4] text-foreground " + (tnum ? "tnum" : "")
         }
       >
         {hasValue ? value : "-"}
@@ -114,26 +114,23 @@ export function InfoRow({
 export function Panel({
   children,
   className = "",
-  accent,
 }: {
   children: ReactNode;
   className?: string;
+  /**
+   * Kept so call sites do not have to change: it used to draw a 2px coloured
+   * rail across the top of the panel. Panels are plain outlined boxes now
+   * (DESIGN.md §6); the accent still tints the header icon via `PanelHeader`.
+   */
   accent?: PanelAccent;
 }) {
-  const accentClass = accent ? PANEL_ACCENT[accent].rail : "";
   return (
     <div
       className={
-        "relative overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient " +
+        "relative overflow-hidden rounded-md border border-border bg-white " +
         className
       }
     >
-      {accent && (
-        <span
-          aria-hidden
-          className={"absolute inset-x-0 top-0 h-[2px] " + accentClass}
-        />
-      )}
       {children}
     </div>
   );
@@ -179,13 +176,13 @@ export function PanelHeader({
             <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
           ))}
         <div className="min-w-0">
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-foreground truncate">
+          <h3 className="font-heading text-base font-semibold tracking-[-0.005em] text-foreground truncate">
             {title}
           </h3>
           {subtitle && (
             // Wraps rather than truncates: a subtitle that is cut off is
             // instructions the operator never gets to read.
-            <p className="text-[12px] text-muted-foreground">{subtitle}</p>
+            <p className="text-13 text-muted-foreground">{subtitle}</p>
           )}
         </div>
       </div>
@@ -230,18 +227,18 @@ export function StatTile({
             ? "text-primary"
             : "text-foreground";
   return (
-    <div className="flex flex-col gap-1 rounded-md border border-border bg-white px-4 py-3 shadow-stripe-ambient">
+    <div className="flex flex-col gap-1 rounded-md border border-border bg-white px-4 py-3">
       <span className="type-eyebrow">{label}</span>
       <span
         className={
-          "tnum font-heading text-[22px] font-semibold leading-none tracking-[-0.01em] " +
+          "tnum font-heading text-2xl font-semibold leading-none tracking-[-0.01em] " +
           toneClass
         }
       >
         {value}
       </span>
       {sublabel && (
-        <span className="text-[12px] text-muted-foreground tnum">{sublabel}</span>
+        <span className="text-13 text-muted-foreground tnum">{sublabel}</span>
       )}
     </div>
   );

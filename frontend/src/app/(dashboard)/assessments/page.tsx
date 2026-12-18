@@ -244,7 +244,7 @@ function AssessmentsIndex() {
         </p>
       </div>
 
-      <div className="rounded-md border border-border bg-white p-5 shadow-stripe-ambient">
+      <div className="rounded-md border border-border bg-white p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
           <div className="flex-1 space-y-1.5">
             <Label htmlFor="azienda-select" className="flex items-center gap-1.5">
@@ -295,10 +295,10 @@ function AssessmentsIndex() {
         <div className="space-y-4">
           {selectedAzienda && (
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
+              <span className="text-13 font-semibold text-[#94a3b8]">
                 Contesto
               </span>
-              <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-label">
+              <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-label">
                 {selectedAzienda.ragione_sociale}
                 {selectedAzienda.sede_operativa_citta && (
                   <span className="text-muted-foreground">
@@ -307,7 +307,7 @@ function AssessmentsIndex() {
                   </span>
                 )}
               </span>
-              <span className="tnum text-[11px] text-[#94a3b8]">
+              <span className="tnum text-13 text-[#94a3b8]">
                 {filtered.length} valutazion{filtered.length === 1 ? "e" : "i"}
               </span>
             </div>
@@ -326,10 +326,10 @@ function AssessmentsIndex() {
               // route behind it would end in a 402. The "Non incluso nel piano"
               // link to /billing at the bottom is the one affordance it keeps.
               const cardClass = cn(
-                "group relative flex flex-col gap-3 rounded-md border border-border bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200",
+                "group relative flex flex-col gap-3 rounded-md border border-border bg-white p-[18px] transition-colors",
                 locked
                   ? "bg-[#fafbfc] opacity-75"
-                  : "hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
+                  : "hover:border-primary/40 hover:bg-muted/50"
               );
               const body = (
                 <>
@@ -338,33 +338,33 @@ function AssessmentsIndex() {
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </Monogram>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
+                      <h3 className="font-heading text-base font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                         {t.title}
                       </h3>
-                      <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.04em] text-[#94a3b8]">
+                      <p className="mt-1 text-13 font-medium text-[#94a3b8]">
                         {t.metodo}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[13px] leading-[1.45] text-muted-foreground">
+                  <p className="text-13 leading-[1.45] text-muted-foreground">
                     {t.description}
                   </p>
 
                   <div className="mt-auto flex items-center justify-between border-t border-surface-high pt-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#94a3b8]">
+                    <span className="font-mono text-13 text-[#94a3b8]">
                       /{t.slug}
                     </span>
                     {locked ? (
                       <Link
                         href="/billing"
-                        className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-muted-foreground hover:text-primary"
+                        className="inline-flex items-center gap-1 text-13 font-semibold text-muted-foreground hover:text-primary"
                       >
                         <Lock className="h-3 w-3" strokeWidth={2.25} />
                         Non incluso nel piano
                       </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-primary transition-transform group-hover:translate-x-0.5">
+                      <span className="inline-flex items-center gap-1 text-13 font-semibold text-primary transition-transform group-hover:translate-x-0.5">
                         Apri
                         <ArrowRight className="h-3 w-3" strokeWidth={2.25} />
                       </span>

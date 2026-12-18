@@ -28,7 +28,7 @@ export function AllegatoBadge({ allegato }: { allegato: Allegato }) {
     <span
       title={TOOLTIP[allegato]}
       className={cn(
-        "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ring-1",
+        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ring-1",
         CLASSNAME[allegato],
       )}
     >

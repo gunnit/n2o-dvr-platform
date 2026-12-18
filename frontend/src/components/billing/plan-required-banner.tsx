@@ -145,7 +145,7 @@ export function PlanRequiredBanner() {
         <>
           <Link
             href="/billing"
-            className="inline-flex h-7 items-center rounded-sm border border-current/30 px-2.5 text-[12px] font-semibold transition-colors hover:bg-current/10"
+            className="inline-flex h-7 items-center rounded-sm border border-current/30 px-2.5 text-13 font-semibold transition-colors hover:bg-current/10"
           >
             {variant.cta}
           </Link>

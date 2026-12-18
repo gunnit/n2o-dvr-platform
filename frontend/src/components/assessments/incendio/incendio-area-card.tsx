@@ -104,7 +104,7 @@ function ScoreButton({
           : "bg-background text-muted-foreground ring-border hover:bg-muted",
       )}
     >
-      <span className="mr-1 text-[11px] uppercase tracking-wide opacity-70">
+      <span className="mr-1 text-13 opacity-70">
         {value}
       </span>
       {label}
@@ -153,14 +153,14 @@ export function IncendioAreaCard({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-13">
                 Area {index + 1}
               </Badge>
               <CardTitle className="text-sm">Dettagli area</CardTitle>
               {result?.livello && (
                 <span
                   className={cn(
-                    "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ring-1",
+                    "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
                     BAND_CLASS[result.livello],
                   )}
                 >
@@ -173,7 +173,7 @@ export function IncendioAreaCard({
                 <div>
                   <label
                     htmlFor={`areas.${index}.ambiente_select`}
-                    className="text-[11px] uppercase tracking-wide text-muted-foreground"
+                    className="text-13 text-muted-foreground"
                   >
                     Locale / Ambiente
                   </label>
@@ -215,7 +215,7 @@ export function IncendioAreaCard({
               <div>
                 <label
                   htmlFor={`areas.${index}.nome`}
-                  className="text-[11px] uppercase tracking-wide text-muted-foreground"
+                  className="text-13 text-muted-foreground"
                 >
                   Nome / identificativo area
                 </label>
@@ -245,7 +245,7 @@ export function IncendioAreaCard({
                   })}
                 />
                 {areaErrors?.nome && (
-                  <p className="mt-1 text-[11px] text-destructive">
+                  <p className="mt-1 text-13 text-destructive">
                     {areaErrors.nome.message}
                   </p>
                 )}
@@ -296,17 +296,17 @@ export function IncendioAreaCard({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-13">
                       {p.code}
                     </Badge>
                     <h4 className="text-sm font-medium">{p.title}</h4>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-13 text-muted-foreground">
                     {p.description}
                   </p>
                 </div>
                 {selectedOption && (
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-13">
                     {selectedOption.label}
                   </Badge>
                 )}
@@ -334,13 +334,13 @@ export function IncendioAreaCard({
               </div>
 
               {selectedOption && (
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <p className="text-13 leading-relaxed text-muted-foreground">
                   {selectedOption.hint}
                 </p>
               )}
 
               {err && (
-                <p className="text-[11px] text-destructive" role="alert">
+                <p className="text-13 text-destructive" role="alert">
                   {err.message as string}
                 </p>
               )}
@@ -351,7 +351,7 @@ export function IncendioAreaCard({
         <div className="space-y-3 rounded-md border bg-muted/10 p-3">
           <div>
             <h4 className="text-sm font-medium">Dotazioni antincendio presenti</h4>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-13 text-muted-foreground">
               Indica le quantità presenti nell&apos;area valutata.
             </p>
           </div>
@@ -366,7 +366,7 @@ export function IncendioAreaCard({
               <div key={field}>
                 <label
                   htmlFor={`areas.${index}.${field}`}
-                  className="text-[11px] uppercase tracking-wide text-muted-foreground"
+                  className="text-13 text-muted-foreground"
                 >
                   {label}
                 </label>
@@ -381,7 +381,7 @@ export function IncendioAreaCard({
                   })}
                 />
                 {areaErrors?.[field] && (
-                  <p className="mt-1 text-[11px] text-destructive">
+                  <p className="mt-1 text-13 text-destructive">
                     {areaErrors[field]?.message}
                   </p>
                 )}
@@ -391,7 +391,7 @@ export function IncendioAreaCard({
           <div>
             <label
               htmlFor={`areas.${index}.note`}
-              className="text-[11px] uppercase tracking-wide text-muted-foreground"
+              className="text-13 text-muted-foreground"
             >
               Note
             </label>

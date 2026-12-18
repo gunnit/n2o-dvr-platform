@@ -25,9 +25,9 @@ const ACCENT_CLASS: Record<AccentKey, string> = {
 };
 
 const SIZE_CLASS = {
-  sm: "h-9 w-9 rounded-[8px] text-[12px]",
-  md: "h-[42px] w-[42px] rounded-[10px] text-[14px]",
-  lg: "h-12 w-12 rounded-[10px] text-[16px]",
+  sm: "h-9 w-9 rounded-[8px] text-xs",
+  md: "h-[42px] w-[42px] rounded-[10px] text-sm",
+  lg: "h-12 w-12 rounded-[10px] text-base",
 } as const;
 
 export function Monogram({

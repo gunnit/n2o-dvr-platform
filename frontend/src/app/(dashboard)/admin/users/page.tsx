@@ -143,7 +143,7 @@ function RoleMatrix({ roles }: { roles: RoleDefinition[] }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[34rem] text-sm">
             <thead>
-              <tr className="text-left text-xs text-muted-foreground">
+              <tr className="text-left text-13 text-muted-foreground">
                 <th className="py-2 pr-4 font-medium">Permesso</th>
                 {roles.map((r) => (
                   <th key={r.role} className="py-2 px-2 text-center font-medium">
@@ -251,7 +251,7 @@ export default function AdminUsersPage() {
             {seats !== null && !loading && (
               <Link
                 href="/billing"
-                className="inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-semibold text-label transition-colors hover:border-primary/40 hover:text-primary"
+                className="inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-semibold text-label transition-colors hover:border-primary/40 hover:text-primary"
                 title="Utenti inclusi nel piano"
               >
                 <span className="tnum">
@@ -406,17 +406,17 @@ export default function AdminUsersPage() {
                   <TableRow key={row.user_id}>
                     <TableCell>
                       <div className="font-medium">{row.full_name}</div>
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-13 text-muted-foreground">
                         {row.email}
                       </div>
                     </TableCell>
                     <TableCell>
                       <RoleBadge role={row.role} />
                     </TableCell>
-                    <TableCell className="type-numeral text-right">
+                    <TableCell className="tnum text-right text-sm font-semibold text-foreground">
                       {row.aziende_count}
                     </TableCell>
-                    <TableCell className="type-numeral text-right">
+                    <TableCell className="tnum text-right text-sm font-semibold text-foreground">
                       {row.documenti_count}
                     </TableCell>
                   </TableRow>

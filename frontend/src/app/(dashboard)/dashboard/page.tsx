@@ -251,7 +251,7 @@ function KpiTile({
   highlight: PipelineHighlight;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-md border border-border bg-white p-4 shadow-stripe-ambient transition-shadow hover:shadow-stripe-standard">
+    <div className="relative overflow-hidden rounded-md border border-border bg-white p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="type-eyebrow">{label}</span>
         <div
@@ -263,10 +263,10 @@ function KpiTile({
           <Icon className="h-3.5 w-3.5" strokeWidth={2} />
         </div>
       </div>
-      <div className="mt-2.5 font-heading text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] tabular-nums text-foreground">
+      <div className="mt-2.5 font-heading text-figure font-semibold leading-[1.1] tracking-[-0.03em] tabular-nums text-foreground">
         {value}
       </div>
-      <div className="mt-1 flex min-h-[16px] items-center gap-1.5 text-[11.5px] font-medium text-muted-foreground">
+      <div className="mt-1 flex min-h-[16px] items-center gap-1.5 text-13 font-medium text-muted-foreground">
         {delta}
       </div>
       <PipelineBar {...pipeline} highlight={highlight} />
@@ -286,7 +286,7 @@ function Mono({
   return (
     <div
       className={cn(
-        "grid shrink-0 place-items-center rounded-md border font-heading font-bold",
+        "grid shrink-0 place-items-center rounded-md border font-heading font-semibold",
         MONO_ACCENT[accent],
       )}
       style={{
@@ -475,7 +475,7 @@ export default function DashboardPage() {
             {!loading && status && (
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-semibold",
                   hasUrgent
                     ? "border-[rgba(186,26,26,0.25)] bg-[rgba(186,26,26,0.08)] text-destructive"
                     : "border-[rgba(21,190,83,0.35)] bg-[rgba(21,190,83,0.15)] text-success",
@@ -491,7 +491,7 @@ export default function DashboardPage() {
               </span>
             )}
           </div>
-          <p className="mt-2 text-[13.5px] font-medium text-muted-foreground">
+          <p className="mt-2 text-13 font-medium text-muted-foreground">
             Panoramica dell&apos;attivit&agrave; · {todayLabel}
           </p>
         </div>
@@ -500,7 +500,7 @@ export default function DashboardPage() {
           {canCreateAzienda && (
             <Link
               href="/aziende/new"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-[13px] font-semibold text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-13 font-semibold text-white transition-colors hover:bg-primary-hover"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
               {vocab.addCompany}
@@ -598,11 +598,11 @@ export default function DashboardPage() {
           {/* --- Two-column layout -------------------------------------- */}
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
             {/* Aziende panel */}
-            <section className="overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+            <section className="overflow-hidden rounded-md border border-border bg-white">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3.5">
-                <h2 className="flex items-center gap-2 font-heading text-[15px] font-semibold text-foreground">
+                <h2 className="flex items-center gap-2 font-heading text-base font-semibold text-foreground">
                   {vocab.companiesHeading}
-                  <span className="rounded-full bg-[#f0f4fa] px-2 py-0.5 text-[11.5px] font-bold text-muted-foreground">
+                  <span className="rounded-full bg-[#f0f4fa] px-2 py-0.5 text-xs font-bold text-muted-foreground">
                     {aziende.length}
                   </span>
                 </h2>
@@ -619,7 +619,7 @@ export default function DashboardPage() {
                       type="button"
                       onClick={() => setFilter(o.k)}
                       className={cn(
-                        "rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors",
+                        "rounded-md border px-2.5 py-1 text-13 font-medium transition-colors",
                         filter === o.k
                           ? "border-foreground bg-foreground text-white"
                           : "border-border bg-white text-muted-foreground hover:text-label",
@@ -638,13 +638,13 @@ export default function DashboardPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cerca per ragione sociale, partita IVA, comune..."
-                    className="w-full rounded-md border border-border bg-muted py-2 pl-9 pr-3 text-[13px] text-foreground placeholder:text-[#94a3b8] outline-none transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-md border border-border bg-muted py-2 pl-9 pr-3 text-13 text-foreground placeholder:text-[#94a3b8] outline-none transition-colors focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
 
               {visibleAziende.length === 0 ? (
-                <p className="px-4 py-10 text-center text-[13.5px] text-muted-foreground">
+                <p className="px-4 py-10 text-center text-13 text-muted-foreground">
                   {aziende.length === 0
                     ? "Nessuna azienda registrata"
                     : "Nessun risultato"}
@@ -673,10 +673,10 @@ export default function DashboardPage() {
                           <div className="flex min-w-0 items-center gap-3 sm:contents">
                             <Mono seed={a.ragione_sociale} accent={accent} />
                             <div className="min-w-0 flex-1">
-                              <div className="truncate text-[13.5px] font-semibold text-foreground">
+                              <div className="truncate text-13 font-semibold text-foreground">
                                 {a.ragione_sociale}
                               </div>
-                              <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-muted-foreground">
+                              <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-13 text-muted-foreground">
                                 <MapPin
                                   className="h-3 w-3 shrink-0 text-info"
                                   strokeWidth={2}
@@ -685,7 +685,7 @@ export default function DashboardPage() {
                                 {a.codice_ateco && (
                                   <>
                                     <span className="h-0.5 w-0.5 shrink-0 rounded-full bg-[#94a3b8]" />
-                                    <span className="font-mono text-[11px] font-medium text-label">
+                                    <span className="font-mono text-13 font-medium text-label">
                                       {a.codice_ateco}
                                     </span>
                                   </>
@@ -699,7 +699,7 @@ export default function DashboardPage() {
                           </div>
                           <div className="grid grid-cols-[1fr_auto_auto] items-end gap-x-4 gap-y-1 sm:contents">
                           <div className="flex flex-col gap-1">
-                            <div className="flex items-baseline justify-between text-[11px] text-muted-foreground">
+                            <div className="flex items-baseline justify-between text-13 text-muted-foreground">
                               <span>DVR</span>
                               <strong className="tabular-nums font-bold text-foreground">
                                 {progress}%
@@ -716,12 +716,12 @@ export default function DashboardPage() {
                             </div>
                           </div>
                           <div>
-                            <div className="type-eyebrow mb-0.5 !text-[10px]">
+                            <div className="type-eyebrow mb-0.5 !text-13">
                               Stato
                             </div>
                             <span
                               className={cn(
-                                "inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
+                                "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold",
                                 sm.className,
                               )}
                             >
@@ -729,10 +729,10 @@ export default function DashboardPage() {
                             </span>
                           </div>
                           <div>
-                            <div className="type-eyebrow mb-0.5 !text-[10px]">
+                            <div className="type-eyebrow mb-0.5 !text-13">
                               Creata il
                             </div>
-                            <div className="text-[12.5px] tabular-nums text-label">
+                            <div className="text-13 tabular-nums text-label">
                               {createdLabel}
                             </div>
                           </div>
@@ -799,9 +799,9 @@ function QuickActionsPanel() {
     },
   ];
   return (
-    <section className="overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+    <section className="overflow-hidden rounded-md border border-border bg-white">
       <div className="border-b border-border px-4 py-3">
-        <h3 className="font-heading text-[14px] font-semibold text-foreground">
+        <h3 className="font-heading text-sm font-semibold text-foreground">
           Azioni rapide
         </h3>
       </div>
@@ -812,7 +812,7 @@ function QuickActionsPanel() {
             <Link
               key={a.label}
               href={a.href}
-              className="flex flex-col items-start gap-2 rounded-md border border-border bg-gradient-to-b from-white to-[#fbfcfe] p-3 transition-[border-color,box-shadow] hover:border-[#d6dde7] hover:shadow-stripe-ambient"
+              className="flex flex-col items-start gap-2 rounded-md border border-border bg-white p-3 transition-[border-color,box-shadow] hover:border-[#d6dde7] hover:shadow-stripe-ambient"
             >
               <div
                 className={cn(
@@ -823,10 +823,10 @@ function QuickActionsPanel() {
                 <Icon className="h-3.5 w-3.5" strokeWidth={2} />
               </div>
               <div>
-                <div className="text-[12.5px] font-semibold text-foreground">
+                <div className="text-13 font-semibold text-foreground">
                   {a.label}
                 </div>
-                <div className="text-[11px] font-medium text-[#94a3b8]">
+                <div className="text-13 font-medium text-[#94a3b8]">
                   {a.sub}
                 </div>
               </div>
@@ -865,15 +865,15 @@ function PlanUsagePanel() {
     : companiesPercent(ent.usage);
 
   return (
-    <section className="overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+    <section className="overflow-hidden rounded-md border border-border bg-white">
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <h3 className="font-heading text-[14px] font-semibold text-foreground">
+        <h3 className="font-heading text-sm font-semibold text-foreground">
           Abbonamento
         </h3>
-        <StatusPill status={ent.status} className="px-2 py-0.5 text-[10.5px]" />
+        <StatusPill status={ent.status} className="px-2 py-0.5 text-13" />
       </div>
       <div className="space-y-4 p-4">
-        <p className="text-[13.5px] font-semibold text-foreground">
+        <p className="text-13 font-semibold text-foreground">
           {planDisplayName(ent)}
         </p>
 
@@ -895,14 +895,14 @@ function PlanUsagePanel() {
             />
           </>
         ) : (
-          <p className="text-[12.5px] text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Attiva un abbonamento per vedere i consumi del periodo.
           </p>
         )}
 
         <Link
           href="/billing"
-          className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-primary hover:text-primary-hover"
+          className="inline-flex items-center gap-1 text-13 font-semibold text-primary hover:text-primary-hover"
         >
           Gestisci abbonamento
           <ArrowRight className="h-3 w-3" strokeWidth={2.5} />
@@ -924,23 +924,23 @@ function TodosPanel({
   }>;
 }) {
   return (
-    <section className="overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+    <section className="overflow-hidden rounded-md border border-border bg-white">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
-        <h3 className="flex items-center gap-2 font-heading text-[14px] font-semibold text-foreground">
+        <h3 className="flex items-center gap-2 font-heading text-sm font-semibold text-foreground">
           Da fare oggi
-          <span className="rounded-full bg-[#f0f4fa] px-2 py-0.5 text-[11px] font-bold text-muted-foreground">
+          <span className="rounded-full bg-[#f0f4fa] px-2 py-0.5 text-xs font-bold text-muted-foreground">
             {todos.length}
           </span>
         </h3>
         <Link
           href="/aziende"
-          className="-my-1 py-1 text-[11.5px] font-semibold text-muted-foreground hover:text-primary"
+          className="-my-1 py-1 text-13 font-semibold text-muted-foreground hover:text-primary"
         >
           Tutti →
         </Link>
       </div>
       {todos.length === 0 ? (
-        <p className="px-4 py-6 text-center text-[12.5px] text-[#94a3b8]">
+        <p className="px-4 py-6 text-center text-13 text-[#94a3b8]">
           Nulla di urgente.
         </p>
       ) : (
@@ -970,17 +970,17 @@ function TodosPanel({
                 <div className="min-w-0">
                   <Link
                     href={`/aziende/${t.aziendaId}`}
-                    className="block truncate text-[12.5px] font-semibold text-foreground hover:text-primary"
+                    className="block truncate text-13 font-semibold text-foreground hover:text-primary"
                   >
                     {t.title}
                   </Link>
-                  <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
+                  <p className="mt-0.5 truncate text-13 text-muted-foreground">
                     {t.sub}
                   </p>
                 </div>
                 <span
                   className={cn(
-                    "whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-bold",
+                    "whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold",
                     pillCls,
                   )}
                 >
@@ -1008,20 +1008,20 @@ function ActivityPanel({
   }>;
 }) {
   return (
-    <section className="overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+    <section className="overflow-hidden rounded-md border border-border bg-white">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
-        <h3 className="font-heading text-[14px] font-semibold text-foreground">
+        <h3 className="font-heading text-sm font-semibold text-foreground">
           Attività recente
         </h3>
         <Link
           href="/aziende"
-          className="-my-1 py-1 text-[11.5px] font-semibold text-muted-foreground hover:text-primary"
+          className="-my-1 py-1 text-13 font-semibold text-muted-foreground hover:text-primary"
         >
           Tutto →
         </Link>
       </div>
       {items.length === 0 ? (
-        <p className="px-4 py-6 text-center text-[12.5px] text-[#94a3b8]">
+        <p className="px-4 py-6 text-center text-13 text-[#94a3b8]">
           Nessuna attività di recente.
         </p>
       ) : (
@@ -1053,11 +1053,11 @@ function ActivityPanel({
                   <Ico className="h-3.5 w-3.5" strokeWidth={2.2} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[12.5px] leading-[1.35] text-foreground">
+                  <p className="text-13 leading-[1.35] text-foreground">
                     {f.label}{" "}
                     <strong className="font-semibold">{f.name}</strong>
                   </p>
-                  <p className="mt-0.5 text-[11.5px] font-medium text-[#94a3b8]">
+                  <p className="mt-0.5 text-13 font-medium text-[#94a3b8]">
                     {f.when}
                   </p>
                 </div>

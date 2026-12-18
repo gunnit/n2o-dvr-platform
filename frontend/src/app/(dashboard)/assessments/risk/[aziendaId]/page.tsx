@@ -83,7 +83,7 @@ export default function RiskAssessmentPage() {
       <div className="space-y-3 px-4 sm:px-6 lg:px-8">
         <Link
           href={`/aziende/${aziendaId}?tab=rischi`}
-          className="-mb-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="-mb-1 inline-flex items-center gap-1.5 text-13 font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           {ragioneSociale}
@@ -91,7 +91,7 @@ export default function RiskAssessmentPage() {
 
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+            <div className="flex items-center gap-2 text-13 text-muted-foreground">
               <Badge variant="secondary">
                 <ShieldAlert className="mr-1 h-3 w-3" />
                 Valutazione Rischi

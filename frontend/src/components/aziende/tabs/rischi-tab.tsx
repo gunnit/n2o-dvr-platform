@@ -164,7 +164,7 @@ export default function RischiTab({
           <div className="flex justify-center">
             <Link
               href={editorHref}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
             >
               <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
               Apri valutazione
@@ -192,19 +192,19 @@ export default function RischiTab({
 
       <div className="space-y-5 p-6">
         {/* Header CTA — primary action moved here from the editor inline. */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-gradient-to-b from-white to-[#fbfcfe] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-white px-4 py-3">
           <div>
-            <p className="text-[14px] font-semibold text-foreground">
+            <p className="text-sm font-semibold text-foreground">
               Valutazione rischi
             </p>
-            <p className="mt-0.5 text-[12px] text-muted-foreground">
+            <p className="mt-0.5 text-13 text-muted-foreground">
               Apri la pagina dedicata per modificare P/D, applicabilità e i
               pericoli specifici per ogni ambiente.
             </p>
           </div>
           <Link
             href={editorHref}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-13 font-medium text-white transition-colors hover:bg-primary-hover"
           >
             Apri valutazione
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -245,7 +245,7 @@ export default function RischiTab({
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-13 text-muted-foreground">
             {LIVELLO_ORDER.map((l) => {
               const c = counts[l];
               if (c === 0) return null;
@@ -288,7 +288,7 @@ export default function RischiTab({
                 className="h-3.5 w-3.5 text-muted-foreground"
                 strokeWidth={1.75}
               />
-              <h4 className="text-[14px] font-medium text-foreground">
+              <h4 className="text-sm font-medium text-foreground">
                 Per ambiente
               </h4>
             </div>
@@ -299,17 +299,17 @@ export default function RischiTab({
                   className="flex items-center justify-between gap-3 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-medium text-foreground">
+                    <p className="truncate text-sm font-medium text-foreground">
                       {row.nome}
                     </p>
-                    <p className="text-[12px] text-muted-foreground">
+                    <p className="text-13 text-muted-foreground">
                       {row.total === 0
                         ? "Nessun rischio applicabile"
                         : `${row.total} rischi applicabili`}
                     </p>
                   </div>
                   {row.worst && (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] text-label">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-13 text-label">
                       <span
                         className={
                           "inline-block h-2 w-2 rounded-full " +
@@ -350,7 +350,7 @@ function DistributionBar({
           const c = counts[b] ?? 0;
           const pct = total === 0 ? 0 : Math.round((c / total) * 100);
           return (
-            <div key={b} className="flex items-center gap-2 text-[12px]">
+            <div key={b} className="flex items-center gap-2 text-13">
               <span className="w-3 shrink-0 font-medium text-label tnum">
                 {b}
               </span>

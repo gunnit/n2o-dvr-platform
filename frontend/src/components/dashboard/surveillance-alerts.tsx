@@ -75,20 +75,20 @@ function WorkerRow({ row, tone }: { row: SurveillanceWorkerRow; tone: "amber" | 
           <p className="truncate font-medium text-foreground">{display}</p>
           <Link
             href={`/aziende/${row.azienda_id}`}
-            className="truncate text-xs text-muted-foreground hover:underline"
+            className="truncate text-13 text-muted-foreground hover:underline"
           >
             {row.azienda_ragione_sociale}
           </Link>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 text-13 text-muted-foreground">
             Postazione: {row.postazione}
             {row.eta_50_plus ? " · over 50 (biennale)" : ""}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs font-medium tabular-nums text-foreground">
+          <p className="text-13 font-medium tabular-nums text-foreground">
             {formatItalianDate(row.data_prossima_visita)}
           </p>
-          <p className={`text-[11px] font-medium ${deltaClasses}`}>{describeDelta(row.days_until_due)}</p>
+          <p className={`text-13 font-medium ${deltaClasses}`}>{describeDelta(row.days_until_due)}</p>
         </div>
       </div>
     </li>
@@ -160,14 +160,14 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
               {scadute.length}
             </Badge>
           </div>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Lavoratori VDT con visita oculistica obbligatoria gi&agrave;
             scaduta. Contattare il medico competente.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {scadute.length === 0 ? (
-            <p className="py-2 text-xs text-muted-foreground">
+            <p className="py-2 text-13 text-muted-foreground">
               Nessuna visita scaduta.
             </p>
           ) : (
@@ -176,7 +176,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
                 <WorkerRow key={row.valutazione_id} row={row} tone="rose" />
               ))}
               {scadute.length > 5 && (
-                <li className="pt-1 text-xs text-muted-foreground">
+                <li className="pt-1 text-13 text-muted-foreground">
                   + altri {scadute.length - 5} lavoratori
                 </li>
               )}
@@ -197,14 +197,14 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
               {inScadenza.length}
             </Badge>
           </div>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Visita oculistica obbligatoria nei prossimi{" "}
             {data?.window_days ?? 60} giorni.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {inScadenza.length === 0 ? (
-            <p className="py-2 text-xs text-muted-foreground">
+            <p className="py-2 text-13 text-muted-foreground">
               Nessuna visita in scadenza nel periodo.
             </p>
           ) : (
@@ -213,7 +213,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
                 <WorkerRow key={row.valutazione_id} row={row} tone="amber" />
               ))}
               {inScadenza.length > 5 && (
-                <li className="pt-1 text-xs text-muted-foreground">
+                <li className="pt-1 text-13 text-muted-foreground">
                   + altri {inScadenza.length - 5} lavoratori
                 </li>
               )}

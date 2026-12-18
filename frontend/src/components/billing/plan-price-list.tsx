@@ -60,7 +60,7 @@ export function PlanPriceList({
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">Piani disponibili</h2>
+        <h2 className="font-heading text-base font-medium">Piani disponibili</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Prezzi annuali, IVA esclusa. I costi di attivazione una tantum sono
           fatturati a parte.
@@ -108,18 +108,18 @@ export function PlanPriceList({
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-heading font-semibold">{plan.name}</h3>
                   {current && (
-                    <span className="shrink-0 text-xs font-medium text-[#0f7a37] dark:text-[#0f7a37]">
+                    <span className="shrink-0 text-13 font-medium text-[#0f7a37] dark:text-[#0f7a37]">
                       Attuale
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{plan.audience}</p>
+                <p className="mt-1 text-13 text-muted-foreground">{plan.audience}</p>
 
                 <p className="mt-3 font-heading text-2xl font-semibold tabular-nums">
                   {plan.price}
                 </p>
-                <p className="text-xs text-muted-foreground">{plan.priceNote}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{plan.setupNote}</p>
+                <p className="text-13 text-muted-foreground">{plan.priceNote}</p>
+                <p className="mt-1 text-13 text-muted-foreground">{plan.setupNote}</p>
 
                 <ul className="mt-4 flex-1 space-y-1.5 text-sm text-muted-foreground">
                   {plan.features.map((feature) => (

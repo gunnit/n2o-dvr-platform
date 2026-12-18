@@ -65,7 +65,7 @@ export function DpiUtilizzatiCard({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <CardTitle className="text-sm">DPI utilizzati</CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-13">
               Proposti dal settore: togli quelli che non si usano e aggiungi
               quelli mancanti. Compaiono nel documento generato.
             </CardDescription>
@@ -78,7 +78,7 @@ export function DpiUtilizzatiCard({
       </CardHeader>
       <CardContent className="space-y-3">
         {dpi.length === 0 ? (
-          <p className="text-xs text-muted-foreground">Nessun DPI indicato.</p>
+          <p className="text-13 text-muted-foreground">Nessun DPI indicato.</p>
         ) : (
           <ul className="space-y-1.5">
             {dpi.map((d, i) => (
@@ -146,7 +146,7 @@ export function MalattieContraibiliCard({
             <CardTitle className="text-sm">
               Malattie contraibili: sintomi e cura
             </CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-13">
               Agenti biologici del settore con le malattie che possono
               trasmettere. Sintomi e cura sono una proposta da rivedere con il
               Medico Competente; compaiono nel documento generato.
@@ -160,7 +160,7 @@ export function MalattieContraibiliCard({
       </CardHeader>
       <CardContent className="space-y-3">
         {agenti.length === 0 && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Nessun agente indicato.
           </p>
         )}
@@ -171,7 +171,7 @@ export function MalattieContraibiliCard({
           >
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-[180px] flex-1 space-y-1">
-                <Label htmlFor={`agente-${i}-patologia`} className="text-[11px] text-muted-foreground">
+                <Label htmlFor={`agente-${i}-patologia`} className="text-13 text-muted-foreground">
                   Malattia
                 </Label>
                 <Input
@@ -181,7 +181,7 @@ export function MalattieContraibiliCard({
                 />
               </div>
               <div className="min-w-[180px] flex-1 space-y-1">
-                <Label htmlFor={`agente-${i}-nome`} className="text-[11px] text-muted-foreground">
+                <Label htmlFor={`agente-${i}-nome`} className="text-13 text-muted-foreground">
                   Agente
                 </Label>
                 <Input
@@ -202,7 +202,7 @@ export function MalattieContraibiliCard({
             </div>
             <div className="grid gap-2 md:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`agente-${i}-sintomi`} className="text-[11px] text-muted-foreground">
+                <Label htmlFor={`agente-${i}-sintomi`} className="text-13 text-muted-foreground">
                   Sintomi principali
                 </Label>
                 <Textarea
@@ -213,7 +213,7 @@ export function MalattieContraibiliCard({
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`agente-${i}-cura`} className="text-[11px] text-muted-foreground">
+                <Label htmlFor={`agente-${i}-cura`} className="text-13 text-muted-foreground">
                   Cura e profilassi
                 </Label>
                 <Textarea

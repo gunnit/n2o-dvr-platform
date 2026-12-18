@@ -109,7 +109,7 @@ export function MmcCpOverride({
     <Card>
       <CardHeader className="border-b">
         <CardTitle className="text-sm">Lavoratore e Costante di Peso (CP)</CardTitle>
-        <CardDescription className="text-xs">
+        <CardDescription className="text-13">
           CP deriva da sesso e fascia d&apos;eta secondo NIOSH ISO 11228-1.
           Puoi modificare il valore fornendo una motivazione.
         </CardDescription>
@@ -117,7 +117,7 @@ export function MmcCpOverride({
       <CardContent className="space-y-4 pt-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="grid gap-1.5">
-            <Label htmlFor="worker-sesso" className="text-xs">
+            <Label htmlFor="worker-sesso" className="text-13">
               Sesso lavoratore
             </Label>
             <Select
@@ -129,7 +129,7 @@ export function MmcCpOverride({
             </Select>
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="worker-eta" className="text-xs">
+            <Label htmlFor="worker-eta" className="text-13">
               Eta (anni)
             </Label>
             <Input
@@ -140,7 +140,7 @@ export function MmcCpOverride({
               {...form.register("worker_eta", { valueAsNumber: true })}
             />
             {form.formState.errors.worker_eta?.message && (
-              <p className="text-[11px] text-[#b01e2e]">
+              <p className="text-13 text-[#b01e2e]">
                 {form.formState.errors.worker_eta.message}
               </p>
             )}
@@ -149,7 +149,7 @@ export function MmcCpOverride({
 
         <div className="flex flex-wrap items-center gap-3 rounded-md border bg-muted/30 p-3">
           <span className="text-sm">CP effettivo:</span>
-          <span className="text-lg font-semibold tabular-nums">
+          <span className="text-base font-semibold tabular-nums">
             {effectiveCp ?? "—"} kg
           </span>
           {override === undefined ? (
@@ -160,7 +160,7 @@ export function MmcCpOverride({
             </Badge>
           )}
           {fascia && override === undefined && (
-            <span className="text-xs text-muted-foreground">
+            <span className="text-13 text-muted-foreground">
               fascia: {fascia}
             </span>
           )}
@@ -177,7 +177,7 @@ export function MmcCpOverride({
         </div>
 
         {lookupError && (
-          <p className="text-[11px] text-[#8a5c23]">
+          <p className="text-13 text-[#8a5c23]">
             {lookupError}
           </p>
         )}
@@ -185,7 +185,7 @@ export function MmcCpOverride({
         {editing && (
           <div className="grid gap-3 rounded-md border border-[rgba(155,104,41,0.26)] bg-[rgba(155,104,41,0.05)] p-3">
             <div className="grid gap-1.5">
-              <Label htmlFor="cp-override" className="text-xs">
+              <Label htmlFor="cp-override" className="text-13">
                 Nuovo valore CP (kg)
               </Label>
               <Input
@@ -202,7 +202,7 @@ export function MmcCpOverride({
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="cp-motivazione" className="text-xs">
+              <Label htmlFor="cp-motivazione" className="text-13">
                 Motivazione (obbligatoria, min. 5 caratteri)
               </Label>
               <textarea
@@ -215,9 +215,9 @@ export function MmcCpOverride({
                 {...form.register("cp_motivazione")}
               />
               {motivazioneError && (
-                <p className="text-[11px] text-[#b01e2e]">{motivazioneError}</p>
+                <p className="text-13 text-[#b01e2e]">{motivazioneError}</p>
               )}
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 Caratteri: {motivazione?.length ?? 0}
               </p>
             </div>

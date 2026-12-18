@@ -748,7 +748,7 @@ export default function StressAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Stress Lavoro-Correlato</Badge>
             <span>D.Lgs. 81/2008 - INAIL Metodo Indicatori Oggettivi</span>
           </div>
@@ -785,7 +785,7 @@ export default function StressAssessmentPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
             <CardTitle className="text-sm">Valutazione per mansione</CardTitle>
           </div>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Compila una checklist separata per ogni mansione. Le mansioni
             sono quelle censite nel sopralluogo; la valutazione
             &laquo;Generale&raquo; copre l&apos;azienda intera.
@@ -868,7 +868,7 @@ export default function StressAssessmentPage() {
                           key={m}
                           size="sm"
                           variant="outline"
-                          className="h-7 text-xs"
+                          className="h-7 text-13"
                           onClick={() => {
                             setMansioni((prev) => [...prev, m]);
                           }}
@@ -881,7 +881,7 @@ export default function StressAssessmentPage() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 text-xs gap-1"
+                    className="h-7 text-13 gap-1"
                     onClick={() => setAddingMansione(true)}
                   >
                     <Plus className="h-3 w-3" />
@@ -898,7 +898,7 @@ export default function StressAssessmentPage() {
                   <div
                     key={i}
                     className={cn(
-                      "flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs cursor-pointer transition-colors",
+                      "flex items-center gap-2 rounded-md border px-3 py-1.5 text-13 cursor-pointer transition-colors",
                       (s.mansione ?? "__generale__") === activeTabValue
                         ? "border-primary/40 bg-primary/5"
                         : "border-border bg-background hover:bg-muted/50",
@@ -921,7 +921,7 @@ export default function StressAssessmentPage() {
 
       {/* Active mansione banner */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Badge variant="outline" className="text-xs">
+        <Badge variant="outline" className="text-13">
           Mansione: {mansioneLabel}
         </Badge>
         <span>
@@ -952,7 +952,7 @@ export default function StressAssessmentPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-sm">Misure correttive suggerite</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 {AZIONE_PER_LIVELLO[result.livello]}
               </CardDescription>
             </div>
@@ -976,12 +976,12 @@ export default function StressAssessmentPage() {
                   </>
                 )}
               </Button>
-              <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                livello attuale
+              <span className="text-13 text-muted-foreground">
+                Livello attuale
               </span>
               <span
                 className={cn(
-                  "inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium ring-1",
+                  "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
                   result.livello === "BASSO" &&
                     "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
                   result.livello === "MEDIO" &&
@@ -1027,7 +1027,7 @@ export default function StressAssessmentPage() {
                   )}
                 >
                   <div className="flex flex-wrap items-start gap-2">
-                    <Badge variant="outline" className="mt-0.5 shrink-0 text-[10px]">
+                    <Badge variant="outline" className="mt-0.5 shrink-0 text-13">
                       {idx + 1}
                     </Badge>
                     <textarea
@@ -1060,7 +1060,7 @@ export default function StressAssessmentPage() {
                       <Button
                         variant={dirty ? "default" : "ghost"}
                         size="sm"
-                        className="h-7 px-2 text-xs"
+                        className="h-7 px-2 text-13"
                         onClick={() => saveMisura(m.id)}
                         disabled={!dirty}
                       >
@@ -1069,7 +1069,7 @@ export default function StressAssessmentPage() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 px-2 text-xs text-muted-foreground hover:text-destructive"
+                        className="h-7 px-2 text-13 text-muted-foreground hover:text-destructive"
                         onClick={() => removeMisura(m.id)}
                       >
                         Rimuovi
@@ -1084,7 +1084,7 @@ export default function StressAssessmentPage() {
             <Button variant="outline" size="sm" onClick={addMisura}>
               + Aggiungi misura
             </Button>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Le misure modificate sono contrassegnate come &laquo;Personalizzato&raquo; e
               salvate nella libreria del cliente.
             </p>
@@ -1099,20 +1099,20 @@ export default function StressAssessmentPage() {
             <p className="text-sm font-medium">
               Conferma valutazione{activeMansione ? ` — ${activeMansione}` : ""}
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               {allAnswered
                 ? `Tutti i ${INDICATORS.length} indicatori compilati per ${mansioneLabel}. La valutazione sarà archiviata nel fascicolo cliente.`
                 : `Mancano ${result.unanswered.length} indicatori per ${mansioneLabel}. Completa la checklist per confermare.`}
             </p>
             {savedAt && (
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-13 text-muted-foreground">
                 Ultimo salvataggio: {new Date(savedAt).toLocaleString("it-IT")}
               </p>
             )}
             {finalizeMessage && (
               <p
                 className={cn(
-                  "mt-1 text-xs",
+                  "mt-1 text-13",
                   finalizeMessage.startsWith("Errore")
                     ? "text-destructive"
                     : "text-[#0c6b2f]",
@@ -1133,7 +1133,7 @@ export default function StressAssessmentPage() {
         </CardContent>
       </Card>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         Conteggio indicatori: {answeredCount} / {INDICATORS.length} - bozza
         salvata in locale (mansione: {mansioneLabel})
       </p>
@@ -1150,7 +1150,7 @@ function LivelloMicroBadge({ livello }: { livello: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-4 items-center rounded px-1 text-[10px] font-medium ring-1",
+        "inline-flex h-4 items-center rounded px-1 text-xs font-medium ring-1",
         upper === "BASSO" && "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
         upper === "MEDIO" && "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
         upper === "ALTO" && "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",

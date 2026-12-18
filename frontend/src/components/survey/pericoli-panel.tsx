@@ -667,7 +667,7 @@ export function PericoliPanel({
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between px-4 py-2 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50"
+        className="flex w-full items-center justify-between px-4 py-2 text-left text-13 font-medium text-muted-foreground transition-colors hover:bg-muted/50"
       >
         <span className="inline-flex items-center gap-2">
           {expanded ? (
@@ -677,7 +677,7 @@ export function PericoliPanel({
           )}
           Dettaglio pericoli — {categoriaLong}
           {summary.total > 0 && (
-            <Badge variant="outline" className="ml-1 text-[10px]">
+            <Badge variant="outline" className="ml-1 text-13">
               {summary.applied}/{summary.total} righe
             </Badge>
           )}
@@ -688,7 +688,7 @@ export function PericoliPanel({
       {expanded && (
         <div className="space-y-3 px-4 pb-4">
           {loadError && !loading && (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+            <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-13 text-destructive">
               <span>Caricamento pericoli non riuscito: {loadError}</span>
               <Button
                 type="button"
@@ -702,7 +702,7 @@ export function PericoliPanel({
           )}
 
           {!loadError && pericoli.length === 0 && !loading && (
-            <p className="text-xs italic text-muted-foreground">
+            <p className="text-13 italic text-muted-foreground">
               Nessun pericolo applicabile dal catalogo per questa
               combinazione (tipo ambiente + attrezzature). Aggiungi un
               pericolo personalizzato sotto.
@@ -744,8 +744,8 @@ export function PericoliPanel({
 
           {pericoli.length > 0 && (
             <div className="overflow-hidden rounded-md border bg-background">
-              <table className="w-full text-xs">
-                <thead className="bg-muted/50 text-[10px] uppercase tracking-wide text-muted-foreground">
+              <table className="w-full text-13">
+                <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
                   <tr>
                     <th className="w-[28px] p-2"></th>
                     <th className="p-2 text-left">Pericolo</th>
@@ -808,7 +808,7 @@ export function PericoliPanel({
                                   e.stopPropagation();
                                   setEditingId(isEditing ? null : p.id);
                                 }}
-                                className="flex items-center gap-1.5 text-left text-xs font-medium hover:text-primary"
+                                className="flex items-center gap-1.5 text-left text-13 font-medium hover:text-primary"
                                 title="Clicca per espandere/modificare"
                               >
                                 {isEditing ? (
@@ -822,7 +822,7 @@ export function PericoliPanel({
                                 {p.source === "custom" && (
                                   <Badge
                                     variant="info"
-                                    className="text-[9px]"
+                                    className="text-13"
                                   >
                                     Personalizzato
                                   </Badge>
@@ -830,7 +830,7 @@ export function PericoliPanel({
                                 {isDelegated && (
                                   <Badge
                                     variant="ai"
-                                    className="text-[9px]"
+                                    className="text-13"
                                   >
                                     {p.valutazione_riferimento}
                                   </Badge>
@@ -840,7 +840,7 @@ export function PericoliPanel({
                                     type="button"
                                     variant="outline"
                                     size="xs"
-                                    className="h-5 px-1.5 text-[9px]"
+                                    className="h-5 px-1.5 text-13"
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       toggleGestantiMode(p);
@@ -856,7 +856,7 @@ export function PericoliPanel({
                                     type="button"
                                     variant="outline"
                                     size="xs"
-                                    className="h-5 px-1.5 text-[9px]"
+                                    className="h-5 px-1.5 text-13"
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       toggleDelegated(p);
@@ -925,7 +925,7 @@ export function PericoliPanel({
                               <Badge
                                 variant="outline"
                                 className={cn(
-                                  "text-[10px] font-semibold",
+                                  "text-13 font-semibold",
                                   LIVELLO_STYLE[livello],
                                 )}
                               >
@@ -974,13 +974,13 @@ export function PericoliPanel({
               size="sm"
               variant="outline"
               onClick={addCustom}
-              className="h-7 text-xs"
+              className="h-7 text-13"
             >
               <Plus className="mr-1 h-3 w-3" />
               Aggiungi pericolo personalizzato
             </Button>
             {availableSuggestions.length > 0 && (
-              <details className="text-xs">
+              <details className="text-13">
                 <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                   + {availableSuggestions.length} dal catalogo non ancora
                   applicati
@@ -992,14 +992,14 @@ export function PericoliPanel({
                       className="flex items-start justify-between gap-2 rounded border bg-background px-2 py-1.5"
                     >
                       <div className="flex-1">
-                        <div className="text-xs font-medium">
+                        <div className="text-13 font-medium">
                           {s.pericolo.pericolo}
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1">
                           {s.matches_ambiente && (
                             <Badge
                               variant="success"
-                              className="text-[9px]"
+                              className="text-13"
                             >
                               <Sparkles className="mr-0.5 h-2.5 w-2.5" />
                               Adatto all&apos;ambiente
@@ -1008,7 +1008,7 @@ export function PericoliPanel({
                           {s.triggered_by_attrezzature.length > 0 && (
                             <Badge
                               variant="warning"
-                              className="text-[9px]"
+                              className="text-13"
                             >
                               <Wrench className="mr-0.5 h-2.5 w-2.5" />
                               {s.triggered_by_attrezzature.join(", ")}
@@ -1020,7 +1020,7 @@ export function PericoliPanel({
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+                        className="h-6 px-2 text-13"
                         onClick={() => addSuggestion(s)}
                       >
                         Aggiungi
@@ -1034,12 +1034,12 @@ export function PericoliPanel({
                 stays reachable, including the ones the automatic filter
                 left out — each with the reason and a Ripristina button. */}
             {availableExcluded.length > 0 && (
-              <details className="text-xs">
+              <details className="text-13">
                 <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                   {availableExcluded.length} esclusi dal suggerimento
                   automatico — ripristinabili
                 </summary>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-13 text-muted-foreground">
                   Rischi del catalogo di questa categoria che il filtro (tipo
                   di ambiente + attrezzature) ha lasciato fuori. Se uno
                   riguarda davvero questo ambiente, ripristinalo.
@@ -1051,11 +1051,11 @@ export function PericoliPanel({
                       className="flex items-start justify-between gap-2 rounded border border-dashed bg-background px-2 py-1.5"
                     >
                       <div className="flex-1">
-                        <div className="text-xs font-medium">
+                        <div className="text-13 font-medium">
                           {s.pericolo.pericolo}
                         </div>
                         {s.exclusion_reason && (
-                          <div className="mt-0.5 text-[11px] text-muted-foreground">
+                          <div className="mt-0.5 text-13 text-muted-foreground">
                             {s.exclusion_reason}
                           </div>
                         )}
@@ -1064,7 +1064,7 @@ export function PericoliPanel({
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+                        className="h-6 px-2 text-13"
                         onClick={() => addSuggestion(s)}
                       >
                         Ripristina
@@ -1091,7 +1091,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
   return (
     <div className="space-y-2">
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Pericolo
           </span>
@@ -1099,10 +1099,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
             value={pericolo.pericolo}
             onChange={(e) => onChange({ pericolo: e.target.value })}
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded border bg-background p-1.5 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Condizioni di impiego o esposizione
           </span>
@@ -1112,10 +1112,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
               onChange({ condizioni_esposizione: e.target.value || null })
             }
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded border bg-background p-1.5 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Rischio
           </span>
@@ -1123,10 +1123,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
             value={pericolo.rischio ?? ""}
             onChange={(e) => onChange({ rischio: e.target.value || null })}
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded border bg-background p-1.5 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Misure di prevenzione e DPI
           </span>
@@ -1136,7 +1136,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
               onChange({ misure_prevenzione: e.target.value || null })
             }
             rows={3}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded border bg-background p-1.5 text-13"
           />
         </label>
       </div>
@@ -1146,7 +1146,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
           variant="outline"
           size="sm"
           onClick={onClose}
-          className="h-7 text-xs"
+          className="h-7 text-13"
         >
           Chiudi
         </Button>

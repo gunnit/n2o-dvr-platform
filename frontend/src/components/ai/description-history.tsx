@@ -123,12 +123,12 @@ export function DescriptionHistory({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="-my-1 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+          className="-my-1 py-1 text-13 font-medium text-muted-foreground hover:text-foreground"
         >
           {open ? "Nascondi cronologia" : "Mostra cronologia descrizione"}
         </button>
         {open && revisions.length > 0 && (
-          <span className="text-xs text-muted-foreground">
+          <span className="text-13 text-muted-foreground">
             {revisions.length} revision{revisions.length === 1 ? "e" : "i"}
           </span>
         )}
@@ -137,7 +137,7 @@ export function DescriptionHistory({
       {open && (
         <div className="rounded-md border border-input bg-muted/30 p-2">
           {loading && (
-            <div className="flex items-center justify-center py-4 text-xs text-muted-foreground">
+            <div className="flex items-center justify-center py-4 text-13 text-muted-foreground">
               <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
               Caricamento cronologia...
             </div>
@@ -145,12 +145,12 @@ export function DescriptionHistory({
           {error && (
             // A load failure inside a dropdown list; a bordered alert panel
             // would not fit the popover. role=alert so it is still announced.
-            <p role="alert" className="px-2 py-1 text-xs text-destructive">
+            <p role="alert" className="px-2 py-1 text-13 text-destructive">
               {error}
             </p>
           )}
           {!loading && !error && revisions.length === 0 && (
-            <p className="px-2 py-3 text-center text-xs text-muted-foreground">
+            <p className="px-2 py-3 text-center text-13 text-muted-foreground">
               Nessuna revisione registrata. Le modifiche future saranno tracciate.
             </p>
           )}
@@ -177,7 +177,7 @@ export function DescriptionHistory({
                     )}
                   </span>
                   <div className="flex-1 space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-13 text-muted-foreground">
                       <span>
                         {rev.source === "ai" ? "AI" : "Manuale"} ·{" "}
                         {formatTs(rev.created_at)}
@@ -188,14 +188,14 @@ export function DescriptionHistory({
                         </span>
                       )}
                     </div>
-                    <p className="text-xs leading-snug text-foreground">
+                    <p className="text-13 leading-snug text-foreground">
                       {preview(rev.content)}
                     </p>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 px-2 text-xs"
+                    className="h-7 px-2 text-13"
                     onClick={() => handleRestore(rev)}
                     disabled={restoringId === rev.id}
                   >

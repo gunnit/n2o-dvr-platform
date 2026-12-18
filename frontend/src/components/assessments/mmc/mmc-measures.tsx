@@ -69,7 +69,7 @@ export function MmcMeasures({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 pt-4">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-13 text-muted-foreground">
           Misure di prevenzione primaria richieste ai sensi dell&apos;art. 168
           D.Lgs. 81/2008 quando l&apos;indice di sollevamento supera 1.00.
           Rivedere ciascuna misura e adattarla alla realta aziendale.

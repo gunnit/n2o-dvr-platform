@@ -565,7 +565,7 @@ export default function PeeProceduresPage() {
               ? planDraft.squadra_emergenza
               : plan.squadra_emergenza
             ).length === 0 ? (
-              <p className="text-xs text-muted-foreground italic">
+              <p className="text-13 text-muted-foreground italic">
                 Nessun membro configurato.
               </p>
             ) : (
@@ -626,7 +626,7 @@ export default function PeeProceduresPage() {
             </div>
             {planEditing ? (
               telefoniRows.length === 0 ? (
-                <p className="text-xs text-muted-foreground italic">
+                <p className="text-13 text-muted-foreground italic">
                   Nessun numero configurato (al momento della generazione verrà
                   incluso almeno il Numero Unico di Emergenza (NUE) 112).
                 </p>
@@ -663,7 +663,7 @@ export default function PeeProceduresPage() {
                 </div>
               )
             ) : Object.keys(plan.telefoni_emergenza).length === 0 ? (
-              <p className="text-xs text-muted-foreground italic">
+              <p className="text-13 text-muted-foreground italic">
                 Nessun numero configurato (al momento della generazione verrà
                 incluso almeno il Numero Unico di Emergenza (NUE) 112).
               </p>
@@ -680,7 +680,7 @@ export default function PeeProceduresPage() {
                 ))}
               </div>
             )}
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               I numeri nazionali di emergenza (113, 115, 118…) vengono riportati
               nel documento come Numero Unico di Emergenza (NUE) 112. I numeri
               dei referenti aziendali restano invariati.
@@ -746,7 +746,7 @@ export default function PeeProceduresPage() {
                       {proc.personalizzata && (
                         <Badge
                           variant="info"
-                          className="text-[11px]"
+                          className="text-13"
                         >
                           Personalizzata
                         </Badge>

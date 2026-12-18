@@ -839,7 +839,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
                 </div>
                 <span
                   className={cn(
-                    "hidden text-[11px] font-bold tracking-tight md:block",
+                    "hidden text-13 font-bold tracking-tight md:block",
                     isActive && "text-primary-container",
                     !isActive && isCompleted && "text-slate-600",
                     !isActive && !isCompleted && "text-slate-400"
@@ -878,7 +878,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
           <div className="glass-card rounded-xl p-6">
-            <h4 className="mb-6 font-heading text-lg font-bold text-primary-container">
+            <h4 className="mb-6 font-heading text-base font-semibold text-primary-container">
               Riepilogo Sopralluogo
             </h4>
             <div className="mb-6 flex flex-col items-center">
@@ -913,7 +913,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
                   {/* Name what the number counts. It measures the *required*
                       steps, so it reads 25% on step 1 of 7 and looks broken
                       next to "Passo 1 di 7" unless it says so (P3-5). */}
-                  <span className="text-[9px] font-bold uppercase text-slate-400">
+                  <span className="text-13 font-bold text-slate-400">
                     Passi obbligatori
                   </span>
                 </div>
@@ -968,14 +968,14 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
                       >
                         {step.label}
                         {!step.required && (
-                          <span className="ml-1 text-[10px] font-medium uppercase text-slate-400">
+                          <span className="ml-1 text-13 font-medium text-slate-400">
                             (opz.)
                           </span>
                         )}
                       </span>
                     </div>
                     {isActive && (
-                      <span className="text-xs font-bold text-primary-container">
+                      <span className="text-13 font-bold text-primary-container">
                         In corso
                       </span>
                     )}
@@ -991,7 +991,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
       <footer className="fixed bottom-0 left-0 right-0 z-30 flex h-16 items-center justify-between gap-3 border-t border-slate-200/50 bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:left-64 lg:px-8">
         <div className="hidden items-center gap-2 sm:flex">
           <CloudUpload className="h-4 w-4 shrink-0 text-[#0f7a37]" strokeWidth={2} />
-          <span className="whitespace-nowrap text-[11px] font-medium tracking-tight text-slate-400">
+          <span className="whitespace-nowrap text-13 font-medium tracking-tight text-slate-400">
             Passo {currentStep + 1} di {STEPS.length}
             {saving ? " — salvataggio..." : " — bozza salvata"}
           </span>
@@ -1000,7 +1000,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
           {!isSigned && currentStepErrors.length > 0 && (
             <div
               role="alert"
-              className="flex max-w-md items-center gap-1.5 text-xs font-medium text-[#b01e2e]"
+              className="flex max-w-md items-center gap-1.5 text-13 font-medium text-[#b01e2e]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
               <span className="truncate">{currentStepErrors[0].message}</span>

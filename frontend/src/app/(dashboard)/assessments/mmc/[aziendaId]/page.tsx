@@ -519,7 +519,7 @@ export default function MmcAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Rischio MMC</Badge>
             <span>D.Lgs. 81/2008 · NIOSH ISO 11228-1</span>
           </div>
@@ -537,11 +537,11 @@ export default function MmcAssessmentPage() {
               <Badge variant="success">
                 Già valutati: {personeGiaValutate.length}
               </Badge>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-13 text-muted-foreground">
                 Lavoratori con almeno un sollevamento MMC in archivio.
               </span>
             </div>
-            <ul className="flex flex-wrap gap-2 text-xs">
+            <ul className="flex flex-wrap gap-2 text-13">
               {personeGiaValutate.map((p) => {
                 const v = valutatePerPersona.get(p.id);
                 const isBeingEdited =
@@ -607,7 +607,7 @@ export default function MmcAssessmentPage() {
         <div className="rounded-md border bg-card px-4 py-3">
           <label
             htmlFor="mmc-persona"
-            className="block text-xs font-medium uppercase tracking-wide text-muted-foreground"
+            className="block text-13 font-medium text-muted-foreground"
           >
             Lavoratore valutato
           </label>
@@ -632,7 +632,7 @@ export default function MmcAssessmentPage() {
             })}
           </Select>
           {cfDerived && (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-13 text-muted-foreground">
               (età {cfDerived.age}
               {cfDerived.sex ? `, sesso ${cfDerived.sex}` : ""}, dedotta da CF)
             </p>

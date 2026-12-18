@@ -237,7 +237,7 @@ function CriticitaBadge({ criticita }: { criticita: Criticita }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ring-1",
+        "inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium ring-1",
         CRITICITA_BADGE[criticita],
       )}
     >
@@ -262,7 +262,7 @@ function AnswerButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium ring-1 transition-colors",
+        "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
             ? "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]"
@@ -543,7 +543,7 @@ export function BiologicoForm({
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Settore di riferimento</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Il settore determina la checklist tecnica e gli agenti biologici
             pre-popolati nel documento.
           </CardDescription>
@@ -572,7 +572,7 @@ export function BiologicoForm({
                       <span className="text-sm font-medium">{meta.label}</span>
                       {active && <Badge variant="secondary">Attivo</Badge>}
                     </div>
-                    <p className="mt-1 text-[11px] text-muted-foreground">
+                    <p className="mt-1 text-13 text-muted-foreground">
                       {meta.normativa}
                     </p>
                   </button>
@@ -589,7 +589,7 @@ export function BiologicoForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Classificazione rischio</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 Calcolo live: somma pesata delle risposte NO / peso massimo
                 applicabile (criticità alta=3, media=2, bassa=1)
               </CardDescription>
@@ -599,8 +599,8 @@ export function BiologicoForm({
                 <div className="text-2xl font-semibold tabular-nums">
                   {result.noWeight}/{result.maxWeight || 0}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  rapporto {(result.ratio * 100).toFixed(0)}%
+                <div className="text-13 text-muted-foreground">
+                  Rapporto {(result.ratio * 100).toFixed(0)}%
                 </div>
               </div>
               <LivelloBadge
@@ -626,14 +626,14 @@ export function BiologicoForm({
                   }}
                 />
               </div>
-              <div className="mt-1 flex justify-between text-[10px] uppercase tracking-wide text-muted-foreground">
+              <div className="mt-1 flex justify-between text-13 text-muted-foreground">
                 <span>Basso</span>
                 <span>15%</span>
                 <span>40%</span>
                 <span>Alto</span>
               </div>
             </div>
-            <Badge variant="secondary" className="gap-1 text-xs">
+            <Badge variant="secondary" className="gap-1 text-13">
               <span className="tabular-nums">
                 {answeredCount}/{items.length || 0}
               </span>
@@ -651,7 +651,7 @@ export function BiologicoForm({
               <CardTitle className="text-sm">
                 Checklist {SETTORE_META[settore].label}
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 {items.length} controlli · {SETTORE_META[settore].normativa}
               </CardDescription>
             </div>
@@ -660,7 +660,7 @@ export function BiologicoForm({
               size="sm"
               onClick={resetDraft}
               disabled={Object.keys(risposte).length === 0}
-              className="h-7 px-2 text-xs"
+              className="h-7 px-2 text-13"
             >
               Azzera risposte settore
             </Button>
@@ -697,7 +697,7 @@ export function BiologicoForm({
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge
                           variant="outline"
-                          className="text-[10px] tabular-nums"
+                          className="text-13 tabular-nums"
                         >
                           {item.id}
                         </Badge>
@@ -753,7 +753,7 @@ export function BiologicoForm({
       <Card>
         <CardHeader>
           <CardTitle className="text-sm">Protocollo sanitario aziendale</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Descrivi visite mediche, esami periodici, vaccinazioni e gestione
             delle esposizioni accidentali. Appare nella sezione Sorveglianza
             sanitaria del documento generato.

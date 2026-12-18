@@ -26,7 +26,7 @@ export function IncendioVvfBanner({ visible }: IncendioVvfBannerProps) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-3 rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] p-3 text-[#c72a3a] shadow-stripe-ambient"
+      className="flex items-start gap-3 rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] p-3 text-[#c72a3a]"
     >
       <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
       <div>

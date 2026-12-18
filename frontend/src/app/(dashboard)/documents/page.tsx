@@ -305,7 +305,7 @@ function Documents() {
             type="button"
             onClick={handleGenerateAll}
             disabled={generatingAll}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {generatingAll ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -318,7 +318,7 @@ function Documents() {
       </div>
 
       {/* Azienda Selector */}
-      <div className="rounded-md border border-border bg-white p-6 shadow-stripe-ambient">
+      <div className="rounded-md border border-border bg-white p-6">
         <div className="space-y-2">
           <Label htmlFor="azienda-select">Seleziona Azienda</Label>
           {loadingAziende ? (
@@ -382,10 +382,10 @@ function Documents() {
               <div key={category} className="space-y-3">
                 <div className="flex items-baseline gap-3 border-b border-dashed border-border pb-2">
                   <span className={cn("h-2 w-2 rounded-full", catMeta.rail)} />
-                  <h3 className="font-heading text-[14px] font-semibold text-foreground">
+                  <h3 className="font-heading text-sm font-semibold text-foreground">
                     {catMeta.label}
                   </h3>
-                  <span className="tnum text-[12px] text-[#94a3b8]">
+                  <span className="tnum text-13 text-[#94a3b8]">
                     {items.length} document{items.length === 1 ? "o" : "i"}
                   </span>
                 </div>
@@ -444,7 +444,7 @@ function Documents() {
                                 }
                               />
                             ) : (
-                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-[11.5px] font-medium text-[#94a3b8] whitespace-nowrap">
+                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-xs font-medium text-[#94a3b8] whitespace-nowrap">
                                 Mai generato
                               </span>
                             )
@@ -452,7 +452,7 @@ function Documents() {
                         />
 
                         {blockedByDvr && (
-                          <Callout tone="warn" dense className="px-2 py-1 text-[11.5px]">
+                          <Callout tone="warn" dense className="px-2 py-1 text-13">
                             Genera prima il DVR Master
                           </Callout>
                         )}
@@ -461,7 +461,7 @@ function Documents() {
                           <Callout
                             tone="warn"
                             dense
-                            className="px-2 py-1.5 text-[11.5px]"
+                            className="px-2 py-1.5 text-13"
                             icon={<Lock className="h-3 w-3" strokeWidth={2} />}
                             action={
                               <Link
@@ -513,7 +513,7 @@ function Documents() {
                         )}
 
                         {status === "bozza" && existing?.error_message && (
-                          <p className="text-[11.5px] text-[#8a5c23]">
+                          <p className="text-13 text-[#8a5c23]">
                             {existing.error_message}
                           </p>
                         )}
@@ -632,7 +632,7 @@ function Documents() {
           </DialogHeader>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">
+              <span className="text-13 text-muted-foreground">
                 {haccpSelected.size} di {HACCP_FORM_CODES.length} selezionate
               </span>
               <div className="flex gap-2">
@@ -662,7 +662,7 @@ function Documents() {
                 return (
                   <label
                     key={f.code}
-                    className="flex items-start gap-2 rounded-md border border-input p-2 text-xs transition-colors hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+                    className="flex items-start gap-2 rounded-md border border-input p-2 text-13 transition-colors hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5"
                   >
                     <input
                       type="checkbox"

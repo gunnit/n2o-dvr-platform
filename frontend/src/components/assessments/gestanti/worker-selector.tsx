@@ -61,7 +61,7 @@ export function WorkerSelector({ workers, selectedId, onSelect, loading }: Props
             </optgroup>
           )}
         </Select>
-        <span className="text-xs text-muted-foreground md:whitespace-nowrap">
+        <span className="text-13 text-muted-foreground md:whitespace-nowrap">
           {women.length} lavoratric{women.length === 1 ? "e" : "i"}
           {unknown.length > 0 && ` · ${unknown.length} senza sesso`}
         </span>

@@ -237,7 +237,7 @@ export default function AdminBrandingPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="Logo studio" className="max-h-full max-w-full object-contain" />
               ) : (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-13 text-muted-foreground">
                   {loading ? "Caricamento…" : "Nessun logo"}
                 </span>
               )}

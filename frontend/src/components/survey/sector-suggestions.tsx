@@ -111,7 +111,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
                 ? ` (ATECO ${summary.ateco_prefix}xx)`
                 : ""}
             </p>
-            <p className="text-xs text-[#0c6b2f]">
+            <p className="text-13 text-[#0c6b2f]">
               Vedi attrezzature, rischi e sostanze ricorrenti — usali come
               punto di partenza.
             </p>
@@ -166,7 +166,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
 
                   {att.length > 0 && (
                     <div>
-                      <p className="mb-1.5 text-xs font-medium text-muted-foreground">
+                      <p className="mb-1.5 text-13 font-medium text-muted-foreground">
                         Attrezzature ricorrenti
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -188,7 +188,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
 
                   {ris.length > 0 && (
                     <div>
-                      <p className="mb-1.5 text-xs font-medium text-muted-foreground">
+                      <p className="mb-1.5 text-13 font-medium text-muted-foreground">
                         Rischi tipici (% applicabile, P medio, D medio)
                       </p>
                       <div className="flex flex-wrap gap-1.5">

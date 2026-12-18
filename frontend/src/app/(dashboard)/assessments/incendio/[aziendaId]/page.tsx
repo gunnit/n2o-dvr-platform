@@ -326,7 +326,7 @@ export default function IncendioAssessmentPage() {
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Rischio Incendio</Badge>
             <span>D.Lgs. 81/2008 · D.M. 03/09/2021</span>
           </div>
@@ -359,7 +359,7 @@ export default function IncendioAssessmentPage() {
               <p className="text-sm font-medium text-[#c72a3a]">
                 Impossibile caricare la valutazione
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {loadError} Il modulo resta chiuso finché le aree archiviate
                 non sono leggibili, per non creare duplicati.
               </p>
@@ -383,13 +383,13 @@ export default function IncendioAssessmentPage() {
                 <CardTitle className="text-sm">
                   Valutazioni archiviate ({existing.length})
                 </CardTitle>
-                <CardDescription className="text-xs">
+                <CardDescription className="text-13">
                   Modifica i valori qui sotto e premi &quot;Salva valutazione&quot;
                   per aggiornare il fascicolo.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">
                   {existing.map((r) => {
                     const livello = toUi(r.livello_rischio);
                     return (
@@ -401,7 +401,7 @@ export default function IncendioAssessmentPage() {
                         {livello ? (
                           <span
                             className={cn(
-                              "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ring-1",
+                              "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
                               BAND_CLASS[livello],
                             )}
                           >
@@ -428,20 +428,20 @@ export default function IncendioAssessmentPage() {
                   <CardTitle className="text-sm">
                     Azione consigliata — livello massimo
                   </CardTitle>
-                  <CardDescription className="text-xs">
+                  <CardDescription className="text-13">
                     {result.maxLivello
                       ? AZIONE_PER_LIVELLO[result.maxLivello]
                       : "Completa i tre parametri di almeno un'area per ottenere l'azione consigliata."}
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                    livello max
+                  <span className="text-13 text-muted-foreground">
+                    Livello max
                   </span>
                   {result.maxLivello ? (
                     <span
                       className={cn(
-                        "inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium ring-1",
+                        "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
                         BAND_CLASS[result.maxLivello],
                       )}
                     >
@@ -460,7 +460,7 @@ export default function IncendioAssessmentPage() {
             <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div>
                 <p className="text-sm font-medium">Salva valutazione</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   {saveAllowed
                     ? `Tutte le aree (${result.areas.length}) sono compilate. La valutazione sarà archiviata nel fascicolo cliente.`
                     : result.allComplete
@@ -470,7 +470,7 @@ export default function IncendioAssessmentPage() {
                 {saveMessage && (
                   <p
                     className={cn(
-                      "mt-1 text-xs",
+                      "mt-1 text-13",
                       saveMessage.startsWith("Errore") ||
                         saveMessage.startsWith("Discrepanza")
                         ? "text-destructive"

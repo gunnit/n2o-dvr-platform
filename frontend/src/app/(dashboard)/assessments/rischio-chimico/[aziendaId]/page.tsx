@@ -359,7 +359,7 @@ export default function RischioChimicoAssessmentPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="flex items-center gap-2 text-13 text-muted-foreground">
           <Badge variant="secondary">Allegato Rischio Chimico</Badge>
           <span>Titolo IX Capo I D.Lgs. 81/2008 · MoVaRisCh</span>
         </div>
@@ -455,7 +455,7 @@ export default function RischioChimicoAssessmentPage() {
           </div>
 
           {form.sostanza_id && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Frasi H:{" "}
               {(sostanzaById.get(form.sostanza_id)?.frasi_h ?? []).join(", ") || "nessuna"}
               {" · "}Stato:{" "}
@@ -469,7 +469,7 @@ export default function RischioChimicoAssessmentPage() {
               {suggesting ? "Proposta in corso…" : "Proponi con AI"}
             </Button>
             {motivazione && (
-              <p className="flex-1 text-xs text-muted-foreground">{motivazione}</p>
+              <p className="flex-1 text-13 text-muted-foreground">{motivazione}</p>
             )}
           </div>
 

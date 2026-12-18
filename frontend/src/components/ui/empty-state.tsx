@@ -43,9 +43,9 @@ export function EmptyState({
         </span>
       )}
       <div className="space-y-1">
-        <p className="text-[14px] font-medium text-label">{title}</p>
+        <p className="text-sm font-medium text-label">{title}</p>
         {body && (
-          <p className="mx-auto max-w-[420px] text-[13px] leading-[1.5] text-muted-foreground">
+          <p className="mx-auto max-w-[420px] text-13 leading-[1.5] text-muted-foreground">
             {body}
           </p>
         )}
@@ -74,7 +74,7 @@ export function EmptyStateCard({
         "rounded-md border bg-white",
         dashed
           ? "border-dashed border-[#dbe4ee]"
-          : "border-border shadow-stripe-ambient",
+          : "border-border",
       )}
     >
       <EmptyState {...props} />

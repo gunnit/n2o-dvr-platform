@@ -286,7 +286,7 @@ export default function EditAziendaPage() {
       <div className="space-y-4">
         <Link
           href={`/aziende/${id}`}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-13 font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna all&apos;azienda
@@ -303,7 +303,7 @@ export default function EditAziendaPage() {
       <div className="space-y-2">
         <Link
           href={`/aziende/${id}`}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-13 font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           {azienda.ragione_sociale}
@@ -338,7 +338,7 @@ export default function EditAziendaPage() {
                   className={fieldErrors.partita_iva ? "border-destructive" : ""}
                 />
                 {fieldErrors.partita_iva && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-13 text-destructive">
                     {fieldErrors.partita_iva}
                   </p>
                 )}
@@ -354,7 +354,7 @@ export default function EditAziendaPage() {
                   }
                 />
                 {fieldErrors.codice_fiscale && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-13 text-destructive">
                     {fieldErrors.codice_fiscale}
                   </p>
                 )}
@@ -392,7 +392,7 @@ export default function EditAziendaPage() {
                   className={fieldErrors.codice_ateco ? "border-destructive" : ""}
                 />
                 {fieldErrors.codice_ateco && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-13 text-destructive">
                     {fieldErrors.codice_ateco}
                   </p>
                 )}
@@ -559,7 +559,7 @@ export default function EditAziendaPage() {
                   {seismicLookup.kind === "found" && (
                     <Badge
                       variant="success"
-                      className="text-[10px]"
+                      className="text-13"
                       title={`Compilata dal lookup comune "${seismicLookup.comune}" (OPCM 3519/2006).`}
                     >
                       <Check className="mr-1 h-2.5 w-2.5" />
@@ -606,7 +606,7 @@ export default function EditAziendaPage() {
                   </Button>
                 </div>
                 {seismicLookup.kind === "not_found" && (
-                  <p className="flex items-start gap-1 text-[11px] text-[#8a5c23]">
+                  <p className="flex items-start gap-1 text-13 text-[#8a5c23]">
                     <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                     Comune non trovato. Inseriscilo manualmente.
                   </p>

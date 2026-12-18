@@ -45,7 +45,7 @@ export function FormError({
           />
         </svg>
       </span>
-      <p className="text-[13px] leading-[1.45] text-[#c72a3a]">{children}</p>
+      <p className="text-13 leading-[1.45] text-[#c72a3a]">{children}</p>
     </div>
   );
 }
@@ -69,7 +69,7 @@ export function FieldError({
   if (!children) return null;
 
   return (
-    <p id={id} className="text-xs text-destructive">
+    <p id={id} className="text-13 text-destructive">
       {children}
     </p>
   );

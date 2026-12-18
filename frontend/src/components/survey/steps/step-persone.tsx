@@ -147,7 +147,7 @@ function createEmptyPersona(aziendaId: string): Persona {
 
 function roleBadges(p: Persona) {
   return RUOLI.filter((r) => p[r.key]).map((r) => (
-    <Badge key={r.key} variant="secondary" className="text-xs">
+    <Badge key={r.key} variant="secondary" className="text-13">
       {r.short}
     </Badge>
   ));
@@ -381,7 +381,7 @@ export function StepPersone({
       <div>
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h3 className="font-heading text-xl font-bold text-on-surface">
+            <h3 className="font-heading text-base font-semibold text-on-surface">
               Persone
             </h3>
             <p className="mt-1 text-sm text-on-surface-variant">
@@ -430,7 +430,7 @@ export function StepPersone({
                           )}
                         </span>
                         {p.is_esterno && (
-                          <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide text-[#8a5c23]">
+                          <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-xs font-medium text-[#8a5c23]">
                             Esterno
                           </span>
                         )}
@@ -443,7 +443,7 @@ export function StepPersone({
                       {p.ambiente_ids.length === 0 ? (
                         <span className="text-muted-foreground">—</span>
                       ) : (
-                        <span className="text-xs">
+                        <span className="text-13">
                           {p.ambiente_ids
                             .map((id) => ambienteById(id)?.nome ?? "?")
                             .join(", ")}
@@ -507,7 +507,7 @@ export function StepPersone({
                       <div className="space-y-2">
                         <h4 className="text-sm font-semibold text-on-surface">
                           Dipendenti
-                          <span className="ml-2 text-xs font-normal text-on-surface-variant">
+                          <span className="ml-2 text-13 font-normal text-on-surface-variant">
                             {dipendenti.length}
                           </span>
                         </h4>
@@ -521,11 +521,11 @@ export function StepPersone({
                       <div className="space-y-2">
                         <h4 className="text-sm font-semibold text-on-surface">
                           Consulenti esterni
-                          <span className="ml-2 text-xs font-normal text-on-surface-variant">
+                          <span className="ml-2 text-13 font-normal text-on-surface-variant">
                             {esterni.length}
                           </span>
                         </h4>
-                        <p className="text-xs text-on-surface-variant">
+                        <p className="text-13 text-on-surface-variant">
                           Medico Competente / RSPP non dipendenti
                           dell&apos;azienda. Compaiono nell&apos;organigramma
                           DVR con il suffisso &quot;(esterno)&quot;.
@@ -605,7 +605,7 @@ export function StepPersone({
                   {(cfError ||
                     (cfInvalid &&
                       "Codice fiscale non valido (16 caratteri alfanumerici)")) && (
-                    <p className="text-xs text-destructive">
+                    <p className="text-13 text-destructive">
                       {cfError ??
                         "Codice fiscale non valido (16 caratteri alfanumerici)"}
                     </p>
@@ -686,7 +686,7 @@ export function StepPersone({
               <div className="space-y-2">
                 <Label>Ambienti assegnati</Label>
                 {ambienti.length === 0 ? (
-                  <p className="rounded-md border border-dashed border-input p-3 text-xs text-muted-foreground">
+                  <p className="rounded-md border border-dashed border-input p-3 text-13 text-muted-foreground">
                     Nessun ambiente ancora dichiarato. Torna allo Step 2
                     &quot;Ambienti&quot; per aggiungerli.
                   </p>

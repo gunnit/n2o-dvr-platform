@@ -147,7 +147,7 @@ export function PhaseCard({
         >
           <GripVertical className="h-4 w-4" />
         </button>
-        <span className="text-xs tabular-nums text-muted-foreground">
+        <span className="text-13 tabular-nums text-muted-foreground">
           #{index + 1}
         </span>
         <Input
@@ -183,7 +183,7 @@ export function PhaseCard({
         <CardContent className="space-y-4">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <Label className="text-xs">Descrizione</Label>
+              <Label className="text-13">Descrizione</Label>
               <Button
                 type="button"
                 variant="outline"
@@ -217,11 +217,11 @@ export function PhaseCard({
 
           {/* --- Dipende da (chip picker) ---------------------------- */}
           <div>
-            <Label className="text-xs">
+            <Label className="text-13">
               Dipende da (predecessori) — clicca per aggiungere/rimuovere
             </Label>
             {candidates.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 Nessun'altra fase ancora definita.
               </p>
             ) : (
@@ -239,7 +239,7 @@ export function PhaseCard({
                       <Badge
                         variant={active ? "default" : "outline"}
                         className={cn(
-                          "cursor-pointer text-xs",
+                          "cursor-pointer text-13",
                           active &&
                             "bg-primary/15 text-primary-foreground ring-1 ring-primary/40",
                         )}
@@ -252,7 +252,7 @@ export function PhaseCard({
               </div>
             )}
             {dipendeDa.length > 0 && (
-              <p className="pt-1 text-[10px] text-muted-foreground">
+              <p className="pt-1 text-13 text-muted-foreground">
                 {dipendeDa.length} predecessor
                 {dipendeDa.length === 1 ? "e" : "i"} selezionat
                 {dipendeDa.length === 1 ? "o" : "i"}.

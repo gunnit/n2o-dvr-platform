@@ -99,7 +99,7 @@ export default function SurveyPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cerca azienda, ATECO, città…"
-              className="h-9 w-full rounded-md border border-border bg-white pl-9 pr-3 text-[13.5px] text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
+              className="h-9 w-full rounded-md border border-border bg-white pl-9 pr-3 text-13 text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
             />
           </div>
           <FilterTabs
@@ -120,7 +120,7 @@ export default function SurveyPage() {
           action={
             <Link
               href="/aziende/new"
-              className="inline-flex h-9 items-center rounded-md border border-border bg-white px-3 text-[13px] font-medium text-label transition-colors hover:border-[#d1d9e3]"
+              className="inline-flex h-9 items-center rounded-md border border-border bg-white px-3 text-13 font-medium text-label transition-colors hover:border-[#d1d9e3]"
             >
               Aggiungi azienda
             </Link>
@@ -153,21 +153,21 @@ export default function SurveyPage() {
               <Link
                 key={azienda.id}
                 href={`/survey/${azienda.id}`}
-                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-border bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
+                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-border bg-white p-[18px] transition-colors hover:border-primary/40 hover:bg-muted/50"
               >
                 <div className="flex items-start gap-3">
                   <Monogram accent={meta.accent}>{mono}</Monogram>
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
+                    <h3 className="truncate font-heading text-base font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                       {azienda.ragione_sociale}
                     </h3>
                     {city ? (
-                      <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+                      <div className="mt-1 flex items-center gap-1.5 text-13 text-muted-foreground">
                         <MapPin className="h-3 w-3 text-[#0ea5e9]" strokeWidth={2} />
                         <span className="truncate">{city}</span>
                       </div>
                     ) : (
-                      <div className="mt-1 text-[12.5px] italic text-[#94a3b8]">
+                      <div className="mt-1 text-13 italic text-[#94a3b8]">
                         Sede non specificata
                       </div>
                     )}
@@ -197,7 +197,7 @@ export default function SurveyPage() {
                   ) : (
                     <span />
                   )}
-                  <span className="text-[12px] font-semibold text-primary transition-transform group-hover:translate-x-0.5">
+                  <span className="text-13 font-semibold text-primary transition-transform group-hover:translate-x-0.5">
                     {CTA_LABEL[key]} →
                   </span>
                 </div>

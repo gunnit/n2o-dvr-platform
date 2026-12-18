@@ -19,7 +19,7 @@ export function Header({
   const { open, toggle } = useNavDrawer();
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 text-[13px] backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 text-13 backdrop-blur-xl sm:px-6 lg:px-8">
       <button
         type="button"
         onClick={toggle}

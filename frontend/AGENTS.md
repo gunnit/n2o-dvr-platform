@@ -6,4 +6,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Design system
 
-Before generating or restyling any UI, read `./DESIGN.md` (Stripe-inspired, with an N2O brand-override preamble at the top). That file is the contract for colors, typography, spacing, shadows, and radius. The override section (§0) trumps the Stripe defaults wherever they disagree.
+Before generating or restyling any UI, read `./DESIGN.md`. That file is the contract for colors, typography, spacing, surfaces, and radius. Start with §0: it says which rules apply to the signed-in app (Geist, six text sizes, outlined panels without shadows) and which to the public pages, which keep their own look (§9).

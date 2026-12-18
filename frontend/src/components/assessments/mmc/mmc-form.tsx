@@ -490,7 +490,7 @@ export function MmcForm({
               <CardTitle className="text-base">
                 Indice di Sollevamento (IR)
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 NIOSH ISO 11228-1 · PLR = CP x A x B x C x D x E x F · IR = Peso / PLR
               </CardDescription>
             </div>
@@ -503,7 +503,7 @@ export function MmcForm({
                     ? worst.ir.toFixed(2)
                     : "∞"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   IR peggiore
                 </div>
               </div>
@@ -523,7 +523,7 @@ export function MmcForm({
                 </Badge>
               )}
               {isDirty && (
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-13">
                   Modifiche non salvate
                 </Badge>
               )}
@@ -568,7 +568,7 @@ export function MmcForm({
           <Plus className="mr-2 h-4 w-4" /> Aggiungi sollevamento
         </Button>
         {form.formState.errors.lifts?.message && (
-          <p className="text-xs text-[#b01e2e]">
+          <p className="text-13 text-[#b01e2e]">
             {form.formState.errors.lifts.message}
           </p>
         )}
@@ -580,7 +580,7 @@ export function MmcForm({
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-sm font-medium">Conferma valutazione</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               {worst
                 ? `IR peggiore ${
                     isFinite(worst.ir) ? worst.ir.toFixed(2) : "∞"
@@ -590,7 +590,7 @@ export function MmcForm({
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
             {submitError && (
-              <p role="alert" className="text-xs font-medium text-destructive">
+              <p role="alert" className="text-13 font-medium text-destructive">
                 {submitError}
               </p>
             )}

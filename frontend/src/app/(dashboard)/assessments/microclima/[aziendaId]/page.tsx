@@ -135,7 +135,7 @@ export default function MicroclimaAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Microclima</Badge>
             <span>D.Lgs. 81/2008 · ISO 7730 / ISO 7933 / ISO 11079</span>
           </div>
@@ -147,10 +147,10 @@ export default function MicroclimaAssessmentPage() {
       {savedRows.length > 0 && (
         <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
           <CardContent className="py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-[#0c6b2f]">
+            <p className="text-13 font-medium text-[#0c6b2f]">
               Valutazioni archiviate ({savedRows.length})
             </p>
-            <ul className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+            <ul className="mt-2 grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">
               {savedRows.map((r) => (
                 <li
                   key={r.id}
@@ -202,7 +202,7 @@ export default function MicroclimaAssessmentPage() {
         </TabsContent>
       </Tabs>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         Le bozze sono salvate in locale; premi &quot;Salva nel fascicolo&quot;
         per archiviare la valutazione di un&apos;area sul server.
       </p>

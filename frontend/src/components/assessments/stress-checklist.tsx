@@ -337,7 +337,7 @@ function AnswerButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium ring-1 transition-colors",
+        "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
             ? "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]"
@@ -482,15 +482,15 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Punteggio complessivo</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 INAIL — Metodo Indicatori Oggettivi · formula: A conv. + B tot. + C tot.
               </CardDescription>
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
                 <div className="text-2xl font-semibold tabular-nums">{result.totale}</div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  su 67
+                <div className="text-13 text-muted-foreground">
+                  Su 67
                 </div>
               </div>
               <LivelloBadge livello={result.livello} className="px-3 py-1 text-sm" />
@@ -511,19 +511,19 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                   style={{ width: `${(Math.max(result.totale, 0) / 67) * 100}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between text-[10px] uppercase tracking-wide text-muted-foreground">
+              <div className="mt-1 flex justify-between text-13 text-muted-foreground">
                 <span>0</span>
                 <span>17</span>
                 <span>34</span>
                 <span>67</span>
               </div>
             </div>
-            <Badge variant="secondary" className="gap-1 text-xs">
+            <Badge variant="secondary" className="gap-1 text-13">
               <span className="tabular-nums">{answeredCount}/{INDICATORS.length}</span>
               risposte ({progressPct}%)
             </Badge>
           </div>
-          <div className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 pt-1 text-13 sm:grid-cols-3">
             <div className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2">
               <span className="text-muted-foreground">Area A (conv.)</span>
               <span className="flex items-center gap-2 font-medium">
@@ -574,7 +574,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <CardTitle className="text-sm">{group.label}</CardTitle>
-                  <CardDescription className="text-xs">
+                  <CardDescription className="text-13">
                     {group.indicators.length} indicatori · punteggio {score.label}
                   </CardDescription>
                 </div>
@@ -584,7 +584,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                     variant="ghost"
                     size="sm"
                     onClick={() => toggleCollapse(group.code)}
-                    className="h-7 px-2 text-xs"
+                    className="h-7 px-2 text-13"
                   >
                     {isCollapsed ? "Espandi" : "Comprimi"}
                   </Button>
@@ -608,13 +608,13 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="outline" className="text-13">
                               {ind.id}
                             </Badge>
                             <span className="text-sm">{ind.text}</span>
                           </div>
                           {ind.note && (
-                            <p className="mt-0.5 text-[11px] text-muted-foreground">
+                            <p className="mt-0.5 text-13 text-muted-foreground">
                               {ind.note}
                             </p>
                           )}
@@ -673,7 +673,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
 
       {/* Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente · {answeredCount}/{INDICATORS.length} risposte
         </div>
         <div className="flex gap-2">

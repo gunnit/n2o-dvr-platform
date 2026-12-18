@@ -250,7 +250,7 @@ export default function DocumentiTab({
 
           {hasStale && (
             <div
-              className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-warning"
+              className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-13 text-warning"
               role="status"
             >
               <ShieldAlert className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -264,7 +264,7 @@ export default function DocumentiTab({
           )}
 
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-13 text-muted-foreground">
               <Filter className="h-3.5 w-3.5" strokeWidth={1.75} />
               Filtra
             </span>
@@ -277,7 +277,7 @@ export default function DocumentiTab({
                     type="button"
                     onClick={() => setStatusFilter(opt.value)}
                     className={
-                      "inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors " +
+                      "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium transition-colors " +
                       (active
                         ? "bg-primary text-white"
                         : "border border-border text-label hover:bg-muted")
@@ -291,7 +291,7 @@ export default function DocumentiTab({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">
+            <p className="px-1 py-6 text-center text-13 text-muted-foreground">
               Nessun documento per il filtro selezionato.
             </p>
           ) : (
@@ -307,10 +307,10 @@ export default function DocumentiTab({
                         className={cn("h-2 w-2 rounded-full", meta.rail)}
                         aria-hidden
                       />
-                      <h4 className="font-heading text-[13px] font-semibold tracking-[-0.005em] text-foreground">
+                      <h4 className="font-heading text-13 font-semibold tracking-[-0.005em] text-foreground">
                         {meta.label}
                       </h4>
-                      <span className="tnum inline-flex items-center rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium text-label">
+                      <span className="tnum inline-flex items-center rounded-md border border-border bg-muted px-1.5 py-0.5 text-xs font-medium text-label">
                         {groups.length}
                       </span>
                       <span
@@ -397,7 +397,7 @@ export default function DocumentiTab({
                               <Callout
                                 tone="warn"
                                 dense
-                                className="px-2 py-1 text-[11.5px]"
+                                className="px-2 py-1 text-13"
                               >
                                 Sopralluogo cambiato dopo la generazione — da
                                 rigenerare
@@ -405,7 +405,7 @@ export default function DocumentiTab({
                             )}
 
                             {latest.error_message && (
-                              <p className="text-[11.5px] text-[#8a5c23]">
+                              <p className="text-13 text-[#8a5c23]">
                                 {latest.error_message}
                               </p>
                             )}
@@ -473,7 +473,7 @@ export default function DocumentiTab({
                                 {older.map((doc) => (
                                   <li
                                     key={doc.id}
-                                    className="flex items-center gap-2 px-2.5 py-1.5 text-[12px]"
+                                    className="flex items-center gap-2 px-2.5 py-1.5 text-13"
                                   >
                                     <span className="tnum font-semibold text-label">
                                       v{doc.versione}

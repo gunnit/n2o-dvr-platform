@@ -214,18 +214,18 @@ export default function PanoramicaTab({
                   className="mt-0.5 h-4 w-4 shrink-0 text-success"
                   strokeWidth={1.75}
                 />
-                <span className="text-[14px] leading-[1.4] text-foreground">
+                <span className="text-sm leading-[1.4] text-foreground">
                   Firmato da{" "}
                   <span className="font-medium">
                     {azienda.firma_signed_by_name || "operatore"}
                   </span>
-                  <span className="block text-[12px] text-muted-foreground tnum">
+                  <span className="block text-13 text-muted-foreground tnum">
                     {firmaDate}
                   </span>
                 </span>
               </div>
             ) : (
-              <span className="text-[14px] leading-[1.4] text-muted-foreground">
+              <span className="text-sm leading-[1.4] text-muted-foreground">
                 Non firmato
               </span>
             )}
@@ -234,14 +234,14 @@ export default function PanoramicaTab({
           <div className="flex flex-col gap-1">
             <Eyebrow>Visura camerale</Eyebrow>
             {visuraDate ? (
-              <span className="text-[14px] leading-[1.4] text-foreground">
+              <span className="text-sm leading-[1.4] text-foreground">
                 Caricata
-                <span className="block text-[12px] text-muted-foreground tnum">
+                <span className="block text-13 text-muted-foreground tnum">
                   il {visuraDate}
                 </span>
               </span>
             ) : (
-              <span className="text-[14px] leading-[1.4] text-muted-foreground">
+              <span className="text-sm leading-[1.4] text-muted-foreground">
                 Non caricata
               </span>
             )}
@@ -259,13 +259,13 @@ export default function PanoramicaTab({
                 />
                 <span
                   className={
-                    "tnum text-[14px] font-medium leading-[1.4] " +
+                    "tnum text-sm font-medium leading-[1.4] " +
                     SCADENZA_TONE_CLASS[scadenzaInfo.tone]
                   }
                 >
                   {scadenzaInfo.label}
                 </span>
-                <span className="text-[12px] text-muted-foreground tnum">
+                <span className="text-13 text-muted-foreground tnum">
                   {scadenzaInfo.diffDays < 0
                     ? `${Math.abs(scadenzaInfo.diffDays)} giorni fa`
                     : scadenzaInfo.diffDays === 0
@@ -274,7 +274,7 @@ export default function PanoramicaTab({
                 </span>
               </div>
             ) : (
-              <span className="text-[14px] leading-[1.4] text-muted-foreground">
+              <span className="text-sm leading-[1.4] text-muted-foreground">
                 Nessuna scadenza impostata
               </span>
             )}
@@ -367,7 +367,7 @@ export default function PanoramicaTab({
                 />
                 <div className="min-w-0">
                   <span className="type-eyebrow">PEC</span>
-                  <p className="truncate text-[14px] text-foreground group-hover:text-primary">
+                  <p className="truncate text-sm text-foreground group-hover:text-primary">
                     {azienda.pec}
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export default function PanoramicaTab({
                 />
                 <div className="min-w-0">
                   <span className="type-eyebrow">Email</span>
-                  <p className="truncate text-[14px] text-foreground group-hover:text-primary">
+                  <p className="truncate text-sm text-foreground group-hover:text-primary">
                     {azienda.email}
                   </p>
                 </div>
@@ -401,7 +401,7 @@ export default function PanoramicaTab({
                 />
                 <div className="min-w-0">
                   <span className="type-eyebrow">Telefono</span>
-                  <p className="truncate tnum text-[14px] text-foreground group-hover:text-primary">
+                  <p className="truncate tnum text-sm text-foreground group-hover:text-primary">
                     {azienda.telefono}
                   </p>
                 </div>
@@ -420,7 +420,7 @@ export default function PanoramicaTab({
                 />
                 <div className="min-w-0">
                   <span className="type-eyebrow">Sito web</span>
-                  <p className="truncate text-[14px] text-foreground group-hover:text-primary">
+                  <p className="truncate text-sm text-foreground group-hover:text-primary">
                     {azienda.sito_web}
                   </p>
                 </div>
@@ -442,10 +442,10 @@ export default function PanoramicaTab({
         <div className="space-y-5 p-6">
           <div>
             <Eyebrow>Sede legale</Eyebrow>
-            <p className="mt-1 text-[14px] leading-[1.4] text-foreground">
+            <p className="mt-1 text-sm leading-[1.4] text-foreground">
               {sedeLegale.street}
             </p>
-            <p className="text-[13px] text-muted-foreground tnum">
+            <p className="text-13 text-muted-foreground tnum">
               {sedeLegale.locality}
             </p>
           </div>
@@ -453,15 +453,15 @@ export default function PanoramicaTab({
           <div>
             <Eyebrow>Sede operativa</Eyebrow>
             {sediCoincidono ? (
-              <p className="mt-1 text-[13px] italic text-muted-foreground">
+              <p className="mt-1 text-13 italic text-muted-foreground">
                 Coincide con sede legale
               </p>
             ) : (
               <>
-                <p className="mt-1 text-[14px] leading-[1.4] text-foreground">
+                <p className="mt-1 text-sm leading-[1.4] text-foreground">
                   {sedeOperativa.street}
                 </p>
-                <p className="text-[13px] text-muted-foreground tnum">
+                <p className="text-13 text-muted-foreground tnum">
                   {sedeOperativa.locality}
                 </p>
               </>
@@ -488,10 +488,10 @@ export default function PanoramicaTab({
             </span>
             <div>
               <span className="type-eyebrow">Persone</span>
-              <p className="tnum text-[16px] font-medium text-foreground">
+              <p className="tnum text-base font-medium text-foreground">
                 {personeCount}
               </p>
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {azienda.numero_dipendenti_dichiarati != null
                   ? `${azienda.numero_dipendenti_dichiarati} dichiarati`
                   : "in organico"}
@@ -507,10 +507,10 @@ export default function PanoramicaTab({
             </span>
             <div>
               <span className="type-eyebrow">Ambienti</span>
-              <p className="tnum text-[16px] font-medium text-foreground">
+              <p className="tnum text-base font-medium text-foreground">
                 {ambientiCount}
               </p>
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {azienda.metratura_totale != null
                   ? `${azienda.metratura_totale} mq totali`
                   : "spazi censiti"}
@@ -523,10 +523,10 @@ export default function PanoramicaTab({
             </span>
             <div>
               <span className="type-eyebrow">Attrezzature</span>
-              <p className="tnum text-[16px] font-medium text-foreground">
+              <p className="tnum text-base font-medium text-foreground">
                 {attrezzatureCount}
               </p>
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 in dotazione
               </p>
             </div>
@@ -540,15 +540,15 @@ export default function PanoramicaTab({
             </span>
             <div className="flex-1">
               <span className="type-eyebrow">Rischi valutati</span>
-              <p className="tnum text-[16px] font-medium text-foreground">
+              <p className="tnum text-base font-medium text-foreground">
                 {rischiCount}
                 {rischi.length > rischiCount && (
-                  <span className="ml-2 text-[13px] font-normal text-muted-foreground">
+                  <span className="ml-2 text-13 font-normal text-muted-foreground">
                     su {rischi.length} totali
                   </span>
                 )}
               </p>
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {rischiCritici > 0
                   ? `${rischiCritici} richiedono attenzione (GRAVE / GRAVISSIMO)`
                   : "Nessun rischio critico al momento"}
@@ -564,10 +564,10 @@ export default function PanoramicaTab({
             </span>
             <div className="flex-1">
               <span className="type-eyebrow">Documenti generati</span>
-              <p className="tnum text-[16px] font-medium text-foreground">
+              <p className="tnum text-base font-medium text-foreground">
                 {docCount}
               </p>
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 {docCount > 0
                   ? "Disponibili nella sezione Documenti"
                   : "Nessun documento ancora generato"}
@@ -581,7 +581,7 @@ export default function PanoramicaTab({
               </span>
               <div>
                 <span className="type-eyebrow">Capitale sociale</span>
-                <p className="tnum text-[16px] font-medium text-foreground">
+                <p className="tnum text-base font-medium text-foreground">
                   {eurFmt.format(azienda.capitale_sociale)}
                 </p>
               </div>
@@ -612,7 +612,7 @@ export default function PanoramicaTab({
             {azienda.contesto_territoriale && (
               <div>
                 <Eyebrow>Contesto territoriale</Eyebrow>
-                <p className="mt-2 text-[14px] leading-relaxed text-label">
+                <p className="mt-2 text-sm leading-relaxed text-label">
                   {azienda.contesto_territoriale}
                 </p>
               </div>

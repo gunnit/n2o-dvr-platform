@@ -213,7 +213,7 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
             type="button"
             onClick={() => setActiveRole(null)}
             className={
-              "rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors " +
+              "rounded-md px-3 py-1.5 text-13 font-medium transition-colors " +
               (activeRole === null
                 ? "bg-primary text-white"
                 : "border border-border text-label hover:bg-muted")
@@ -229,7 +229,7 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                 type="button"
                 onClick={() => setActiveRole(active ? null : r.key)}
                 className={
-                  "rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors " +
+                  "rounded-md px-3 py-1.5 text-13 font-medium transition-colors " +
                   (active
                     ? "bg-primary text-white"
                     : "border border-border text-label hover:bg-muted")
@@ -250,12 +250,12 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca per nominativo o mansione…"
-            className="h-9 pl-8 text-[13px]"
+            className="h-9 pl-8 text-13"
           />
         </div>
 
         {filtered.length === 0 ? (
-          <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">
+          <p className="px-1 py-6 text-center text-13 text-muted-foreground">
             Nessun risultato per i filtri selezionati.
           </p>
         ) : (
@@ -300,17 +300,17 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                               {p.nominativo}
                             </span>
                             {p.is_esterno && (
-                              <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide text-[#8a5c23]">
+                              <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-xs font-medium text-[#8a5c23]">
                                 Esterno
                               </span>
                             )}
                             {p.training_recente_completato && (
-                              <span className="rounded-sm border border-[rgba(16,140,61,0.3)] bg-[rgba(16,140,61,0.14)] px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide text-[#0c6b2f]">
+                              <span className="rounded-sm border border-[rgba(16,140,61,0.3)] bg-[rgba(16,140,61,0.14)] px-1.5 py-0 text-xs font-medium text-[#0c6b2f]">
                                 Formaz. OK
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground tnum">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-13 text-muted-foreground tnum">
                             {cfMasked && <span>{cfMasked}</span>}
                             {sexAge && (
                               <>
@@ -336,7 +336,7 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                           {p.qualifiche && (
                             <span
                               title={p.qualifiche}
-                              className="block max-w-[260px] truncate text-[11px] italic text-muted-foreground"
+                              className="block max-w-[260px] truncate text-13 italic text-muted-foreground"
                             >
                               {p.qualifiche}
                             </span>

@@ -142,7 +142,7 @@ export function StepAzienda({
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="font-heading text-xl font-bold text-on-surface">
+        <h3 className="font-heading text-base font-semibold text-on-surface">
           Dati Azienda
         </h3>
         <p className="mt-1 text-sm text-on-surface-variant">
@@ -320,7 +320,7 @@ export function StepAzienda({
                 {lookup.kind === "found" && (
                   <Badge
                     variant="success"
-                    className="text-[11px]"
+                    className="text-13"
                     title={`Compilata automaticamente dal lookup comune "${lookup.comune}" (fonte: OPCM 3519/2006).`}
                   >
                     <Check className="mr-1 h-2.5 w-2.5" />
@@ -353,20 +353,20 @@ export function StepAzienda({
                   size="sm"
                   variant="ghost"
                   onClick={overrideSeismicZone}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 px-2 text-13"
                 >
                   <Unlock className="mr-1 h-3 w-3" />
                   Modifica manualmente
                 </Button>
               )}
               {lookup.kind === "overridden" && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   <Lock className="mr-1 inline h-3 w-3" />
                   Valore impostato manualmente (override del lookup comune).
                 </p>
               )}
               {lookup.kind === "not_found" && (
-                <p className="flex items-start gap-1 text-[11px] text-[#8a5c23]">
+                <p className="flex items-start gap-1 text-13 text-[#8a5c23]">
                   <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                   Comune non trovato — inserisci manualmente la zona sismica.
                 </p>

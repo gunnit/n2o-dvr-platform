@@ -273,7 +273,7 @@ export function PosCantiereEditor({
                 }
               />
               {!values.cantiere_indirizzo.trim() && (
-                <p className="text-xs text-destructive">
+                <p className="text-13 text-destructive">
                   L&apos;indirizzo del cantiere è obbligatorio.
                 </p>
               )}
@@ -439,7 +439,7 @@ export function PosCantiereEditor({
             <span>Sono previsti lavori in subappalto</span>
           </label>
           {!values.subappalti_presenti ? (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Nel POS sarà stampato: &quot;Non è previsto l&apos;affidamento
               di lavorazioni in subappalto per il presente cantiere.&quot;
             </p>
@@ -530,7 +530,7 @@ export function PosCantiereEditor({
             <span>In cantiere saranno utilizzate sostanze pericolose</span>
           </label>
           {!values.sostanze_pericolose_presenti ? (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Nel POS sarà stampato: &quot;L&apos;impresa non utilizzerà
               sostanze chimiche nelle lavorazioni che effettuerà presso il
               cantiere.&quot;

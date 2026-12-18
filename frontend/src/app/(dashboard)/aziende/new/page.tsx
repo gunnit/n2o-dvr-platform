@@ -180,7 +180,7 @@ function AiBadge({ meta }: { meta: AziendaAutofillFieldMeta }) {
           ? "Fonte autoritativa."
           : "Controlla il valore prima di salvare."
       }`}
-      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${tone}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-xs font-medium ${tone}`}
     >
       <Sparkles className="h-2.5 w-2.5" strokeWidth={2.5} />
       {label}
@@ -773,7 +773,7 @@ export default function NewAziendaPage() {
                 {visuraFile && !visuraLoading && (
                   <div
                     role="status"
-                    className="flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-xs text-muted-foreground"
+                    className="flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-13 text-muted-foreground"
                   >
                     <FileUp className="h-3.5 w-3.5 flex-shrink-0 text-primary" strokeWidth={2} />
                     <span className="min-w-0 flex-1 truncate">
@@ -805,7 +805,7 @@ export default function NewAziendaPage() {
                       className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 animate-spin text-primary"
                       strokeWidth={2}
                     />
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-13 text-muted-foreground">
                       Interrogazione dei registri pubblici in corso — di norma
                       richiede fino a 30 secondi. Puoi lasciare la pagina aperta:
                       i campi si compilano da soli appena la ricerca finisce.
@@ -851,13 +851,13 @@ export default function NewAziendaPage() {
                     CF is the titolare's personal CF (16 alphanumeric chars),
                     not the company P.IVA. Show a hint + soft validation. */}
                 {form.forma_giuridica === "Ditta Individuale" && (
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-13 text-muted-foreground">
                     Per ditta individuale: inserisci il codice fiscale del
                     titolare (persona fisica, 16 caratteri).
                   </p>
                 )}
                 {fieldErrors.codice_fiscale && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-13 text-destructive">
                     {fieldErrors.codice_fiscale}
                   </p>
                 )}
@@ -1000,7 +1000,7 @@ export default function NewAziendaPage() {
             <div className="space-y-3 border-t border-border pt-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="type-eyebrow">Sede Operativa</h3>
-                <label className="flex cursor-pointer items-center gap-2 text-[12px] text-label">
+                <label className="flex cursor-pointer items-center gap-2 text-13 text-label">
                   <input
                     type="checkbox"
                     checked={stessaSede}
@@ -1011,7 +1011,7 @@ export default function NewAziendaPage() {
                 </label>
               </div>
               {stessaSede ? (
-                <p className="rounded-md border border-dashed border-[#cbd5e1] bg-muted px-3 py-2 text-[12px] text-muted-foreground">
+                <p className="rounded-md border border-dashed border-[#cbd5e1] bg-muted px-3 py-2 text-13 text-muted-foreground">
                   La sede operativa verrà compilata con i valori della sede
                   legale al momento del salvataggio.
                 </p>
@@ -1161,7 +1161,7 @@ export default function NewAziendaPage() {
                   className="h-4 w-4 cursor-pointer rounded border-[#cbd5e1] text-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <span className="type-eyebrow">Compila Dati Amministrativi</span>
-                <span className="text-[12px] text-muted-foreground">
+                <span className="text-13 text-muted-foreground">
                   (capitale sociale, REA, data costituzione, n° dipendenti — opzionale)
                 </span>
               </label>
@@ -1255,7 +1255,7 @@ export default function NewAziendaPage() {
                   {seismicLookup.kind === "found" && (
                     <Badge
                       variant="success"
-                      className="text-[10px]"
+                      className="text-13"
                       title={`Compilata dal lookup comune "${seismicLookup.comune}" (OPCM 3519/2006).`}
                     >
                       <Check className="mr-1 h-2.5 w-2.5" />
@@ -1307,7 +1307,7 @@ export default function NewAziendaPage() {
                   </Button>
                 </div>
                 {seismicLookup.kind === "not_found" && (
-                  <p className="flex items-start gap-1 text-[11px] text-[#8a5c23]">
+                  <p className="flex items-start gap-1 text-13 text-[#8a5c23]">
                     <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                     Comune non trovato. Inseriscilo manualmente.
                   </p>

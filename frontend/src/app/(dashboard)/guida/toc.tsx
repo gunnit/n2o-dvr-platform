@@ -50,7 +50,7 @@ export function Toc({ items }: { items: TocItem[] }) {
             <a
               href={`#${item.id}`}
               className={cn(
-                "block border-l-2 py-1 text-[13px] leading-snug transition-colors",
+                "block border-l-2 py-1 text-13 leading-snug transition-colors",
                 LEVEL_INDENT[item.level],
                 activeId === item.id
                   ? "-ml-px border-primary font-medium text-primary"

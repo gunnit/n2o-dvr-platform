@@ -221,7 +221,7 @@ function ProtocolloSanitarioContent() {
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Stethoscope className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
-            <span className="tnum text-[12px] text-muted-foreground">
+            <span className="tnum text-13 text-muted-foreground">
               {overview.items.length} mansion
               {overview.items.length === 1 ? "e" : "i"} ·{" "}
               {overview.items.filter((i) => i.protocollo).length} con protocollo

@@ -98,7 +98,7 @@ export function FotoPresentazioneCard({ aziendaId }: { aziendaId: string }) {
           />
         ) : (
           !loading && (
-            <p className="text-[14px] text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Nessuna foto caricata.
             </p>
           )

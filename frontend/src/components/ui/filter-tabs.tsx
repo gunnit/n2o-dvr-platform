@@ -45,7 +45,7 @@ export function FilterTabs<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors",
+              "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-13 font-medium transition-colors",
               active
                 ? "border-foreground bg-foreground text-white"
                 : "border-border bg-white text-label hover:border-[#d1d9e3]",
@@ -55,7 +55,7 @@ export function FilterTabs<T extends string>({
             {tab.count !== undefined && (
               <span
                 className={cn(
-                  "tnum text-[11.5px]",
+                  "tnum text-xs",
                   active ? "opacity-70" : "text-[#94a3b8]",
                 )}
               >

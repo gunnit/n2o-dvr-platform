@@ -289,14 +289,14 @@ export default function AdminFeedbackPage() {
                             onClick={() =>
                               setExpandedId(expanded ? null : row.id)
                             }
-                            className="mt-1 text-[11px] font-medium text-primary hover:underline"
+                            className="mt-1 text-13 font-medium text-primary hover:underline"
                           >
                             {expanded ? "Nascondi dettagli" : "Dettagli"}
                           </button>
                         )}
                         {expanded && row.user_agent && (
                           <p
-                            className="mt-2 break-all rounded bg-slate-50 px-2 py-1 text-[11px] text-muted-foreground"
+                            className="mt-2 break-all rounded bg-slate-50 px-2 py-1 text-13 text-muted-foreground"
                             title={row.user_agent}
                           >
                             <span className="font-medium text-slate-600">
@@ -314,7 +314,7 @@ export default function AdminFeedbackPage() {
                       <TableCell className="py-3 text-sm">
                         {row.route ? (
                           <code
-                            className="block truncate rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700"
+                            className="block truncate rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700"
                             title={row.route}
                           >
                             {row.route}
@@ -327,7 +327,7 @@ export default function AdminFeedbackPage() {
                             href={row.page_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 block truncate text-[11px] text-primary hover:underline"
+                            className="mt-1 block truncate text-13 text-primary hover:underline"
                             title={row.page_url}
                           >
                             apri pagina
@@ -340,7 +340,7 @@ export default function AdminFeedbackPage() {
                             href={row.github_issue_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-200"
+                            className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-700 hover:bg-slate-200"
                             title="Apri issue su GitHub"
                           >
                             <ExternalLink className="h-3 w-3" strokeWidth={2} />#
@@ -363,7 +363,7 @@ export default function AdminFeedbackPage() {
                                 row,
                                 e.target.value as FeedbackStatus,
                               )
-                            } size="sm" className="h-8 text-xs"
+                            } size="sm" className="h-8 text-13"
                             aria-label={`Stato segnalazione: ${STATUS_LABEL[row.status]}`}
                           >
                             {STATUS_OPTIONS.map((s) => (

@@ -849,7 +849,7 @@ export function StepAttrezzature({
     <div className="space-y-6">
       <div>
         <div className="mb-6">
-          <h3 className="font-heading text-xl font-bold text-on-surface">
+          <h3 className="font-heading text-base font-semibold text-on-surface">
             Attrezzature
           </h3>
           <p className="mt-1 text-sm text-on-surface-variant">

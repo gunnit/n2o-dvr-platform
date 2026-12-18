@@ -231,7 +231,7 @@ export function DescriptionEditor({
         </div>
       </div>
       {visuraAt && !visuraNotice && (
-        <p className="flex items-center gap-1.5 text-xs text-[#0c6b2f]">
+        <p className="flex items-center gap-1.5 text-13 text-[#0c6b2f]">
           <CheckCircle2 className="h-3.5 w-3.5" />
           Visura camerale caricata il{" "}
           {new Date(visuraAt).toLocaleString("it-IT", {
@@ -245,7 +245,7 @@ export function DescriptionEditor({
         </p>
       )}
       {visuraNotice && (
-        <p className="flex items-start gap-1.5 text-xs text-[#0c6b2f]">
+        <p className="flex items-start gap-1.5 text-13 text-[#0c6b2f]">
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
           <span>{visuraNotice}</span>
         </p>
@@ -274,7 +274,7 @@ export function DescriptionEditor({
           </Button>
         </div>
       )}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         La descrizione generata è basata solo sui dati anagrafici, ATECO,
         ambienti, ruoli e (se presente) sull&apos;estratto della visura
         camerale con CF, email e telefoni redatti — nessun dato personale viene

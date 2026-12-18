@@ -291,7 +291,7 @@ export function IncendioForm({ form, onResultChange, ambienti = [] }: IncendioFo
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-          <div className="text-xs text-muted-foreground">
+          <div className="text-13 text-muted-foreground">
             {result.allComplete
               ? `${fields.length} area/e compilate · livello massimo ${result.maxLivello ?? "-"}.`
               : "Completa INF, SI e PI per ciascuna area per ottenere il livello."}
@@ -323,7 +323,7 @@ function IncendioOverview({ result }: { result: IncendioResult }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle className="text-base">Livello di rischio incendio</CardTitle>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Formula: INF + SI + PI (ciascuno 1-3) · D.M. 03/09/2021
             </p>
           </div>
@@ -332,8 +332,8 @@ function IncendioOverview({ result }: { result: IncendioResult }) {
               <div className="text-2xl font-semibold tabular-nums">
                 {result.areas.length}
               </div>
-              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                aree
+              <div className="text-13 text-muted-foreground">
+                Aree
               </div>
             </div>
             {result.maxLivello ? (
@@ -354,7 +354,7 @@ function IncendioOverview({ result }: { result: IncendioResult }) {
         </div>
       </CardHeader>
       <CardContent className="pt-4">
-        <ul className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">
           {result.areas.map((a, i) => (
             <li
               key={i}
@@ -366,7 +366,7 @@ function IncendioOverview({ result }: { result: IncendioResult }) {
               {a.livello ? (
                 <span
                   className={cn(
-                    "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ring-1",
+                    "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
                     BAND_CLASS[a.livello],
                   )}
                 >

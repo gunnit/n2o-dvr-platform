@@ -3,10 +3,11 @@
 @source "../**/*.{ts,tsx,js,jsx}";
 
 /* ===========================================================================
-   Theme tokens -- Stripe-inspired, N2O-branded.
-   See ./DESIGN.md (§0 overrides) for why colours and type diverge from pure
-   Stripe. Structural DNA (weight 300 display type, blue-tinted layered
-   shadows, 4-8px radius, slate body / navy headings) is preserved verbatim.
+   Theme tokens -- N2O-branded.
+   See ./DESIGN.md. The signed-in app (anything under `[data-app-shell]`) is
+   set in Geist on outlined, shadowless panels with a six-step type scale; the
+   landing and sign-in pages keep Plus Jakarta Sans / Inter and the layered
+   shadows. Colours, radius (4-8px) and the navy brand are shared.
    =========================================================================== */
 
 @theme {
@@ -61,7 +62,7 @@
   --color-card: #ffffff;
   --color-card-foreground: #061b31;
   --color-muted: #f6f9fc;
-  --color-input: #ffffff;
+  --color-input: #e5edf5;                 /* border of a control (shadcn `border-input`) */
   --color-ring: #003d74;
   --color-accent: #f6f9fc;
   --color-accent-foreground: #061b31;
@@ -75,6 +76,16 @@
   /* --- Type ------------------------------------------------------------ */
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+
+  /* App type scale: six sizes, no others (DESIGN.md §3).
+     12 `text-xs` (badges, counters, table headers) · 13 `text-13` (secondary) ·
+     14 `text-sm` (body) · 16 `text-base` (section titles) ·
+     24 `text-2xl` (page titles) · 28 `text-figure` (figures).
+     The first, third, fourth and fifth are Tailwind's own. */
+  --text-13: 0.8125rem;
+  --text-13--line-height: 1.4;
+  --text-figure: 1.75rem;
+  --text-figure--line-height: 1.1;
 
   /* --- Radius scale (Stripe: conservative 4-8px, never pill) ---------- */
   --radius-sm: 4px;
@@ -98,6 +109,30 @@ body {
 }
 
 /* -----------------------------------------------------------------------
+   The signed-in app.
+   `(dashboard)/layout.tsx` marks its root with `data-app-shell` and loads
+   Geist there. The overrides hang off <body>, not off the shell, because
+   dialogs, menus, tooltips and toasts are portalled to <body> and would
+   otherwise keep the landing's fonts and colours.
+   ----------------------------------------------------------------------- */
+body:has([data-app-shell]) {
+  --font-heading: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --font-body: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Secondary text: #64748d is 4.75:1 on white and 4.0-4.5:1 on the tinted
+     surfaces it sits on, under the 4.5:1 of WCAG AA. #5b6b82 is 5.4:1 on
+     white, 5.1:1 on --color-muted and 4.6:1 on the darkest tint. */
+  --color-body: #5b6b82;
+  --color-muted-foreground: #5b6b82;
+  --color-on-surface-variant: #5b6b82;
+  /* Success as text sits on a green tint: #108c3d was 3.6:1 there, this is 5.5:1. */
+  --color-success: #0c6b2f;
+
+  font-feature-settings: normal;
+}
+
+/* -----------------------------------------------------------------------
    Native checkboxes and radios.
    Unstyled they render at 13px in the browser's own blue. In the base layer
    so any utility (`h-4`, `sr-only`, `accent-*`) still wins. A label that
@@ -105,6 +140,17 @@ body {
    SC 2.5.8 (the app is used on tablets on site).
    ----------------------------------------------------------------------- */
 @layer base {
+  /* Tailwind 4 draws a bare `border` in currentColor. The app was written
+     against v3, where it was a light grey, so every `border` without a colour
+     came out as a navy outline (37 of them on Rischio incendio alone). */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentColor);
+  }
+
   input[type="checkbox"],
   input[type="radio"] {
     width: 1rem;
@@ -120,74 +166,70 @@ body {
 }
 
 /* -----------------------------------------------------------------------
-   Typography utilities
-   Stripe's signature: weight-300 display + negative letter-spacing.
-   Plus Jakarta Sans has no sohne ss01 set, so we lean on weight + tracking
-   alone.
+   Typography utilities (app only: the landing styles its own headings).
+   Titles are weight 600 on the six-step scale; labels are sentence case.
    ----------------------------------------------------------------------- */
 
 .font-heading {
   font-family: var(--font-heading);
 }
 
-/* Display hero: 48-56px weight 300 tight-tracked */
+/* Display: kept for an empty-state or onboarding headline. */
 .type-display {
   font-family: var(--font-heading);
-  font-weight: 300;
-  font-size: clamp(2.25rem, 4vw, 3rem);   /* 36-48px */
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.75rem;                     /* 28px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-/* Page H1: 30-36px weight 300 */
+/* Page title: 24px / 600 */
 .type-h1 {
   font-family: var(--font-heading);
-  font-weight: 300;
-  font-size: 1.875rem;                    /* 30px */
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--color-heading);
-}
-
-/* Section heading: 22-26px weight 300 */
-.type-h2 {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 1.375rem;                    /* 22px */
-  line-height: 1.12;
+  font-weight: 600;
+  font-size: 1.5rem;                      /* 24px */
+  line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--color-heading);
 }
 
-/* Card / sub-section: 18px weight 500 -- Plus Jakarta holds bolder at mid */
-.type-h3 {
+/* Section title: 16px / 600 */
+.type-h2 {
   font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.125rem;                    /* 18px */
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 1rem;                        /* 16px */
+  line-height: 1.375;
+  letter-spacing: -0.005em;
   color: var(--color-heading);
 }
 
-/* KPI numeral: very large, weight 300, tabular */
+/* Sub-section title: body size, weight 600 */
+.type-h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;                    /* 14px */
+  line-height: 1.43;
+  color: var(--color-heading);
+}
+
+/* Figure: 28px / 600, tabular */
 .type-numeral {
   font-family: var(--font-heading);
-  font-weight: 300;
-  font-size: 2.5rem;                      /* 40px */
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.75rem;                     /* 28px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--color-heading);
 }
 
-/* Uppercase micro-label (KPI caption, table meta) */
+/* Small label above a value: 13px, sentence case. 12px and uppercase are for
+   badges and table column headers only. The name is historical. */
 .type-eyebrow {
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.6875rem;                   /* 11px */
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.8125rem;                   /* 13px */
+  line-height: 1.4;
   color: var(--color-body);
 }
 
@@ -195,8 +237,8 @@ body {
 .type-body {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 0.9375rem;                   /* 15px */
-  line-height: 1.45;
+  font-size: 0.875rem;                    /* 14px */
+  line-height: 1.5;
   color: var(--color-body);
 }
 

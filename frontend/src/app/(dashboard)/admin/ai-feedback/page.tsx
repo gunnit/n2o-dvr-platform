@@ -192,7 +192,6 @@ export default function AdminAIFeedbackPage() {
           value={summary?.total_thumbs_down}
           description="Suggerimenti AI scartati con «Rifiuta»."
           icon={ThumbsDown}
-          rail="bg-[#e11d48]"
           iconClass="bg-[rgba(225,29,72,0.1)] text-[#e11d48]"
         />
         <KpiTile
@@ -200,7 +199,6 @@ export default function AdminAIFeedbackPage() {
           value={summary?.total_thumbs_up}
           description="Suggerimenti AI accettati con segnale esplicito."
           icon={ThumbsUp}
-          rail="bg-[#059669]"
           iconClass="bg-[rgba(5,150,105,0.1)] text-[#059669]"
         />
         <KpiTile
@@ -208,7 +206,6 @@ export default function AdminAIFeedbackPage() {
           value={summary?.rows.length}
           description="Superfici AI distinte che hanno raccolto feedback."
           icon={Sparkles}
-          rail="bg-[#7c3aed]"
           iconClass="bg-[rgba(124,58,237,0.1)] text-[#7c3aed]"
         />
       </div>
@@ -251,7 +248,7 @@ export default function AdminAIFeedbackPage() {
                     <TableRow key={row.entity_type}>
                       <TableCell className="font-medium">
                         {formatEntityType(row.entity_type)}
-                        <span className="ml-2 text-xs font-mono text-muted-foreground">
+                        <span className="ml-2 text-13 font-mono text-muted-foreground">
                           {row.entity_type}
                         </span>
                       </TableCell>
@@ -335,10 +332,10 @@ export default function AdminAIFeedbackPage() {
               <TableBody>
                 {recent.map((row) => (
                   <TableRow key={row.id}>
-                    <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                    <TableCell className="text-13 text-muted-foreground whitespace-nowrap">
                       {formatDate(row.created_at)}
                     </TableCell>
-                    <TableCell className="text-xs">
+                    <TableCell className="text-13">
                       {formatEntityType(row.entity_type)}
                     </TableCell>
                     <TableCell className="text-sm">
@@ -359,7 +356,7 @@ export default function AdminAIFeedbackPage() {
                       ) : row.reason ? (
                         <p className="text-sm leading-snug">{row.reason}</p>
                       ) : (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-13 text-muted-foreground">
                           Nessuna anteprima
                         </span>
                       )}
@@ -380,25 +377,19 @@ function KpiTile({
   value,
   description,
   icon: Icon,
-  rail,
   iconClass,
 }: {
   label: string;
   value: number | undefined;
   description: string;
   icon: LucideIcon;
-  rail: string;
   iconClass: string;
 }) {
   const display = value === undefined || value === null ? "—" : value;
   return (
-    <div className="relative overflow-hidden rounded-md border border-border bg-white p-5 shadow-stripe-ambient">
-      <span
-        aria-hidden
-        className={"absolute inset-x-0 top-0 h-[2px] " + rail}
-      />
+    <div className="relative overflow-hidden rounded-md border border-border bg-white p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
+        <span className="text-13 font-semibold text-[#94a3b8]">
           {label}
         </span>
         <span
@@ -410,10 +401,10 @@ function KpiTile({
           <Icon className="h-4 w-4" strokeWidth={2} />
         </span>
       </div>
-      <p className="tnum mt-3 font-heading text-[28px] font-bold leading-none tracking-[-0.02em] text-foreground">
+      <p className="tnum mt-3 font-heading text-figure font-semibold leading-none tracking-[-0.02em] text-foreground">
         {display}
       </p>
-      <p className="mt-2 text-[12px] text-muted-foreground">{description}</p>
+      <p className="mt-2 text-13 text-muted-foreground">{description}</p>
     </div>
   );
 }
