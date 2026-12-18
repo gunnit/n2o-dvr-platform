@@ -46,8 +46,30 @@ export const SURVEY_STATUS_META: Record<SurveyStatusKey, StatusMeta> = {
 
 const FALLBACK: SurveyStatusKey = "draft";
 
+/** Steps of the sopralluogo wizard; the API accepts step 1 to 7. */
+export const SURVEY_STEPS = 7;
+
+const STEP_STATUS = /^step_(\d+)$/;
+
+/**
+ * The step saved last, when the status is "step_N": what the API stores once
+ * a step has been saved through `PUT /survey/step/N` (backend survey.py). Any
+ * other status names no step.
+ */
+export function surveyStep(raw: string | undefined | null): number | null {
+  const match = STEP_STATUS.exec(raw ?? "");
+  if (!match) return null;
+  const step = Number(match[1]);
+  return step >= 1 ? Math.min(step, SURVEY_STEPS) : null;
+}
+
 export function surveyStatusKey(raw: string | undefined | null): SurveyStatusKey {
-  if (raw && raw in SURVEY_STATUS_META) return raw as SurveyStatusKey;
+  if (raw && Object.hasOwn(SURVEY_STATUS_META, raw)) {
+    return raw as SurveyStatusKey;
+  }
+  // A survey with a saved step is under way: it used to fall through to the
+  // draft badge and sat under the wrong chip.
+  if (surveyStep(raw) !== null) return "in_progress";
   return FALLBACK;
 }
 

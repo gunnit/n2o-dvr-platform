@@ -185,6 +185,18 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 - Numbers right-aligned with `tnum`.
 - On phones a wide table becomes two-line rows; it does not scroll sideways unless it is a true matrix.
 
+### The clients table (`aziende/clients-table.tsx`)
+
+- **One table for every list of clients**: Aziende, Sopralluoghi, the dashboard and the client pickers of Valutazioni and Documenti. Do not build a card grid or a dropdown of clients beside it.
+- Search, the status chips with their counts (always in the order of the work: all, drafts, in progress, in revision, completed) and sortable column headers (`aria-sort`). Below `md` it becomes a two-line list with an "Ordina per" select.
+- The name is the control and fills its cell; the rest of the row is a click convenience. A page passes `hrefFor` (the row is a link) or `onSelect` (the row picks the client), an optional `actionLabel`, and `limit` plus `moreHref` for a short version.
+- Search, chips and sorting are pure functions in `lib/clients-table.ts`, with tests. Statuses go through `lib/ui/status-map.ts`: a survey saved up to a step (`step_N`) is "in progress".
+
+### The to-do list (`dashboard/todo-list.tsx`)
+
+- The first thing on the dashboard: overdue visits, visits coming due, open surveys, drafts, in that order (`lib/dashboard-todos.ts`). One row per item with a tone chip, the subject, the date and a chevron. No second list of the same things in a side column.
+- Folded at five rows. Unfolded it shows every visit and open survey but only ten drafts, with one line for the rest.
+
 ### Tabs (`ui/tabs.tsx`)
 
 - `line` variant for page-level tabs (navy underline on the active one). The default pill variant is for switching a view inside a panel; it scrolls horizontally when it does not fit.

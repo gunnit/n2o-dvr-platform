@@ -15,7 +15,6 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { Label } from "@/components/ui/label";
 import { formatRelative } from "@/lib/ui/relative-time";
 import {
   Dialog,
@@ -49,8 +48,9 @@ import { useEntitlementsContext } from "@/components/billing/entitlements-provid
 import { isDocTypeGated } from "@/hooks/use-entitlements";
 import { usePermissions } from "@/hooks/use-permissions";
 import { DOCUMENTS_GENERATE } from "@/lib/permissions";
-import { Select } from "@/components/ui/select";
-import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { buttonVariants } from "@/components/ui/button";
+import { ClientsTable } from "@/components/aziende/clients-table";
+import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
 import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 
@@ -317,50 +317,46 @@ function Documents() {
         )}
       </div>
 
-      {/* Azienda Selector */}
-      <div className="rounded-md border border-border bg-white p-6">
-        <div className="space-y-2">
-          <Label htmlFor="azienda-select">Seleziona Azienda</Label>
-          {loadingAziende ? (
-            <p className="text-sm text-muted-foreground">Caricamento aziende...</p>
-          ) : aziende.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
-            </p>
-          ) : (
-            <Select
-              id="azienda-select"
-              value={selectedAziendaId}
-              onChange={(e) => setSelectedAziendaId(e.target.value)}
-              className="max-w-md"
-            >
-              <option value="">— Seleziona un&apos;azienda —</option>
-              {aziende.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {aziendaOptionLabel(a)}
-                </option>
-              ))}
-            </Select>
-          )}
-        </div>
-      </div>
-
-      {/* Document Grid */}
-      {!selectedAziendaId ? (
+      {/* The client is picked from the clients table (search, chips, sorting),
+          not from a dropdown of every client. */}
+      {loadingAziende ? (
+        <p className="type-body">Caricamento aziende...</p>
+      ) : aziende.length === 0 ? (
         <EmptyStateCard
           icon={FileText}
-          title="Nessuna azienda selezionata"
-          body="Scegli un cliente qui sopra per vedere i documenti già pronti e generare quelli mancanti."
+          title="Nessuna azienda registrata"
+          body="I documenti si generano dal sopralluogo di un cliente. Registrane uno per iniziare."
+          action={
+            <Link
+              href="/aziende/new"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              Aggiungi azienda
+            </Link>
+          }
         />
+      ) : !selectedAzienda ? (
+        <section aria-labelledby="scegli-azienda" className="space-y-3">
+          <h2 id="scegli-azienda" className="type-h2">
+            Scegli l&apos;azienda
+          </h2>
+          <ClientsTable
+            clients={aziende}
+            onSelect={(a) => setSelectedAziendaId(a.id)}
+            actionLabel={() => "Apri documenti"}
+            label="Scegli l'azienda"
+          />
+        </section>
       ) : loadingDocs ? (
         <p className="text-muted-foreground">Caricamento documenti...</p>
       ) : (
         <>
-          {selectedAzienda && (
-            <p className="text-sm text-muted-foreground">
-              Documenti per <span className="font-medium text-foreground">{selectedAzienda.ragione_sociale}</span>
-            </p>
-          )}
+          <SelectedClientBar
+            client={selectedAzienda}
+            onChange={
+              aziende.length > 1 ? () => setSelectedAziendaId("") : undefined
+            }
+          />
           {generateError && (
             <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
               {generateError}

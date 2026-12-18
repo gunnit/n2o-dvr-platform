@@ -30,8 +30,10 @@ import { PROTOCOLLO_SANITARIO_ENABLED } from "@/lib/features";
 import { cn } from "@/lib/utils";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
 import { isDocTypeGated } from "@/hooks/use-entitlements";
-import { Select } from "@/components/ui/select";
-import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { Input } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { ClientsTable } from "@/components/aziende/clients-table";
+import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
 import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 
@@ -244,74 +246,61 @@ function AssessmentsIndex() {
         </p>
       </div>
 
-      <div className="rounded-md border border-border bg-white p-5">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
-          <div className="flex-1 space-y-1.5">
-            <Label htmlFor="azienda-select" className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.75} />
-              Seleziona Azienda
-            </Label>
-            {loadingAziende ? (
-              <p className="text-sm text-muted-foreground">Caricamento aziende…</p>
-            ) : aziende.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
-              </p>
-            ) : (
-              <Select
-                id="azienda-select"
-                value={selectedAziendaId}
-                onChange={(e) => setSelectedAziendaId(e.target.value)}
-              >
-                <option value="">— Seleziona un&apos;azienda —</option>
-                {aziende.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {aziendaOptionLabel(a)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </div>
-          <div className="flex-1 space-y-1.5">
-            <Label htmlFor="assessment-search">Cerca valutazione</Label>
-            <input
-              id="assessment-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="MMC, VDT, stress, incendio…"
-              className="h-10 w-full rounded-md border border-border bg-white px-3 text-sm text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
-            />
-          </div>
-        </div>
-      </div>
-
-      {!selectedAziendaId ? (
+      {loadingAziende ? (
+        <p className="type-body">Caricamento aziende…</p>
+      ) : aziende.length === 0 ? (
         <EmptyStateCard
-          icon={FlaskConical}
-          title="Nessuna azienda selezionata"
-          body="Scegli un cliente qui sopra per aprire le sue valutazioni specialistiche."
+          icon={Building2}
+          title="Nessuna azienda registrata"
+          body="Le valutazioni si aprono sempre su un cliente. Registrane uno per iniziare."
+          action={
+            <Link
+              href="/aziende/new"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              Aggiungi azienda
+            </Link>
+          }
         />
+      ) : !selectedAzienda ? (
+        // No dropdown: the client is picked from the same table as on Aziende,
+        // with its search, status chips and sorting.
+        <section aria-labelledby="scegli-azienda" className="space-y-3">
+          <h2 id="scegli-azienda" className="type-h2">
+            Scegli l&apos;azienda
+          </h2>
+          <ClientsTable
+            clients={aziende}
+            onSelect={(a) => setSelectedAziendaId(a.id)}
+            actionLabel={() => "Apri valutazioni"}
+            label="Scegli l'azienda"
+          />
+        </section>
       ) : (
         <div className="space-y-4">
-          {selectedAzienda && (
-            <div className="flex items-center gap-2">
-              <span className="text-13 font-semibold text-[#94a3b8]">
-                Contesto
-              </span>
-              <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-label">
-                {selectedAzienda.ragione_sociale}
-                {selectedAzienda.sede_operativa_citta && (
-                  <span className="text-muted-foreground">
-                    {" · "}
-                    {selectedAzienda.sede_operativa_citta}
-                  </span>
-                )}
-              </span>
-              <span className="tnum text-13 text-[#94a3b8]">
-                {filtered.length} valutazion{filtered.length === 1 ? "e" : "i"}
-              </span>
+          <SelectedClientBar
+            client={selectedAzienda}
+            onChange={
+              aziende.length > 1 ? () => setSelectedAziendaId("") : undefined
+            }
+          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="w-full max-w-sm">
+              <Label htmlFor="assessment-search" className="sr-only">
+                Cerca valutazione
+              </Label>
+              <Input
+                id="assessment-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cerca valutazione: MMC, VDT, stress, incendio…"
+              />
             </div>
-          )}
+            <span className="tnum text-13 text-muted-foreground">
+              {filtered.length} valutazion{filtered.length === 1 ? "e" : "i"}
+            </span>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((t) => {

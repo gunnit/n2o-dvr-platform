@@ -1,39 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Building2, MapPin, Plus, Search, CalendarPlus } from "lucide-react";
+import { Building2, Plus } from "lucide-react";
 import type { Azienda } from "@/types";
 import { useApi } from "@/hooks/use-api";
-import { Monogram } from "@/components/cards/Monogram";
-import { StatusBadge } from "@/components/cards/StatusBadge";
-import { MetaCell } from "@/components/cards/MetaCell";
-import { AtecoPill } from "@/components/cards/AtecoPill";
-import { monogramFor } from "@/lib/ui/monogram";
-import { formatRelative } from "@/lib/ui/relative-time";
-import { parseApiDate } from "@/lib/ui/api-date";
+import { ClientsTable } from "@/components/aziende/clients-table";
 import { useTenantVocabulary } from "@/hooks/use-tenant-vocabulary";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
-import {
-  SURVEY_STATUS_META,
-  surveyStatusKey,
-  statusBucketFor,
-  matchesBucket,
-  type SurveyStatusKey,
-  type SurveyStatusBucket,
-} from "@/lib/ui/status-map";
 import { Callout } from "@/components/ui/callout";
 import { usePermissions } from "@/hooks/use-permissions";
 import { AZIENDE_CREATE } from "@/lib/permissions";
-import { FilterTabs } from "@/components/ui/filter-tabs";
-
-const FILTERS: { id: SurveyStatusBucket; label: string }[] = [
-  { id: "all", label: "Tutte" },
-  { id: "completed", label: "Completate" },
-  { id: "in_progress", label: "In corso" },
-  { id: "in_revisione", label: "In revisione" },
-  { id: "draft", label: "Bozze" },
-];
 
 export default function AziendePage() {
   const { apiFetch, isAuthenticated } = useApi();
@@ -44,8 +21,6 @@ export default function AziendePage() {
   const vocab = useTenantVocabulary();
   const [aziende, setAziende] = useState<Azienda[]>([]);
   const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -54,15 +29,6 @@ export default function AziendePage() {
       .catch(() => {})
       .finally(() => setLoading(false));
   }, [apiFetch, isAuthenticated]);
-
-  const counts = useMemo(() => {
-    const map: Record<string, number> = { all: aziende.length };
-    for (const a of aziende) {
-      const b = statusBucketFor(a.survey_status);
-      map[b] = (map[b] ?? 0) + 1;
-    }
-    return map;
-  }, [aziende]);
 
   // Plan usage, shown next to the heading. A consultant is metered on client
   // companies, a direct tenant on its own sedi — the same rows, a different
@@ -97,26 +63,9 @@ export default function AziendePage() {
     entitlements.max_sites !== null &&
     aziende.length >= entitlements.max_sites;
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return aziende.filter((a) => {
-      if (!matchesBucket(a.survey_status, activeFilter)) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        a.ragione_sociale.toLowerCase().includes(q) ||
-        (a.partita_iva ?? "").toLowerCase().includes(q) ||
-        (a.codice_ateco ?? "").toLowerCase().includes(q) ||
-        (a.sede_operativa_citta ?? "").toLowerCase().includes(q) ||
-        (a.sede_legale_citta ?? "").toLowerCase().includes(q)
-      );
-    });
-  }, [aziende, query, activeFilter]);
-
   return (
-    <div className="space-y-8">
-      <div className="flex items-start justify-between gap-6">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div>
           <div className="flex flex-wrap items-baseline gap-3">
             <h1 className="type-h1">{vocab.companiesTitle}</h1>
@@ -181,28 +130,6 @@ export default function AziendePage() {
         </Callout>
       )}
 
-      {aziende.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative max-w-sm flex-1">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94a3b8]"
-              strokeWidth={2}
-            />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cerca azienda, P.IVA, ATECO…"
-              className="h-9 w-full rounded-md border border-border bg-white pl-9 pr-3 text-13 text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
-            />
-          </div>
-          <FilterTabs
-            tabs={FILTERS.map((f) => ({ ...f, count: counts[f.id] ?? 0 }))}
-            value={activeFilter}
-            onChange={setActiveFilter}
-          />
-        </div>
-      )}
-
       {loading ? (
         <p className="type-body">Caricamento...</p>
       ) : aziende.length === 0 ? (
@@ -219,83 +146,11 @@ export default function AziendePage() {
             </Link>
           )}
         </div>
-      ) : filtered.length === 0 ? (
-        <div className="rounded-md border border-dashed border-border bg-white p-10 text-center">
-          <p className="type-body">Nessun risultato per i filtri attivi.</p>
-        </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((azienda) => {
-            const meta = SURVEY_STATUS_META[surveyStatusKey(azienda.survey_status)];
-            const city =
-              azienda.sede_operativa_citta || azienda.sede_legale_citta || null;
-            const createdLabel = azienda.created_at
-              ? (parseApiDate(azienda.created_at) ?? new Date(0)).toLocaleDateString("it-IT", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                })
-              : null;
-            const mono = monogramFor(azienda.ragione_sociale);
-
-            return (
-              <Link
-                key={azienda.id}
-                href={`/aziende/${azienda.id}`}
-                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-border bg-white p-[18px] transition-colors hover:border-primary/40 hover:bg-muted/50"
-              >
-                <div className="flex items-start gap-3">
-                  <Monogram accent={meta.accent}>{mono}</Monogram>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-heading text-base font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
-                      {azienda.ragione_sociale}
-                    </h3>
-                    {city ? (
-                      <div className="mt-1 flex items-center gap-1.5 text-13 text-muted-foreground">
-                        <MapPin className="h-3 w-3 text-[#0ea5e9]" strokeWidth={2} />
-                        <span className="truncate">{city}</span>
-                      </div>
-                    ) : (
-                      <div className="mt-1 text-13 italic text-[#94a3b8]">
-                        Sede non specificata
-                      </div>
-                    )}
-                  </div>
-                  <StatusBadge className={meta.badge}>{meta.label}</StatusBadge>
-                </div>
-
-                {(azienda.partita_iva || createdLabel) && (
-                  <div className="grid grid-cols-2 gap-3 border-t border-surface-high pt-3">
-                    <MetaCell label="P. IVA" tnum>
-                      {azienda.partita_iva || "—"}
-                    </MetaCell>
-                    <MetaCell label="Creata il" tone="muted">
-                      {createdLabel ? (
-                        <>
-                          <CalendarPlus className="h-3 w-3" strokeWidth={2} />
-                          <span className="truncate">{createdLabel}</span>
-                        </>
-                      ) : (
-                        "—"
-                      )}
-                    </MetaCell>
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between pt-1">
-                  {azienda.codice_ateco ? (
-                    <AtecoPill code={azienda.codice_ateco} />
-                  ) : (
-                    <span />
-                  )}
-                  <span className="text-13 font-medium text-[#94a3b8]">
-                    Agg. {formatRelative(azienda.updated_at)}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <ClientsTable
+          clients={aziende}
+          hrefFor={(a) => `/aziende/${a.id}`}
+        />
       )}
     </div>
   );
