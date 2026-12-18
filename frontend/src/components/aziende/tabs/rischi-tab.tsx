@@ -164,7 +164,7 @@ export default function RischiTab({
           <div className="flex justify-center">
             <Link
               href={editorHref}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594]"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
             >
               <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
               Apri valutazione
@@ -192,19 +192,19 @@ export default function RischiTab({
 
       <div className="space-y-5 p-6">
         {/* Header CTA — primary action moved here from the editor inline. */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e5edf5] bg-gradient-to-b from-white to-[#fbfcfe] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-gradient-to-b from-white to-[#fbfcfe] px-4 py-3">
           <div>
-            <p className="text-[14px] font-semibold text-[#061b31]">
+            <p className="text-[14px] font-semibold text-foreground">
               Valutazione rischi
             </p>
-            <p className="mt-0.5 text-[12px] text-[#64748d]">
+            <p className="mt-0.5 text-[12px] text-muted-foreground">
               Apri la pagina dedicata per modificare P/D, applicabilità e i
               pericoli specifici per ogni ambiente.
             </p>
           </div>
           <Link
             href={editorHref}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594]"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-3.5 py-2 text-[13px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
           >
             Apri valutazione
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -232,7 +232,7 @@ export default function RischiTab({
 
         {/* Stacked level bar */}
         <div className="space-y-2">
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#f6f9fc]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
             {LIVELLO_ORDER.map((l) => {
               const c = counts[l];
               if (c === 0) return null;
@@ -245,7 +245,7 @@ export default function RischiTab({
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-[#64748d]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-muted-foreground">
             {LIVELLO_ORDER.map((l) => {
               const c = counts[l];
               if (c === 0) return null;
@@ -257,7 +257,7 @@ export default function RischiTab({
                     }
                   />
                   <span>{LIVELLO_LABEL[l]}</span>
-                  <span className="tnum text-[#273951]">{c}</span>
+                  <span className="tnum text-label">{c}</span>
                 </span>
               );
             })}
@@ -285,31 +285,31 @@ export default function RischiTab({
           <section className="space-y-2">
             <div className="flex items-center gap-2">
               <Layers
-                className="h-3.5 w-3.5 text-[#64748d]"
+                className="h-3.5 w-3.5 text-muted-foreground"
                 strokeWidth={1.75}
               />
-              <h4 className="text-[14px] font-medium text-[#061b31]">
+              <h4 className="text-[14px] font-medium text-foreground">
                 Per ambiente
               </h4>
             </div>
-            <ul className="divide-y divide-[#eef2f7] rounded-md border border-[#e5edf5] bg-white">
+            <ul className="divide-y divide-surface-high rounded-md border border-border bg-white">
               {perAmbiente.map((row) => (
                 <li
                   key={row.ambienteId}
                   className="flex items-center justify-between gap-3 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-medium text-[#061b31]">
+                    <p className="truncate text-[14px] font-medium text-foreground">
                       {row.nome}
                     </p>
-                    <p className="text-[12px] text-[#64748d]">
+                    <p className="text-[12px] text-muted-foreground">
                       {row.total === 0
                         ? "Nessun rischio applicabile"
                         : `${row.total} rischi applicabili`}
                     </p>
                   </div>
                   {row.worst && (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] text-[#273951]">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] text-label">
                       <span
                         className={
                           "inline-block h-2 w-2 rounded-full " +
@@ -343,7 +343,7 @@ function DistributionBar({
   total,
 }: DistributionBarProps) {
   return (
-    <div className="space-y-2 rounded-md border border-[#e5edf5] bg-white p-3">
+    <div className="space-y-2 rounded-md border border-border bg-white p-3">
       <p className="type-eyebrow">{label}</p>
       <div className="space-y-1.5">
         {buckets.map((b) => {
@@ -351,7 +351,7 @@ function DistributionBar({
           const pct = total === 0 ? 0 : Math.round((c / total) * 100);
           return (
             <div key={b} className="flex items-center gap-2 text-[12px]">
-              <span className="w-3 shrink-0 font-medium text-[#273951] tnum">
+              <span className="w-3 shrink-0 font-medium text-label tnum">
                 {b}
               </span>
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f0f4f9]">
@@ -360,7 +360,7 @@ function DistributionBar({
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <span className="tnum w-10 shrink-0 text-right text-[#64748d]">
+              <span className="tnum w-10 shrink-0 text-right text-muted-foreground">
                 {c}
               </span>
             </div>

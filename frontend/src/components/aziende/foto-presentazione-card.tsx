@@ -94,11 +94,11 @@ export function FotoPresentazioneCard({ aziendaId }: { aziendaId: string }) {
           <img
             src={previewUrl}
             alt="Foto di presentazione dell'azienda"
-            className="max-h-64 w-full rounded-md border border-[#e5edf5] object-contain"
+            className="max-h-64 w-full rounded-md border border-border object-contain"
           />
         ) : (
           !loading && (
-            <p className="text-[14px] text-[#64748d]">
+            <p className="text-[14px] text-muted-foreground">
               Nessuna foto caricata.
             </p>
           )

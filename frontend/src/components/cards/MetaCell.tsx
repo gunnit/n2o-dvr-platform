@@ -20,11 +20,11 @@ export function MetaCell({
       <div
         className={cn(
           "mt-0.5 flex items-center gap-1 truncate text-[13px] font-semibold",
-          tone === "default" && "text-[#273951]",
-          tone === "danger" && "text-[#ba1a1a]",
-          tone === "warn" && "text-[#9b6829]",
-          tone === "ok" && "text-[#108c3d]",
-          tone === "muted" && "text-[#64748d]",
+          tone === "default" && "text-label",
+          tone === "danger" && "text-destructive",
+          tone === "warn" && "text-warning",
+          tone === "ok" && "text-success",
+          tone === "muted" && "text-muted-foreground",
           tnum && "tnum",
         )}
       >

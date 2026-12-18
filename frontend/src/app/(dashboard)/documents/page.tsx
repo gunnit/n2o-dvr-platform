@@ -305,7 +305,7 @@ function Documents() {
             type="button"
             onClick={handleGenerateAll}
             disabled={generatingAll}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {generatingAll ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -318,13 +318,13 @@ function Documents() {
       </div>
 
       {/* Azienda Selector */}
-      <div className="rounded-md border border-[#e5edf5] bg-white p-6 shadow-stripe-ambient">
+      <div className="rounded-md border border-border bg-white p-6 shadow-stripe-ambient">
         <div className="space-y-2">
           <Label htmlFor="azienda-select">Seleziona Azienda</Label>
           {loadingAziende ? (
-            <p className="text-sm text-[#64748d]">Caricamento aziende...</p>
+            <p className="text-sm text-muted-foreground">Caricamento aziende...</p>
           ) : aziende.length === 0 ? (
-            <p className="text-sm text-[#64748d]">
+            <p className="text-sm text-muted-foreground">
               Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
             </p>
           ) : (
@@ -380,9 +380,9 @@ function Documents() {
             const catMeta = CATEGORY_META[category];
             return (
               <div key={category} className="space-y-3">
-                <div className="flex items-baseline gap-3 border-b border-dashed border-[#e5edf5] pb-2">
+                <div className="flex items-baseline gap-3 border-b border-dashed border-border pb-2">
                   <span className={cn("h-2 w-2 rounded-full", catMeta.rail)} />
-                  <h3 className="font-heading text-[14px] font-semibold text-[#061b31]">
+                  <h3 className="font-heading text-[14px] font-semibold text-foreground">
                     {catMeta.label}
                   </h3>
                   <span className="tnum text-[12px] text-[#94a3b8]">
@@ -444,7 +444,7 @@ function Documents() {
                                 }
                               />
                             ) : (
-                              <span className="rounded-md border border-dashed border-[#e5edf5] px-2 py-[3px] text-[11.5px] font-medium text-[#94a3b8] whitespace-nowrap">
+                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-[11.5px] font-medium text-[#94a3b8] whitespace-nowrap">
                                 Mai generato
                               </span>
                             )
@@ -481,7 +481,7 @@ function Documents() {
                             items={[
                               <span
                                 key="v"
-                                className="tnum font-semibold text-[#273951]"
+                                className="tnum font-semibold text-label"
                               >
                                 v{existing.versione}
                               </span>,
@@ -498,7 +498,7 @@ function Documents() {
                               isEditedInline(existing) && (
                                 <span
                                   key="edited"
-                                  className="inline-flex items-center gap-1 text-[#273951]"
+                                  className="inline-flex items-center gap-1 text-label"
                                   title="Versione creata con modifiche fatte nell'editor del browser"
                                 >
                                   <Pencil

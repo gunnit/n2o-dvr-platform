@@ -106,7 +106,7 @@ export function EditorToc({ entries }: { entries: TocEntry[] }) {
 
   if (entries.length === 0) {
     return (
-      <p className="px-2 py-1 text-[12px] text-[#64748d]">
+      <p className="px-2 py-1 text-[12px] text-muted-foreground">
         Nessuna intestazione trovata nel documento.
       </p>
     );
@@ -139,7 +139,7 @@ export function EditorToc({ entries }: { entries: TocEntry[] }) {
                 entry.level >= 4 && "pl-8",
                 active === entry.addr
                   ? "bg-[rgba(0,61,116,0.08)] font-medium text-primary"
-                  : "text-[#64748d] hover:bg-[#f6f9fc] hover:text-[#061b31]",
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               {entry.text}

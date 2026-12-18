@@ -99,7 +99,7 @@ export default function SurveyPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cerca azienda, ATECO, città…"
-              className="h-9 w-full rounded-md border border-[#e5edf5] bg-white pl-9 pr-3 text-[13.5px] text-[#061b31] placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
+              className="h-9 w-full rounded-md border border-border bg-white pl-9 pr-3 text-[13.5px] text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
             />
           </div>
           <FilterTabs
@@ -120,7 +120,7 @@ export default function SurveyPage() {
           action={
             <Link
               href="/aziende/new"
-              className="inline-flex h-9 items-center rounded-md border border-[#e5edf5] bg-white px-3 text-[13px] font-medium text-[#273951] transition-colors hover:border-[#d1d9e3]"
+              className="inline-flex h-9 items-center rounded-md border border-border bg-white px-3 text-[13px] font-medium text-label transition-colors hover:border-[#d1d9e3]"
             >
               Aggiungi azienda
             </Link>
@@ -153,16 +153,16 @@ export default function SurveyPage() {
               <Link
                 key={azienda.id}
                 href={`/survey/${azienda.id}`}
-                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-[#e5edf5] bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
+                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-border bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
               >
                 <div className="flex items-start gap-3">
                   <Monogram accent={meta.accent}>{mono}</Monogram>
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-[#061b31]">
+                    <h3 className="truncate font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                       {azienda.ragione_sociale}
                     </h3>
                     {city ? (
-                      <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#64748d]">
+                      <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
                         <MapPin className="h-3 w-3 text-[#0ea5e9]" strokeWidth={2} />
                         <span className="truncate">{city}</span>
                       </div>
@@ -175,7 +175,7 @@ export default function SurveyPage() {
                   <StatusBadge className={meta.badge}>{meta.label}</StatusBadge>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 border-t border-[#eef2f7] pt-3">
+                <div className="grid grid-cols-2 gap-3 border-t border-surface-high pt-3">
                   <MetaCell label="Ultimo aggiornamento" tone="muted">
                     {formatRelative(azienda.updated_at) || "—"}
                   </MetaCell>

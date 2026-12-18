@@ -244,17 +244,17 @@ function AssessmentsIndex() {
         </p>
       </div>
 
-      <div className="rounded-md border border-[#e5edf5] bg-white p-5 shadow-stripe-ambient">
+      <div className="rounded-md border border-border bg-white p-5 shadow-stripe-ambient">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
           <div className="flex-1 space-y-1.5">
             <Label htmlFor="azienda-select" className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-[#64748d]" strokeWidth={1.75} />
+              <Building2 className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.75} />
               Seleziona Azienda
             </Label>
             {loadingAziende ? (
-              <p className="text-sm text-[#64748d]">Caricamento aziende…</p>
+              <p className="text-sm text-muted-foreground">Caricamento aziende…</p>
             ) : aziende.length === 0 ? (
-              <p className="text-sm text-[#64748d]">
+              <p className="text-sm text-muted-foreground">
                 Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
               </p>
             ) : (
@@ -279,7 +279,7 @@ function AssessmentsIndex() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="MMC, VDT, stress, incendio…"
-              className="h-10 w-full rounded-md border border-[#e5edf5] bg-white px-3 text-sm text-[#061b31] placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
+              className="h-10 w-full rounded-md border border-border bg-white px-3 text-sm text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
             />
           </div>
         </div>
@@ -298,10 +298,10 @@ function AssessmentsIndex() {
               <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
                 Contesto
               </span>
-              <span className="rounded-full bg-[#f6f9fc] px-2.5 py-0.5 text-[12px] font-medium text-[#273951]">
+              <span className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] font-medium text-label">
                 {selectedAzienda.ragione_sociale}
                 {selectedAzienda.sede_operativa_citta && (
-                  <span className="text-[#64748d]">
+                  <span className="text-muted-foreground">
                     {" · "}
                     {selectedAzienda.sede_operativa_citta}
                   </span>
@@ -326,7 +326,7 @@ function AssessmentsIndex() {
               // route behind it would end in a 402. The "Non incluso nel piano"
               // link to /billing at the bottom is the one affordance it keeps.
               const cardClass = cn(
-                "group relative flex flex-col gap-3 rounded-md border border-[#e5edf5] bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200",
+                "group relative flex flex-col gap-3 rounded-md border border-border bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200",
                 locked
                   ? "bg-[#fafbfc] opacity-75"
                   : "hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
@@ -338,7 +338,7 @@ function AssessmentsIndex() {
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </Monogram>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-[#061b31]">
+                      <h3 className="font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                         {t.title}
                       </h3>
                       <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.04em] text-[#94a3b8]">
@@ -347,18 +347,18 @@ function AssessmentsIndex() {
                     </div>
                   </div>
 
-                  <p className="text-[13px] leading-[1.45] text-[#64748d]">
+                  <p className="text-[13px] leading-[1.45] text-muted-foreground">
                     {t.description}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between border-t border-[#eef2f7] pt-3">
+                  <div className="mt-auto flex items-center justify-between border-t border-surface-high pt-3">
                     <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#94a3b8]">
                       /{t.slug}
                     </span>
                     {locked ? (
                       <Link
                         href="/billing"
-                        className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#64748d] hover:text-primary"
+                        className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-muted-foreground hover:text-primary"
                       >
                         <Lock className="h-3 w-3" strokeWidth={2.25} />
                         Non incluso nel piano

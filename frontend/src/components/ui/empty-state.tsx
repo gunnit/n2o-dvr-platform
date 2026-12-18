@@ -38,14 +38,14 @@ export function EmptyState({
       )}
     >
       {Icon && (
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f6f9fc]">
-          <Icon className="h-5 w-5 text-[#64748d]" strokeWidth={1.5} />
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+          <Icon className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
         </span>
       )}
       <div className="space-y-1">
-        <p className="text-[14px] font-medium text-[#273951]">{title}</p>
+        <p className="text-[14px] font-medium text-label">{title}</p>
         {body && (
-          <p className="mx-auto max-w-[420px] text-[13px] leading-[1.5] text-[#64748d]">
+          <p className="mx-auto max-w-[420px] text-[13px] leading-[1.5] text-muted-foreground">
             {body}
           </p>
         )}
@@ -74,7 +74,7 @@ export function EmptyStateCard({
         "rounded-md border bg-white",
         dashed
           ? "border-dashed border-[#dbe4ee]"
-          : "border-[#e5edf5] shadow-stripe-ambient",
+          : "border-border shadow-stripe-ambient",
       )}
     >
       <EmptyState {...props} />

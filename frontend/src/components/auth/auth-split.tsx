@@ -22,7 +22,7 @@ export function AuthSplit({
   backdrop?: { eyebrow: string; title: ReactNode; body: string };
 }) {
   return (
-    <div className="grid min-h-svh grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] bg-[#061b31] max-[900px]:min-h-0 max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:grid-rows-[auto_auto]">
+    <div className="grid min-h-svh grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] bg-foreground max-[900px]:min-h-0 max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:grid-rows-[auto_auto]">
       <LoginBackdrop {...backdrop} />
 
       <div className="relative flex flex-col items-center justify-center bg-white px-13 py-14 shadow-[-30px_0_70px_-40px_rgba(6,27,49,0.55)] max-[1080px]:px-[34px] max-[1080px]:py-12 max-[900px]:border-t max-[900px]:border-[rgba(6,27,49,0.1)] max-[900px]:px-[26px] max-[900px]:pt-13 max-[900px]:pb-11 max-[900px]:shadow-none">

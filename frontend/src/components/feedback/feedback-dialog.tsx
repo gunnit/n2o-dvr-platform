@@ -124,7 +124,7 @@ export function FeedbackDialog({
                       "flex flex-col items-center gap-1.5 rounded-md border px-2 py-3 text-xs transition-colors",
                       active
                         ? "border-primary bg-primary/5 text-primary"
-                        : "border-[#e5edf5] bg-white text-[#334155] hover:bg-slate-50",
+                        : "border-border bg-white text-[#334155] hover:bg-slate-50",
                     )}
                   >
                     <Icon className="h-4 w-4" strokeWidth={1.75} />

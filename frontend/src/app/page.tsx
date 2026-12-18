@@ -287,11 +287,11 @@ function FeatureList({ items }: { items: string[] }) {
   return (
     <ul className="mt-5 grid gap-2.5">
       {items.map((item) => (
-        <li key={item} className="flex gap-2.5 text-[14.5px] leading-[1.5] text-[#273951]">
+        <li key={item} className="flex gap-2.5 text-[14.5px] leading-[1.5] text-label">
           <Check
             aria-hidden
             strokeWidth={2.5}
-            className="mt-[4px] size-[14px] shrink-0 text-[#003d74]"
+            className="mt-[4px] size-[14px] shrink-0 text-primary"
           />
           {item}
         </li>
@@ -304,17 +304,17 @@ function RiskScale() {
   return (
     <div className="mt-5">
       <div className="flex items-baseline justify-between">
-        <span className="text-[13px] font-medium text-[#273951]">Indice di rischio</span>
-        <span className={`${TECH} text-[13px] text-[#003d74]`}>I = 2·D + P</span>
+        <span className="text-[13px] font-medium text-label">Indice di rischio</span>
+        <span className={`${TECH} text-[13px] text-primary`}>I = 2·D + P</span>
       </div>
       <ul className="mt-2.5 grid grid-cols-4 gap-1">
         {RISK_BANDS.map((level) => (
           <li key={level.label} className="flex flex-col gap-1.5">
             <span aria-hidden className="h-1.5 rounded-[2px]" style={{ background: level.color }} />
-            <span className={`${TECH} text-[#273951]`}>
+            <span className={`${TECH} text-label`}>
               {level.min}–{level.max}
             </span>
-            <span className="text-[12.5px] text-[#64748d]">{level.label}</span>
+            <span className="text-[12.5px] text-muted-foreground">{level.label}</span>
           </li>
         ))}
       </ul>
@@ -344,7 +344,7 @@ export default async function Home() {
             className={`${CONTAINER} hero-grid relative z-2 pt-[92px] pb-9 sm:pt-[112px] sm:pb-12 lg:min-h-[min(880px,calc(100svh-132px))] lg:pt-[84px] lg:pb-10`}
           >
             <p
-              className={`hero-kicker landing-rise ${TECH} text-[12.5px] tracking-[0.02em] text-[#a5c8ff]`}
+              className={`hero-kicker landing-rise ${TECH} text-[12.5px] tracking-[0.02em] text-primary-light`}
             >
               Sicurezza sul lavoro · D.Lgs. 81/2008
             </p>
@@ -378,7 +378,7 @@ export default async function Home() {
             >
               <Link
                 href="/prezzi"
-                className="inline-flex h-[50px] grow basis-[150px] items-center justify-center gap-2 rounded-md bg-white px-3.5 text-[15px] font-semibold whitespace-nowrap text-[#061b31] shadow-stripe-deep transition-colors hover:bg-[#e5edf5] sm:grow-0 sm:basis-auto sm:gap-2.5 sm:px-[22px]"
+                className="inline-flex h-[50px] grow basis-[150px] items-center justify-center gap-2 rounded-md bg-white px-3.5 text-[15px] font-semibold whitespace-nowrap text-foreground shadow-stripe-deep transition-colors hover:bg-surface-highest sm:grow-0 sm:basis-auto sm:gap-2.5 sm:px-[22px]"
               >
                 Scegli il piano
                 <ArrowRight aria-hidden className="size-4" strokeWidth={1.8} />
@@ -436,21 +436,21 @@ export default async function Home() {
           <div className={CONTAINER}>
             <Reveal className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
               <div>
-                <h2 className={`max-w-[520px] ${SECTION_H2} text-[#061b31]`}>
+                <h2 className={`max-w-[520px] ${SECTION_H2} text-foreground`}>
                   Un solo flusso, dal campo al documento.
                 </h2>
-                <p className={`mt-5 max-w-[500px] ${LEAD} text-[#64748d]`}>
+                <p className={`mt-5 max-w-[500px] ${LEAD} text-muted-foreground`}>
                   Ogni dato si rileva una volta e si riusa ovunque serva: nelle
                   valutazioni, nelle tabelle, in ogni allegato del fascicolo.
                 </p>
               </div>
-              <figure className="border-t border-[#e5edf5] pt-[22px]">
-                <p className={`${TECH} text-[#003d74]`}>Il principio di progetto</p>
-                <blockquote className="mt-3.5 font-heading text-[20px] leading-[1.45] font-light tracking-[-0.012em] text-pretty text-[#061b31] sm:text-[24px] sm:leading-[1.4]">
+              <figure className="border-t border-border pt-[22px]">
+                <p className={`${TECH} text-primary`}>Il principio di progetto</p>
+                <blockquote className="mt-3.5 font-heading text-[20px] leading-[1.45] font-light tracking-[-0.012em] text-pretty text-foreground sm:text-[24px] sm:leading-[1.4]">
                   «Il nostro deve essere solo una questione di revisione, non di
                   inserimento del dato.»
                 </blockquote>
-                <figcaption className="mt-3.5 text-[13.5px] text-[#64748d]">
+                <figcaption className="mt-3.5 text-[13.5px] text-muted-foreground">
                   I consulenti di N2O SRL, da cui la piattaforma è nata
                 </figcaption>
               </figure>
@@ -464,7 +464,7 @@ export default async function Home() {
                   delay={i * 80}
                   className="flex flex-col md:grid md:grid-cols-[280px_minmax(0,1fr)] md:grid-rows-[auto_auto_auto_1fr] md:gap-x-10 lg:flex lg:flex-col"
                 >
-                    <div className="flex h-[240px] items-center justify-center overflow-hidden rounded-[14px] border border-[#eef2f7] bg-[#f6f9fc] sm:h-[320px] md:row-span-4 md:h-[280px] lg:h-[320px]">
+                    <div className="flex h-[240px] items-center justify-center overflow-hidden rounded-[14px] border border-surface-high bg-muted sm:h-[320px] md:row-span-4 md:h-[280px] lg:h-[320px]">
                       <Image
                         src={step.image.src}
                         alt={step.image.alt}
@@ -475,13 +475,13 @@ export default async function Home() {
                       />
                     </div>
                     <div className="mt-6 flex items-center gap-3 sm:mt-7 md:mt-1 lg:mt-7">
-                      <span className={`${TECH} text-[13px] text-[#003d74]`}>{step.n}</span>
-                      <span aria-hidden className="h-px flex-1 bg-[#e5edf5]" />
+                      <span className={`${TECH} text-[13px] text-primary`}>{step.n}</span>
+                      <span aria-hidden className="h-px flex-1 bg-surface-highest" />
                     </div>
-                    <h3 className="mt-4 font-heading text-[21px] leading-[1.25] font-normal tracking-[-0.018em] text-[#061b31] sm:text-[23px]">
+                    <h3 className="mt-4 font-heading text-[21px] leading-[1.25] font-normal tracking-[-0.018em] text-foreground sm:text-[23px]">
                       {step.title}
                     </h3>
-                    <p className="mt-2.5 text-[15px] leading-[1.62] text-pretty text-[#64748d] sm:text-[15.5px]">
+                    <p className="mt-2.5 text-[15px] leading-[1.62] text-pretty text-muted-foreground sm:text-[15.5px]">
                       {step.body}
                     </p>
                     {step.bullets ? <FeatureList items={step.bullets} /> : <RiskScale />}
@@ -494,7 +494,7 @@ export default async function Home() {
         {/* ================= Il fascicolo ================= */}
         <section
           id="fascicolo"
-          className="dark-section section-y-loose scroll-mt-[68px] overflow-hidden bg-[#061b31]"
+          className="dark-section section-y-loose scroll-mt-[68px] overflow-hidden bg-foreground"
         >
           <div className={CONTAINER}>
             <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-10">
@@ -507,7 +507,7 @@ export default async function Home() {
                   sopralluogo. Correggi un dato una volta: resta coerente in tutto il
                   fascicolo.
                 </p>
-                <p className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 ${TECH} text-[13px] text-[#a5c8ff]`}>
+                <p className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 ${TECH} text-[13px] text-primary-light`}>
                   <span>
                     <strong className="font-medium text-white">1</strong> principale
                   </span>
@@ -546,7 +546,7 @@ export default async function Home() {
                     {group.docs.map((doc) => (
                       <li key={doc.title} className="flex gap-4 border-t border-white/12 py-3.5">
                         <span
-                          className={`w-[92px] shrink-0 ${TECH} text-[11.5px] leading-5 text-[#a5c8ff]`}
+                          className={`w-[92px] shrink-0 ${TECH} text-[11.5px] leading-5 text-primary-light`}
                         >
                           {doc.code}
                         </span>
@@ -571,60 +571,60 @@ export default async function Home() {
         <section id="metodo" className="section-y-loose scroll-mt-[68px] bg-white">
           <div className={CONTAINER}>
             <Reveal className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-20">
-              <h2 className={`max-w-[520px] ${SECTION_H2} text-[#061b31]`}>
+              <h2 className={`max-w-[520px] ${SECTION_H2} text-foreground`}>
                 Calcoli verificabili, riferimenti puntuali.
               </h2>
-              <p className={`max-w-[500px] ${LEAD} text-[#64748d]`}>
+              <p className={`max-w-[500px] ${LEAD} text-muted-foreground`}>
                 Ogni valore che entra in tabella ha un metodo dichiarato e una fonte
                 normativa: chi rivede può sempre risalire al calcolo.
               </p>
             </Reveal>
 
-            <Reveal className="mt-10 rounded-[14px] border border-[#e5edf5] bg-white p-6 shadow-stripe-standard sm:mt-14 sm:p-10">
+            <Reveal className="mt-10 rounded-[14px] border border-border bg-white p-6 shadow-stripe-standard sm:mt-14 sm:p-10">
               <RiskMatrix />
             </Reveal>
 
             <Reveal className="mt-14 sm:mt-20">
               <div
                 aria-hidden
-                className={`hidden gap-8 pb-3 ${TECH} text-[#64748d] md:grid md:grid-cols-[240px_minmax(0,1fr)_220px] lg:grid-cols-[280px_minmax(0,1fr)_240px]`}
+                className={`hidden gap-8 pb-3 ${TECH} text-muted-foreground md:grid md:grid-cols-[240px_minmax(0,1fr)_220px] lg:grid-cols-[280px_minmax(0,1fr)_240px]`}
               >
                 <span>Metodo</span>
                 <span>Cosa calcola</span>
                 <span className="text-right">Formula o soglia</span>
               </div>
-              <dl className="border-b border-[#e5edf5]">
+              <dl className="border-b border-border">
                 {METHODS.map((method) => (
                   <div
                     key={method.name}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-[#e5edf5] py-4 md:grid-cols-[240px_minmax(0,1fr)_220px] md:items-baseline md:gap-8 md:py-[18px] lg:grid-cols-[280px_minmax(0,1fr)_240px]"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-border py-4 md:grid-cols-[240px_minmax(0,1fr)_220px] md:items-baseline md:gap-8 md:py-[18px] lg:grid-cols-[280px_minmax(0,1fr)_240px]"
                   >
-                    <dt className="text-[15px] font-medium text-[#061b31] md:text-[15.5px]">
+                    <dt className="text-[15px] font-medium text-foreground md:text-[15.5px]">
                       {method.name}
                     </dt>
                     <dd
-                      className={`${TECH} text-right text-[12.5px] whitespace-nowrap text-[#003d74] md:order-3 md:text-[13.5px]`}
+                      className={`${TECH} text-right text-[12.5px] whitespace-nowrap text-primary md:order-3 md:text-[13.5px]`}
                     >
                       {method.formula}
                     </dd>
-                    <dd className="col-span-2 text-[14px] leading-[1.55] text-[#64748d] md:order-2 md:col-span-1 md:text-[15px]">
+                    <dd className="col-span-2 text-[14px] leading-[1.55] text-muted-foreground md:order-2 md:col-span-1 md:text-[15px]">
                       {method.description}
                     </dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-[13px] leading-[1.6] text-[#64748d] sm:mt-5 sm:text-[13.5px]">
+              <p className="mt-4 text-[13px] leading-[1.6] text-muted-foreground sm:mt-5 sm:text-[13.5px]">
                 Riferimenti: D.Lgs. 81/2008, D.Lgs. 151/2001, D.M. 3 settembre 2021,
                 Reg. CE 852/2004, UNI EN ISO 7730, UNI EN ISO 7933, UNI ISO 11228-1.
               </p>
             </Reveal>
 
-            <Reveal className="mt-14 grid gap-8 border-t border-[#e5edf5] pt-8 sm:mt-24 sm:pt-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16">
+            <Reveal className="mt-14 grid gap-8 border-t border-border pt-8 sm:mt-24 sm:pt-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16">
               <div>
-                <h3 className="font-heading text-[26px] leading-[1.15] font-light tracking-[-0.025em] text-[#061b31] sm:text-[30px]">
+                <h3 className="font-heading text-[26px] leading-[1.15] font-light tracking-[-0.025em] text-foreground sm:text-[30px]">
                   L&apos;AI assiste, il consulente decide.
                 </h3>
-                <p className="mt-3.5 text-[15px] leading-[1.6] text-[#64748d]">
+                <p className="mt-3.5 text-[15px] leading-[1.6] text-muted-foreground">
                   Ogni testo generato passa dalla revisione di un professionista prima
                   di entrare nel documento.
                 </p>
@@ -635,13 +635,13 @@ export default async function Home() {
                     <Icon
                       aria-hidden
                       strokeWidth={1.6}
-                      className="size-6 shrink-0 text-[#003d74]"
+                      className="size-6 shrink-0 text-primary"
                     />
                     <div>
-                      <p className="text-[15px] font-medium text-[#061b31] md:text-[15.5px]">
+                      <p className="text-[15px] font-medium text-foreground md:text-[15.5px]">
                         {title}
                       </p>
-                      <p className="mt-1 text-[14px] leading-[1.6] text-[#64748d] md:mt-2 md:text-[14.5px]">
+                      <p className="mt-1 text-[14px] leading-[1.6] text-muted-foreground md:mt-2 md:text-[14.5px]">
                         {body}
                       </p>
                     </div>
@@ -655,11 +655,11 @@ export default async function Home() {
         {/* ================= Per chi è ================= */}
         <section
           id="per-chi"
-          className="section-y-loose scroll-mt-[68px] border-t border-[#e5edf5] bg-[#f6f9fc]"
+          className="section-y-loose scroll-mt-[68px] border-t border-border bg-muted"
         >
           <div className={CONTAINER}>
             <Reveal>
-              <h2 className={`max-w-[560px] ${SECTION_H2} text-[#061b31]`}>
+              <h2 className={`max-w-[560px] ${SECTION_H2} text-foreground`}>
                 La stessa piattaforma, due modi di usarla.
               </h2>
             </Reveal>
@@ -671,9 +671,9 @@ export default async function Home() {
                   key={percorso.id}
                   id={percorso.id}
                   delay={i * 80}
-                  className="flex scroll-mt-[90px] flex-col overflow-hidden rounded-[14px] border border-[#e5edf5] bg-white shadow-stripe-standard"
+                  className="flex scroll-mt-[90px] flex-col overflow-hidden rounded-[14px] border border-border bg-white shadow-stripe-standard"
                 >
-                  <div className="flex h-[220px] items-center justify-center bg-[#eef2f7] sm:h-[300px]">
+                  <div className="flex h-[220px] items-center justify-center bg-surface-high sm:h-[300px]">
                     <Image
                       src={percorso.image.src}
                       alt={percorso.image.alt}
@@ -684,29 +684,29 @@ export default async function Home() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-9">
-                    <p className={`${TECH} text-[#003d74]`}>{percorso.label}</p>
+                    <p className={`${TECH} text-primary`}>{percorso.label}</p>
                     {/* Reserved line boxes once the cards sit side by side
                         (three at md, two from lg): the titles wrap to
                         different lengths, which would otherwise push one
                         card's body out of step with the other's. */}
-                    <h3 className="mt-3 font-heading text-[22px] leading-[1.25] font-light tracking-[-0.02em] text-[#061b31] sm:text-[25px] md:min-h-[3lh] lg:min-h-[2lh]">
+                    <h3 className="mt-3 font-heading text-[22px] leading-[1.25] font-light tracking-[-0.02em] text-foreground sm:text-[25px] md:min-h-[3lh] lg:min-h-[2lh]">
                       {percorso.title}
                     </h3>
-                    <p className="mt-3.5 text-[15px] leading-[1.62] text-[#64748d]">
+                    <p className="mt-3.5 text-[15px] leading-[1.62] text-muted-foreground">
                       {percorso.body}
                     </p>
                     <FeatureList items={percorso.bullets} />
                     <div className="mt-auto flex flex-col gap-3.5 pt-7 sm:pt-8 xl:flex-row xl:items-center xl:justify-between">
-                      <p className="text-[14px] text-[#64748d]">
+                      <p className="text-[14px] text-muted-foreground">
                         da{" "}
-                        <strong className="tnum font-heading text-[22px] font-normal text-[#061b31]">
+                        <strong className="tnum font-heading text-[22px] font-normal text-foreground">
                           {percorso.price}
                         </strong>{" "}
                         /anno · IVA esclusa
                       </p>
                       <Link
                         href={percorso.cta.href}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#003d74] px-5 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#1b5594] sm:h-[46px] sm:text-[14.5px]"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-primary-hover sm:h-[46px] sm:text-[14.5px]"
                       >
                         {percorso.cta.label}
                         <ArrowRight aria-hidden className="size-[15px]" strokeWidth={1.8} />
@@ -730,10 +730,10 @@ export default async function Home() {
         <section className="section-y bg-white">
           <div className={CONTAINER}>
             <Reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-              <h2 className={`max-w-[520px] ${SECTION_H2} text-[#061b31]`}>
+              <h2 className={`max-w-[520px] ${SECTION_H2} text-foreground`}>
                 Le varianti che il settore richiede.
               </h2>
-              <p className="max-w-[430px] text-[15.5px] leading-[1.6] text-pretty text-[#64748d] sm:text-[16px]">
+              <p className="max-w-[430px] text-[15.5px] leading-[1.6] text-pretty text-muted-foreground sm:text-[16px]">
                 Il rischio biologico di un asilo nido non è quello di uno studio
                 odontoiatrico. Gli allegati esistono nelle varianti che la normativa
                 distingue.
@@ -753,10 +753,10 @@ export default async function Home() {
                     />
                   </div>
                   <figcaption className="flex flex-col gap-1">
-                    <span className="text-[15px] font-medium text-[#061b31] sm:text-[16px]">
+                    <span className="text-[15px] font-medium text-foreground sm:text-[16px]">
                       {settore.name}
                     </span>
-                    <span className={`${TECH} text-[11.5px] leading-[1.4] text-[#64748d] sm:text-[12px]`}>
+                    <span className={`${TECH} text-[11.5px] leading-[1.4] text-muted-foreground sm:text-[12px]`}>
                       {settore.note}
                     </span>
                   </figcaption>
@@ -767,10 +767,10 @@ export default async function Home() {
         </section>
 
         {/* ================= Fatturazione ================= */}
-        <section className="section-y border-t border-[#e5edf5] bg-[#f6f9fc]">
+        <section className="section-y border-t border-border bg-muted">
           <div className={`${CONTAINER} grid items-start gap-8 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-[72px]`}>
             <Reveal>
-              <h2 className="font-heading text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.12] font-light tracking-[-0.026em] text-balance text-[#061b31]">
+              <h2 className="font-heading text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.12] font-light tracking-[-0.026em] text-balance text-foreground">
                 Nessuna sorpresa a fine anno.
               </h2>
               <p className="mt-4 text-[15.5px] leading-[1.64] text-[#5c6b84]">
@@ -780,21 +780,21 @@ export default async function Home() {
               </p>
               <Link
                 href="/prezzi#fatturazione"
-                className="mt-2 inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-[#003d74] underline-offset-4 hover:underline"
+                className="mt-2 inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Domande sulla fatturazione
                 <ArrowRight aria-hidden className="size-[15px]" strokeWidth={1.8} />
               </Link>
             </Reveal>
 
-            <Reveal className="grid gap-px overflow-hidden rounded-xl border border-[#e5edf5] bg-[#e5edf5] sm:grid-cols-2">
+            <Reveal className="grid gap-px overflow-hidden rounded-xl border border-border bg-surface-highest sm:grid-cols-2">
               {FATTURAZIONE.map((item) => (
                 <div key={item.label} className="flex flex-col gap-1.5 bg-white p-5 sm:gap-2 sm:p-7">
-                  <p className={`${TECH} text-[#003d74]`}>{item.label}</p>
-                  <p className="font-heading text-[17px] font-normal tracking-[-0.015em] text-[#061b31] sm:text-[19px]">
+                  <p className={`${TECH} text-primary`}>{item.label}</p>
+                  <p className="font-heading text-[17px] font-normal tracking-[-0.015em] text-foreground sm:text-[19px]">
                     {item.title}
                   </p>
-                  <p className="text-[14px] leading-[1.6] text-[#64748d]">{item.body}</p>
+                  <p className="text-[14px] leading-[1.6] text-muted-foreground">{item.body}</p>
                 </div>
               ))}
             </Reveal>
@@ -824,7 +824,7 @@ export default async function Home() {
             <div className="mt-8 flex w-full flex-col gap-2.5 sm:mt-10 sm:w-auto sm:flex-row sm:gap-3">
               <Link
                 href="/prezzi"
-                className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-md bg-white px-6 text-[15px] font-semibold text-[#061b31] transition-colors hover:bg-[#e5edf5]"
+                className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-md bg-white px-6 text-[15px] font-semibold text-foreground transition-colors hover:bg-surface-highest"
               >
                 Scegli il piano
                 <ArrowRight aria-hidden className="size-4" strokeWidth={1.8} />

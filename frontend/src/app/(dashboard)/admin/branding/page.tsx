@@ -232,7 +232,7 @@ export default function AdminBrandingPage() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-6">
-            <div className="flex h-24 w-44 items-center justify-center rounded-md border border-[#e5edf5] bg-[#f7fafc] p-2">
+            <div className="flex h-24 w-44 items-center justify-center rounded-md border border-border bg-[#f7fafc] p-2">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="Logo studio" className="max-h-full max-w-full object-contain" />
@@ -313,7 +313,7 @@ export default function AdminBrandingPage() {
                 Salva intestazione
               </Button>
               {saved && (
-                <span className="flex items-center gap-1 text-sm text-[#108c3d]">
+                <span className="flex items-center gap-1 text-sm text-success">
                   <CheckCircle2 className="h-4 w-4" />
                   Salvato
                 </span>

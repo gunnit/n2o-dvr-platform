@@ -286,7 +286,7 @@ export default function EditAziendaPage() {
       <div className="space-y-4">
         <Link
           href={`/aziende/${id}`}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] hover:text-[#061b31]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna all&apos;azienda
@@ -303,7 +303,7 @@ export default function EditAziendaPage() {
       <div className="space-y-2">
         <Link
           href={`/aziende/${id}`}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] hover:text-[#061b31]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           {azienda.ragione_sociale}
@@ -407,7 +407,7 @@ export default function EditAziendaPage() {
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <h3 className="type-eyebrow">Sede Legale</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -449,7 +449,7 @@ export default function EditAziendaPage() {
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <h3 className="type-eyebrow">Sede Operativa</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -491,7 +491,7 @@ export default function EditAziendaPage() {
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <h3 className="type-eyebrow">Contatti</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -532,7 +532,7 @@ export default function EditAziendaPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 border-t border-[#e5edf5] pt-6 sm:grid-cols-3">
+            <div className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="orario_lavoro">Orario di Lavoro</Label>
                 <Input
@@ -615,7 +615,7 @@ export default function EditAziendaPage() {
             </div>
 
             <FormError>{error}</FormError>
-            <div className="flex gap-3 border-t border-[#e5edf5] pt-6">
+            <div className="flex gap-3 border-t border-border pt-6">
               <Button type="submit" disabled={saving}>
                 {saving ? "Salvataggio..." : "Salva modifiche"}
               </Button>

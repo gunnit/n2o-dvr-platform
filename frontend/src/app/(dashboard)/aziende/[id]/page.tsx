@@ -278,7 +278,7 @@ export default function AziendaDetailPage() {
       <div className="space-y-6">
         <Link
           href="/aziende"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] transition-colors hover:text-[#061b31]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna alle aziende
@@ -302,7 +302,7 @@ export default function AziendaDetailPage() {
       {/* Breadcrumb back */}
       <Link
         href="/aziende"
-        className="-mb-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] transition-colors hover:text-[#061b31]"
+        className="-mb-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
         Aziende
@@ -329,7 +329,7 @@ export default function AziendaDetailPage() {
           </div>
           <p className="type-body mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             <MapPin
-              className="h-3.5 w-3.5 text-[#64748d]"
+              className="h-3.5 w-3.5 text-muted-foreground"
               strokeWidth={1.75}
             />
             <span>{city}</span>
@@ -337,7 +337,7 @@ export default function AziendaDetailPage() {
               <>
                 <span className="text-[#c2c6d2]">·</span>
                 <span className="type-eyebrow !tracking-wider">ATECO</span>
-                <span className="tnum text-[13px] text-[#273951]">
+                <span className="tnum text-[13px] text-label">
                   {azienda.codice_ateco}
                 </span>
               </>
@@ -350,7 +350,7 @@ export default function AziendaDetailPage() {
               <button
                 type="button"
                 onClick={() => router.push(`/aziende/${id}/edit`)}
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-[#e5edf5] bg-white px-3.5 text-[14px] font-medium text-[#273951] transition-colors hover:bg-[#f6f9fc]"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-white px-3.5 text-[14px] font-medium text-label transition-colors hover:bg-muted"
                 title="Modifica anagrafica azienda"
               >
                 <Pencil className="h-4 w-4" strokeWidth={1.75} />
@@ -370,7 +370,7 @@ export default function AziendaDetailPage() {
           <button
             type="button"
             onClick={() => router.push(`/survey/${id}`)}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-[#e5edf5] bg-white px-4 text-[14px] font-medium text-[#273951] transition-colors hover:bg-[#f6f9fc]"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-white px-4 text-[14px] font-medium text-label transition-colors hover:bg-muted"
           >
             <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
             Inizia Sopralluogo
@@ -380,7 +380,7 @@ export default function AziendaDetailPage() {
             onClick={handleGenerateDocs}
             disabled={generatingDocs || generaDocsBlocked}
             title={generaDocsTitle}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-[14px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-[14px] font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <FileText className="h-4 w-4" strokeWidth={1.75} />
             {generatingDocs ? "Avvio in corso..." : "Genera Documenti"}
@@ -441,78 +441,78 @@ export default function AziendaDetailPage() {
             active tab's underline is positioned at `bottom-[-5px]`. */}
         <TabsList
           variant="line"
-          className="h-auto w-full justify-start gap-6 overflow-x-auto border-b border-[#e5edf5] pb-1.5"
+          className="h-auto w-full justify-start gap-6 overflow-x-auto border-b border-border pb-1.5"
         >
           <TabsTrigger
             value="panoramica"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <Building2 className="mr-1.5 h-3.5 w-3.5" />
             Panoramica
           </TabsTrigger>
           <TabsTrigger
             value="ambienti"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <Warehouse className="mr-1.5 h-3.5 w-3.5" />
             Ambienti
             {ambienti.length > 0 && (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-[#f6f9fc] px-1 text-[10px] font-medium text-[#273951] tnum">
+              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-muted px-1 text-[10px] font-medium text-label tnum">
                 {ambienti.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="persone"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <Users className="mr-1.5 h-3.5 w-3.5" />
             Persone
             {persone.length > 0 && (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-[#f6f9fc] px-1 text-[10px] font-medium text-[#273951] tnum">
+              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-muted px-1 text-[10px] font-medium text-label tnum">
                 {persone.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="attrezzature"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <Wrench className="mr-1.5 h-3.5 w-3.5" />
             Attrezzature
             {attrezzature.length > 0 && (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-[#f6f9fc] px-1 text-[10px] font-medium text-[#273951] tnum">
+              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-muted px-1 text-[10px] font-medium text-label tnum">
                 {attrezzature.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="rischi"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <ShieldAlert className="mr-1.5 h-3.5 w-3.5" />
             Rischi
             {rischi.length > 0 && (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-[#f6f9fc] px-1 text-[10px] font-medium text-[#273951] tnum">
+              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-muted px-1 text-[10px] font-medium text-label tnum">
                 {rischi.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="miglioramento"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <Target className="mr-1.5 h-3.5 w-3.5" />
             Miglioramento
           </TabsTrigger>
           <TabsTrigger
             value="documenti"
-            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-muted-foreground data-active:text-foreground"
           >
             <FileText className="mr-1.5 h-3.5 w-3.5" />
             Documenti
             {documenti.length > 0 && (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-[#f6f9fc] px-1 text-[10px] font-medium text-[#273951] tnum">
+              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-muted px-1 text-[10px] font-medium text-label tnum">
                 {documenti.length}
               </span>
             )}

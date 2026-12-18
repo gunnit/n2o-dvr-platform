@@ -184,14 +184,14 @@ export default function DocumentEditorPage() {
     return (
       <div className="space-y-6" aria-busy="true">
         <p className="sr-only">Caricamento anteprima…</p>
-        <div className="h-9 w-72 animate-pulse rounded-md bg-[#eef2f7]" />
-        <div className="flex justify-center rounded-md bg-[#f6f9fc] px-4 py-10">
+        <div className="h-9 w-72 animate-pulse rounded-md bg-surface-high" />
+        <div className="flex justify-center rounded-md bg-muted px-4 py-10">
           <div className="w-full max-w-[794px] space-y-4 rounded-sm bg-white p-12 shadow-stripe-standard sm:p-[94px]">
             {Array.from({ length: 14 }).map((_, i) => (
               <div
                 key={i}
                 className={cn(
-                  "h-4 animate-pulse rounded bg-[#eef2f7]",
+                  "h-4 animate-pulse rounded bg-surface-high",
                   i % 5 === 0 ? "w-1/2" : i % 3 === 0 ? "w-5/6" : "w-full",
                 )}
               />
@@ -207,7 +207,7 @@ export default function DocumentEditorPage() {
       <div className="space-y-6">
         <Link
           href="/documents"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] transition-colors hover:text-[#061b31]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna ai documenti
@@ -238,7 +238,7 @@ export default function DocumentEditorPage() {
         {preview.stale_snapshot && (
           <div
             role="status"
-            className="flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-[#9b6829]"
+            className="flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-warning"
           >
             <ShieldAlert className="mt-0.5 h-4 w-4 flex-shrink-0" />
             <span>
@@ -250,11 +250,11 @@ export default function DocumentEditorPage() {
         )}
 
         <div className="flex items-start gap-6">
-          <aside className="sticky top-[76px] hidden max-h-[calc(100vh-100px)] w-64 shrink-0 overflow-y-auto rounded-md border border-[#e5edf5] bg-white p-3 shadow-stripe-ambient lg:block">
+          <aside className="sticky top-[76px] hidden max-h-[calc(100vh-100px)] w-64 shrink-0 overflow-y-auto rounded-md border border-border bg-white p-3 shadow-stripe-ambient lg:block">
             <EditorToc entries={tocEntries} />
           </aside>
 
-          <div className="min-w-0 flex-1 rounded-md bg-[#f6f9fc] px-3 py-6 sm:px-6">
+          <div className="min-w-0 flex-1 rounded-md bg-muted px-3 py-6 sm:px-6">
             <DocumentLookContext.Provider value={documentLook}>
               <SheetStack geometry={geometry}>
                 {sheets.map((sheet, sheetIdx) => (

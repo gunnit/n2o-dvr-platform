@@ -62,7 +62,7 @@ export function DeleteAziendaDialog({
               <DialogTitle>Eliminare azienda?</DialogTitle>
               <DialogDescription>
                 Stai per eliminare{" "}
-                <span className="font-medium text-[#061b31]">
+                <span className="font-medium text-foreground">
                   {ragioneSociale}
                 </span>{" "}
                 e tutti i dati collegati (persone, ambienti, attrezzature,

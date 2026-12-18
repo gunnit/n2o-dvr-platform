@@ -16,8 +16,8 @@ export const PANEL_ACCENT: Record<
   { rail: string; icon: string; bg: string }
 > = {
   navy: {
-    rail: "bg-[#003d74]",
-    icon: "text-[#003d74]",
+    rail: "bg-primary",
+    icon: "text-primary",
     bg: "bg-[rgba(0,61,116,0.08)]",
   },
   sky: {
@@ -42,8 +42,8 @@ export const PANEL_ACCENT: Record<
   },
   slate: {
     rail: "bg-[#94a3b8]",
-    icon: "text-[#64748d]",
-    bg: "bg-[#f6f9fc]",
+    icon: "text-muted-foreground",
+    bg: "bg-muted",
   },
   ruby: {
     rail: "bg-[#b51648]",
@@ -102,7 +102,7 @@ export function InfoRow({
       <span className="type-eyebrow">{label}</span>
       <span
         className={
-          "text-[14px] leading-[1.4] text-[#061b31] " + (tnum ? "tnum" : "")
+          "text-[14px] leading-[1.4] text-foreground " + (tnum ? "tnum" : "")
         }
       >
         {hasValue ? value : "-"}
@@ -124,7 +124,7 @@ export function Panel({
   return (
     <div
       className={
-        "relative overflow-hidden rounded-md border border-[#e5edf5] bg-white shadow-stripe-ambient " +
+        "relative overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient " +
         className
       }
     >
@@ -160,7 +160,7 @@ export function PanelHeader({
     // floor of 11rem so it is the *action* that wraps rather than the heading
     // shrinking to an ellipsis beside it; `Panel` is `overflow-hidden`, so
     // anything that does not fit is not merely cramped, it is invisible.
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#e5edf5] px-6 py-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border px-6 py-4">
       <div className="flex min-w-[11rem] flex-1 items-center gap-2.5">
         {Icon &&
           (accentMeta ? (
@@ -176,16 +176,16 @@ export function PanelHeader({
               />
             </span>
           ) : (
-            <Icon className="h-4 w-4 text-[#64748d]" strokeWidth={1.75} />
+            <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
           ))}
         <div className="min-w-0">
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-[#061b31] truncate">
+          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-foreground truncate">
             {title}
           </h3>
           {subtitle && (
             // Wraps rather than truncates: a subtitle that is cut off is
             // instructions the operator never gets to read.
-            <p className="text-[12px] text-[#64748d]">{subtitle}</p>
+            <p className="text-[12px] text-muted-foreground">{subtitle}</p>
           )}
         </div>
       </div>
@@ -221,16 +221,16 @@ export function StatTile({
 }) {
   const toneClass =
     tone === "ok"
-      ? "text-[#108c3d]"
+      ? "text-success"
       : tone === "warn"
-        ? "text-[#9b6829]"
+        ? "text-warning"
         : tone === "danger"
           ? "text-[#b51648]"
           : tone === "navy"
             ? "text-primary"
-            : "text-[#061b31]";
+            : "text-foreground";
   return (
-    <div className="flex flex-col gap-1 rounded-md border border-[#e5edf5] bg-white px-4 py-3 shadow-stripe-ambient">
+    <div className="flex flex-col gap-1 rounded-md border border-border bg-white px-4 py-3 shadow-stripe-ambient">
       <span className="type-eyebrow">{label}</span>
       <span
         className={
@@ -241,7 +241,7 @@ export function StatTile({
         {value}
       </span>
       {sublabel && (
-        <span className="text-[12px] text-[#64748d] tnum">{sublabel}</span>
+        <span className="text-[12px] text-muted-foreground tnum">{sublabel}</span>
       )}
     </div>
   );

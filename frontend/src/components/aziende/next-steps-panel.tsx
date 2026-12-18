@@ -36,30 +36,30 @@ const STATUS_META: Record<
 > = {
   done: {
     iconBg: "bg-[rgba(21,190,83,0.16)]",
-    iconColor: "text-[#108c3d]",
+    iconColor: "text-success",
     ring: "border-[rgba(21,190,83,0.3)]",
-    pill: "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+    pill: "bg-[rgba(21,190,83,0.18)] text-success border border-[rgba(21,190,83,0.4)]",
     label: "Completato",
   },
   todo: {
-    iconBg: "bg-[#f6f9fc]",
-    iconColor: "text-[#64748d]",
-    ring: "border-[#e5edf5]",
-    pill: "bg-[#eef4ff] text-[#1b5594] border border-[#dbe6fe]",
+    iconBg: "bg-muted",
+    iconColor: "text-muted-foreground",
+    ring: "border-border",
+    pill: "bg-[#eef4ff] text-info border border-[#dbe6fe]",
     label: "Da fare",
   },
   warning: {
     iconBg: "bg-[rgba(155,104,41,0.12)]",
-    iconColor: "text-[#9b6829]",
+    iconColor: "text-warning",
     ring: "border-[rgba(155,104,41,0.3)]",
-    pill: "bg-[rgba(155,104,41,0.12)] text-[#9b6829] border border-[rgba(155,104,41,0.3)]",
+    pill: "bg-[rgba(155,104,41,0.12)] text-warning border border-[rgba(155,104,41,0.3)]",
     label: "Attenzione",
   },
   blocked: {
-    iconBg: "bg-[#f6f9fc]",
+    iconBg: "bg-muted",
     iconColor: "text-[#94a3b8]",
-    ring: "border-[#e5edf5]",
-    pill: "bg-[#f6f9fc] text-[#64748d] border border-[#e5edf5]",
+    ring: "border-border",
+    pill: "bg-muted text-muted-foreground border border-border",
     label: "Bloccato",
   },
 };
@@ -117,30 +117,30 @@ export function NextStepsPanel({
   const progress = Math.round((doneCount / total) * 100);
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-[#e5edf5] bg-white shadow-stripe-ambient">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-[#003d74]" />
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5edf5] px-6 py-4">
+    <div className="relative overflow-hidden rounded-md border border-border bg-white shadow-stripe-ambient">
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-primary" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[rgba(0,61,116,0.08)]">
-            <Sparkles className="h-3.5 w-3.5 text-[#003d74]" strokeWidth={2} />
+            <Sparkles className="h-3.5 w-3.5 text-primary" strokeWidth={2} />
           </span>
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-[#061b31]">
+          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-foreground">
             Prossimi passi
           </h3>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="tnum text-[12.5px] text-[#64748d]">
+          <span className="tnum text-[12.5px] text-muted-foreground">
             {doneCount}/{total} completati
           </span>
           <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#f0f4f9]">
             <div
-              className="h-full bg-[#003d74] transition-all"
+              className="h-full bg-primary transition-all"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
       </div>
-      <ol className="divide-y divide-[#eef2f7]">
+      <ol className="divide-y divide-surface-high">
         {steps.map((step, idx) => (
           <StepRow key={step.id} step={step} index={idx + 1} />
         ))}
@@ -186,10 +186,10 @@ function StepRow({ step, index }: { step: Step; index: number }) {
             className={
               "text-[14px] font-medium " +
               (step.status === "done"
-                ? "text-[#64748d] line-through decoration-[#cbd5e0]"
+                ? "text-muted-foreground line-through decoration-[#cbd5e0]"
                 : step.status === "blocked"
                   ? "text-[#94a3b8]"
-                  : "text-[#061b31]")
+                  : "text-foreground")
             }
           >
             {step.title}
@@ -205,7 +205,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
             </span>
           )}
         </div>
-        <p className="mt-0.5 text-[13px] leading-[1.45] text-[#64748d]">
+        <p className="mt-0.5 text-[13px] leading-[1.45] text-muted-foreground">
           {step.detail}
         </p>
       </div>
@@ -216,8 +216,8 @@ function StepRow({ step, index }: { step: Step; index: number }) {
           className={
             "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3.5 text-[13px] font-medium transition-colors " +
             (step.cta.primary
-              ? "bg-primary text-white shadow-stripe-ambient hover:bg-[#1b5594]"
-              : "border border-[#e5edf5] bg-white text-[#273951] hover:bg-[#f6f9fc]")
+              ? "bg-primary text-white shadow-stripe-ambient hover:bg-primary-hover"
+              : "border border-border bg-white text-label hover:bg-muted")
           }
         >
           {step.cta.label}

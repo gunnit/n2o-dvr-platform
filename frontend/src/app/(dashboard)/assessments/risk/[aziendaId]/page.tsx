@@ -83,7 +83,7 @@ export default function RiskAssessmentPage() {
       <div className="space-y-3 px-4 sm:px-6 lg:px-8">
         <Link
           href={`/aziende/${aziendaId}?tab=rischi`}
-          className="-mb-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#64748d] transition-colors hover:text-[#061b31]"
+          className="-mb-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           {ragioneSociale}

@@ -47,7 +47,7 @@ export function HelpTooltip({
         <TooltipPrimitive.Positioner side={side} sideOffset={6}>
           <TooltipPrimitive.Popup
             className={cn(
-              "z-50 max-w-[280px] rounded-md border border-[#e5edf5] bg-popover px-3 py-2 text-xs leading-snug text-popover-foreground shadow-md outline-none",
+              "z-50 max-w-[280px] rounded-md border border-border bg-popover px-3 py-2 text-xs leading-snug text-popover-foreground shadow-md outline-none",
               "transition-opacity duration-100 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
             )}
           >

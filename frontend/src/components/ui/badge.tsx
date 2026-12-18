@@ -13,16 +13,16 @@ const badgeVariants = cva(
         default:
           "bg-[rgba(0,61,116,0.08)] text-primary border-[rgba(0,61,116,0.2)] [a]:hover:bg-[rgba(0,61,116,0.12)]",
         secondary:
-          "bg-[#f6f9fc] text-[#273951] border-[#e5edf5] [a]:hover:bg-[#eef2f7]",
+          "bg-muted text-label border-border [a]:hover:bg-surface-high",
         // `destructive` is the shadcn name and `danger` the one the tone
         // vocabulary uses; they render identically so a call site can say
         // either without the two drifting apart.
         destructive: TONE_CHIP.danger,
         danger: TONE_CHIP.danger,
         outline:
-          "border-[#e5edf5] bg-white text-[#273951] [a]:hover:bg-[#f6f9fc]",
+          "border-border bg-white text-label [a]:hover:bg-muted",
         ghost:
-          "text-[#64748d] hover:bg-[#f6f9fc] hover:text-[#273951]",
+          "text-muted-foreground hover:bg-muted hover:text-label",
         link: "text-primary underline-offset-4 hover:underline",
         // Semantic tones from `lib/ui/tones`. Without these, ~40 call sites
         // reached past the component for a raw amber-100/amber-800 pair

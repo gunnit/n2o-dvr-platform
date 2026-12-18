@@ -158,7 +158,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
         aria-hidden
         onClick={close}
         className={cn(
-          "fixed inset-0 z-40 bg-[#061b31]/45 transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-foreground/45 transition-opacity duration-200 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -328,7 +328,7 @@ function PlanTracker() {
             Piano
           </p>
           <p className="mt-0.5 text-[12.5px] font-medium text-white">Nessun piano</p>
-          <span className="mt-2.5 flex h-7 items-center justify-center rounded-md bg-primary px-3 text-[11.5px] font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-[#1b5594]">
+          <span className="mt-2.5 flex h-7 items-center justify-center rounded-md bg-primary px-3 text-[11.5px] font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-primary-hover">
             Attiva un piano
           </span>
         </Link>

@@ -1146,7 +1146,7 @@ export default function DuvriListPage() {
                       s.decision === "accept" &&
                         "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]",
                       s.decision === "reject" &&
-                        "border-[#e5edf5] bg-[#f6f9fc] opacity-70"
+                        "border-border bg-muted opacity-70"
                     )}
                   >
                     <div className="mb-2 flex flex-wrap items-center gap-1.5">

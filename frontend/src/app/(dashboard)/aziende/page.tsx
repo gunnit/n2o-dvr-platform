@@ -123,7 +123,7 @@ export default function AziendePage() {
             {showUsagePill ? (
               <Link
                 href="/billing"
-                className="rounded-full border border-[#e5edf5] bg-[#f6f9fc] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#273951] transition-colors hover:border-primary/40 hover:text-primary"
+                className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-semibold text-label transition-colors hover:border-primary/40 hover:text-primary"
                 title="Incluse nel tuo piano"
               >
                 <span className="tnum">
@@ -154,7 +154,7 @@ export default function AziendePage() {
         {canCreate &&
           (siteLimitReached ? (
             <span
-              className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-md border border-[#e5edf5] bg-[#f6f9fc] px-4 text-sm font-medium text-[#94a3b8]"
+              className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border bg-muted px-4 text-sm font-medium text-[#94a3b8]"
               title="Hai raggiunto il numero di sedi incluse nel piano"
             >
               <Plus className="h-4 w-4" strokeWidth={2} />
@@ -163,7 +163,7 @@ export default function AziendePage() {
           ) : (
             <Link
               href="/aziende/new"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594]"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
             >
               <Plus className="h-4 w-4" strokeWidth={2} />
               Nuova Azienda
@@ -192,7 +192,7 @@ export default function AziendePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cerca azienda, P.IVA, ATECO…"
-              className="h-9 w-full rounded-md border border-[#e5edf5] bg-white pl-9 pr-3 text-[13.5px] text-[#061b31] placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
+              className="h-9 w-full rounded-md border border-border bg-white pl-9 pr-3 text-[13.5px] text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
             />
           </div>
           <FilterTabs
@@ -206,13 +206,13 @@ export default function AziendePage() {
       {loading ? (
         <p className="type-body">Caricamento...</p>
       ) : aziende.length === 0 ? (
-        <div className="rounded-md border border-[#e5edf5] bg-white p-14 text-center shadow-stripe-ambient">
+        <div className="rounded-md border border-border bg-white p-14 text-center shadow-stripe-ambient">
           <Building2 className="mx-auto mb-4 h-10 w-10 text-[#c2c6d2]" strokeWidth={1.5} />
           <p className="type-body">Nessuna azienda registrata</p>
           {canCreate && !siteLimitReached && (
             <Link
               href="/aziende/new"
-              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594]"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-primary-hover"
             >
               <Plus className="h-4 w-4" strokeWidth={2} />
               Aggiungi la prima azienda
@@ -220,7 +220,7 @@ export default function AziendePage() {
           )}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-md border border-dashed border-[#e5edf5] bg-white p-10 text-center">
+        <div className="rounded-md border border-dashed border-border bg-white p-10 text-center">
           <p className="type-body">Nessun risultato per i filtri attivi.</p>
         </div>
       ) : (
@@ -242,16 +242,16 @@ export default function AziendePage() {
               <Link
                 key={azienda.id}
                 href={`/aziende/${azienda.id}`}
-                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-[#e5edf5] bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
+                className="group flex min-w-0 flex-col gap-3.5 rounded-md border border-border bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
               >
                 <div className="flex items-start gap-3">
                   <Monogram accent={meta.accent}>{mono}</Monogram>
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-[#061b31]">
+                    <h3 className="truncate font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                       {azienda.ragione_sociale}
                     </h3>
                     {city ? (
-                      <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#64748d]">
+                      <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
                         <MapPin className="h-3 w-3 text-[#0ea5e9]" strokeWidth={2} />
                         <span className="truncate">{city}</span>
                       </div>
@@ -265,7 +265,7 @@ export default function AziendePage() {
                 </div>
 
                 {(azienda.partita_iva || createdLabel) && (
-                  <div className="grid grid-cols-2 gap-3 border-t border-[#eef2f7] pt-3">
+                  <div className="grid grid-cols-2 gap-3 border-t border-surface-high pt-3">
                     <MetaCell label="P. IVA" tnum>
                       {azienda.partita_iva || "—"}
                     </MetaCell>

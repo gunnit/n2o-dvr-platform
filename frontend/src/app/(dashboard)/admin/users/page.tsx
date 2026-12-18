@@ -251,7 +251,7 @@ export default function AdminUsersPage() {
             {seats !== null && !loading && (
               <Link
                 href="/billing"
-                className="inline-flex min-h-6 items-center gap-1 rounded-full border border-[#e5edf5] bg-[#f6f9fc] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#273951] transition-colors hover:border-primary/40 hover:text-primary"
+                className="inline-flex min-h-6 items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-semibold text-label transition-colors hover:border-primary/40 hover:text-primary"
                 title="Utenti inclusi nel piano"
               >
                 <span className="tnum">

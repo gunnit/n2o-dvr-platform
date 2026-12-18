@@ -552,14 +552,14 @@ export default function MmcAssessmentPage() {
                     className={cn(
                       "flex items-center gap-1 rounded-md border bg-white px-2 py-1",
                       isBeingEdited
-                        ? "border-[rgba(27,85,148,0.4)] bg-[rgba(27,85,148,0.07)] text-[#1b5594]"
+                        ? "border-[rgba(27,85,148,0.4)] bg-[rgba(27,85,148,0.07)] text-info"
                         : "border-[rgba(16,140,61,0.34)] text-[#0c6b2f]",
                     )}
                   >
                     <span
                       aria-hidden
                       className={
-                        isBeingEdited ? "text-[#1b5594]" : "text-[#0f7a37]"
+                        isBeingEdited ? "text-info" : "text-[#0f7a37]"
                       }
                     >
                       {isBeingEdited ? "..." : "✓"}
@@ -571,7 +571,7 @@ export default function MmcAssessmentPage() {
                       </span>
                     ) : null}
                     {isBeingEdited ? (
-                      <span className="text-[#1b5594]/80">— In modifica</span>
+                      <span className="text-info/80">— In modifica</span>
                     ) : null}
                     {v && !isBeingEdited ? (
                       <button
@@ -579,7 +579,7 @@ export default function MmcAssessmentPage() {
                         aria-label={`Modifica valutazione di ${p.nominativo}`}
                         title="Modifica valutazione"
                         onClick={() => startEditing(p.id)}
-                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-[#1b5594]"
+                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-primary-hover"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -654,7 +654,7 @@ export default function MmcAssessmentPage() {
       )}
 
       {editingIds !== null && (
-        <div className="flex items-center justify-between rounded-md border border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] px-4 py-3 text-sm text-[#1b5594]">
+        <div className="flex items-center justify-between rounded-md border border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] px-4 py-3 text-sm text-info">
           <span>
             Valutazione esistente caricata: il form mostra i dati già salvati
             nel DVR. Le modifiche sovrascriveranno i dati precedenti.
@@ -664,7 +664,7 @@ export default function MmcAssessmentPage() {
             variant="ghost"
             size="sm"
             onClick={cancelEditing}
-            className="text-[#1b5594] hover:text-[#1b5594]"
+            className="text-info hover:text-primary-hover"
           >
             <X className="mr-1 h-4 w-4" />
             Annulla modifiche

@@ -54,9 +54,9 @@ export const TONE_SOLID: Record<Tone, string> = {
 
 /** Callout / panel tier: ~5% wash under a hairline. */
 export const TONE_SURFACE: Record<Tone, string> = {
-  neutral: "border-[#e5edf5] bg-[#f6f9fc] text-[#273951]",
-  brand: "border-[rgba(0,61,116,0.2)] bg-[rgba(0,61,116,0.04)] text-[#003d74]",
-  info: "border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] text-[#1b5594]",
+  neutral: "border-border bg-muted text-label",
+  brand: "border-[rgba(0,61,116,0.2)] bg-[rgba(0,61,116,0.04)] text-primary",
+  info: "border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] text-info",
   success: "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] text-[#0f7a37]",
   warning: "border-[rgba(155,104,41,0.26)] bg-[rgba(155,104,41,0.05)] text-[#8a5c23]",
   danger: "border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] text-[#c72a3a]",
@@ -103,12 +103,12 @@ export const BAND_RING = {
 
 /** Badge / pill tier: denser fill, darker label. */
 export const TONE_CHIP: Record<Tone, string> = {
-  neutral: "border-[#e5edf5] bg-[#f6f9fc] text-[#273951]",
+  neutral: "border-border bg-muted text-label",
   // Solid rather than tinted, unlike every other chip: `brand` and `info` are
   // both navy, and at 10% tint an 11px label cannot tell #003d74 from #1b5594.
   // Filling it is what makes "the strongest one" legible at badge size.
-  brand: "border-[#003d74] bg-[#003d74] text-white",
-  info: "border-[rgba(27,85,148,0.28)] bg-[rgba(27,85,148,0.1)] text-[#1b5594]",
+  brand: "border-primary bg-primary text-white",
+  info: "border-[rgba(27,85,148,0.28)] bg-[rgba(27,85,148,0.1)] text-info",
   success: "border-[rgba(16,140,61,0.3)] bg-[rgba(16,140,61,0.14)] text-[#0c6b2f]",
   warning: "border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] text-[#8a5c23]",
   danger: "border-[rgba(199,42,58,0.3)] bg-[rgba(199,42,58,0.1)] text-[#b01e2e]",

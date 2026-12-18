@@ -43,7 +43,7 @@ export function DocumentCard({
   className,
   children,
 }: {
-  /** Category rail colour, e.g. `bg-[#003d74]`. */
+  /** Category rail colour, e.g. `bg-primary`. */
   rail: string;
   /** Category texture path; omitted for cards with no known category. */
   texture?: string;
@@ -63,7 +63,7 @@ export function DocumentCard({
         // §7 rules out 12px+ on cards.
         "shadow-stripe-ambient transition-[box-shadow,border-color] duration-200",
         "hover:border-[#d1d9e3] hover:shadow-stripe-elevated",
-        ready ? "border-[#dbe7f2]" : "border-[#e5edf5]",
+        ready ? "border-[#dbe7f2]" : "border-border",
         // Drained, but not desaturated. Saturation loss turned the navy
         // "Genera" on a DVR-blocked card grey, i.e. indistinguishable from a
         // disabled one — and that button is deliberately still clickable so the
@@ -116,7 +116,7 @@ export function DocumentCardHeader({
         <Icon className="h-5 w-5" strokeWidth={1.75} />
       </Monogram>
       <div className="min-w-0 flex-1">
-        <h4 className="font-heading text-[14.5px] font-semibold leading-[1.3] tracking-[-0.005em] text-[#061b31]">
+        <h4 className="font-heading text-[14.5px] font-semibold leading-[1.3] tracking-[-0.005em] text-foreground">
           {title}
         </h4>
         {eyebrow && (
@@ -182,7 +182,7 @@ export function DocumentCardMeta({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-[#64748d]",
+        "flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-muted-foreground",
         className,
       )}
     >
@@ -210,7 +210,7 @@ export function DocumentCardActions({
   return (
     <div
       className={cn(
-        "mt-auto flex flex-wrap items-center gap-1.5 border-t border-[#eef2f7] pt-3",
+        "mt-auto flex flex-wrap items-center gap-1.5 border-t border-surface-high pt-3",
         className,
       )}
     >

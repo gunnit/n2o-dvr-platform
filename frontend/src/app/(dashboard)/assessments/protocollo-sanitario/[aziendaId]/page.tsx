@@ -169,7 +169,7 @@ function ProtocolloSanitarioContent() {
           <p className="type-body mt-2">
             {azienda ? (
               <>
-                <span className="font-medium text-[#273951]">
+                <span className="font-medium text-label">
                   {azienda.ragione_sociale}
                 </span>
                 {" · "}
@@ -202,7 +202,7 @@ function ProtocolloSanitarioContent() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#64748d]">Caricamento mansioni…</p>
+        <p className="text-sm text-muted-foreground">Caricamento mansioni…</p>
       ) : overview && overview.items.length === 0 ? (
         <EmptyStateCard
           icon={Users}
@@ -220,8 +220,8 @@ function ProtocolloSanitarioContent() {
       ) : overview ? (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Stethoscope className="h-4 w-4 text-[#64748d]" strokeWidth={1.75} />
-            <span className="tnum text-[12px] text-[#64748d]">
+            <Stethoscope className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
+            <span className="tnum text-[12px] text-muted-foreground">
               {overview.items.length} mansion
               {overview.items.length === 1 ? "e" : "i"} ·{" "}
               {overview.items.filter((i) => i.protocollo).length} con protocollo

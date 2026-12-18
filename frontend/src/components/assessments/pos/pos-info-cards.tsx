@@ -216,7 +216,7 @@ export function PosAnagraficaSummary({
         )}
 
         <div>
-          <p className="mb-2 text-sm font-medium text-[#273951]">
+          <p className="mb-2 text-sm font-medium text-label">
             Dipendenti operativi
           </p>
           {personeOperative.length === 0 ? (
@@ -284,8 +284,8 @@ export function PosAnagraficaSummary({
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-2">
-      <span className="min-w-[10rem] text-[#64748d]">{label}</span>
-      <span className="text-[#061b31]">{value}</span>
+      <span className="min-w-[10rem] text-muted-foreground">{label}</span>
+      <span className="text-foreground">{value}</span>
     </div>
   );
 }

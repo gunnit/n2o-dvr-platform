@@ -44,7 +44,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   return (
     <nav aria-label="Indice della guida" className="space-y-1">
       <p className="type-eyebrow mb-3">In questa pagina</p>
-      <ul className="space-y-1 border-l border-[#e5edf5]">
+      <ul className="space-y-1 border-l border-border">
         {items.map((item) => (
           <li key={item.id}>
             <a
@@ -54,7 +54,7 @@ export function Toc({ items }: { items: TocItem[] }) {
                 LEVEL_INDENT[item.level],
                 activeId === item.id
                   ? "-ml-px border-primary font-medium text-primary"
-                  : "-ml-px border-transparent text-[#64748d] hover:text-[#061b31]"
+                  : "-ml-px border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {item.text}

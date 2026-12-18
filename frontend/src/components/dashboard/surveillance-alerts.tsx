@@ -64,7 +64,7 @@ function WorkerRow({ row, tone }: { row: SurveillanceWorkerRow; tone: "amber" | 
       ? "border-[rgba(186,26,26,0.3)] bg-[rgba(186,26,26,0.06)]"
       : "border-[rgba(155,104,41,0.3)] bg-[rgba(245,158,11,0.08)]";
   const deltaClasses =
-    tone === "rose" ? "text-[#ba1a1a]" : "text-[#9b6829]";
+    tone === "rose" ? "text-destructive" : "text-warning";
   const display = row.nominativo ?? row.postazione;
   return (
     <li
@@ -72,20 +72,20 @@ function WorkerRow({ row, tone }: { row: SurveillanceWorkerRow; tone: "amber" | 
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate font-medium text-[#061b31]">{display}</p>
+          <p className="truncate font-medium text-foreground">{display}</p>
           <Link
             href={`/aziende/${row.azienda_id}`}
-            className="truncate text-xs text-[#64748d] hover:underline"
+            className="truncate text-xs text-muted-foreground hover:underline"
           >
             {row.azienda_ragione_sociale}
           </Link>
-          <p className="mt-0.5 text-[11px] text-[#64748d]">
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
             Postazione: {row.postazione}
             {row.eta_50_plus ? " · over 50 (biennale)" : ""}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs font-medium tabular-nums text-[#061b31]">
+          <p className="text-xs font-medium tabular-nums text-foreground">
             {formatItalianDate(row.data_prossima_visita)}
           </p>
           <p className={`text-[11px] font-medium ${deltaClasses}`}>{describeDelta(row.days_until_due)}</p>
@@ -152,7 +152,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
       <Card className="border-[rgba(186,26,26,0.25)]">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-[#ba1a1a]" aria-hidden />
+            <AlertTriangle className="h-4 w-4 text-destructive" aria-hidden />
             <CardTitle className="text-sm font-medium">
               Visite sorveglianza scadute
             </CardTitle>
@@ -167,7 +167,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
         </CardHeader>
         <CardContent>
           {scadute.length === 0 ? (
-            <p className="py-2 text-xs text-[#64748d]">
+            <p className="py-2 text-xs text-muted-foreground">
               Nessuna visita scaduta.
             </p>
           ) : (
@@ -176,7 +176,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
                 <WorkerRow key={row.valutazione_id} row={row} tone="rose" />
               ))}
               {scadute.length > 5 && (
-                <li className="pt-1 text-xs text-[#64748d]">
+                <li className="pt-1 text-xs text-muted-foreground">
                   + altri {scadute.length - 5} lavoratori
                 </li>
               )}
@@ -189,11 +189,11 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
       <Card className="border-[rgba(155,104,41,0.3)]">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 text-[#9b6829]" aria-hidden />
+            <CalendarClock className="h-4 w-4 text-warning" aria-hidden />
             <CardTitle className="text-sm font-medium">
               Visite in scadenza
             </CardTitle>
-            <Badge className="ml-auto bg-[rgba(245,158,11,0.14)] text-[#9b6829] border-[rgba(155,104,41,0.3)]">
+            <Badge className="ml-auto bg-[rgba(245,158,11,0.14)] text-warning border-[rgba(155,104,41,0.3)]">
               {inScadenza.length}
             </Badge>
           </div>
@@ -204,7 +204,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
         </CardHeader>
         <CardContent>
           {inScadenza.length === 0 ? (
-            <p className="py-2 text-xs text-[#64748d]">
+            <p className="py-2 text-xs text-muted-foreground">
               Nessuna visita in scadenza nel periodo.
             </p>
           ) : (
@@ -213,7 +213,7 @@ export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsD
                 <WorkerRow key={row.valutazione_id} row={row} tone="amber" />
               ))}
               {inScadenza.length > 5 && (
-                <li className="pt-1 text-xs text-[#64748d]">
+                <li className="pt-1 text-xs text-muted-foreground">
                   + altri {inScadenza.length - 5} lavoratori
                 </li>
               )}

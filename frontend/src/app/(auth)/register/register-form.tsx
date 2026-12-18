@@ -161,10 +161,10 @@ export function RegisterForm({ piano }: { piano: string | null }) {
 
   return (
     <div data-testid="register-card">
-      <h1 className="font-heading text-[38px] leading-[1.05] font-light tracking-[-0.035em] text-[#061b31]">
+      <h1 className="font-heading text-[38px] leading-[1.05] font-light tracking-[-0.035em] text-foreground">
         Crea un account
       </h1>
-      <p className="mt-3 text-[15px] leading-[1.55] font-light text-[#64748d]">
+      <p className="mt-3 text-[15px] leading-[1.55] font-light text-muted-foreground">
         {planName
           ? `Un ultimo passaggio prima di attivare il piano ${planName}`
           : "Registrati per accedere alla piattaforma"}
@@ -172,9 +172,9 @@ export function RegisterForm({ piano }: { piano: string | null }) {
 
       {planName && (
         <div className="mt-6 flex items-start gap-2.5 rounded-sm border border-[#cfe0f2] bg-primary/4 px-3.5 py-3">
-          <p className="text-[13px] leading-[1.45] text-[#273951]">
+          <p className="text-[13px] leading-[1.45] text-label">
             Piano selezionato:{" "}
-            <strong className="font-semibold text-[#061b31]">{planName}</strong>.
+            <strong className="font-semibold text-foreground">{planName}</strong>.
             Dopo la registrazione ti portiamo su PayPal per approvare
             l&apos;abbonamento annuale.
           </p>
@@ -230,7 +230,7 @@ export function RegisterForm({ piano }: { piano: string | null }) {
               <button
                 type="button"
                 onClick={() => setReveal((r) => !r)}
-                className="text-[12px] font-medium text-primary transition-colors hover:text-[#1b5594]"
+                className="text-[12px] font-medium text-primary transition-colors hover:text-primary-hover"
               >
                 {reveal ? "Nascondi" : "Mostra"}
               </button>
@@ -270,7 +270,7 @@ export function RegisterForm({ piano }: { piano: string | null }) {
           </div>
         </div>
         {caps && (
-          <p className="-mt-2 text-[12px] text-[#9b6829]">
+          <p className="-mt-2 text-[12px] text-warning">
             Blocco maiuscole attivo.
           </p>
         )}
@@ -295,17 +295,17 @@ export function RegisterForm({ piano }: { piano: string | null }) {
         </div>
 
         {direct && (
-          <div className="rounded-sm border border-[#e5edf5] bg-[#f6f9fc] p-3.5">
+          <div className="rounded-sm border border-border bg-muted p-3.5">
             <label
               htmlFor="consenso_datore_lavoro"
-              className="flex cursor-pointer gap-2.5 text-[12.5px] leading-[1.55] text-[#273951]"
+              className="flex cursor-pointer gap-2.5 text-[12.5px] leading-[1.55] text-label"
             >
               <input
                 id="consenso_datore_lavoro"
                 name="consenso_datore_lavoro"
                 type="checkbox"
                 required
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[#003d74]"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-primary"
               />
               <span>{DDL_CONSENT_TEXT}</span>
             </label>
@@ -325,11 +325,11 @@ export function RegisterForm({ piano }: { piano: string | null }) {
       {/* Same closing structure as /login — divider, the route out for the
           other account state, then the fine print. */}
       <div className="mt-[26px] flex items-center gap-3.5">
-        <span className="h-px flex-1 bg-[#e5edf5]" />
+        <span className="h-px flex-1 bg-surface-highest" />
         <span className="text-[11px] font-medium tracking-[0.13em] text-[#8a96ab] uppercase">
           oppure
         </span>
-        <span className="h-px flex-1 bg-[#e5edf5]" />
+        <span className="h-px flex-1 bg-surface-highest" />
       </div>
 
       <Link

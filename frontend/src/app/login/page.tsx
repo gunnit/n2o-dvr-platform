@@ -76,7 +76,7 @@ function LoginForm() {
   if (phase === "success") {
     return (
       <div className="auth-pop">
-        <span className="flex h-13 w-13 items-center justify-center rounded-full border border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.12)] text-[#108c3d]">
+        <span className="flex h-13 w-13 items-center justify-center rounded-full border border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.12)] text-success">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
             <path
               className="auth-draw"
@@ -90,13 +90,13 @@ function LoginForm() {
             />
           </svg>
         </span>
-        <h1 className="font-heading mt-6 text-[34px] leading-[1.08] font-light tracking-[-0.03em] text-[#061b31]">
+        <h1 className="font-heading mt-6 text-[34px] leading-[1.08] font-light tracking-[-0.03em] text-foreground">
           Accesso completato
         </h1>
-        <p className="mt-3 text-[15px] leading-[1.55] font-light text-[#64748d]">
+        <p className="mt-3 text-[15px] leading-[1.55] font-light text-muted-foreground">
           Sto aprendo la piattaforma.
         </p>
-        <div className="mt-[26px] h-[2px] overflow-hidden rounded-[2px] bg-[#e5edf5]">
+        <div className="mt-[26px] h-[2px] overflow-hidden rounded-[2px] bg-surface-highest">
           <span className="auth-sweep-slow block h-full w-[34%] rounded-[2px] bg-primary" />
         </div>
       </div>
@@ -107,10 +107,10 @@ function LoginForm() {
 
   return (
     <div data-testid="login-card">
-      <h1 className="font-heading text-[38px] leading-[1.05] font-light tracking-[-0.035em] text-[#061b31]">
+      <h1 className="font-heading text-[38px] leading-[1.05] font-light tracking-[-0.035em] text-foreground">
         Bentornato
       </h1>
-      <p className="mt-3 text-[15px] leading-[1.55] font-light text-[#64748d]">
+      <p className="mt-3 text-[15px] leading-[1.55] font-light text-muted-foreground">
         Accedi per riprendere la gestione documentale.
       </p>
 
@@ -142,7 +142,7 @@ function LoginForm() {
                   "Il reset automatico non è ancora attivo. Scrivi a support@dvr-sicurezza.it e reimpostiamo la password.",
                 )
               }
-              className="text-[12px] font-medium text-primary transition-colors hover:text-[#1b5594]"
+              className="text-[12px] font-medium text-primary transition-colors hover:text-primary-hover"
             >
               Password dimenticata?
             </button>
@@ -163,19 +163,19 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => setReveal((r) => !r)}
-              className="absolute top-1/2 right-2 -translate-y-1/2 p-1.5 text-[11.5px] font-medium tracking-[0.06em] text-[#64748d] uppercase transition-colors hover:text-primary"
+              className="absolute top-1/2 right-2 -translate-y-1/2 p-1.5 text-[11.5px] font-medium tracking-[0.06em] text-muted-foreground uppercase transition-colors hover:text-primary"
             >
               {reveal ? "Nascondi" : "Mostra"}
             </button>
           </div>
           {caps && (
-            <p className="mt-0.5 text-[12px] text-[#9b6829]">Blocco maiuscole attivo.</p>
+            <p className="mt-0.5 text-[12px] text-warning">Blocco maiuscole attivo.</p>
           )}
         </div>
 
         {justRegistered && (
           <div className="flex items-start gap-2.5 rounded-sm border border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.12)] px-3.5 py-3">
-            <span className="mt-px flex text-[#108c3d]">
+            <span className="mt-px flex text-success">
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                 <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 <path
@@ -188,7 +188,7 @@ function LoginForm() {
                 />
               </svg>
             </span>
-            <p className="text-[13px] leading-[1.45] text-[#108c3d]">
+            <p className="text-[13px] leading-[1.45] text-success">
               Registrazione completata. Accedi con le tue credenziali per iniziare.
             </p>
           </div>
@@ -199,7 +199,7 @@ function LoginForm() {
             <span className="mt-px flex text-primary">
               <InfoIcon />
             </span>
-            <p className="text-[13px] leading-[1.45] text-[#273951]">{notice}</p>
+            <p className="text-[13px] leading-[1.45] text-label">{notice}</p>
           </div>
         )}
 
@@ -228,11 +228,11 @@ function LoginForm() {
       </form>
 
       <div className="mt-[26px] flex items-center gap-3.5">
-        <span className="h-px flex-1 bg-[#e5edf5]" />
+        <span className="h-px flex-1 bg-surface-highest" />
         <span className="text-[11px] font-medium tracking-[0.13em] text-[#8a96ab] uppercase">
           oppure
         </span>
-        <span className="h-px flex-1 bg-[#e5edf5]" />
+        <span className="h-px flex-1 bg-surface-highest" />
       </div>
 
       <Link

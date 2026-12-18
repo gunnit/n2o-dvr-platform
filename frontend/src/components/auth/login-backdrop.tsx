@@ -85,7 +85,7 @@ function DocRow({
   return (
     <div className="grid grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-3 border-t border-white/8 py-2.5">
       {state === "done" && (
-        <span className="flex text-[#a5c8ff]">
+        <span className="flex text-primary-light">
           <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden>
             <path
               d="M3 7.9 6 10.9 12 3.9"
@@ -110,7 +110,7 @@ function DocRow({
       </span>
 
       {state === "done" && (
-        <span className="text-[11px] font-medium tracking-[0.1em] text-[#a5c8ff] uppercase">
+        <span className="text-[11px] font-medium tracking-[0.1em] text-primary-light uppercase">
           pronto
         </span>
       )}
@@ -172,7 +172,7 @@ export function LoginBackdrop({
   });
 
   return (
-    <div className="dark-section relative isolate overflow-hidden bg-[#061b31] max-[900px]:min-h-[320px]">
+    <div className="dark-section relative isolate overflow-hidden bg-foreground max-[900px]:min-h-[320px]">
       <div aria-hidden className="auth-ken absolute inset-0 overflow-hidden">
         <Image
           ref={photoRef}
@@ -218,7 +218,7 @@ export function LoginBackdrop({
         </div>
 
         <div>
-          <p className="landing-rise mb-[22px] text-[11.5px] font-medium tracking-[0.16em] text-[#a5c8ff] uppercase">
+          <p className="landing-rise mb-[22px] text-[11.5px] font-medium tracking-[0.16em] text-primary-light uppercase">
             {eyebrow}
           </p>
           <h2
@@ -253,7 +253,7 @@ export function LoginBackdrop({
 
             <div className="mt-3 h-[2px] overflow-hidden rounded-[2px] bg-white/14">
               <div
-                className="h-full rounded-[2px] bg-[#a5c8ff] transition-[width] duration-[800ms] ease-[cubic-bezier(.16,1,.3,1)]"
+                className="h-full rounded-[2px] bg-primary-light transition-[width] duration-[800ms] ease-[cubic-bezier(.16,1,.3,1)]"
                 style={{ width: `${Math.round((ready / DOCS.length) * 100)}%` }}
               />
             </div>

@@ -16,30 +16,30 @@ export type StatusMeta = {
 export const SURVEY_STATUS_META: Record<SurveyStatusKey, StatusMeta> = {
   draft: {
     label: "Bozza",
-    badge: "bg-[#eef4ff] text-[#1b5594] border border-[#dbe6fe]",
+    badge: "bg-[#eef4ff] text-info border border-[#dbe6fe]",
     accent: "sky",
   },
   in_progress: {
     label: "In corso",
     badge:
-      "bg-[rgba(0,61,116,0.08)] text-[#003d74] border border-[rgba(0,61,116,0.2)]",
+      "bg-[rgba(0,61,116,0.08)] text-primary border border-[rgba(0,61,116,0.2)]",
     accent: "amber",
   },
   completed: {
     label: "Completato",
     badge:
-      "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+      "bg-[rgba(21,190,83,0.18)] text-success border border-[rgba(21,190,83,0.4)]",
     accent: "emerald",
   },
   firmato: {
     label: "Firmato",
     badge:
-      "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+      "bg-[rgba(21,190,83,0.18)] text-success border border-[rgba(21,190,83,0.4)]",
     accent: "navy",
   },
   in_revisione: {
     label: "In revisione",
-    badge: "bg-[rgba(27,85,148,0.1)] text-[#1b5594] border border-[rgba(27,85,148,0.28)]",
+    badge: "bg-[rgba(27,85,148,0.1)] text-info border border-[rgba(27,85,148,0.28)]",
     accent: "sky",
   },
 };

@@ -392,7 +392,7 @@ function KpiTile({
 }) {
   const display = value === undefined || value === null ? "—" : value;
   return (
-    <div className="relative overflow-hidden rounded-md border border-[#e5edf5] bg-white p-5 shadow-stripe-ambient">
+    <div className="relative overflow-hidden rounded-md border border-border bg-white p-5 shadow-stripe-ambient">
       <span
         aria-hidden
         className={"absolute inset-x-0 top-0 h-[2px] " + rail}
@@ -410,10 +410,10 @@ function KpiTile({
           <Icon className="h-4 w-4" strokeWidth={2} />
         </span>
       </div>
-      <p className="tnum mt-3 font-heading text-[28px] font-bold leading-none tracking-[-0.02em] text-[#061b31]">
+      <p className="tnum mt-3 font-heading text-[28px] font-bold leading-none tracking-[-0.02em] text-foreground">
         {display}
       </p>
-      <p className="mt-2 text-[12px] text-[#64748d]">{description}</p>
+      <p className="mt-2 text-[12px] text-muted-foreground">{description}</p>
     </div>
   );
 }

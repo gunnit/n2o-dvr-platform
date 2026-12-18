@@ -250,7 +250,7 @@ export default function DocumentiTab({
 
           {hasStale && (
             <div
-              className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-[#9b6829]"
+              className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.06)] px-3 py-2.5 text-[13px] text-warning"
               role="status"
             >
               <ShieldAlert className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -264,7 +264,7 @@ export default function DocumentiTab({
           )}
 
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[12px] text-[#64748d]">
+            <span className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground">
               <Filter className="h-3.5 w-3.5" strokeWidth={1.75} />
               Filtra
             </span>
@@ -280,7 +280,7 @@ export default function DocumentiTab({
                       "inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors " +
                       (active
                         ? "bg-primary text-white"
-                        : "border border-[#e5edf5] text-[#273951] hover:bg-[#f6f9fc]")
+                        : "border border-border text-label hover:bg-muted")
                     }
                   >
                     {opt.label}
@@ -291,7 +291,7 @@ export default function DocumentiTab({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="px-1 py-6 text-center text-[13px] text-[#64748d]">
+            <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">
               Nessun documento per il filtro selezionato.
             </p>
           ) : (
@@ -307,15 +307,15 @@ export default function DocumentiTab({
                         className={cn("h-2 w-2 rounded-full", meta.rail)}
                         aria-hidden
                       />
-                      <h4 className="font-heading text-[13px] font-semibold tracking-[-0.005em] text-[#061b31]">
+                      <h4 className="font-heading text-[13px] font-semibold tracking-[-0.005em] text-foreground">
                         {meta.label}
                       </h4>
-                      <span className="tnum inline-flex items-center rounded-md border border-[#e5edf5] bg-[#f6f9fc] px-1.5 py-0.5 text-[11px] font-medium text-[#273951]">
+                      <span className="tnum inline-flex items-center rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium text-label">
                         {groups.length}
                       </span>
                       <span
                         aria-hidden
-                        className="ml-1 h-px flex-1 bg-[#e5edf5]"
+                        className="ml-1 h-px flex-1 bg-surface-highest"
                       />
                     </div>
 
@@ -364,7 +364,7 @@ export default function DocumentiTab({
                               items={[
                                 <span
                                   key="v"
-                                  className="tnum font-semibold text-[#273951]"
+                                  className="tnum font-semibold text-label"
                                 >
                                   v{latest.versione}
                                 </span>,
@@ -469,16 +469,16 @@ export default function DocumentiTab({
                             </DocumentCardActions>
 
                             {isOpen && older.length > 0 && (
-                              <ul className="-mt-1 flex flex-col divide-y divide-[#f1f5f9] rounded-md border border-[#eef2f7] bg-[#fbfdff]">
+                              <ul className="-mt-1 flex flex-col divide-y divide-[#f1f5f9] rounded-md border border-surface-high bg-[#fbfdff]">
                                 {older.map((doc) => (
                                   <li
                                     key={doc.id}
                                     className="flex items-center gap-2 px-2.5 py-1.5 text-[12px]"
                                   >
-                                    <span className="tnum font-semibold text-[#273951]">
+                                    <span className="tnum font-semibold text-label">
                                       v{doc.versione}
                                     </span>
-                                    <span className="tnum text-[#64748d]">
+                                    <span className="tnum text-muted-foreground">
                                       {formatDate(doc.created_at)}
                                     </span>
                                     {doc.generated_by_name && (
