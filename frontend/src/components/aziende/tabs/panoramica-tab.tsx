@@ -164,7 +164,10 @@ export default function PanoramicaTab({
   })();
 
   return (
-    <div className="grid gap-5 md:grid-cols-2">
+    // `grid-cols-1`, not an implicit column: an implicit track is as wide as
+    // its widest child wants to be, and one long unbreakable line (a panel
+    // subtitle) held the whole page open at 587px on a 390px phone.
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {/* Snapshot KPI strip */}
       <div className="md:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <StatTile label="Persone" value={personeCount} tone="navy" />

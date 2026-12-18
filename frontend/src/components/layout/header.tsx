@@ -47,7 +47,7 @@ export function Header({
                 ) : crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="truncate transition-colors hover:text-primary"
+                    className="truncate py-1.5 transition-colors hover:text-primary"
                   >
                     {crumb.label}
                   </Link>

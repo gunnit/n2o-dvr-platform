@@ -35,7 +35,9 @@ export function HelpTooltip({
         title={text}
         aria-label={ariaLabel}
         className={cn(
-          "inline-flex items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none",
+          // 24px hit area around a 14px glyph; the negative margin gives the
+          // extra 5px back so the label beside it does not move.
+          "-m-[5px] inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
           className,
         )}
       >

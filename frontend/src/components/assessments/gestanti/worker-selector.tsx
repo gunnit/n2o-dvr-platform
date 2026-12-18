@@ -33,7 +33,11 @@ export function WorkerSelector({ workers, selectedId, onSelect, loading }: Props
           id="worker-select"
           disabled={loading || workers.length === 0}
           value={selectedId ?? ""}
-          onChange={(e) => onSelect(e.target.value)} size="sm" className="flex-1"
+          onChange={(e) => onSelect(e.target.value)}
+          size="sm"
+          // `flex-1` only where the row is horizontal: in the stacked phone
+          // layout it set the *height* basis to 0 and squashed the control.
+          className="md:flex-1"
         >
           <option value="" disabled>
             {loading

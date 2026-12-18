@@ -798,7 +798,7 @@ export function VdtForm({
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Azzera bozza
         </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -32,6 +32,7 @@ import { useEntitlementsContext } from "@/components/billing/entitlements-provid
 import { isDocTypeGated } from "@/hooks/use-entitlements";
 import { Select } from "@/components/ui/select";
 import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 
 type AssessmentType = {
@@ -191,13 +192,25 @@ const assessmentTypes = allAssessmentTypes.filter(
   (t) => t.slug !== "protocollo-sanitario" || PROTOCOLLO_SANITARIO_ENABLED,
 );
 
+/**
+ * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
+ * boundary above it or `next build` fails.
+ */
 export default function AssessmentsIndexPage() {
+  return (
+    <Suspense fallback={null}>
+      <AssessmentsIndex />
+    </Suspense>
+  );
+}
+
+function AssessmentsIndex() {
   // What the *organization* bought. The other visibility axis — what this
   // *person* may do — is `usePermissions`, and the sidebar already hides this
   // whole section from a role without ASSESSMENTS_WRITE.
   const { entitlements } = useEntitlementsContext();
   const [aziende, setAziende] = useState<Azienda[]>([]);
-  const [selectedAziendaId, setSelectedAziendaId] = useState<string>("");
+  const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [loadingAziende, setLoadingAziende] = useState(true);
   const [query, setQuery] = useState("");
 

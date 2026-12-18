@@ -183,7 +183,9 @@ export function PanelHeader({
             {title}
           </h3>
           {subtitle && (
-            <p className="text-[12px] text-[#64748d] truncate">{subtitle}</p>
+            // Wraps rather than truncates: a subtitle that is cut off is
+            // instructions the operator never gets to read.
+            <p className="text-[12px] text-[#64748d]">{subtitle}</p>
           )}
         </div>
       </div>

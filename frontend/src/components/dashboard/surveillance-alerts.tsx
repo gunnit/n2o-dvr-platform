@@ -35,7 +35,7 @@ export interface SurveillanceWorkerRow {
   days_until_due: number;
 }
 
-interface SurveillanceAlertsResponse {
+export interface SurveillanceAlertsResponse {
   in_scadenza: SurveillanceWorkerRow[];
   scadute: SurveillanceWorkerRow[];
   as_of: string;
@@ -95,7 +95,17 @@ function WorkerRow({ row, tone }: { row: SurveillanceWorkerRow; tone: "amber" | 
   );
 }
 
-export function SurveillanceAlerts() {
+export interface SurveillanceAlertsData {
+  data: SurveillanceAlertsResponse | null;
+  loading: boolean;
+  error: string | null;
+}
+
+/**
+ * One request for both lists. The dashboard owns the call so the status pill
+ * in its header and the two cards below read the same answer.
+ */
+export function useSurveillanceAlerts(): SurveillanceAlertsData {
   const { apiFetch, isAuthenticated } = useApi();
   const [data, setData] = useState<SurveillanceAlertsResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -104,7 +114,6 @@ export function SurveillanceAlerts() {
   useEffect(() => {
     if (!isAuthenticated) return;
     let cancelled = false;
-    setLoading(true);
     apiFetch<SurveillanceAlertsResponse>("/api/v1/sorveglianza/alerts")
       .then((res) => {
         if (cancelled) return;
@@ -123,6 +132,10 @@ export function SurveillanceAlerts() {
     };
   }, [apiFetch, isAuthenticated]);
 
+  return { data, loading, error };
+}
+
+export function SurveillanceAlerts({ data, loading, error }: SurveillanceAlertsData) {
   // Don't take up dashboard space while loading — a silent absence
   // beats a flash of empty-state cards.
   if (loading) return null;

@@ -89,7 +89,7 @@ export function DpiUtilizzatiCard({
                 <span>{d}</span>
                 <button
                   type="button"
-                  className="rounded-sm p-0.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                  className="-my-0.5 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                   onClick={() => onChange(dpi.filter((_, j) => j !== i))}
                   aria-label={`Rimuovi ${d}`}
                 >

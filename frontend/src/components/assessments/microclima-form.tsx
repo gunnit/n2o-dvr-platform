@@ -638,7 +638,7 @@ export function MicroclimaPmvForm({
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>
@@ -1156,7 +1156,7 @@ export function MicroclimaPhsForm({
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>
@@ -1711,7 +1711,7 @@ export function MicroclimaIreqForm({
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>

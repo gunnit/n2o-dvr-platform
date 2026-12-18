@@ -579,9 +579,9 @@ export default function MmcAssessmentPage() {
                         aria-label={`Modifica valutazione di ${p.nominativo}`}
                         title="Modifica valutazione"
                         onClick={() => startEditing(p.id)}
-                        className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-[#1b5594]"
+                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-[#1b5594]"
                       >
-                        <Pencil className="h-3 w-3" />
+                        <Pencil className="h-3.5 w-3.5" />
                       </button>
                     ) : null}
                     {v ? (
@@ -590,9 +590,9 @@ export default function MmcAssessmentPage() {
                         aria-label={`Elimina valutazione di ${p.nominativo}`}
                         title="Elimina valutazione"
                         onClick={() => deleteValutazione(p.id, p.nominativo)}
-                        className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     ) : null}
                   </li>

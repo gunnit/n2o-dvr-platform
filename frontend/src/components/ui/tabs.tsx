@@ -28,7 +28,11 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-muted",
+        // A pill list wider than its container scrolls inside it instead of
+        // widening the page (three long tabs held Microclima open at 500px
+        // on a 390px phone). `justify-start` so the first tab stays reachable.
+        default:
+          "max-w-full justify-start overflow-x-auto overflow-y-hidden bg-muted [scrollbar-width:none]",
         line: "gap-1 bg-transparent",
       },
     },

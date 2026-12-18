@@ -134,7 +134,7 @@ export default function AziendePage() {
             ) : entitlements && !entitlements.subscribed ? (
               <Link
                 href="/billing"
-                className="rounded-full border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#8a5c23] transition-colors hover:border-[rgba(155,104,41,0.5)]"
+                className="inline-flex min-h-6 items-center rounded-full border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#8a5c23] transition-colors hover:border-[rgba(155,104,41,0.5)]"
               >
                 Nessun piano attivo
               </Link>

@@ -8,9 +8,11 @@
  * operation, so a banner claiming otherwise would be a lie — hence the wording
  * below is about activating a plan, not about losing access.
  *
- * Dismissal lasts for the browser session (`sessionStorage`). A tenant who has
- * read the message should not have to read it on every route change; a new tab
- * tomorrow is a new chance to notice.
+ * Where it shows and how long a dismissal lasts is decided in
+ * `lib/plan-banner.ts`: the "no plan yet" prompt lives on the dashboard and
+ * stays away for a week once closed (the sidebar's plan card already says it
+ * on every page); a payment problem shows on every page and a dismissal lasts
+ * for the browser session.
  */
 
 import { useSyncExternalStore } from "react";
@@ -20,10 +22,19 @@ import { X } from "lucide-react";
 
 import { Callout } from "@/components/ui/callout";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
+import {
+  isPlanBannerSnoozed,
+  isPlanBannerVisible,
+  planBannerKind,
+  type PlanBannerKind,
+} from "@/lib/plan-banner";
 
-const DISMISS_KEY = "n2o.plan-banner.dismissed";
+/** Payment-problem dismissal: this browser session only. */
+const SESSION_KEY = "n2o.plan-banner.dismissed";
+/** "No plan" dismissal: epoch ms of the click, honoured for a week. */
+const SNOOZE_KEY = "n2o.plan-banner.snoozed-at";
 
-// `sessionStorage` is an external store, so it is read through
+// Web storage is an external store, so it is read through
 // `useSyncExternalStore` rather than copied into state inside an effect: the
 // `storage` event never fires in the tab that wrote the value, so the dismissal
 // has to notify its own subscribers.
@@ -36,25 +47,41 @@ function subscribe(onStoreChange: () => void): () => void {
   };
 }
 
-function isDismissed(): boolean {
+/**
+ * Two flags packed into one primitive so the snapshot is stable between
+ * renders: "<session dismissed><snoozed>", each "1" or "0".
+ */
+function readDismissal(): string {
+  let session = false;
+  let snoozed = false;
   try {
-    return window.sessionStorage.getItem(DISMISS_KEY) === "1";
+    session = window.sessionStorage.getItem(SESSION_KEY) === "1";
   } catch {
     // Private mode / storage disabled: the banner simply never sticks.
-    return false;
   }
+  try {
+    const raw = window.localStorage.getItem(SNOOZE_KEY);
+    snoozed = raw !== null && isPlanBannerSnoozed(Number(raw), Date.now());
+  } catch {
+    /* same as above */
+  }
+  return `${session ? 1 : 0}${snoozed ? 1 : 0}`;
 }
 
 /** On the server we assume "dismissed" so the banner never flashes in and out. */
-function isDismissedOnServer(): boolean {
-  return true;
+function readDismissalOnServer(): string {
+  return "11";
 }
 
-function dismiss(): void {
+function dismiss(kind: PlanBannerKind): void {
   try {
-    window.sessionStorage.setItem(DISMISS_KEY, "1");
+    if (kind === "no_plan") {
+      window.localStorage.setItem(SNOOZE_KEY, String(Date.now()));
+    } else {
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+    }
   } catch {
-    /* nothing to persist to — the click still hides it for this render pass */
+    /* nothing to persist to: the banner comes back on the next page load */
   }
   for (const listener of listeners) listener();
 }
@@ -62,25 +89,33 @@ function dismiss(): void {
 export function PlanRequiredBanner() {
   const { entitlements, loading } = useEntitlementsContext();
   const pathname = usePathname();
-  const dismissed = useSyncExternalStore(subscribe, isDismissed, isDismissedOnServer);
+  const dismissal = useSyncExternalStore(subscribe, readDismissal, readDismissalOnServer);
 
-  // `/billing` already states all of this, in more detail and with the plan
-  // picker right underneath. Repeating it above the page is noise.
-  if (pathname?.startsWith("/billing")) return null;
-  if (loading || !entitlements || dismissed) return null;
+  if (loading || !entitlements) return null;
 
-  const { subscribed, status, enforced } = entitlements;
-  if (subscribed && (status === "active" || status === "trialing")) return null;
+  const { enforced } = entitlements;
+  const kind = planBannerKind(entitlements);
+  if (
+    !kind ||
+    !isPlanBannerVisible({
+      kind,
+      pathname,
+      sessionDismissed: dismissal[0] === "1",
+      snoozed: dismissal[1] === "1",
+    })
+  ) {
+    return null;
+  }
 
   const variant =
-    status === "canceled"
+    kind === "canceled"
       ? ({
           tone: "bad",
           title: "Abbonamento non attivo",
           body: "Puoi consultare e scaricare i documenti esistenti.",
           cta: "Rinnova",
         } as const)
-      : status === "past_due"
+      : kind === "past_due"
         ? ({
             tone: "warn",
             title: "Pagamento in sospeso",
@@ -116,9 +151,9 @@ export function PlanRequiredBanner() {
           </Link>
           <button
             type="button"
-            onClick={dismiss}
+            onClick={() => dismiss(kind)}
             aria-label="Nascondi avviso"
-            className="rounded-sm p-0.5 opacity-50 transition-opacity hover:opacity-100"
+            className="grid size-7 place-items-center rounded-sm opacity-60 transition-opacity hover:opacity-100"
           >
             <X className="h-3.5 w-3.5" />
           </button>

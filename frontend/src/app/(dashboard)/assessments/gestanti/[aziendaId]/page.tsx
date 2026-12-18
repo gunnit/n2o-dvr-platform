@@ -474,7 +474,7 @@ export default function GestantiAssessmentPage() {
                   >
                     <button
                       type="button"
-                      className="truncate text-left hover:underline"
+                      className="-my-1 truncate py-1 text-left hover:underline"
                       onClick={() => setSelectedId(r.persona_id)}
                     >
                       {w?.nominativo || "Lavoratrice"}

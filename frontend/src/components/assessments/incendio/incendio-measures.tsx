@@ -147,43 +147,50 @@ export function IncendioMeasures({
         </p>
       )}
 
-      <ul className="mt-2 space-y-1.5">
+      <ul className="mt-2 space-y-0.5">
         {allItems.map((m) => {
           const isSelected = selected.has(m);
           return (
-            <li key={m} className="flex items-start gap-2 text-[12px]">
+            <li key={m}>
+              {/* The whole row is the control: a 16px box alone was too
+                  small to hit on a tablet and had no name for a screen
+                  reader (audit of 7 Sep 2026, F9). */}
               <button
                 type="button"
                 onClick={() => toggle(m)}
                 aria-pressed={isSelected}
-                className={cn(
-                  "mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-sm border transition-colors",
-                  isSelected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-background hover:bg-muted",
-                )}
+                className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-1 text-left text-[12px] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                {isSelected && (
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-3 w-3"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 8l3 3 7-7" />
-                  </svg>
-                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-sm border transition-colors",
+                    isSelected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-input bg-background",
+                  )}
+                >
+                  {isSelected && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-3 w-3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M3 8l3 3 7-7" />
+                    </svg>
+                  )}
+                </span>
+                <span
+                  className={cn(
+                    "leading-relaxed",
+                    !isSelected && "text-muted-foreground line-through",
+                  )}
+                >
+                  {m}
+                </span>
               </button>
-              <span
-                className={cn(
-                  "leading-relaxed",
-                  !isSelected && "text-muted-foreground line-through",
-                )}
-              >
-                {m}
-              </span>
             </li>
           );
         })}

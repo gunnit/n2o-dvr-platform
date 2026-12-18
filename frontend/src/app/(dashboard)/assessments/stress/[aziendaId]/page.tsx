@@ -802,23 +802,29 @@ export default function StressAssessmentPage() {
                   )}
                 </TabsTrigger>
                 {mansioni.map((m) => (
-                  <TabsTrigger key={m} value={m} className="gap-1.5 group/tab">
-                    {m}
-                    {summaries.find((s) => s.mansione === m)?.livello && (
-                      <LivelloMicroBadge livello={summaries.find((s) => s.mansione === m)!.livello!} />
+                  // The remove control is a sibling of the tab, not a child:
+                  // a <button> inside the tab's <button> is invalid HTML (React
+                  // logged a hydration error) and it only appeared on hover,
+                  // which a tablet does not have. It shows on the open tab.
+                  <span key={m} className="inline-flex items-center">
+                    <TabsTrigger value={m} className="gap-1.5">
+                      {m}
+                      {summaries.find((s) => s.mansione === m)?.livello && (
+                        <LivelloMicroBadge livello={summaries.find((s) => s.mansione === m)!.livello!} />
+                      )}
+                    </TabsTrigger>
+                    {activeTabValue === m && (
+                      <button
+                        type="button"
+                        className="grid size-6 place-items-center rounded-sm text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => handleRemoveMansione(m)}
+                        aria-label={`Rimuovi ${m}`}
+                        title={`Rimuovi ${m}`}
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
                     )}
-                    <button
-                      type="button"
-                      className="ml-0.5 rounded-sm p-0.5 opacity-0 hover:bg-destructive/10 hover:text-destructive group-hover/tab:opacity-100 transition-opacity"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleRemoveMansione(m);
-                      }}
-                      title={`Rimuovi ${m}`}
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </TabsTrigger>
+                  </span>
                 ))}
               </TabsList>
 

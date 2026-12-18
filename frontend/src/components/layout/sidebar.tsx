@@ -288,7 +288,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
             </div>
             <button
               onClick={() => signOut()}
-              className="rounded-sm p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+              className="grid size-8 shrink-0 place-items-center rounded-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Esci"
             >
               <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} />

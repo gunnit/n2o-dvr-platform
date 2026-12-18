@@ -674,7 +674,7 @@ export default function HaccpAssessmentPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedIdx(expanded ? null : idx)}
-                        className="flex-shrink-0 text-muted-foreground hover:text-foreground"
+                        className="-m-1.5 grid size-7 flex-shrink-0 place-items-center rounded-sm text-muted-foreground hover:text-foreground"
                         aria-label={
                           expanded ? "Chiudi dettaglio" : "Apri dettaglio"
                         }

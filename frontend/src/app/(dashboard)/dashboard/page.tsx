@@ -25,7 +25,11 @@ import { cn } from "@/lib/utils";
 import { companiesPercent, creditsPercent } from "@/lib/billing";
 import { parseApiDate } from "@/lib/ui/api-date";
 import { useTenantVocabulary } from "@/hooks/use-tenant-vocabulary";
-import { SurveillanceAlerts } from "@/components/dashboard/surveillance-alerts";
+import {
+  SurveillanceAlerts,
+  useSurveillanceAlerts,
+} from "@/components/dashboard/surveillance-alerts";
+import { dashboardStatus } from "@/lib/dashboard-status";
 import {
   Meter,
   StatusPill,
@@ -442,9 +446,24 @@ export default function DashboardPage() {
     [],
   );
 
-  // Urgency banner now reflects open sopralluoghi instead of scadenze DVR
-  // (rimosse nel review Week 1 — N2O non usa l'app per i rinnovi annuali).
-  const hasUrgent = stats.inProgress > 0;
+  // The pill reads open sopralluoghi and overdue surveillance visits
+  // (scadenze DVR were removed in the Week 1 review: N2O does not use the app
+  // for annual renewals). It stays hidden until the alerts have answered, so
+  // it never says "all good" above a list of overdue visits.
+  const surveillance = useSurveillanceAlerts();
+  const status = dashboardStatus({
+    openSurveys: stats.inProgress,
+    alerts: surveillance.loading
+      ? { state: "loading" }
+      : surveillance.error || !surveillance.data
+        ? { state: "error" }
+        : {
+            state: "ready",
+            overdue: surveillance.data.scadute.length,
+            dueSoon: surveillance.data.in_scadenza.length,
+          },
+  });
+  const hasUrgent = status?.tone === "danger";
 
   return (
     <div className="space-y-5 text-[#061b31]">
@@ -453,22 +472,24 @@ export default function DashboardPage() {
         <div>
           <div className="flex flex-wrap items-baseline gap-3">
             <h1 className="type-h1">Dashboard</h1>
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold",
-                hasUrgent
-                  ? "border-[rgba(186,26,26,0.25)] bg-[rgba(186,26,26,0.08)] text-[#ba1a1a]"
-                  : "border-[rgba(21,190,83,0.35)] bg-[rgba(21,190,83,0.15)] text-[#108c3d]",
-              )}
-            >
+            {!loading && status && (
               <span
                 className={cn(
-                  "h-1.5 w-1.5 rounded-full",
-                  hasUrgent ? "bg-[#ba1a1a]" : "bg-[#108c3d]",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+                  hasUrgent
+                    ? "border-[rgba(186,26,26,0.25)] bg-[rgba(186,26,26,0.08)] text-[#ba1a1a]"
+                    : "border-[rgba(21,190,83,0.35)] bg-[rgba(21,190,83,0.15)] text-[#108c3d]",
                 )}
-              />
-              {hasUrgent ? "Attenzione richiesta" : "Tutto sotto controllo"}
-            </span>
+              >
+                <span
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    hasUrgent ? "bg-[#ba1a1a]" : "bg-[#108c3d]",
+                  )}
+                />
+                {status.label}
+              </span>
+            )}
           </div>
           <p className="mt-2 text-[13.5px] font-medium text-[#64748d]">
             Panoramica dell&apos;attivit&agrave; · {todayLabel}
@@ -572,7 +593,7 @@ export default function DashboardPage() {
           </div>
 
           {/* VDT health-surveillance alerts — self-hides when empty. */}
-          <SurveillanceAlerts />
+          <SurveillanceAlerts {...surveillance} />
 
           {/* --- Two-column layout -------------------------------------- */}
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
@@ -913,7 +934,7 @@ function TodosPanel({
         </h3>
         <Link
           href="/aziende"
-          className="text-[11.5px] font-semibold text-[#64748d] hover:text-primary"
+          className="-my-1 py-1 text-[11.5px] font-semibold text-[#64748d] hover:text-primary"
         >
           Tutti →
         </Link>
@@ -994,7 +1015,7 @@ function ActivityPanel({
         </h3>
         <Link
           href="/aziende"
-          className="text-[11.5px] font-semibold text-[#64748d] hover:text-primary"
+          className="-my-1 py-1 text-[11.5px] font-semibold text-[#64748d] hover:text-primary"
         >
           Tutto →
         </Link>

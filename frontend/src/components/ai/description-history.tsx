@@ -123,7 +123,7 @@ export function DescriptionHistory({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-xs font-medium text-muted-foreground hover:text-foreground"
+          className="-my-1 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
         >
           {open ? "Nascondi cronologia" : "Mostra cronologia descrizione"}
         </button>

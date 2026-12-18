@@ -98,6 +98,28 @@ body {
 }
 
 /* -----------------------------------------------------------------------
+   Native checkboxes and radios.
+   Unstyled they render at 13px in the browser's own blue. In the base layer
+   so any utility (`h-4`, `sr-only`, `accent-*`) still wins. A label that
+   wraps one is the real target, so it gets the 24px floor of WCAG 2.2
+   SC 2.5.8 (the app is used on tablets on site).
+   ----------------------------------------------------------------------- */
+@layer base {
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+  }
+
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 1.5rem;
+  }
+}
+
+/* -----------------------------------------------------------------------
    Typography utilities
    Stripe's signature: weight-300 display + negative letter-spacing.
    Plus Jakarta Sans has no sohne ss01 set, so we lean on weight + tracking

@@ -424,7 +424,7 @@ export default function AziendaDetailPage() {
               ? handleTabChange("rischi")
               : router.push(`/assessments/risk/${id}`),
           onEditRischi: () => router.push(`/assessments/risk/${id}`),
-          onOpenAssessments: () => router.push("/assessments"),
+          onOpenAssessments: () => router.push(`/assessments?azienda=${id}`),
           onOpenMiglioramento: () => handleTabChange("miglioramento"),
           onOpenDocumenti: () => handleTabChange("documenti"),
           onGenerateDocs: handleGenerateDocs,
@@ -445,14 +445,14 @@ export default function AziendaDetailPage() {
         >
           <TabsTrigger
             value="panoramica"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <Building2 className="mr-1.5 h-3.5 w-3.5" />
             Panoramica
           </TabsTrigger>
           <TabsTrigger
             value="ambienti"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <Warehouse className="mr-1.5 h-3.5 w-3.5" />
             Ambienti
@@ -464,7 +464,7 @@ export default function AziendaDetailPage() {
           </TabsTrigger>
           <TabsTrigger
             value="persone"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <Users className="mr-1.5 h-3.5 w-3.5" />
             Persone
@@ -476,7 +476,7 @@ export default function AziendaDetailPage() {
           </TabsTrigger>
           <TabsTrigger
             value="attrezzature"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <Wrench className="mr-1.5 h-3.5 w-3.5" />
             Attrezzature
@@ -488,7 +488,7 @@ export default function AziendaDetailPage() {
           </TabsTrigger>
           <TabsTrigger
             value="rischi"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <ShieldAlert className="mr-1.5 h-3.5 w-3.5" />
             Rischi
@@ -500,14 +500,14 @@ export default function AziendaDetailPage() {
           </TabsTrigger>
           <TabsTrigger
             value="miglioramento"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <Target className="mr-1.5 h-3.5 w-3.5" />
             Miglioramento
           </TabsTrigger>
           <TabsTrigger
             value="documenti"
-            className="text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
+            className="min-h-9 text-[13px] font-medium text-[#64748d] data-active:text-[#061b31]"
           >
             <FileText className="mr-1.5 h-3.5 w-3.5" />
             Documenti

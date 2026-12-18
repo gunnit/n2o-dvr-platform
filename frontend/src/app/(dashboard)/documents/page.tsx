@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   FileText,
@@ -51,9 +51,22 @@ import { usePermissions } from "@/hooks/use-permissions";
 import { DOCUMENTS_GENERATE } from "@/lib/permissions";
 import { Select } from "@/components/ui/select";
 import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 
+/**
+ * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
+ * boundary above it or `next build` fails.
+ */
 export default function DocumentsPage() {
+  return (
+    <Suspense fallback={null}>
+      <Documents />
+    </Suspense>
+  );
+}
+
+function Documents() {
   const vocab = useTenantVocabulary();
   // Plan gating is advisory here: `isDocTypeGated` returns false whenever we
   // cannot be sure (no entitlements loaded, backend still in shadow mode), and
@@ -65,7 +78,7 @@ export default function DocumentsPage() {
   const { can } = usePermissions();
   const canGenerate = can(DOCUMENTS_GENERATE);
   const [aziende, setAziende] = useState<Azienda[]>([]);
-  const [selectedAziendaId, setSelectedAziendaId] = useState<string>("");
+  const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [documenti, setDocumenti] = useState<DocumentoGenerato[]>([]);
   const [loadingAziende, setLoadingAziende] = useState(true);
   const [loadingDocs, setLoadingDocs] = useState(false);
