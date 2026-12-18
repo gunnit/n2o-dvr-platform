@@ -300,7 +300,7 @@ export function StepRiepilogo({
     <div className="space-y-4">
       <div className="mb-4">
         <h2 className="font-heading text-base font-semibold text-on-surface">
-          Riepilogo Sopralluogo
+          Riepilogo sopralluogo
         </h2>
         <p className="mt-1 text-sm text-on-surface-variant">
           Verifica i dati inseriti prima di completare il sopralluogo
@@ -310,7 +310,7 @@ export function StepRiepilogo({
       {/* Azienda */}
       <Card>
         <SectionHeader
-          title="Dati Azienda"
+          title="Dati azienda"
           icon={Building2}
           step={STEP_INDEX.azienda}
           onEdit={onGoToStep}
@@ -458,7 +458,7 @@ export function StepRiepilogo({
       {/* Ambienti */}
       <Card>
         <SectionHeader
-          title="Ambienti di Lavoro"
+          title="Ambienti di lavoro"
           icon={MapPin}
           step={STEP_INDEX.ambienti}
           count={ambienti.length}
@@ -576,7 +576,7 @@ export function StepRiepilogo({
       {/* Sostanze Chimiche */}
       <Card>
         <SectionHeader
-          title="Sostanze Chimiche"
+          title="Sostanze chimiche"
           icon={FlaskConical}
           step={STEP_INDEX.sostanze}
           count={sostanze.length}

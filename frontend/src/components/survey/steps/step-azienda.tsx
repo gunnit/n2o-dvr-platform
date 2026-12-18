@@ -143,7 +143,7 @@ export function StepAzienda({
     <div className="space-y-6">
       <div>
         <h3 className="font-heading text-base font-semibold text-on-surface">
-          Dati Azienda
+          Dati azienda
         </h3>
         <p className="mt-1 text-sm text-on-surface-variant">
           Inserisci i dati identificativi dell&apos;azienda

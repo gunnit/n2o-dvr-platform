@@ -209,6 +209,12 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 
 - A 1-2-3 choice is a real radio group: `role="radiogroup"` with a label, `role="radio"` and `aria-checked` on each option, one tab stop, arrows and Home/End move the choice. Options are 40px high, three across from `sm` and stacked below it.
 
+### The step list (`survey/survey-step-nav.tsx`)
+
+- A multi-step flow has one progress element. From `xl` it is a list of the steps to the left of the form (14rem column, sticky at `top-20`): a 24px marker with the number, a navy fill on the current step, a green check on a done one, "Facoltativo" under an optional one, and "Passo N di 7" above. Below `xl` it is one line ("Passo 2 di 7" and the step's name) over a 4px bar, and the same list opens under it on request.
+- No row of numbered circles, no percentage ring, no second list in a side panel, and no step count in the bottom bar. The rows and their rules are in `lib/survey-steps.ts`.
+- The bottom bar is fixed, white, with a hairline on top: saved state on the left, then `outline` Indietro and the primary action, both `lg`. On a phone the reason that holds Avanti gets a line of its own above the buttons.
+
 ### Tabs (`ui/tabs.tsx`)
 
 - `line` variant for page-level tabs (navy underline on the active one). The default pill variant is for switching a view inside a panel; it scrolls horizontally when it does not fit.

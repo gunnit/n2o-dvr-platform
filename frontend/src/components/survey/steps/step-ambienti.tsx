@@ -800,7 +800,7 @@ export function StepAmbienti({
       <div>
         <div className="mb-6">
           <h3 className="font-heading text-base font-semibold text-on-surface">
-            Ambienti di Lavoro
+            Ambienti di lavoro
           </h3>
           <p className="mt-1 text-sm text-on-surface-variant">
             Definisci gli ambienti di lavoro dell&apos;azienda

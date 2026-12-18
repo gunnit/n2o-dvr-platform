@@ -4,21 +4,19 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
+import {
+  STEP_INDEX,
+  SURVEY_STEP_LIST as STEPS,
+  stepRows,
+} from "@/lib/survey-steps";
 import { cn } from "@/lib/utils";
 import { validateCodiceAteco } from "@/lib/validators/azienda";
 import {
-  Building2,
-  Users,
-  MapPin,
-  Wrench,
-  FlaskConical,
-  ClipboardCheck,
-  Stethoscope,
   ChevronLeft,
   ChevronRight,
   Check,
-  Circle,
   CloudUpload,
   Lock,
   AlertCircle,
@@ -39,56 +37,15 @@ import { StepDpiRischi } from "./steps/step-dpi-rischi";
 import { StepSostanze } from "./steps/step-sostanze";
 import { StepRiepilogo } from "./steps/step-riepilogo";
 import { SectorSuggestions } from "./sector-suggestions";
+import { SurveyStepNav } from "./survey-step-nav";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-// `required` drives both progress % and the Avanti gate. Optional steps
-// (attrezzature, dpi_rischi, sostanze) don't block the wizard but still
-// surface a green check once the operator has visited them.
-//
-// Rischi was extracted out of the wizard 2026-04-30 (admin feedback #2 +
-// #5): valutazione rischi is its own page at /assessments/risk/[aziendaId]
-// — the wizard column is too narrow for that table and risk evaluation is
-// also done outside the on-site sopralluogo workflow.
-const STEPS = [
-  { key: "azienda", label: "Dati Azienda", icon: Building2, required: true },
-  { key: "ambienti", label: "Ambienti", icon: MapPin, required: true },
-  // Order swapped 2026-04-28 (feedback #9): Attrezzature now precedes Persone
-  // so the operator can already assign equipment to environments before
-  // scoping people, mirroring the order Luca walks through on-site.
-  { key: "attrezzature", label: "Attrezzature", icon: Wrench, required: false },
-  { key: "persone", label: "Persone", icon: Users, required: true },
-  {
-    key: "dpi_rischi",
-    label: "DPI & Rischi Specifici",
-    icon: Stethoscope,
-    required: false,
-  },
-  {
-    key: "sostanze",
-    label: "Sostanze Chimiche",
-    icon: FlaskConical,
-    required: false,
-  },
-  {
-    key: "riepilogo",
-    label: "Riepilogo",
-    icon: ClipboardCheck,
-    required: true,
-  },
-] as const;
-
-// Indices by key — consumers (e.g. step-riepilogo "modifica" buttons) MUST go
-// through this lookup, never hardcode raw indices, so a future STEPS reorder
-// doesn't silently route the user to the wrong step (feedback 2026-04-29 #1).
-export type SurveyStepKey = (typeof STEPS)[number]["key"];
-export const STEP_INDEX: Record<SurveyStepKey, number> = STEPS.reduce(
-  (acc, step, i) => {
-    acc[step.key] = i;
-    return acc;
-  },
-  {} as Record<SurveyStepKey, number>,
-);
+// The steps, their order and what the step list shows live in
+// `lib/survey-steps.ts`. Re-exported because the riepilogo's "modifica"
+// buttons import the lookup from here.
+export { STEP_INDEX };
+export type { SurveyStepKey } from "@/lib/survey-steps";
 
 export interface SurveyData {
   azienda: Partial<Azienda>;
@@ -427,16 +384,17 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
     [validationForStep, visited, currentStep, isSigned],
   );
 
-  // Progress % counts only required steps so optional ones (which a fast
-  // operator may legitimately skip) don't dilute the indicator.
-  const progressPct = useMemo(() => {
-    const required = STEPS.map((s, i) => ({ s, i })).filter(
-      ({ s }) => s.required,
-    );
-    if (required.length === 0) return 0;
-    const done = required.filter(({ i }) => isStepComplete(i)).length;
-    return Math.round((done / required.length) * 100);
-  }, [isStepComplete]);
+  // What the step list shows: state, and whether a row can be opened.
+  const stepList = useMemo(
+    () =>
+      stepRows({
+        currentStep,
+        isSigned,
+        visited,
+        complete: STEPS.map((_, index) => isStepComplete(index)),
+      }),
+    [currentStep, isSigned, visited, isStepComplete],
+  );
 
   const currentStepErrors = useMemo(
     () => validationForStep(currentStep),
@@ -737,11 +695,6 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
     }
   };
 
-  // Wave 2: Digital Guardian stepper + glass-cards. progressPct is now
-  // computed above (content-based across required steps only).
-  const circumference = 2 * Math.PI * 58;
-  const progressDashOffset = circumference - (progressPct / 100) * circumference;
-
   // H2/H7 — Avanti disabled when the current step is required and not
   // yet content-complete. The tooltip surfaces the precise reason so the
   // operator never sees a silently dead button.
@@ -754,312 +707,160 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
       ? currentStepErrors[0].message
       : "Compila i campi obbligatori prima di proseguire";
 
+  // What holds the step, in one line: the first problem and how many more.
+  const stepError =
+    !isSigned && currentStepErrors.length > 0
+      ? currentStepErrors.length > 1
+        ? `${currentStepErrors[0].message} (+${currentStepErrors.length - 1})`
+        : currentStepErrors[0].message
+      : null;
+
   return (
-    <div className="space-y-10 pb-24">
-      {/* US-1.6: lock banner when survey is firmato — nav is frozen until
-         the operator opens an audited revision via Step 7. */}
-      {isSigned && (
-        <div className="flex items-center gap-2 rounded-md border border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] px-4 py-3 text-sm font-medium text-[#0f7a37]">
-          <Lock className="h-4 w-4" />
-          <span>
-            Sopralluogo firmato — navigazione bloccata. Clicca
-            &ldquo;Apri revisione&rdquo; nel riepilogo per modificare.
-          </span>
-        </div>
-      )}
+    <div className="space-y-4 pb-28 xl:grid xl:grid-cols-[14rem_minmax(0,1fr)] xl:items-start xl:gap-8 xl:space-y-0">
+      {/* The one progress element: a list beside the form from `xl`, one
+          line over a thin bar below it. */}
+      <SurveyStepNav
+        rows={stepList}
+        currentStep={currentStep}
+        onSelect={goToStep}
+      />
 
-      {/* Stepper */}
-      <div className="mx-auto max-w-6xl">
-        <div className="relative flex items-start justify-between">
-          <div className="absolute left-5 right-5 top-5 -z-10 h-0.5 bg-slate-200" />
-          <div
-            className="absolute left-5 top-5 -z-10 h-0.5 bg-primary-container transition-all duration-500 ease-out"
-            style={{
-              width: `calc((100% - 2.5rem) * ${currentStep / (STEPS.length - 1)})`,
-            }}
-          />
-          {STEPS.map((step, index) => {
-            // When the survey is firmato the wizard is locked on
-            // Riepilogo for life — treating it as "active" would suppress
-            // the green check (the Check renders only when !isActive).
-            // Demote isActive to false in that state so the completed
-            // styling wins and all 8 circles read as done.
-            const isActive = index === currentStep && !isSigned;
-            const isCompleted = isStepComplete(index);
-            const isVisited = visited.has(index);
-            // BUG-4: top-circle nav is allowed for visited steps OR
-            // content-complete steps OR the active step. Without the
-            // "isCompleted" branch, a fresh page load (which reseeds
-            // visited to {0,…cached}) left clearly-done steps disabled
-            // while the side panel showed them as ✅ — a contradictory
-            // UI that forced operators to walk Avanti/Indietro. The
-            // existing "firmato" lock still pins everything outside
-            // Riepilogo when the survey is signed.
-            const navDisabled =
-              (isSigned && index !== riepilogoIndex) ||
-              (!isVisited && !isCompleted && !isActive);
-
-            return (
-              <button
-                key={step.key}
-                type="button"
-                onClick={() => goToStep(index)}
-                disabled={navDisabled}
-                title={
-                  isSigned && navDisabled
-                    ? "Sopralluogo firmato — apri una revisione per modificare"
-                    : navDisabled
-                      ? "Completa i passi precedenti per sbloccare questo step"
-                      : step.label
-                }
-                className={cn(
-                  "group flex flex-col items-center gap-2",
-                  !navDisabled &&
-                    "cursor-pointer hover:opacity-90",
-                  navDisabled && "cursor-not-allowed opacity-60"
-                )}
-              >
-                <div
-                  className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all duration-200",
-                    isActive &&
-                      "bg-primary-container text-white ring-4 ring-primary-container/20",
-                    !isActive && isCompleted && "bg-[#15be53] text-white",
-                    !isActive && !isCompleted && "bg-slate-200 text-slate-500",
-                    !navDisabled &&
-                      !isActive &&
-                      "group-hover:ring-2 group-hover:ring-primary-container/30"
-                  )}
-                >
-                  {!isActive && isCompleted ? (
-                    <Check className="h-5 w-5" strokeWidth={2.5} />
-                  ) : (
-                    <span className="font-bold">{index + 1}</span>
-                  )}
-                </div>
-                <span
-                  className={cn(
-                    "hidden text-13 font-bold tracking-tight md:block",
-                    isActive && "text-primary-container",
-                    !isActive && isCompleted && "text-slate-600",
-                    !isActive && !isCompleted && "text-slate-400"
-                  )}
-                >
-                  {step.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Two-column: main content + right sidebar panel */}
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
-          {/* Phase 8.4 — sector pre-population banner. Self-hides when
-              there are no peer DVRs in this org. */}
-          <SectorSuggestions aziendaId={aziendaId} />
-          <section className="glass-card relative min-h-[500px] rounded-xl p-8">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={currentStep}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-              >
-                {renderStep()}
-              </motion.div>
-            </AnimatePresence>
-          </section>
-        </div>
-
-        <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
-          <div className="glass-card rounded-xl p-6">
-            <h4 className="mb-6 font-heading text-base font-semibold text-primary-container">
-              Riepilogo Sopralluogo
-            </h4>
-            <div className="mb-6 flex flex-col items-center">
-              <div className="relative flex h-32 w-32 items-center justify-center">
-                <svg className="h-full w-full -rotate-90 transform">
-                  <circle
-                    className="text-slate-100"
-                    cx="64"
-                    cy="64"
-                    fill="transparent"
-                    r="58"
-                    stroke="currentColor"
-                    strokeWidth="8"
-                  />
-                  <circle
-                    className="text-primary-container transition-all duration-500"
-                    cx="64"
-                    cy="64"
-                    fill="transparent"
-                    r="58"
-                    stroke="currentColor"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={progressDashOffset}
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-heading text-2xl font-black text-primary-container">
-                    {progressPct}%
-                  </span>
-                  {/* Name what the number counts. It measures the *required*
-                      steps, so it reads 25% on step 1 of 7 and looks broken
-                      next to "Passo 1 di 7" unless it says so (P3-5). */}
-                  <span className="text-13 font-bold text-slate-400">
-                    Passi obbligatori
-                  </span>
-                </div>
-              </div>
-            </div>
-            <ul className="space-y-2">
-              {STEPS.map((step, index) => {
-                // Same isSigned demotion as the top stepper: once the
-                // survey is firmato the wizard is pinned to Riepilogo,
-                // and the user expects to see all 8 rows green rather
-                // than "In corso" stuck on the last row forever.
-                const isActive = index === currentStep && !isSigned;
-                // H1: green check is content-driven, not "did the operator
-                // click past it". Active step never collapses to the
-                // completed badge so the "In corso" pill always wins.
-                const isCompleted = !isActive && isStepComplete(index);
-                return (
-                  <li
-                    key={step.key}
-                    className={cn(
-                      "flex items-center justify-between rounded-lg p-3",
-                      isCompleted && "bg-surface-low",
-                      isActive &&
-                        "border border-primary-container/20 bg-primary-container/10",
-                      !isActive && !isCompleted && "bg-surface-low/50 opacity-60"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      {isCompleted ? (
-                        <Check
-                          className="h-5 w-5 text-[#0f7a37]"
-                          strokeWidth={2.5}
-                        />
-                      ) : isActive ? (
-                        <Circle
-                          className="h-5 w-5 text-primary-container"
-                          strokeWidth={2}
-                        />
-                      ) : (
-                        <Circle
-                          className="h-5 w-5 text-slate-300"
-                          strokeWidth={1.5}
-                        />
-                      )}
-                      <span
-                        className={cn(
-                          "text-sm",
-                          isActive && "font-bold text-primary-container",
-                          isCompleted && "font-medium text-slate-700",
-                          !isActive && !isCompleted && "text-slate-400"
-                        )}
-                      >
-                        {step.label}
-                        {!step.required && (
-                          <span className="ml-1 text-13 font-medium text-slate-400">
-                            (opz.)
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                    {isActive && (
-                      <span className="text-13 font-bold text-primary-container">
-                        In corso
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </aside>
-      </div>
-
-      {/* Sticky footer action bar */}
-      <footer className="fixed bottom-0 left-0 right-0 z-30 flex h-16 items-center justify-between gap-3 border-t border-slate-200/50 bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:left-64 lg:px-8">
-        <div className="hidden items-center gap-2 sm:flex">
-          <CloudUpload className="h-4 w-4 shrink-0 text-[#0f7a37]" strokeWidth={2} />
-          <span className="whitespace-nowrap text-13 font-medium tracking-tight text-slate-400">
-            Passo {currentStep + 1} di {STEPS.length}
-            {saving ? " — salvataggio..." : " — bozza salvata"}
-          </span>
-        </div>
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
-          {!isSigned && currentStepErrors.length > 0 && (
-            <div
-              role="alert"
-              className="flex max-w-md items-center gap-1.5 text-13 font-medium text-[#b01e2e]"
-            >
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
-              <span className="truncate">{currentStepErrors[0].message}</span>
-              {currentStepErrors.length > 1 && (
-                <span className="shrink-0 text-[#b01e2e]/70">
-                  (+{currentStepErrors.length - 1})
-                </span>
-              )}
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={currentStep === 0 || isSigned}
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-500 sm:px-6 transition-all hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+      <div className="min-w-0 space-y-4">
+        {/* US-1.6: lock notice when the survey is firmato — nav is frozen
+            until the operator opens an audited revision from the riepilogo. */}
+        {isSigned && (
+          <Callout
+            tone="success"
+            icon={<Lock className="h-4 w-4" strokeWidth={1.9} />}
+            title="Sopralluogo firmato."
           >
-            <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={2.5} />
-            Indietro
-          </button>
-          {currentStep < STEPS.length - 1 ? (
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={nextDisabled}
-              title={nextDisabled ? nextDisabledReason : undefined}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary-container px-5 py-2 text-sm font-bold text-white shadow-lg sm:px-8 transition-all hover:-translate-y-0.5 hover:shadow-primary-container/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+            I passi sono bloccati. Per modificare, scegli «Apri revisione» nel
+            riepilogo.
+          </Callout>
+        )}
+
+        {/* Phase 8.4 — sector pre-population banner. Self-hides when
+            there are no peer DVRs in this org. */}
+        <SectorSuggestions aziendaId={aziendaId} />
+        <section className="min-h-[500px] rounded-md border border-border bg-white p-4 sm:p-6">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={currentStep}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.3, ease: "easeInOut" }}
             >
-              Avanti
-              <ChevronRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
-            </button>
-          ) : isSigned ? (
-            // B-03 (Bug B): once the survey is firmato the firma itself
-            // *is* the completion. The dashboard, activity log, and DVR
-            // progress all roll firmato up to "DVR completato 100%". So
-            // the bottom-right action no longer claims to "complete" —
-            // it confirms the completed state and routes back to the
-            // azienda page where documents and the firma badge live.
-            <Link
-              href={`/aziende/${aziendaId}`}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#15be53] px-5 py-2 text-sm font-bold text-white shadow-lg sm:px-8 transition-all hover:-translate-y-0.5 hover:bg-[#0c6b2f]"
-            >
-              <Check className="h-4 w-4" strokeWidth={2.5} />
-              Sopralluogo Completato
-            </Link>
-          ) : (
+              {renderStep()}
+            </motion.div>
+          </AnimatePresence>
+        </section>
+      </div>
+
+      {/* Sticky action bar. The step position is in the step list, so this
+          bar only says whether the work is saved, and what holds Avanti. On
+          a phone the reason gets a line of its own above the buttons: beside
+          them it was cut to two words. */}
+      <footer className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-white px-4 py-3 sm:px-6 lg:left-64 lg:px-8">
+        {stepError && (
+          <p
+            role="alert"
+            className="mb-2 flex items-start gap-1.5 text-13 font-medium text-destructive sm:hidden"
+          >
+            <AlertCircle
+              aria-hidden
+              className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              strokeWidth={2.25}
+            />
+            <span>{stepError}</span>
+          </p>
+        )}
+        <div className="flex items-center justify-between gap-3">
+          <p className="hidden items-center gap-2 whitespace-nowrap text-13 text-muted-foreground sm:flex">
+            <CloudUpload
+              aria-hidden
+              className="h-4 w-4 shrink-0 text-success"
+              strokeWidth={2}
+            />
+            {isSigned
+              ? "Sopralluogo firmato"
+              : saving
+                ? "Salvataggio…"
+                : "Bozza salvata"}
+          </p>
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
+            {stepError && (
+              <p
+                role="alert"
+                className="hidden min-w-0 max-w-md items-center gap-1.5 text-13 font-medium text-destructive sm:flex"
+              >
+                <AlertCircle
+                  aria-hidden
+                  className="h-3.5 w-3.5 shrink-0"
+                  strokeWidth={2.25}
+                />
+                <span className="truncate" title={stepError}>
+                  {stepError}
+                </span>
+              </p>
+            )}
             <Button
-              onClick={handleComplete}
-              disabled={saving || completionIssues.length > 0}
-              title={
-                completionIssues.length > 0
-                  ? `Prerequisiti mancanti: ${completionIssues.join(" • ")}`
-                  : undefined
-              }
-              className="shrink-0 whitespace-nowrap rounded-lg bg-primary-container px-5 py-2 text-sm font-bold text-white shadow-lg sm:px-8 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              type="button"
+              variant="outline"
+              size="lg"
+              className="shrink-0"
+              onClick={goPrev}
+              disabled={currentStep === 0 || isSigned}
             >
-              {saving ? "Salvataggio..." : "Completa Sopralluogo"}
-              {!saving && <Check className="ml-1 h-4 w-4" />}
+              <ChevronLeft aria-hidden strokeWidth={2} />
+              Indietro
             </Button>
-          )}
+            {currentStep < STEPS.length - 1 ? (
+              <Button
+                type="button"
+                size="lg"
+                className="shrink-0"
+                onClick={goNext}
+                disabled={nextDisabled}
+                title={nextDisabled ? nextDisabledReason : undefined}
+              >
+                Avanti
+                <ChevronRight aria-hidden strokeWidth={2} />
+              </Button>
+            ) : isSigned ? (
+              // B-03 (Bug B): once the survey is firmato the firma itself
+              // *is* the completion. The dashboard, activity log, and DVR
+              // progress all roll firmato up to "DVR completato 100%". So
+              // the bottom-right action no longer claims to "complete" —
+              // it confirms the completed state and routes back to the
+              // azienda page where documents and the firma badge live.
+              <Link
+                href={`/aziende/${aziendaId}`}
+                className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
+              >
+                <Check aria-hidden strokeWidth={2} />
+                Sopralluogo completato
+              </Link>
+            ) : (
+              <Button
+                type="button"
+                size="lg"
+                className="shrink-0"
+                onClick={handleComplete}
+                disabled={saving || completionIssues.length > 0}
+                title={
+                  completionIssues.length > 0
+                    ? `Prerequisiti mancanti: ${completionIssues.join(" • ")}`
+                    : undefined
+                }
+              >
+                {saving ? "Salvataggio…" : "Completa sopralluogo"}
+                {!saving && <Check aria-hidden strokeWidth={2} />}
+              </Button>
+            )}
+          </div>
         </div>
       </footer>
     </div>

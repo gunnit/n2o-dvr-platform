@@ -321,7 +321,7 @@ export function StepDpiRischi({
       {/* Heading */}
       <div>
         <h3 className="font-heading text-base font-semibold text-foreground">
-          DPI & Rischi Specifici
+          DPI e rischi specifici
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Per ogni lavoratore, flagga i DPI in uso e i rischi specifici

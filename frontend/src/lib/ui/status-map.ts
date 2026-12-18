@@ -1,5 +1,7 @@
 import type { AccentKey } from "@/components/cards/Monogram";
 
+import { SURVEY_STEP_COUNT } from "../survey-steps.ts";
+
 export type SurveyStatusKey =
   | "draft"
   | "in_progress"
@@ -46,8 +48,11 @@ export const SURVEY_STATUS_META: Record<SurveyStatusKey, StatusMeta> = {
 
 const FALLBACK: SurveyStatusKey = "draft";
 
-/** Steps of the sopralluogo wizard; the API accepts step 1 to 7. */
-export const SURVEY_STEPS = 7;
+/**
+ * Steps of the sopralluogo wizard (the API accepts step 1 to 7). The number
+ * is the wizard's own list, so "Passo N di 7" cannot drift from it.
+ */
+export const SURVEY_STEPS = SURVEY_STEP_COUNT;
 
 const STEP_STATUS = /^step_(\d+)$/;
 
