@@ -6,6 +6,8 @@
  * imports here: the unit tests load this file directly.
  */
 
+import { nextChoice } from "../../../lib/ui/choice-keys.ts";
+
 export type FireLevel = "Basso" | "Medio" | "Alto";
 
 // --- the row -----------------------------------------------------------------
@@ -76,25 +78,9 @@ export function openAfterRemove(
 const MIN_SCORE = 1;
 const MAX_SCORE = 3;
 
-/**
- * Keyboard for the 1-2-3 radio group: arrows move by one and stop at the
- * ends, Home and End jump. Null for any key the group does not handle.
- */
+/** Keyboard for the 1-2-3 radio group (`lib/ui/choice-keys.ts`). */
 export function nextScore(current: number, key: string): number | null {
-  switch (key) {
-    case "ArrowRight":
-    case "ArrowDown":
-      return Math.min(current + 1, MAX_SCORE);
-    case "ArrowLeft":
-    case "ArrowUp":
-      return Math.max(current - 1, MIN_SCORE);
-    case "Home":
-      return MIN_SCORE;
-    case "End":
-      return MAX_SCORE;
-    default:
-      return null;
-  }
+  return nextChoice(current, key, MIN_SCORE, MAX_SCORE);
 }
 
 // --- wording -----------------------------------------------------------------

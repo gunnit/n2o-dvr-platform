@@ -185,6 +185,15 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 - Numbers right-aligned with `tnum`.
 - On phones a wide table becomes two-line rows; it does not scroll sideways unless it is a true matrix.
 
+### Rows that fold (`rischi/rischi-editor.tsx`, `survey/pericoli-panel.tsx`)
+
+- A table whose rows hold controls is built from `div`s with the table roles (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), not from `<table>`: one grid template, shared by the header row and every row, lays it out as columns from a breakpoint up, and below it the same cells form a block. Nothing is rendered twice, so a panel with its own state inside a row is never remounted by a resize.
+- Valutazione rischi: six columns from `xl`. Below it a category is two lines: name and switch, then P, D and the result. Under 640px P and D fill the second line and the result moves up beside the switch.
+- Dettaglio pericoli: seven columns from `md`. Below it a pericolo is its name with the remove button, then P, D and the result on one line.
+- P and D of a category are a 1-to-4 radio group like the score group above; the "Applicabile" switch is `role="switch"` with the category in its name. Controls are 36px high below the table breakpoint and 32px inside the table.
+- A row that does not apply mutes its name only. Its switch or checkbox keeps full contrast: it is what turns the row back on.
+- Levels are written in sentence case from `RISK_LABEL` ("Modesto"), never the stored constant ("MODESTO").
+
 ### The clients table (`aziende/clients-table.tsx`)
 
 - **One table for every list of clients**: Aziende, Sopralluoghi, the dashboard and the client pickers of Valutazioni and Documenti. Do not build a card grid or a dropdown of clients beside it.

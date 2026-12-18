@@ -11,12 +11,13 @@
  * (optionally) `attrezzature[]` for the equipment-driven category surfacing.
  */
 import {
-  Fragment,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
+  type KeyboardEvent,
+  type ReactNode,
 } from "react";
 import { toast } from "sonner";
 import { useApi } from "@/hooks/use-api";
@@ -38,14 +39,6 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   AlertTriangle,
   Camera,
@@ -83,6 +76,7 @@ import {
   livelloFor,
 } from "@/lib/ui/risk";
 import { TONE_CHIP, TONE_SURFACE } from "@/lib/ui/tones";
+import { nextChoice } from "@/lib/ui/choice-keys";
 import { cn } from "@/lib/utils";
 import {
   canonicalTipoLabel,
@@ -98,6 +92,12 @@ import {
   PericoliPanel,
   type PericoliSummary,
 } from "@/components/survey/pericoli-panel";
+import { PD_VALUES, indiceBarPercent, riskRowLabels } from "./risk-row";
+
+// Six columns from `xl`, shared by the header row and every category row so
+// they line up without a <table>. Below `xl` a row is a two-line block.
+const RISK_COLS =
+  "xl:grid-cols-[minmax(11rem,1.6fr)_8.5rem_10.5rem_10.5rem_7rem_minmax(8.5rem,1fr)]";
 
 // Map short category name (DB) → canonical long form used by the catalog
 // API (PericoloLibreria.categoria). Mirrors backend
@@ -1091,15 +1091,16 @@ export function RischiEditor({
       {/* Ambiente selector */}
       <div>
         <div className="space-y-3">
-          <Label>Seleziona Ambiente</Label>
+          <Label>Seleziona ambiente</Label>
           <div className="flex flex-wrap gap-2">
             {ambienti.map((amb, idx) => (
               <button
                 key={amb.id}
                 type="button"
+                aria-pressed={idx === selectedAmbienteIndex}
                 onClick={() => setSelectedAmbienteIndex(idx)}
                 className={cn(
-                  "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
+                  "min-h-9 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   idx === selectedAmbienteIndex
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-input bg-background text-foreground hover:bg-muted",
@@ -1114,7 +1115,7 @@ export function RischiEditor({
 
       {/* Risk table */}
       <Card>
-        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <CardHeader className="flex flex-col gap-3">
           <div className="space-y-1">
             <CardTitle className="text-base">
               {selectedAmbiente?.nome || "Ambiente"}
@@ -1131,8 +1132,9 @@ export function RischiEditor({
               <SaveStatusBadge status={saveStatus} />
             </CardDescription>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="flex cursor-pointer items-center gap-2 text-13 font-medium text-muted-foreground">
+          {/* The view filter, then the actions; they stack on a phone. */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <label className="flex min-h-9 cursor-pointer items-center gap-2 text-13 font-medium text-muted-foreground">
               <input
                 type="checkbox"
                 checked={mostraTutti}
@@ -1141,10 +1143,10 @@ export function RischiEditor({
               />
               Mostra tutti i rischi
             </label>
+            <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => fetchAIRischi(false)}
               disabled={
                 !selectedAmbiente ||
@@ -1155,12 +1157,12 @@ export function RischiEditor({
               {selectedAmbiente &&
               aiLoadingByAmbiente[selectedAmbiente.id] ? (
                 <>
-                  <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
                   Analisi...
                 </>
               ) : (
                 <>
-                  <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+                  <Sparkles className="mr-1.5 h-4 w-4" />
                   Suggerisci con AI
                 </>
               )}
@@ -1168,7 +1170,6 @@ export function RischiEditor({
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => fetchAIRischi(true)}
               disabled={
                 !selectedAmbiente ||
@@ -1177,24 +1178,24 @@ export function RischiEditor({
               title="Proposta basata sulle foto dell'ambiente caricate nel sopralluogo"
               className="border-[rgba(124,58,237,0.34)] text-[#5b21b6] hover:bg-[rgba(124,58,237,0.08)]"
             >
-              <Camera className="mr-1.5 h-3.5 w-3.5" />
+              <Camera className="mr-1.5 h-4 w-4" />
               Suggerisci dalle foto
             </Button>
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setResetDialogOpen(true)}
             >
               Reset al default
             </Button>
+            </div>
           </div>
         </CardHeader>
         {/* Drop the inner CardContent padding so the table stretches edge-to-
             edge on the standalone page (feedback #5). The header above keeps
             its standard padding, so the toolbar still breathes. */}
         <CardContent className="p-0 sm:p-0">
-          <div className="space-y-4 px-6 pb-6">
+          <div className="space-y-4 px-5 pb-5">
             {/* Review step for the AI proposal (meeting 2026-09-04): the
                 categories it would exclude are listed with the motivazione
                 and can be kept before anything is applied. */}
@@ -1344,223 +1345,273 @@ export function RischiEditor({
             </div>
           </div>
 
-          <div className="px-6 pb-6">
-            <Table className="table-fixed">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[180px]">
-                    <span className="inline-flex items-center gap-1.5">
-                      Categoria Rischio
-                      <HelpTooltip text="Macro-categoria del pericolo (es. Macchine, Elettrici, Chimici). Selezionata dalla libreria N2O in base al tipo di ambiente e alle attrezzature presenti." />
-                    </span>
-                  </TableHead>
-                  <TableHead className="w-[80px] text-center">
-                    <span className="inline-flex items-center gap-1.5">
-                      Applicabile
-                      <HelpTooltip text="Spunta se la categoria di rischio è presente in questo ambiente. Se non spuntata, la riga viene esclusa dal DVR." />
-                    </span>
-                  </TableHead>
-                  <TableHead className="w-[140px] text-center">
-                    <span className="inline-flex items-center justify-center gap-1.5">
-                      P (Probabilita)
-                      <HelpTooltip text="Probabilità del danno (1-4): 1 Bassa, 2 Medio-Bassa, 3 Medio-Alta, 4 Elevata. Considera frequenza di esposizione e misure già in atto." />
-                    </span>
-                  </TableHead>
-                  <TableHead className="w-[140px] text-center">
-                    <span className="inline-flex items-center justify-center gap-1.5">
-                      D (Danno)
-                      <HelpTooltip text="Magnitudo del danno (1-4): 1 Trascurabile, 2 Modesta, 3 Notevole, 4 Ingente. Valuta la gravità del peggior infortunio plausibile." />
-                    </span>
-                  </TableHead>
-                  <TableHead className="w-[80px] text-center">
-                    <span className="inline-flex items-center justify-center gap-1.5">
-                      I (Indice)
-                      <HelpTooltip text="Indice di rischio: I = 2·D + P (formula N2O, non standard P×D). Range 3-12. Il danno pesa il doppio della probabilità." />
-                    </span>
-                  </TableHead>
-                  <TableHead className="w-[140px] text-center">
-                    <span className="inline-flex items-center justify-center gap-1.5">
-                      Livello
-                      <HelpTooltip text="Bande dell'indice: 3-4 Accettabile, 5-6 Modesto, 7-8 Grave, 9-12 Gravissimo. Determina la priorità delle misure di prevenzione." />
-                    </span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {visibleValutazioni.map((val) => {
-                  const p = val.probabilita_p ?? 1;
-                  const d = val.danno_d ?? 1;
-                  const childSummary = pericoliSummaries[val.id];
-                  const hasChildren =
-                    !!childSummary && childSummary.applicableCount > 0;
-                  const { indice, livello } = getEffective(val);
-                  const long = CATEGORIA_LONG[val.categoria_rischio];
-                  const showPericoli =
-                    val.applicabile && Boolean(val.id) && Boolean(long);
+          <div className="px-5 pb-5">
+            {/* Not a <table>: below `xl` a category is a two-line block (name,
+                result and switch, then P and D), and a <tr> laid out that way
+                loses its table semantics in the browser. The roles keep it a
+                table for assistive technology at every width. */}
+            <div
+              role="table"
+              aria-label={`Valutazione dei rischi: ${selectedAmbiente?.nome || "ambiente"}`}
+              className="text-13 text-label"
+            >
+              <div
+                role="rowgroup"
+                className="hidden border-b border-border xl:block"
+              >
+                <div role="row" className={cn("grid items-center", RISK_COLS)}>
+                  <RiskColumnHead>
+                    Categoria rischio
+                    <HelpTooltip text="Macro-categoria del pericolo (es. Macchine, Elettrici, Chimici). Selezionata dalla libreria N2O in base al tipo di ambiente e alle attrezzature presenti." />
+                  </RiskColumnHead>
+                  <RiskColumnHead center>
+                    Applicabile
+                    <HelpTooltip text="Attiva se la categoria di rischio è presente in questo ambiente. Se non è attiva, la riga viene esclusa dal DVR." />
+                  </RiskColumnHead>
+                  <RiskColumnHead center>
+                    P (Probabilità)
+                    <HelpTooltip text="Probabilità del danno (1-4): 1 Bassa, 2 Medio-Bassa, 3 Medio-Alta, 4 Elevata. Considera frequenza di esposizione e misure già in atto." />
+                  </RiskColumnHead>
+                  <RiskColumnHead center>
+                    D (Danno)
+                    <HelpTooltip text="Magnitudo del danno (1-4): 1 Trascurabile, 2 Modesta, 3 Notevole, 4 Ingente. Valuta la gravità del peggior infortunio plausibile." />
+                  </RiskColumnHead>
+                  <RiskColumnHead center>
+                    I (Indice)
+                    <HelpTooltip text="Indice di rischio: I = 2·D + P (formula N2O, non standard P×D). Range 3-12. Il danno pesa il doppio della probabilità." />
+                  </RiskColumnHead>
+                  <RiskColumnHead center>
+                    Livello
+                    <HelpTooltip text="Bande dell'indice: 3-4 Accettabile, 5-6 Modesto, 7-8 Grave, 9-12 Gravissimo. Determina la priorità delle misure di prevenzione." />
+                  </RiskColumnHead>
+                </div>
+              </div>
 
-                  return (
-                    <Fragment key={val.id}>
-                      <TableRow className={cn(!val.applicabile && "opacity-40")}>
-                        <TableCell className="font-medium">
-                          <div className="flex flex-col gap-1">
-                            <span>{val.categoria_rischio}</span>
-                            {(() => {
-                              const reasons = impliedByAttrezzature.get(
-                                val.categoria_rischio as CategoriaRischio,
-                              );
-                              if (!reasons || reasons.length === 0) return null;
-                              const tooltip = `Aggiunto perche hai dichiarato: ${reasons.join(", ")}`;
-                              return (
-                                <span
-                                  title={tooltip}
-                                  className={cn(
-                                    "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
-                                    TONE_CHIP.warning
-                                  )}
-                                >
-                                  <Wrench className="h-3 w-3" />
-                                  Suggerito da attrezzature
-                                </span>
-                              );
-                            })()}
-                          </div>
-                        </TableCell>
+              {visibleValutazioni.map((val) => {
+                const p = val.probabilita_p ?? 1;
+                const d = val.danno_d ?? 1;
+                const childSummary = pericoliSummaries[val.id];
+                const hasChildren =
+                  !!childSummary && childSummary.applicableCount > 0;
+                const { indice, livello } = getEffective(val);
+                const long = CATEGORIA_LONG[val.categoria_rischio];
+                const showPericoli =
+                  val.applicabile && Boolean(val.id) && Boolean(long);
+                const labels = riskRowLabels(val.categoria_rischio);
+                const reasons = impliedByAttrezzature.get(
+                  val.categoria_rischio as CategoriaRischio,
+                );
 
-                        <TableCell className="text-center">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateValutazione(val.id, {
-                                applicabile: !val.applicabile,
-                              })
-                            }
+                return (
+                  <div
+                    key={val.id}
+                    role="rowgroup"
+                    className="border-b border-border last:border-b-0"
+                  >
+                    <div
+                      role="row"
+                      className={cn(
+                        "grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-2.5 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-0 xl:py-0",
+                        RISK_COLS,
+                      )}
+                    >
+                      <div
+                        role="rowheader"
+                        className={cn(
+                          "col-start-1 row-start-1 flex min-w-0 flex-col items-start gap-1 text-sm font-medium break-words sm:col-[1_/_span_2] xl:col-auto xl:row-auto xl:px-3 xl:py-3",
+                          val.applicabile
+                            ? "text-foreground"
+                            : "text-muted-foreground",
+                        )}
+                      >
+                        <span>{val.categoria_rischio}</span>
+                        {reasons && reasons.length > 0 && (
+                          <span
+                            title={`Aggiunta perché hai dichiarato: ${reasons.join(", ")}`}
                             className={cn(
-                              "inline-flex h-6 w-10 items-center rounded-full transition-colors",
-                              val.applicabile
-                                ? "bg-primary"
-                                : "bg-muted-foreground/30",
+                              "inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
+                              TONE_CHIP.warning,
                             )}
                           >
-                            <span
-                              className={cn(
-                                "inline-block h-4 w-4 rounded-full bg-white transition-transform",
-                                val.applicabile
-                                  ? "translate-x-5"
-                                  : "translate-x-1",
-                              )}
-                            />
-                          </button>
-                        </TableCell>
+                            <Wrench className="h-3 w-3" aria-hidden />
+                            Da attrezzature
+                          </span>
+                        )}
+                      </div>
 
-                        <TableCell>
+                      <div
+                        role="cell"
+                        className="col-start-3 row-start-1 flex justify-end xl:col-auto xl:row-auto xl:justify-center xl:px-3"
+                      >
+                        <RiskSwitch
+                          checked={val.applicabile}
+                          label={labels.applicabile}
+                          onChange={(next) =>
+                            updateValutazione(val.id, { applicabile: next })
+                          }
+                        />
+                      </div>
+
+                      {/* P and D: the second line below `xl`, two columns of
+                          the table from `xl` (the wrapper steps aside). On a
+                          phone they fill the line; from `sm` the result
+                          follows them on it. */}
+                      <div
+                        className={cn(
+                          val.applicabile
+                            ? "col-span-full row-start-2 grid grid-cols-1 gap-x-3 gap-y-2 min-[360px]:grid-cols-2 sm:col-[1_/_span_1] sm:flex sm:gap-x-6 xl:contents"
+                            : "hidden xl:contents",
+                        )}
+                      >
+                        <div
+                          role="cell"
+                          className="flex items-center gap-2 xl:justify-center xl:px-3 xl:py-3"
+                        >
                           {val.applicabile ? (
-                            <PDSegmented
-                              value={p}
-                              onChange={(next) =>
-                                updateValutazione(val.id, {
-                                  probabilita_p: next,
-                                })
-                              }
-                              ariaLabel={`Probabilita ${val.categoria_rischio}`}
-                              disabledByChildren={hasChildren}
-                            />
+                            <>
+                              <span
+                                aria-hidden
+                                className="w-3 shrink-0 text-13 font-semibold text-muted-foreground xl:hidden"
+                              >
+                                P
+                              </span>
+                              <PDSegmented
+                                value={p}
+                                onChange={(next) =>
+                                  updateValutazione(val.id, {
+                                    probabilita_p: next,
+                                  })
+                                }
+                                ariaLabel={labels.probabilita}
+                                disabledByChildren={hasChildren}
+                              />
+                            </>
                           ) : (
                             <DashCell />
                           )}
-                        </TableCell>
-
-                        <TableCell>
+                        </div>
+                        <div
+                          role="cell"
+                          className="flex items-center gap-2 xl:justify-center xl:px-3 xl:py-3"
+                        >
                           {val.applicabile ? (
-                            <PDSegmented
-                              value={d}
-                              onChange={(next) =>
-                                updateValutazione(val.id, {
-                                  danno_d: next,
-                                })
-                              }
-                              ariaLabel={`Danno ${val.categoria_rischio}`}
-                              disabledByChildren={hasChildren}
-                            />
+                            <>
+                              <span
+                                aria-hidden
+                                className="w-3 shrink-0 text-13 font-semibold text-muted-foreground xl:hidden"
+                              >
+                                D
+                              </span>
+                              <PDSegmented
+                                value={d}
+                                onChange={(next) =>
+                                  updateValutazione(val.id, { danno_d: next })
+                                }
+                                ariaLabel={labels.danno}
+                                disabledByChildren={hasChildren}
+                              />
+                            </>
                           ) : (
                             <DashCell />
                           )}
-                        </TableCell>
+                        </div>
+                      </div>
 
-                        <TableCell className="text-center">
+                      {/* Index and level: beside the name on a phone, after
+                          P and D from `sm`, the last two columns from `xl`. */}
+                      <div
+                        className={cn(
+                          val.applicabile
+                            ? "col-start-2 row-start-1 flex items-center gap-2 sm:row-start-2 sm:pl-3 xl:contents"
+                            : "hidden xl:contents",
+                        )}
+                      >
+                        <div
+                          role="cell"
+                          className="xl:flex xl:flex-col xl:items-center xl:gap-1 xl:px-3 xl:py-2"
+                        >
                           {val.applicabile ? (
-                            <div className="flex flex-col items-center gap-1">
-                              <span className="text-base font-bold">{indice}</span>
-                              <div className="h-1.5 w-full max-w-[60px] overflow-hidden rounded-full bg-muted">
+                            <>
+                              <span className="sr-only xl:hidden">Indice </span>
+                              <span className="tnum text-base font-semibold text-foreground">
+                                {indice}
+                              </span>
+                              <div className="hidden h-1.5 w-full max-w-[60px] overflow-hidden rounded-full bg-muted xl:block">
                                 <div
                                   className={cn(
                                     "h-full rounded-full transition-all",
                                     getIndiceBarColor(livello),
                                   )}
-                                  style={{
-                                    width: `${((indice - 3) / 9) * 100}%`,
-                                  }}
+                                  style={{ width: `${indiceBarPercent(indice)}%` }}
                                 />
                               </div>
                               {hasChildren && (
                                 <span
                                   title="Calcolato come massimo dei pericoli di dettaglio"
-                                  className="text-13 text-muted-foreground"
+                                  className="hidden text-13 text-muted-foreground xl:inline"
                                 >
                                   Da pericoli
                                 </span>
                               )}
-                            </div>
+                            </>
                           ) : (
                             <DashCell />
                           )}
-                        </TableCell>
-
-                        <TableCell className="text-center">
+                        </div>
+                        <div
+                          role="cell"
+                          className="xl:flex xl:justify-center xl:px-3"
+                        >
                           {val.applicabile ? (
                             <Badge
                               variant="outline"
                               className={cn(
-                                "text-13 font-semibold",
+                                "font-semibold",
                                 getLivelloStyle(livello),
                               )}
                             >
-                              {livello}
+                              {RISK_LABEL[livello]}
                             </Badge>
                           ) : (
                             <DashCell />
                           )}
-                        </TableCell>
-                      </TableRow>
-                      {showPericoli && (
-                        <TableRow className="hover:bg-transparent">
-                          {/* Feedback #16 (2026-05-18): the colspan cell hosts
-                              the pericoli drill-down, whose long Italian text
-                              strings inherit `whitespace-nowrap` from the
-                              shadcn TableCell default and were forcing the
-                              whole outer table to overflow horizontally on
-                              subsequent rows. Force wrapping + min-w-0 so
-                              the drill-down stays contained. */}
-                          <TableCell
-                            colSpan={6}
-                            className="w-full min-w-0 whitespace-normal break-words p-0 align-top"
-                          >
-                            <div className="w-full min-w-0">
-                              <PericoliPanel
-                                aziendaId={aziendaId}
-                                ambienteId={val.ambiente_id}
-                                valutazione={val}
-                                categoriaLong={long as string}
-                                onSummaryChange={handlePericoliSummary}
-                              />
-                            </div>
-                          </TableCell>
-                        </TableRow>
+                        </div>
+                      </div>
+
+                      {val.applicabile && hasChildren && (
+                        <div
+                          role="cell"
+                          className="col-span-full row-start-3 text-13 text-muted-foreground xl:hidden"
+                        >
+                          Indice calcolato dai pericoli di dettaglio.
+                        </div>
                       )}
-                    </Fragment>
-                  );
-                })}
-              </TableBody>
-            </Table>
+                    </div>
+
+                    {showPericoli && (
+                      <div role="row">
+                        {/* Feedback #16 (2026-05-18): the drill-down holds
+                            long Italian strings; they must wrap inside the
+                            row instead of widening it. */}
+                        <div
+                          role="cell"
+                          aria-colspan={6}
+                          className="w-full min-w-0 break-words"
+                        >
+                          <PericoliPanel
+                            aziendaId={aziendaId}
+                            ambienteId={val.ambiente_id}
+                            valutazione={val}
+                            categoriaLong={long as string}
+                            onSummaryChange={handlePericoliSummary}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
 
             {/* Legend */}
             <div className="mt-4 flex flex-wrap items-center gap-3 text-13 text-muted-foreground">
@@ -1634,24 +1685,41 @@ function PDSegmented({
   ariaLabel,
   disabledByChildren,
 }: PDSegmentedProps) {
+  const first = PD_VALUES[0];
+  const last = PD_VALUES[PD_VALUES.length - 1];
+  // One tab stop for the group: the chosen value (the first one if the stored
+  // value is out of range, so the group can always be reached).
+  const tabbable = Math.min(Math.max(value, first), last);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const next = nextChoice(value, event.key, first, last);
+    if (next === null) return;
+    event.preventDefault();
+    if (next !== value) onChange(next);
+    const group = event.currentTarget.parentElement;
+    (group?.children[next - first] as HTMLElement | undefined)?.focus();
+  };
+
   return (
     <div
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "mx-auto flex w-fit items-center gap-0.5 rounded-md border bg-background p-0.5",
+        "flex w-full items-center gap-0.5 rounded-md border border-border bg-background p-0.5 sm:w-fit",
         disabledByChildren && "opacity-50",
       )}
     >
-      {[1, 2, 3, 4].map((n) => (
+      {PD_VALUES.map((n) => (
         <button
           key={n}
           type="button"
           role="radio"
           aria-checked={value === n}
+          tabIndex={n === tabbable ? 0 : -1}
           onClick={() => onChange(n)}
+          onKeyDown={onKeyDown}
           className={cn(
-            "h-6 w-6 rounded text-xs font-semibold transition-colors",
+            "tnum h-9 min-w-0 flex-1 rounded-sm text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary sm:w-9 sm:flex-none xl:h-8 xl:w-8",
             value === n
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:bg-muted",
@@ -1660,6 +1728,68 @@ function PDSegmented({
           {n}
         </button>
       ))}
+    </div>
+  );
+}
+
+/**
+ * The "Applicabile" switch. The track is 24 by 40px; the button around it is
+ * 36px tall so it can be hit on a tablet on site.
+ */
+function RiskSwitch({
+  checked,
+  label,
+  onChange,
+}: {
+  checked: boolean;
+  label: string;
+  onChange: (next: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+      className="inline-flex h-9 w-12 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+    >
+      <span
+        className={cn(
+          "inline-flex h-6 w-10 items-center rounded-full transition-colors",
+          // Off is a mid grey, not a pale one: the track has to stay visible
+          // against the white panel (3:1) to read as a control.
+          checked ? "bg-primary" : "bg-muted-foreground/80",
+        )}
+      >
+        <span
+          className={cn(
+            "inline-block h-4 w-4 rounded-full bg-white transition-transform",
+            checked ? "translate-x-5" : "translate-x-1",
+          )}
+        />
+      </span>
+    </button>
+  );
+}
+
+function RiskColumnHead({
+  center,
+  children,
+}: {
+  center?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      role="columnheader"
+      className={cn(
+        // The help button keeps its 24px target even when the label is long.
+        "flex h-11 items-center gap-1.5 px-3 text-xs font-semibold tracking-wider whitespace-nowrap text-muted-foreground uppercase [&>button]:shrink-0",
+        center && "justify-center",
+      )}
+    >
+      {children}
     </div>
   );
 }
