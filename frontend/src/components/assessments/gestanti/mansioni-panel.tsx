@@ -496,10 +496,10 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         variant="outline"
                         className={cn(
                           item.valutazione.esito === "compatibile"
-                            ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
+                            ? "border-[rgba(16,140,61,0.4)] text-success-ink"
                             : item.valutazione.esito === "non_compatibile"
-                              ? "border-[rgba(199,42,58,0.4)] text-[#b01e2e]"
-                              : "border-[rgba(245,158,11,0.4)] text-[#8a5c23]",
+                              ? "border-[rgba(199,42,58,0.4)] text-danger-ink"
+                              : "border-[rgba(245,158,11,0.4)] text-warning-ink",
                         )}
                       >
                         {ESITO_LABELS[item.valutazione.esito]}
@@ -507,19 +507,19 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                     ) : (
                       <Badge
                         variant="outline"
-                        className="border-[rgba(245,158,11,0.4)] text-[#8a5c23]"
+                        className="border-[rgba(245,158,11,0.4)] text-warning-ink"
                       >
                         Da valutare
                       </Badge>
                     )}
                     {item.suggested_risks.length > 0 && !item.valutazione && (
-                      <span className="inline-flex items-center gap-1 text-13 text-[#8a5c23]">
+                      <span className="inline-flex items-center gap-1 text-13 text-warning-ink">
                         <AlertTriangle className="size-3.5" aria-hidden />
                         {item.suggested_risks.length} rischi suggeriti
                       </span>
                     )}
                     {item.suggested_risks.length === 0 && !item.valutazione && (
-                      <span className="inline-flex items-center gap-1 text-13 text-[#0c6b2f]">
+                      <span className="inline-flex items-center gap-1 text-13 text-success-ink">
                         <CheckCircle2 className="size-3.5" aria-hidden />
                         nessun rischio dal catalogo
                       </span>
@@ -542,7 +542,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                       variant="outline"
                       className={cn(
                         TONE_CHIP.ai,
-                        "hover:bg-[rgba(124,58,237,0.16)] hover:text-[#5b21b6]",
+                        "hover:bg-[rgba(124,58,237,0.16)] hover:text-ai-ink",
                       )}
                       disabled={busy || aiLoading}
                       onClick={() => suggestWithAi(item)}

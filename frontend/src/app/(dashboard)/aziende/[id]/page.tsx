@@ -290,8 +290,8 @@ export default function AziendaDetailPage() {
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna alle aziende
         </Link>
-        <div className="rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] p-10 text-center">
-          <p className="text-sm text-[#b51648]">
+        <div className="rounded-md border border-destructive/25 bg-destructive/5 p-10 text-center">
+          <p className="text-sm text-destructive">
             {error || "Azienda non trovata"}
           </p>
         </div>
@@ -342,7 +342,7 @@ export default function AziendaDetailPage() {
             <span>{city}</span>
             {azienda.codice_ateco && (
               <>
-                <span className="text-[#c2c6d2]">·</span>
+                <span className="text-muted-foreground/40">·</span>
                 <span className="type-eyebrow !tracking-wider">ATECO</span>
                 <span className="tnum text-13 text-label">
                   {azienda.codice_ateco}

@@ -111,7 +111,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
                 ? ` (ATECO ${summary.ateco_prefix}xx)`
                 : ""}
             </p>
-            <p className="text-13 text-[#0c6b2f]">
+            <p className="text-13 text-success-ink">
               Vedi attrezzature, rischi e sostanze ricorrenti — usali come
               punto di partenza.
             </p>
@@ -123,7 +123,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
             variant="outline"
             size="sm"
             onClick={() => setOpen(true)}
-            className="border-[rgba(16,140,61,0.34)] text-[#0c6b2f] hover:bg-[rgba(16,140,61,0.1)]"
+            className="border-[rgba(16,140,61,0.34)] text-success-ink hover:bg-[rgba(16,140,61,0.1)]"
           >
             <History className="mr-1.5 h-3.5 w-3.5" />
             Vedi consigli del settore
@@ -132,7 +132,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
             type="button"
             onClick={handleDismiss}
             aria-label="Nascondi suggerimenti del settore"
-            className="rounded-md p-1 text-[#0c6b2f] hover:bg-[rgba(16,140,61,0.14)]"
+            className="rounded-md p-1 text-success-ink hover:bg-[rgba(16,140,61,0.14)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -143,7 +143,7 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
         <DialogContent className="max-h-[80vh] max-w-3xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-[#0f7a37]" />
+              <Lightbulb className="h-5 w-5 text-success-ink" />
               Consigli dal settore
             </DialogTitle>
             <DialogDescription>

@@ -147,7 +147,7 @@ export default function MicroclimaAssessmentPage() {
       {savedRows.length > 0 && (
         <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
           <CardContent className="py-3">
-            <p className="text-13 font-medium text-[#0c6b2f]">
+            <p className="text-13 font-medium text-success-ink">
               Valutazioni archiviate ({savedRows.length})
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-2 text-13 sm:grid-cols-2">

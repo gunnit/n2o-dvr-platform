@@ -342,10 +342,10 @@ function PlanTracker() {
   // red at 90%. Warn before the wall, not at it.
   const fill =
     percent !== null && percent >= 90
-      ? "bg-[#ef4444]"
+      ? "bg-risk-red"
       : percent !== null && percent >= 75
-        ? "bg-[#f59e0b]"
-        : "bg-[#15be53]";
+        ? "bg-risk-yellow"
+        : "bg-risk-green";
 
   return (
     <div className="mt-4 shrink-0 px-4">

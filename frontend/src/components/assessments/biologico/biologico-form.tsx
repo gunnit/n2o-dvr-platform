@@ -95,9 +95,9 @@ const SETTORE_META: Record<Settore, { label: string; normativa: string }> = {
 };
 
 const CRITICITA_BADGE: Record<Criticita, string> = {
-  alta: "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
-  media: "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-  bassa: "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
+  alta: "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
+  media: "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
+  bassa: "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
 };
 
 const CRITICITA_LABEL: Record<Criticita, string> = {
@@ -107,9 +107,9 @@ const CRITICITA_LABEL: Record<Criticita, string> = {
 };
 
 const BAND_CLASS: Record<LivelloRischio, string> = {
-  BASSO: "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
-  MEDIO: "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-  ALTO: "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+  BASSO: "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
+  MEDIO: "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
+  ALTO: "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
 };
 
 // ---------------------------------------------------------------------------
@@ -265,10 +265,10 @@ function AnswerButton({
         "rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
-            ? "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]"
+            ? "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]"
             : tone === "muted"
             ? "bg-muted text-muted-foreground ring-border"
-            : "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+            : "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
           : "bg-background text-muted-foreground ring-border hover:bg-muted",
       )}
     >
@@ -617,9 +617,9 @@ export function BiologicoForm({
                 <div
                   className={cn(
                     "h-full transition-all duration-500",
-                    result.livello === "BASSO" && "bg-[#15be53]",
-                    result.livello === "MEDIO" && "bg-[#f59e0b]",
-                    result.livello === "ALTO" && "bg-[#ef4444]",
+                    result.livello === "BASSO" && "bg-risk-green",
+                    result.livello === "MEDIO" && "bg-risk-yellow",
+                    result.livello === "ALTO" && "bg-risk-red",
                   )}
                   style={{
                     width: `${Math.min(100, result.ratio * 100)}%`,
@@ -673,7 +673,7 @@ export function BiologicoForm({
           {loadError && (
             <div
               role="alert"
-              className="rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] px-4 py-3 text-sm text-[#c72a3a]"
+              className="rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] px-4 py-3 text-sm text-danger"
             >
               <strong className="font-medium">Errore:</strong> {loadError}
             </div>

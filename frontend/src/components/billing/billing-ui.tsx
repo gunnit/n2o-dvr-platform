@@ -45,10 +45,10 @@ export function StatusPill({
         // saturated block. Same three tones the callouts use.
         "rounded-full border px-3 py-1 text-13 font-medium",
         tone === "ok"
-          ? "border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.14)] text-[#0f7a37]"
+          ? "border-[rgba(21,190,83,0.4)] bg-[rgba(21,190,83,0.14)] text-success-ink"
           : tone === "warn"
-            ? "border-[rgba(155,104,41,0.32)] bg-[rgba(155,104,41,0.12)] text-[#8a5c23]"
-            : "border-[rgba(199,42,58,0.32)] bg-[rgba(199,42,58,0.1)] text-[#c72a3a]",
+            ? "border-[rgba(155,104,41,0.32)] bg-[rgba(155,104,41,0.12)] text-warning-ink"
+            : "border-[rgba(199,42,58,0.32)] bg-[rgba(199,42,58,0.1)] text-danger",
         className
       )}
     >
@@ -90,7 +90,7 @@ export function Meter({
         <div
           className={
             "h-full rounded-full transition-all " +
-            (tone === "bad" ? "bg-[#ef4444]" : tone === "warn" ? "bg-[#f59e0b]" : "bg-[#15be53]")
+            (tone === "bad" ? "bg-risk-red" : tone === "warn" ? "bg-risk-yellow" : "bg-risk-green")
           }
           style={{ width: `${percent ?? 0}%` }}
         />

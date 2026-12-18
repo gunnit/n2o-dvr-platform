@@ -354,7 +354,7 @@ function DistributionBar({
               <span className="w-3 shrink-0 font-medium text-label tnum">
                 {b}
               </span>
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f0f4f9]">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-high">
                 <div
                   className="h-full rounded-full bg-primary"
                   style={{ width: `${pct}%` }}

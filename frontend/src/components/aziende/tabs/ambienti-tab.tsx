@@ -230,7 +230,7 @@ export default function AmbientiTab({
                     )}
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-[#f0f4f9] pt-3">
+                  <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-surface-high pt-3">
                     {ambienteRischi.length === 0 ? (
                       <span className="inline-flex items-center gap-1 text-13 text-muted-foreground">
                         <Layers className="h-3.5 w-3.5" strokeWidth={1.75} />

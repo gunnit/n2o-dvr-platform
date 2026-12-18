@@ -655,7 +655,7 @@ function PlanPicker({
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">{plan.display_name}</h3>
                   {current && (
-                    <CheckCircle2 className="h-4 w-4 text-[#0f7a37]" aria-label="Piano attuale" />
+                    <CheckCircle2 className="h-4 w-4 text-success-ink" aria-label="Piano attuale" />
                   )}
                 </div>
                 <p className="mt-2 text-2xl font-semibold">{formatEuro(plan.price_year_cents)}</p>

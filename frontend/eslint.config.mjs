@@ -12,12 +12,12 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     // Colours come from the theme tokens. 1,239 hand-typed hex classes in 66
-    // shades had piled up by the layout audit of 18 Dec 2026; this stops new
-    // ones. A warning while the last of the old ones are migrated.
+    // shades had piled up by the layout audit of 18 Dec 2026; the last of
+    // them were moved to tokens with that work, and this keeps new ones out.
     files: ["src/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-syntax": [
-        "warn",
+        "error",
         { selector: `Literal[value=/${HEX_COLOUR_CLASS}/]`, message: HEX_COLOUR_MESSAGE },
         {
           selector: `TemplateElement[value.raw=/${HEX_COLOUR_CLASS}/]`,

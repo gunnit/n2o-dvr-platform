@@ -381,7 +381,7 @@ function Documents() {
                   <h3 className="font-heading text-sm font-semibold text-foreground">
                     {catMeta.label}
                   </h3>
-                  <span className="tnum text-13 text-[#94a3b8]">
+                  <span className="tnum text-13 text-muted-foreground">
                     {items.length} document{items.length === 1 ? "o" : "i"}
                   </span>
                 </div>
@@ -440,7 +440,7 @@ function Documents() {
                                 }
                               />
                             ) : (
-                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-xs font-medium text-[#94a3b8] whitespace-nowrap">
+                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-xs font-medium text-muted-foreground whitespace-nowrap">
                                 Mai generato
                               </span>
                             )
@@ -509,7 +509,7 @@ function Documents() {
                         )}
 
                         {status === "bozza" && existing?.error_message && (
-                          <p className="text-13 text-[#8a5c23]">
+                          <p className="text-13 text-warning-ink">
                             {existing.error_message}
                           </p>
                         )}

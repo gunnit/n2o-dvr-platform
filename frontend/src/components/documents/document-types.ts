@@ -68,19 +68,19 @@ export const CATEGORY_META: Record<
   allegati: {
     label: "Allegati DVR",
     accent: "sky",
-    rail: "bg-[#0ea5e9]",
+    rail: "bg-category-sky",
     texture: "/documents/texture-allegati.webp",
   },
   emergenza: {
     label: "Piani di emergenza",
     accent: "amber",
-    rail: "bg-[#d97706]",
+    rail: "bg-category-amber",
     texture: "/documents/texture-emergenza.webp",
   },
   haccp: {
     label: "HACCP — alimentare",
     accent: "emerald",
-    rail: "bg-[#059669]",
+    rail: "bg-category-emerald",
     texture: "/documents/texture-haccp.webp",
   },
   // Slate rather than violet: the five category rails are a categorical

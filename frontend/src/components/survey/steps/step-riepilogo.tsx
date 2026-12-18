@@ -383,7 +383,7 @@ export function StepRiepilogo({
                   This was the silent case where persone added before ambienti
                   never got linked — their count came out as 0 in the DVR. */}
               {persone.some((p) => (p.ambiente_ids ?? []).length === 0) && (
-                <div className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(234,34,97,0.3)] bg-[rgba(234,34,97,0.06)] px-3 py-2 text-13 text-[#b51648]">
+                <div className="mb-4 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-13 text-destructive">
                   <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <div className="space-y-1">
                     <div className="font-medium">
@@ -394,7 +394,7 @@ export function StepRiepilogo({
                       }{" "}
                       persona/e senza ambiente assegnato
                     </div>
-                    <div className="text-13 text-[#b51648]/80">
+                    <div className="text-13 text-destructive/80">
                       Apri la persona dalla scheda Persone e spunta gli
                       ambienti rilevanti per farla comparire nelle tabelle del
                       DVR.

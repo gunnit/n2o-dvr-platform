@@ -171,7 +171,7 @@ export function RegisterForm({ piano }: { piano: string | null }) {
       </p>
 
       {planName && (
-        <div className="mt-6 flex items-start gap-2.5 rounded-sm border border-[#cfe0f2] bg-primary/4 px-3.5 py-3">
+        <div className="mt-6 flex items-start gap-2.5 rounded-sm border border-primary/20 bg-primary/4 px-3.5 py-3">
           <p className="text-[13px] leading-[1.45] text-label">
             Piano selezionato:{" "}
             <strong className="font-semibold text-foreground">{planName}</strong>.
@@ -326,7 +326,7 @@ export function RegisterForm({ piano }: { piano: string | null }) {
           other account state, then the fine print. */}
       <div className="mt-[26px] flex items-center gap-3.5">
         <span className="h-px flex-1 bg-surface-highest" />
-        <span className="text-[11px] font-medium tracking-[0.13em] text-[#8a96ab] uppercase">
+        <span className="text-[11px] font-medium tracking-[0.13em] text-muted-foreground/75 uppercase">
           oppure
         </span>
         <span className="h-px flex-1 bg-surface-highest" />
@@ -339,7 +339,7 @@ export function RegisterForm({ piano }: { piano: string | null }) {
         Ho gi&agrave; un account · Accedi
       </Link>
 
-      <p className="mt-7 text-[12.5px] leading-[1.6] text-[#8a96ab]">
+      <p className="mt-7 text-[12.5px] leading-[1.6] text-muted-foreground/75">
         {direct ? (
           <>
             Sei invece un consulente o uno studio che segue pi&ugrave; aziende

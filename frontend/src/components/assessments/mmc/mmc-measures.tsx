@@ -63,7 +63,7 @@ export function MmcMeasures({
   return (
     <Card className="border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)]">
       <CardHeader className="flex flex-row items-center gap-2 border-b">
-        <AlertTriangle className="h-5 w-5 text-[#b01e2e]" />
+        <AlertTriangle className="h-5 w-5 text-danger-ink" />
         <CardTitle className="text-sm">
           Misure obbligatorie — zona ROSSA (IR &gt; 1.00)
         </CardTitle>

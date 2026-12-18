@@ -605,7 +605,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
 
       <div className="p-6">
         {error && (
-          <div className="mb-4 rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] px-3 py-2 text-13 text-[#b51648]">
+          <div className="mb-4 rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2 text-13 text-destructive">
             {error}
           </div>
         )}
@@ -899,7 +899,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                               size="icon-sm"
                               onClick={() => setDeleteRow(row)}
                               title="Elimina misura"
-                              className="text-[#b51648] hover:bg-[rgba(234,34,97,0.06)] hover:text-[#b51648]"
+                              className="text-destructive hover:bg-destructive/5 hover:text-destructive"
                             >
                               <Trash2
                                 className="h-3.5 w-3.5"
@@ -931,7 +931,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
           <div className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="misura-misura">
-                Rischio <span className="text-[#b51648]">*</span>
+                Rischio <span className="text-destructive">*</span>
               </Label>
               <Textarea
                 id="misura-misura"
@@ -1091,7 +1091,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
               return (
                 <div
                   key={item.label}
-                  className="flex items-start justify-between gap-3 rounded-md border border-border bg-[#f9fbfd] px-3 py-2.5"
+                  className="flex items-start justify-between gap-3 rounded-md border border-border bg-muted/60 px-3 py-2.5"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-13 font-medium text-foreground">
@@ -1150,8 +1150,8 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
         <DialogContent>
           <DialogHeader>
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-[rgba(234,34,97,0.08)]">
-                <Trash2 className="h-4 w-4 text-[#b51648]" strokeWidth={2} />
+              <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-destructive/10">
+                <Trash2 className="h-4 w-4 text-destructive" strokeWidth={2} />
               </span>
               <div className="space-y-1.5">
                 <DialogTitle>Eliminare misura?</DialogTitle>
@@ -1175,7 +1175,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="bg-[#b51648] text-white hover:bg-[#9b1340] focus-visible:ring-[#b51648]/30"
+              className="bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/30"
             >
               {deleting ? "Eliminazione..." : "Elimina"}
             </Button>

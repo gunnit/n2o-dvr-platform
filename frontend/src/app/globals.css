@@ -52,11 +52,32 @@
   --color-danger: #ba1a1a;
   --color-info: #1b5594;
 
-  /* Risk chip scale (N2O domain-specific, unchanged) */
+  /* Ink: the text of a tinted chip or panel. Darker than the tone itself so
+     a 12px label clears 4.5:1 on its own tint (pairs in lib/ui/tones.ts). */
+  --color-success-ink: #0c6b2f;
+  --color-warning-ink: #8a5c23;
+  --color-danger-ink: #b01e2e;
+
+  /* Reserved: "a model produced this, check it". Not a decorative violet. */
+  --color-ai: #7c3aed;
+  --color-ai-ink: #5b21b6;
+
+  /* Risk chip scale (N2O domain-specific, unchanged). The solid hues also
+     fill meters and legend dots. Gravissimo is the dark red of the printed
+     documents (lib/ui/risk.ts). */
   --color-risk-green: #15be53;
   --color-risk-yellow: #f59e0b;
   --color-risk-orange: #f97316;
+  --color-risk-orange-ink: #9a3d0a;
   --color-risk-red: #ef4444;
+  --color-risk-darkred: #b91c1c;
+  --color-risk-darkred-ink: #7f1d1d;
+
+  /* Category accents: the rail of a document card, the icon of a panel
+     header. They tell groups apart and carry no state. */
+  --color-category-sky: #0ea5e9;
+  --color-category-emerald: #059669;
+  --color-category-amber: #d97706;
 
   /* --- shadcn / component tokens -------------------------------------- */
   --color-card: #ffffff;

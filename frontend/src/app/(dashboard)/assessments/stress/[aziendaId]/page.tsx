@@ -983,11 +983,11 @@ export default function StressAssessmentPage() {
                 className={cn(
                   "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
                   result.livello === "BASSO" &&
-                    "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
+                    "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
                   result.livello === "MEDIO" &&
-                    "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
+                    "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
                   result.livello === "ALTO" &&
-                    "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+                    "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
                 )}
               >
                 {result.livello}
@@ -1045,14 +1045,14 @@ export default function StressAssessmentPage() {
                       {dirty ? (
                         <Badge
                           variant="outline"
-                          className="border-[rgba(155,104,41,0.4)] text-[#8a5c23]"
+                          className="border-[rgba(155,104,41,0.4)] text-warning-ink"
                         >
                           Da salvare
                         </Badge>
                       ) : persisted ? (
                         <Badge
                           variant="outline"
-                          className="border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
+                          className="border-[rgba(16,140,61,0.4)] text-success-ink"
                         >
                           Salvato
                         </Badge>
@@ -1115,7 +1115,7 @@ export default function StressAssessmentPage() {
                   "mt-1 text-13",
                   finalizeMessage.startsWith("Errore")
                     ? "text-destructive"
-                    : "text-[#0c6b2f]",
+                    : "text-success-ink",
                 )}
               >
                 {finalizeMessage}
@@ -1151,9 +1151,9 @@ function LivelloMicroBadge({ livello }: { livello: string }) {
     <span
       className={cn(
         "inline-flex h-4 items-center rounded px-1 text-xs font-medium ring-1",
-        upper === "BASSO" && "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
-        upper === "MEDIO" && "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-        upper === "ALTO" && "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+        upper === "BASSO" && "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
+        upper === "MEDIO" && "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
+        upper === "ALTO" && "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
       )}
     >
       {livello}

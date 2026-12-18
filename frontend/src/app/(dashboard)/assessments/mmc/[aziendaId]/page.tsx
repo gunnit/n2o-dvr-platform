@@ -553,20 +553,20 @@ export default function MmcAssessmentPage() {
                       "flex items-center gap-1 rounded-md border bg-white px-2 py-1",
                       isBeingEdited
                         ? "border-[rgba(27,85,148,0.4)] bg-[rgba(27,85,148,0.07)] text-info"
-                        : "border-[rgba(16,140,61,0.34)] text-[#0c6b2f]",
+                        : "border-[rgba(16,140,61,0.34)] text-success-ink",
                     )}
                   >
                     <span
                       aria-hidden
                       className={
-                        isBeingEdited ? "text-info" : "text-[#0f7a37]"
+                        isBeingEdited ? "text-info" : "text-success-ink"
                       }
                     >
                       {isBeingEdited ? "..." : "✓"}
                     </span>
                     <span className="font-medium">{p.nominativo}</span>
                     {v && !isBeingEdited ? (
-                      <span className="text-[#0c6b2f]/80">
+                      <span className="text-success-ink/80">
                         — Valutato il {formatDateIt(v.created_at)}
                       </span>
                     ) : null}
@@ -579,7 +579,7 @@ export default function MmcAssessmentPage() {
                         aria-label={`Modifica valutazione di ${p.nominativo}`}
                         title="Modifica valutazione"
                         onClick={() => startEditing(p.id)}
-                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-primary-hover"
+                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-success-ink/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-primary-hover"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -590,7 +590,7 @@ export default function MmcAssessmentPage() {
                         aria-label={`Elimina valutazione di ${p.nominativo}`}
                         title="Elimina valutazione"
                         onClick={() => deleteValutazione(p.id, p.nominativo)}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded text-success-ink/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-danger-ink"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -645,8 +645,8 @@ export default function MmcAssessmentPage() {
           className={cn(
             "rounded-md border px-4 py-3 text-sm",
             finalizeMessage.startsWith("Errore")
-              ? "border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] text-[#b01e2e]"
-              : "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] text-[#0c6b2f]",
+              ? "border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] text-danger-ink"
+              : "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] text-success-ink",
           )}
         >
           {finalizeMessage}

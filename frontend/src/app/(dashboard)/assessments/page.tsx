@@ -317,7 +317,7 @@ function AssessmentsIndex() {
               const cardClass = cn(
                 "group relative flex flex-col gap-3 rounded-md border border-border bg-white p-[18px] transition-colors",
                 locked
-                  ? "bg-[#fafbfc] opacity-75"
+                  ? "bg-muted/50 opacity-75"
                   : "hover:border-primary/40 hover:bg-muted/50"
               );
               const body = (
@@ -330,7 +330,7 @@ function AssessmentsIndex() {
                       <h3 className="font-heading text-base font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                         {t.title}
                       </h3>
-                      <p className="mt-1 text-13 font-medium text-[#94a3b8]">
+                      <p className="mt-1 text-13 font-medium text-muted-foreground">
                         {t.metodo}
                       </p>
                     </div>
@@ -341,7 +341,7 @@ function AssessmentsIndex() {
                   </p>
 
                   <div className="mt-auto flex items-center justify-between border-t border-surface-high pt-3">
-                    <span className="font-mono text-13 text-[#94a3b8]">
+                    <span className="font-mono text-13 text-muted-foreground">
                       /{t.slug}
                     </span>
                     {locked ? (

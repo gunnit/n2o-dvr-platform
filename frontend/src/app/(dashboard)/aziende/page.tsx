@@ -83,7 +83,7 @@ export default function AziendePage() {
             ) : entitlements && !entitlements.subscribed ? (
               <Link
                 href="/billing"
-                className="inline-flex min-h-6 items-center rounded-full border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-2.5 py-0.5 text-xs font-semibold text-[#8a5c23] transition-colors hover:border-[rgba(155,104,41,0.5)]"
+                className="inline-flex min-h-6 items-center rounded-full border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-2.5 py-0.5 text-xs font-semibold text-warning-ink transition-colors hover:border-[rgba(155,104,41,0.5)]"
               >
                 Nessun piano attivo
               </Link>
@@ -103,7 +103,7 @@ export default function AziendePage() {
         {canCreate &&
           (siteLimitReached ? (
             <span
-              className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border bg-muted px-4 text-sm font-medium text-[#94a3b8]"
+              className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-md border border-border bg-muted px-4 text-sm font-medium text-muted-foreground"
               title="Hai raggiunto il numero di sedi incluse nel piano"
             >
               <Plus className="h-4 w-4" strokeWidth={2} />
@@ -134,7 +134,7 @@ export default function AziendePage() {
         <p className="type-body">Caricamento...</p>
       ) : aziende.length === 0 ? (
         <div className="rounded-md border border-border bg-white p-14 text-center">
-          <Building2 className="mx-auto mb-4 h-10 w-10 text-[#c2c6d2]" strokeWidth={1.5} />
+          <Building2 className="mx-auto mb-4 h-10 w-10 text-muted-foreground/40" strokeWidth={1.5} />
           <p className="type-body">Nessuna azienda registrata</p>
           {canCreate && !siteLimitReached && (
             <Link

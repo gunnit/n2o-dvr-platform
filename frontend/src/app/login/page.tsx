@@ -195,7 +195,7 @@ function LoginForm() {
         )}
 
         {notice && (
-          <div className="flex items-start gap-2.5 rounded-sm border border-[#cfe0f2] bg-primary/4 px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-sm border border-primary/20 bg-primary/4 px-3.5 py-3">
             <span className="mt-px flex text-primary">
               <InfoIcon />
             </span>
@@ -208,10 +208,10 @@ function LoginForm() {
             role="alert"
             className="auth-shake flex items-start gap-2.5 rounded-sm border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] px-3.5 py-3"
           >
-            <span className="mt-px flex text-[#c72a3a]">
+            <span className="mt-px flex text-danger">
               <InfoIcon />
             </span>
-            <p className="text-[13px] leading-[1.45] text-[#c72a3a]">{error}</p>
+            <p className="text-[13px] leading-[1.45] text-danger">{error}</p>
           </div>
         )}
 
@@ -229,7 +229,7 @@ function LoginForm() {
 
       <div className="mt-[26px] flex items-center gap-3.5">
         <span className="h-px flex-1 bg-surface-highest" />
-        <span className="text-[11px] font-medium tracking-[0.13em] text-[#8a96ab] uppercase">
+        <span className="text-[11px] font-medium tracking-[0.13em] text-muted-foreground/75 uppercase">
           oppure
         </span>
         <span className="h-px flex-1 bg-surface-highest" />
@@ -242,7 +242,7 @@ function LoginForm() {
         {piano ? "Crea un account" : "Crea un account · scegli un piano"}
       </Link>
 
-      <p className="mt-7 text-[12.5px] leading-[1.6] text-[#8a96ab]">
+      <p className="mt-7 text-[12.5px] leading-[1.6] text-muted-foreground/75">
         Problemi di accesso? Scrivi a{" "}
         <a
           href="mailto:support@dvr-sicurezza.it"

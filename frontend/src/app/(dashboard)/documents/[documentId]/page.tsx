@@ -212,8 +212,8 @@ export default function DocumentEditorPage() {
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
           Torna ai documenti
         </Link>
-        <div className="rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] p-10 text-center">
-          <p className="text-sm text-[#b51648]">
+        <div className="rounded-md border border-destructive/25 bg-destructive/5 p-10 text-center">
+          <p className="text-sm text-destructive">
             {loadError || "Documento non trovato"}
           </p>
         </div>

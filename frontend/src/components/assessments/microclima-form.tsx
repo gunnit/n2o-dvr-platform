@@ -143,18 +143,18 @@ function CategoryBadge({
 }) {
   if (category === "FUORI_SOGLIA") {
     return (
-      <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+      <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
         Fuori soglia
       </span>
     );
   }
   const tone = compliant
     ? category === "A"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
       : category === "B"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
-      : "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]"
-    : "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]";
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
+      : "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]"
+    : "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]";
   return (
     <span
       className={cn(
@@ -473,8 +473,8 @@ export function MicroclimaPmvForm({
               className={cn(
                 "tabular-nums",
                 result?.compliant
-                  ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
-                  : "border-[rgba(199,42,58,0.4)] text-[#b01e2e]",
+                  ? "border-[rgba(16,140,61,0.4)] text-success-ink"
+                  : "border-[rgba(199,42,58,0.4)] text-danger-ink",
               )}
             >
               {result
@@ -621,7 +621,7 @@ export function MicroclimaPmvForm({
                 "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}
@@ -695,10 +695,10 @@ export const DEFAULT_PHS_INPUTS: PhsInputs = {
 function LivelloBadge({ livello }: { livello: string }) {
   const tone =
     livello === "ACCETTABILE"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
       : livello === "LIMITE"
-      ? "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]"
-      : "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]";
+      ? "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]"
+      : "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]";
   return (
     <span
       className={cn(
@@ -1139,7 +1139,7 @@ export function MicroclimaPhsForm({
                 "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}
@@ -1255,10 +1255,10 @@ function FrostbiteBadge({ risk }: { risk: string }) {
   }
   const tone =
     risk === "BASSO"
-      ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
+      ? "border-[rgba(16,140,61,0.4)] text-success-ink"
       : risk === "MODERATO"
-      ? "border-[rgba(245,158,11,0.4)] text-[#8a5c23]"
-      : "border-[rgba(199,42,58,0.4)] text-[#b01e2e]";
+      ? "border-[rgba(245,158,11,0.4)] text-warning-ink"
+      : "border-[rgba(199,42,58,0.4)] text-danger-ink";
   return (
     <Badge variant="outline" className={cn("tabular-nums", tone)}>
       Congelamento: {risk}
@@ -1694,7 +1694,7 @@ export function MicroclimaIreqForm({
                 "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}

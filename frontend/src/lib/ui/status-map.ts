@@ -18,7 +18,7 @@ export type StatusMeta = {
 export const SURVEY_STATUS_META: Record<SurveyStatusKey, StatusMeta> = {
   draft: {
     label: "Bozza",
-    badge: "bg-[#eef4ff] text-info border border-[#dbe6fe]",
+    badge: "bg-info/10 text-info border border-info/25",
     accent: "sky",
   },
   in_progress: {

@@ -21,34 +21,34 @@ export const PANEL_ACCENT: Record<
     bg: "bg-[rgba(0,61,116,0.08)]",
   },
   sky: {
-    rail: "bg-[#0ea5e9]",
-    icon: "text-[#0ea5e9]",
+    rail: "bg-category-sky",
+    icon: "text-category-sky",
     bg: "bg-[rgba(14,165,233,0.1)]",
   },
   violet: {
-    rail: "bg-[#7c3aed]",
-    icon: "text-[#7c3aed]",
+    rail: "bg-ai",
+    icon: "text-ai",
     bg: "bg-[rgba(124,58,237,0.1)]",
   },
   emerald: {
-    rail: "bg-[#059669]",
-    icon: "text-[#059669]",
+    rail: "bg-category-emerald",
+    icon: "text-category-emerald",
     bg: "bg-[rgba(5,150,105,0.1)]",
   },
   amber: {
-    rail: "bg-[#d97706]",
-    icon: "text-[#d97706]",
+    rail: "bg-category-amber",
+    icon: "text-category-amber",
     bg: "bg-[rgba(217,119,6,0.1)]",
   },
   slate: {
-    rail: "bg-[#94a3b8]",
+    rail: "bg-muted-foreground",
     icon: "text-muted-foreground",
     bg: "bg-muted",
   },
   ruby: {
-    rail: "bg-[#b51648]",
-    icon: "text-[#b51648]",
-    bg: "bg-[rgba(234,34,97,0.08)]",
+    rail: "bg-destructive",
+    icon: "text-destructive",
+    bg: "bg-destructive/10",
   },
 };
 
@@ -222,7 +222,7 @@ export function StatTile({
       : tone === "warn"
         ? "text-warning"
         : tone === "danger"
-          ? "text-[#b51648]"
+          ? "text-destructive"
           : tone === "navy"
             ? "text-primary"
             : "text-foreground";

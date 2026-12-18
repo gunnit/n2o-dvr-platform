@@ -392,7 +392,7 @@ export function StepDpiRischi({
                   type="button"
                   onClick={() => flagWithAi(currentPersona.id)}
                   disabled={aiLoadingByPersona[currentPersona.id] === true}
-                  className="inline-flex h-8 items-center gap-2 rounded-md border border-[rgba(124,58,237,0.34)] bg-[rgba(124,58,237,0.06)] px-3 text-13 font-medium text-[#5b21b6] transition-colors hover:bg-[rgba(124,58,237,0.12)] disabled:opacity-60"
+                  className="inline-flex h-8 items-center gap-2 rounded-md border border-[rgba(124,58,237,0.34)] bg-[rgba(124,58,237,0.06)] px-3 text-13 font-medium text-ai-ink transition-colors hover:bg-[rgba(124,58,237,0.12)] disabled:opacity-60"
                 >
                   {aiLoadingByPersona[currentPersona.id] ? (
                     <>
@@ -483,7 +483,7 @@ export function StepDpiRischi({
                               "flex h-3.5 w-3.5 items-center justify-center rounded-sm border",
                               checked
                                 ? "border-primary bg-primary text-white"
-                                : "border-[#c2c6d2] bg-white",
+                                : "border-muted-foreground/40 bg-white",
                             )}
                           >
                             {checked && (
@@ -553,7 +553,7 @@ export function StepDpiRischi({
                               "flex h-3.5 w-3.5 items-center justify-center rounded-sm border",
                               checked
                                 ? "border-primary bg-primary text-white"
-                                : "border-[#c2c6d2] bg-white",
+                                : "border-muted-foreground/40 bg-white",
                             )}
                           >
                             {checked && (

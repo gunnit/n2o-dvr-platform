@@ -33,15 +33,15 @@ import {
 import { cn } from "@/lib/utils";
 
 const TONE_BAR: Record<string, string> = {
-  ok: "bg-[#15be53]",
-  warn: "bg-[#f59e0b]",
-  bad: "bg-[#ef4444]",
+  ok: "bg-risk-green",
+  warn: "bg-risk-yellow",
+  bad: "bg-risk-red",
 };
 
 const TONE_TEXT: Record<string, string> = {
-  ok: "text-[#0f7a37] dark:text-[#0f7a37]",
-  warn: "text-[#8a5c23] dark:text-[#8a5c23]",
-  bad: "text-[#b01e2e] dark:text-[#b01e2e]",
+  ok: "text-success-ink dark:text-success-ink",
+  warn: "text-warning-ink dark:text-warning-ink",
+  bad: "text-danger-ink dark:text-danger-ink",
 };
 
 export function CreditTracker({

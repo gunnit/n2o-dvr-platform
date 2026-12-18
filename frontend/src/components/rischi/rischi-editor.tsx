@@ -1152,7 +1152,7 @@ export function RischiEditor({
                 !selectedAmbiente ||
                 aiLoadingByAmbiente[selectedAmbiente.id] === true
               }
-              className="border-[rgba(124,58,237,0.34)] text-[#5b21b6] hover:bg-[rgba(124,58,237,0.08)]"
+              className="border-[rgba(124,58,237,0.34)] text-ai-ink hover:bg-[rgba(124,58,237,0.08)]"
             >
               {selectedAmbiente &&
               aiLoadingByAmbiente[selectedAmbiente.id] ? (
@@ -1176,7 +1176,7 @@ export function RischiEditor({
                 aiLoadingByAmbiente[selectedAmbiente.id] === true
               }
               title="Proposta basata sulle foto dell'ambiente caricate nel sopralluogo"
-              className="border-[rgba(124,58,237,0.34)] text-[#5b21b6] hover:bg-[rgba(124,58,237,0.08)]"
+              className="border-[rgba(124,58,237,0.34)] text-ai-ink hover:bg-[rgba(124,58,237,0.08)]"
             >
               <Camera className="mr-1.5 h-4 w-4" />
               Suggerisci dalle foto

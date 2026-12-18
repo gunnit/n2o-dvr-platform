@@ -276,7 +276,7 @@ export default function AdminFeedbackPage() {
                       <TableCell className="py-3">
                         <p
                           className={cn(
-                            "text-sm text-[#0f172a]",
+                            "text-sm text-foreground",
                             expanded ? "whitespace-pre-wrap" : "line-clamp-2",
                           )}
                           title={row.description}

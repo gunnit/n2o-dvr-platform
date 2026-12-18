@@ -52,9 +52,9 @@ export function DeleteAziendaDialog({
       <DialogContent>
         <DialogHeader>
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-[rgba(234,34,97,0.08)]">
+            <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-destructive/10">
               <AlertTriangle
-                className="h-4 w-4 text-[#b51648]"
+                className="h-4 w-4 text-destructive"
                 strokeWidth={2}
               />
             </span>
@@ -85,7 +85,7 @@ export function DeleteAziendaDialog({
             type="button"
             onClick={handleConfirm}
             disabled={submitting}
-            className="bg-[#b51648] text-white hover:bg-[#9b1340] focus-visible:ring-[#b51648]/30"
+            className="bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/30"
           >
             {submitting ? "Eliminazione..." : "Elimina definitivamente"}
           </Button>

@@ -380,13 +380,13 @@ export function VdtForm({
           </div>
           <div className="flex items-center justify-between rounded-md bg-[rgba(239,68,68,0.1)] px-3 py-2">
             <span className="text-muted-foreground">Esposti</span>
-            <span className="font-medium tabular-nums text-[#b01e2e]">
+            <span className="font-medium tabular-nums text-danger-ink">
               {summary.esposti}
             </span>
           </div>
           <div className="flex items-center justify-between rounded-md bg-[rgba(21,190,83,0.1)] px-3 py-2">
             <span className="text-muted-foreground">Non esposti</span>
-            <span className="font-medium tabular-nums text-[#0c6b2f]">
+            <span className="font-medium tabular-nums text-success-ink">
               {summary.non_esposti}
             </span>
           </div>
@@ -599,12 +599,12 @@ export function VdtForm({
                           </span>
                         )}
                       {w.esposizione === "ESPOSTO" && (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
                           ESPOSTO
                         </span>
                       )}
                       {w.esposizione === "NON_ESPOSTO" && (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2.5 py-1 text-13 font-medium text-[#0c6b2f] ring-1 ring-[rgba(21,190,83,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2.5 py-1 text-13 font-medium text-success-ink ring-1 ring-[rgba(21,190,83,0.34)]">
                           NON ESPOSTO
                         </span>
                       )}
@@ -666,7 +666,7 @@ export function VdtForm({
 
                       {w.esposizione === "ESPOSTO" && (
                         <div className="rounded-md border border-[rgba(155,104,41,0.26)] bg-[rgba(155,104,41,0.05)] p-3">
-                          <p className="text-13 font-semibold text-[#8a5c23]">
+                          <p className="text-13 font-semibold text-warning-ink">
                             Sorveglianza sanitaria
                           </p>
                           <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">

@@ -195,7 +195,7 @@ function ComparisonTable({ audience }: { audience: Audience }) {
               <tr key={label} className="group">
                 <th
                   scope="row"
-                  className={`${stickyLabel} border-b border-surface-high bg-white px-[22px] py-[13px] text-left font-normal text-muted-foreground group-hover:bg-[#f9fbfd]`}
+                  className={`${stickyLabel} border-b border-surface-high bg-white px-[22px] py-[13px] text-left font-normal text-muted-foreground group-hover:bg-muted/60`}
                 >
                   {label}
                 </th>
@@ -208,8 +208,8 @@ function ComparisonTable({ audience }: { audience: Audience }) {
                       // target; the highlighted column keeps its own tint so
                       // it stays legible as a band under the cursor.
                       i === table.highlight
-                        ? "bg-muted group-hover:bg-[#eaf1f8]"
-                        : "group-hover:bg-[#f9fbfd]",
+                        ? "bg-muted group-hover:bg-surface-high"
+                        : "group-hover:bg-muted/60",
                       value === "Sì"
                         ? "text-success"
                         : value === "—"

@@ -192,21 +192,21 @@ export default function AdminAIFeedbackPage() {
           value={summary?.total_thumbs_down}
           description="Suggerimenti AI scartati con «Rifiuta»."
           icon={ThumbsDown}
-          iconClass="bg-[rgba(225,29,72,0.1)] text-[#e11d48]"
+          iconClass="bg-[rgba(225,29,72,0.1)] text-destructive"
         />
         <KpiTile
           label="Accettazioni totali"
           value={summary?.total_thumbs_up}
           description="Suggerimenti AI accettati con segnale esplicito."
           icon={ThumbsUp}
-          iconClass="bg-[rgba(5,150,105,0.1)] text-[#059669]"
+          iconClass="bg-[rgba(5,150,105,0.1)] text-category-emerald"
         />
         <KpiTile
           label="Tipi di superficie"
           value={summary?.rows.length}
           description="Superfici AI distinte che hanno raccolto feedback."
           icon={Sparkles}
-          iconClass="bg-[rgba(124,58,237,0.1)] text-[#7c3aed]"
+          iconClass="bg-[rgba(124,58,237,0.1)] text-ai"
         />
       </div>
 
@@ -389,7 +389,7 @@ function KpiTile({
   return (
     <div className="relative overflow-hidden rounded-md border border-border bg-white p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-13 font-semibold text-[#94a3b8]">
+        <span className="text-13 font-semibold text-muted-foreground">
           {label}
         </span>
         <span

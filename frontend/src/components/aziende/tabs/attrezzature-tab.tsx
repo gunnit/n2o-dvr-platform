@@ -48,7 +48,7 @@ function ConformitaCell({ ok }: { ok: boolean }) {
       Sì
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-13 font-medium text-[#b51648]">
+    <span className="inline-flex items-center gap-1 text-13 font-medium text-destructive">
       <XCircle className="h-3.5 w-3.5" />
       No
     </span>
@@ -179,7 +179,7 @@ export default function AttrezzatureTab({
 
           {hasNonConformi && (
             <div
-              className="flex items-start gap-2 rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] px-3 py-2.5 text-13 text-[#b51648]"
+              className="flex items-start gap-2 rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-13 text-destructive"
               role="status"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -219,7 +219,7 @@ export default function AttrezzatureTab({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cerca per descrizione…"
-                className="h-9 w-full rounded-md border border-border bg-white pl-8 pr-3 text-13 text-foreground placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.15)]"
+                className="h-9 w-full rounded-md border border-border bg-white pl-8 pr-3 text-13 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.15)]"
               />
             </div>
 

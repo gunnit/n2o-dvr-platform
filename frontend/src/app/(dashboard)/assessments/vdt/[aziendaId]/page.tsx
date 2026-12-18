@@ -310,7 +310,7 @@ export default function VdtAssessmentPage() {
                 Valutazioni salvate: {existingValutazioni.length}
               </Badge>
               {savedEsposti > 0 && (
-                <span className="text-13 font-medium text-[#b01e2e]">
+                <span className="text-13 font-medium text-danger-ink">
                   {savedEsposti} esposti
                 </span>
               )}
@@ -346,11 +346,11 @@ export default function VdtAssessmentPage() {
                         {v.ore_settimanali} h/sett
                       </span>
                       {v.esposto ? (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2 py-0.5 text-xs font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2 py-0.5 text-xs font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
                           ESPOSTO
                         </span>
                       ) : (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2 py-0.5 text-xs font-medium text-[#0c6b2f] ring-1 ring-[rgba(21,190,83,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2 py-0.5 text-xs font-medium text-success-ink ring-1 ring-[rgba(21,190,83,0.34)]">
                           NON ESPOSTO
                         </span>
                       )}
@@ -364,7 +364,7 @@ export default function VdtAssessmentPage() {
                         onClick={() =>
                           deleteValutazione(v.id, `${v.postazione} — ${nominativo}`)
                         }
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-[rgba(199,42,58,0.1)] hover:text-danger-ink"
                       >
                         ×
                       </button>
@@ -402,7 +402,7 @@ export default function VdtAssessmentPage() {
                   "mt-1 whitespace-pre-line text-13",
                   finalizeMessage.startsWith("Errore")
                     ? "text-destructive"
-                    : "text-[#0c6b2f]",
+                    : "text-success-ink",
                 )}
               >
                 {finalizeMessage}

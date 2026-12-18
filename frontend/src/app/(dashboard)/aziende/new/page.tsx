@@ -163,10 +163,10 @@ const FORMA_GIURIDICA_OPTIONS = [
 function AiBadge({ meta }: { meta: AziendaAutofillFieldMeta }) {
   const tone =
     meta.confidence === "high"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] border-[rgba(21,190,83,0.32)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink border-[rgba(21,190,83,0.32)]"
       : meta.confidence === "medium"
-      ? "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] border-[rgba(245,158,11,0.34)]"
-      : "bg-[rgba(249,115,22,0.16)] text-[#9a3d0a] border-[rgba(249,115,22,0.32)]";
+      ? "bg-[rgba(245,158,11,0.18)] text-warning-ink border-[rgba(245,158,11,0.34)]"
+      : "bg-[rgba(249,115,22,0.16)] text-risk-orange-ink border-[rgba(249,115,22,0.32)]";
   const label =
     meta.confidence === "high"
       ? "Verificato"
@@ -1005,13 +1005,13 @@ export default function NewAziendaPage() {
                     type="checkbox"
                     checked={stessaSede}
                     onChange={(e) => setStessaSede(e.target.checked)}
-                    className="h-4 w-4 cursor-pointer rounded border-[#cbd5e1] text-primary focus:ring-2 focus:ring-primary/20"
+                    className="h-4 w-4 cursor-pointer rounded border-muted-foreground/40 text-primary focus:ring-2 focus:ring-primary/20"
                   />
                   <span>Stessa sede legale</span>
                 </label>
               </div>
               {stessaSede ? (
-                <p className="rounded-md border border-dashed border-[#cbd5e1] bg-muted px-3 py-2 text-13 text-muted-foreground">
+                <p className="rounded-md border border-dashed border-muted-foreground/40 bg-muted px-3 py-2 text-13 text-muted-foreground">
                   La sede operativa verrà compilata con i valori della sede
                   legale al momento del salvataggio.
                 </p>
@@ -1158,7 +1158,7 @@ export default function NewAziendaPage() {
                   type="checkbox"
                   checked={adminOpen}
                   onChange={(e) => setAdminOpen(e.target.checked)}
-                  className="h-4 w-4 cursor-pointer rounded border-[#cbd5e1] text-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-4 w-4 cursor-pointer rounded border-muted-foreground/40 text-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <span className="type-eyebrow">Compila Dati Amministrativi</span>
                 <span className="text-13 text-muted-foreground">
@@ -1307,7 +1307,7 @@ export default function NewAziendaPage() {
                   </Button>
                 </div>
                 {seismicLookup.kind === "not_found" && (
-                  <p className="flex items-start gap-1 text-13 text-[#8a5c23]">
+                  <p className="flex items-start gap-1 text-13 text-warning-ink">
                     <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                     Comune non trovato. Inseriscilo manualmente.
                   </p>

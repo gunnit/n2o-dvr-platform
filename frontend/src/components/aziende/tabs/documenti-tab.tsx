@@ -405,7 +405,7 @@ export default function DocumentiTab({
                             )}
 
                             {latest.error_message && (
-                              <p className="text-13 text-[#8a5c23]">
+                              <p className="text-13 text-warning-ink">
                                 {latest.error_message}
                               </p>
                             )}
@@ -469,7 +469,7 @@ export default function DocumentiTab({
                             </DocumentCardActions>
 
                             {isOpen && older.length > 0 && (
-                              <ul className="-mt-1 flex flex-col divide-y divide-[#f1f5f9] rounded-md border border-surface-high bg-[#fbfdff]">
+                              <ul className="-mt-1 flex flex-col divide-y divide-surface-high rounded-md border border-surface-high bg-muted/50">
                                 {older.map((doc) => (
                                   <li
                                     key={doc.id}
@@ -482,7 +482,7 @@ export default function DocumentiTab({
                                       {formatDate(doc.created_at)}
                                     </span>
                                     {doc.generated_by_name && (
-                                      <span className="truncate text-[#94a3b8]">
+                                      <span className="truncate text-muted-foreground">
                                         {doc.generated_by_name}
                                       </span>
                                     )}

@@ -160,7 +160,7 @@ function RoleMatrix({ roles }: { roles: RoleDefinition[] }) {
                     <td key={r.role} className="px-2 py-2 text-center">
                       {r.capabilities.includes(capability) ? (
                         <Check
-                          className="mx-auto h-4 w-4 text-[#0f7a37]"
+                          className="mx-auto h-4 w-4 text-success-ink"
                           aria-label="consentito"
                         />
                       ) : (
@@ -724,7 +724,7 @@ function ResetPasswordDialog({
         </DialogHeader>
         {done ? (
           <div className="space-y-4">
-            <p className="rounded-md border border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] px-3 py-2 text-sm text-[#0f7a37]">
+            <p className="rounded-md border border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] px-3 py-2 text-sm text-success-ink">
               Password aggiornata. Consegnala all&apos;utente.
             </p>
             <DialogFooter>

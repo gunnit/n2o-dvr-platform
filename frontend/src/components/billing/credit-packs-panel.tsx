@@ -211,9 +211,9 @@ function PurchaseHistory({ purchases }: { purchases: CreditPurchase[] }) {
                     className={cn(
                       "inline-flex items-center gap-1 whitespace-nowrap text-13",
                       p.status === "completed"
-                        ? "text-[#0f7a37] dark:text-[#0f7a37]"
+                        ? "text-success-ink dark:text-success-ink"
                         : p.status === "pending"
-                          ? "text-[#8a5c23] dark:text-[#8a5c23]"
+                          ? "text-warning-ink dark:text-warning-ink"
                           : "text-muted-foreground"
                     )}
                   >

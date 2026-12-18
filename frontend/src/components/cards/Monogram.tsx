@@ -18,10 +18,10 @@ const ACCENT_CLASS: Record<AccentKey, string> = {
   amber:
     "bg-[linear-gradient(135deg,#fffbeb_0%,#fef3c7_100%)] text-warning border-[rgba(155,104,41,0.18)]",
   violet:
-    "bg-[linear-gradient(135deg,#f5f0ff_0%,#e4d8ff_100%)] text-[#5b21b6] border-[rgba(91,33,182,0.18)]",
-  rose: "bg-[linear-gradient(135deg,#fff1f2_0%,#fecaca_100%)] text-[#be185d] border-[rgba(190,24,93,0.18)]",
+    "bg-[linear-gradient(135deg,#f5f0ff_0%,#e4d8ff_100%)] text-ai-ink border-[rgba(91,33,182,0.18)]",
+  rose: "bg-[linear-gradient(135deg,#fff1f2_0%,#fecaca_100%)] text-destructive border-[rgba(190,24,93,0.18)]",
   slate:
-    "bg-[linear-gradient(135deg,#f6f9fc_0%,#e5edf5_100%)] text-[#475569] border-[rgba(71,85,105,0.18)]",
+    "bg-[linear-gradient(135deg,#f6f9fc_0%,#e5edf5_100%)] text-label border-[rgba(71,85,105,0.18)]",
 };
 
 const SIZE_CLASS = {

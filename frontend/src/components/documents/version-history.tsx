@@ -404,7 +404,7 @@ export function VersionHistory({
                               glance which versions had hand corrections. */}
                           {version.edited_in_gdocs && (
                             <Badge
-                              className="bg-[rgba(66,100,251,0.1)] text-[#2e48b0] border border-[rgba(66,100,251,0.3)]"
+                              className="border border-info/30 bg-info/10 text-info"
                               title="Versione importata dopo modifiche in Google Docs"
                             >
                               <Pencil className="mr-1 h-2.5 w-2.5" />
@@ -427,7 +427,7 @@ export function VersionHistory({
                         )}
 
                         {version.status === "bozza" && version.error_message && (
-                          <p className="text-13 text-[#8a5c23]">
+                          <p className="text-13 text-warning-ink">
                             {version.error_message}
                           </p>
                         )}
@@ -521,7 +521,7 @@ export function VersionHistory({
                 Caricamento...
               </div>
             ) : diffError ? (
-              <div className="p-6 text-center text-sm text-[#b01e2e]">
+              <div className="p-6 text-center text-sm text-danger-ink">
                 {diffError}
               </div>
             ) : diffRows.length === 0 ? (
@@ -565,7 +565,7 @@ export function VersionHistory({
                             "whitespace-pre-wrap break-words border-b px-2 py-1 " +
                             (isAI ? "bg-[rgba(124,58,237,0.08)] " : "") +
                             (row.kind === "removed"
-                              ? "bg-[rgba(199,42,58,0.07)] text-[#b01e2e]"
+                              ? "bg-[rgba(199,42,58,0.07)] text-danger-ink"
                               : "")
                           }
                         >
@@ -583,7 +583,7 @@ export function VersionHistory({
                             "whitespace-pre-wrap break-words border-b px-2 py-1 " +
                             (isAI ? "bg-[rgba(124,58,237,0.08)] " : "") +
                             (row.kind === "added"
-                              ? "bg-[rgba(16,140,61,0.09)] text-[#0c6b2f]"
+                              ? "bg-[rgba(16,140,61,0.09)] text-success-ink"
                               : "")
                           }
                         >

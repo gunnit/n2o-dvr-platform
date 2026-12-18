@@ -444,7 +444,7 @@ export default function GestantiAssessmentPage() {
             <Badge variant="secondary">Allegato Gestanti</Badge>
             <span>D.Lgs. 151/2001 · Allegati A / B / C</span>
             {dirty && (
-              <Badge variant="outline" className="border-[rgba(155,104,41,0.4)] text-[#8a5c23]">
+              <Badge variant="outline" className="border-[rgba(155,104,41,0.4)] text-warning-ink">
                 Modifiche non salvate
               </Badge>
             )}
@@ -659,7 +659,7 @@ export default function GestantiAssessmentPage() {
                 className={
                   saveMessage.startsWith("Errore")
                     ? "mt-1 text-13 text-destructive"
-                    : "mt-1 text-13 text-[#0c6b2f]"
+                    : "mt-1 text-13 text-success-ink"
                 }
               >
                 {saveMessage}

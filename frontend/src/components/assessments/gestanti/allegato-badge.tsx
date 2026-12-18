@@ -18,9 +18,9 @@ const TOOLTIP: Record<Allegato, string> = {
 // Base band colors (reuse the project palette: emerald/amber/rose).
 // A = rose (maximum severity), B = amber, C = emerald (soft warning).
 const CLASSNAME: Record<Allegato, string> = {
-  A: "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
-  B: "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-  C: "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
+  A: "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
+  B: "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
+  C: "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
 };
 
 export function AllegatoBadge({ allegato }: { allegato: Allegato }) {

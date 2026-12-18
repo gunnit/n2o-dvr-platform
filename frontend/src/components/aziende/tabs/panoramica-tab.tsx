@@ -295,10 +295,10 @@ export default function PanoramicaTab({
             {azienda.pec && (
               <a
                 href={`mailto:${azienda.pec}`}
-                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-[#0ea5e9]/50 hover:bg-muted"
+                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-category-sky/50 hover:bg-muted"
               >
                 <Send
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-category-sky"
                   strokeWidth={1.75}
                 />
                 <div className="min-w-0">
@@ -312,10 +312,10 @@ export default function PanoramicaTab({
             {azienda.email && (
               <a
                 href={`mailto:${azienda.email}`}
-                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-[#0ea5e9]/50 hover:bg-muted"
+                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-category-sky/50 hover:bg-muted"
               >
                 <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-category-sky"
                   strokeWidth={1.75}
                 />
                 <div className="min-w-0">
@@ -329,10 +329,10 @@ export default function PanoramicaTab({
             {azienda.telefono && (
               <a
                 href={`tel:${azienda.telefono.replace(/\s+/g, "")}`}
-                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-[#0ea5e9]/50 hover:bg-muted"
+                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-category-sky/50 hover:bg-muted"
               >
                 <Phone
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-category-sky"
                   strokeWidth={1.75}
                 />
                 <div className="min-w-0">
@@ -348,10 +348,10 @@ export default function PanoramicaTab({
                 href={sitoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-[#0ea5e9]/50 hover:bg-muted"
+                className="group flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-white px-3 py-2.5 transition hover:border-category-sky/50 hover:bg-muted"
               >
                 <Globe
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-category-sky"
                   strokeWidth={1.75}
                 />
                 <div className="min-w-0">

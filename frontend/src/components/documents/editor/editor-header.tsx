@@ -50,14 +50,14 @@ function SaveIndicator({
     return (
       <span
         role="alert"
-        className="inline-flex items-center gap-1.5 text-[12px] text-[#b51648]"
+        className="inline-flex items-center gap-1.5 text-[12px] text-destructive"
       >
         <AlertCircle className="h-3.5 w-3.5" strokeWidth={2} />
         Salvataggio non riuscito
         <button
           type="button"
           onClick={onRetry}
-          className="font-medium underline underline-offset-2 transition-colors hover:text-[#8f1038]"
+          className="font-medium underline underline-offset-2 transition-colors hover:text-destructive/80"
         >
           Riprova
         </button>

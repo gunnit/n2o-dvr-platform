@@ -48,7 +48,7 @@ export function FilterTabs<T extends string>({
               "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-13 font-medium transition-colors",
               active
                 ? "border-foreground bg-foreground text-white"
-                : "border-border bg-white text-label hover:border-[#d1d9e3]",
+                : "border-border bg-white text-label hover:border-muted-foreground/40",
             )}
           >
             {tab.label}
@@ -56,7 +56,7 @@ export function FilterTabs<T extends string>({
               <span
                 className={cn(
                   "tnum text-xs",
-                  active ? "opacity-70" : "text-[#94a3b8]",
+                  active ? "opacity-70" : "text-muted-foreground",
                 )}
               >
                 {tab.count}

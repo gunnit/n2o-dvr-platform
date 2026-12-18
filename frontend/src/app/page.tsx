@@ -334,7 +334,7 @@ export default async function Home() {
 
       <main id="contenuto" tabIndex={-1} className="outline-none">
         {/* ================= Hero ================= */}
-        <section id="top" className="dark-section relative overflow-hidden bg-[#061930]">
+        <section id="top" className="dark-section relative overflow-hidden bg-foreground">
           <div
             aria-hidden
             className="absolute inset-0 bg-[radial-gradient(ellipse_60%_46%_at_50%_42%,rgba(27,85,148,0.26),rgba(6,25,48,0)_72%)] lg:bg-[radial-gradient(ellipse_44%_58%_at_70%_48%,rgba(27,85,148,0.26),rgba(6,25,48,0)_72%)]"
@@ -717,7 +717,7 @@ export default async function Home() {
               ))}
             </div>
 
-            <p className="mt-6 max-w-[820px] text-[13.5px] leading-[1.6] text-[#5c6b84] sm:mt-7">
+            <p className="mt-6 max-w-[820px] text-[13.5px] leading-[1.6] text-label/75 sm:mt-7">
               I piani per aziende sono pensati per le imprese che documentano la
               propria sicurezza, entro i limiti di sedi e addetti di ciascun piano. POS
               e manuale HACCP non sono inclusi: se la tua attività li richiede, ti
@@ -742,7 +742,7 @@ export default async function Home() {
             <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-12 sm:gap-6 lg:grid-cols-4">
               {SETTORI.map((settore, i) => (
                 <Reveal as="figure" key={settore.name} delay={i * 60} className="flex flex-col gap-2.5 sm:gap-3.5">
-                  <div className="overflow-hidden rounded-[10px] bg-[#e3e9f1] sm:rounded-xl">
+                  <div className="overflow-hidden rounded-[10px] bg-surface-highest sm:rounded-xl">
                     <Image
                       src={settore.src}
                       alt={settore.alt}
@@ -773,7 +773,7 @@ export default async function Home() {
               <h2 className="font-heading text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.12] font-light tracking-[-0.026em] text-balance text-foreground">
                 Nessuna sorpresa a fine anno.
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.64] text-[#5c6b84]">
+              <p className="mt-4 text-[15.5px] leading-[1.64] text-label/75">
                 Abbonamento annuale, pagamento con PayPal, consumi sempre visibili
                 nella pagina Abbonamento. Gli avvisi arrivano al 75% e al 90% del
                 limite, non quando l&apos;hai già superato.
@@ -802,7 +802,7 @@ export default async function Home() {
         </section>
 
         {/* ================= Chiusura ================= */}
-        <section id="accedi" className="dark-section section-y-loose scroll-mt-[68px] bg-[#061930]">
+        <section id="accedi" className="dark-section section-y-loose scroll-mt-[68px] bg-foreground">
           <Reveal className={`${CONTAINER} flex flex-col items-center text-center`}>
             <div aria-hidden className="flex gap-2.5">
               {RISK_BANDS.map((level) => (

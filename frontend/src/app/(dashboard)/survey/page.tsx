@@ -58,7 +58,7 @@ export default function SurveyPage() {
           action={
             <Link
               href="/aziende/new"
-              className="inline-flex h-9 items-center rounded-md border border-border bg-white px-3 text-13 font-medium text-label transition-colors hover:border-[#d1d9e3]"
+              className="inline-flex h-9 items-center rounded-md border border-border bg-white px-3 text-13 font-medium text-label transition-colors hover:border-muted-foreground/40"
             >
               Aggiungi azienda
             </Link>

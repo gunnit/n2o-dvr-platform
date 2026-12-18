@@ -73,7 +73,7 @@ export function EmptyStateCard({
       className={cn(
         "rounded-md border bg-white",
         dashed
-          ? "border-dashed border-[#dbe4ee]"
+          ? "border-dashed border-muted-foreground/30"
           : "border-border",
       )}
     >

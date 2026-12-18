@@ -512,11 +512,11 @@ export function MmcForm({
                   className={cn(
                     "px-3 py-1 text-sm ring-1",
                     worst.zona === "VERDE" &&
-                      "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
+                      "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
                     worst.zona === "GIALLA" &&
-                      "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
+                      "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
                     worst.zona === "ROSSA" &&
-                      "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+                      "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
                   )}
                 >
                   {worst.zona}
@@ -568,7 +568,7 @@ export function MmcForm({
           <Plus className="mr-2 h-4 w-4" /> Aggiungi sollevamento
         </Button>
         {form.formState.errors.lifts?.message && (
-          <p className="text-13 text-[#b01e2e]">
+          <p className="text-13 text-danger-ink">
             {form.formState.errors.lifts.message}
           </p>
         )}

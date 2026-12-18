@@ -430,7 +430,7 @@ export function StepPersone({
                           )}
                         </span>
                         {p.is_esterno && (
-                          <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-xs font-medium text-[#8a5c23]">
+                          <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-xs font-medium text-warning-ink">
                             Esterno
                           </span>
                         )}

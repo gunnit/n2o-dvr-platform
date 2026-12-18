@@ -49,7 +49,7 @@ Key characteristics:
 
 ## 2. Colour
 
-All colours are theme tokens (`@theme` in `src/app/globals.css`). A hand-typed hex in a class (`text-[#64748d]`) is a lint finding: use the token.
+All colours are theme tokens (`@theme` in `src/app/globals.css`). A hand-typed hex in a class (`text-[#64748d]`) is a lint **error** (`no-restricted-syntax` in `eslint.config.mjs`): use the token. When a shade sits between two tokens, take the nearest token or an opacity step of it (`border-info/25`, `bg-muted/50`, `text-muted-foreground/75`), not a new hex. A new token is added only for a new meaning, with a comment in `globals.css` that says what it is for.
 
 ### Text
 
@@ -59,7 +59,7 @@ All colours are theme tokens (`@theme` in `src/app/globals.css`). A hand-typed h
 | `label` | `#273951` | Form labels, strong secondary text |
 | `muted-foreground` / `body` | `#5b6b82` in the app (`#64748d` on public pages) | Secondary text, descriptions, captions |
 
-`#5b6b82` is 5.4:1 on white and 4.6:1 on the darkest tint it sits on. The public value `#64748d` drops to 4.0:1 on tints, which is why the app overrides it. Never use a lighter grey for text: `#94a3b8` is 2.6:1 and is for decorative icons only.
+`#5b6b82` is 5.4:1 on white and 4.6:1 on the darkest tint it sits on. The public value `#64748d` drops to 4.0:1 on tints, which is why the app overrides it. Never use a lighter grey for text. Decorative icons, separators and the dash in an empty cell use an opacity step of `muted-foreground` (`/40`, `/30`).
 
 ### Surfaces and borders
 
@@ -82,6 +82,9 @@ All colours are theme tokens (`@theme` in `src/app/globals.css`). A hand-typed h
 | `success` | `#0c6b2f` in the app (`#108c3d` on public pages) | Success text and icons. On its tint: 5.5:1 |
 | `warning` | `#9b6829` | Warning tone (text on a warning tint uses the darker value in `tones.ts`) |
 | `destructive` / `danger` | `#ba1a1a` | Destructive actions, errors |
+| `success-ink`, `warning-ink`, `danger-ink` | `#0c6b2f`, `#8a5c23`, `#b01e2e` | Text on the matching tint, where the base tone is too light for 12 to 13px text |
+| `ai`, `ai-ink` | `#7c3aed`, `#5b21b6` | Anything an AI wrote or will write: the "Suggerisci con AI" buttons, AI drafts. Never for a plain action |
+| `category-sky`, `category-emerald`, `category-amber` | `#0ea5e9`, `#059669`, `#d97706` | The coloured rail and icon that tell document families and client-page panels apart. Decoration only, never text: none of them reaches 4.5:1 on white |
 
 Tinted boxes and chips do not pick colours by hand. `src/lib/ui/tones.ts` defines them once:
 
@@ -99,6 +102,8 @@ The risk index is `I = 2*D + P` (3 to 12). Its four bands have fixed colours tha
 | Modesto | 5-6 | amber |
 | Grave | 7-8 | red `#ef4444` |
 | Gravissimo | 9-12 | dark red `#b91c1c` |
+
+The tokens behind them are `risk-green`, `risk-yellow`, `risk-red`, `risk-darkred`, with `risk-darkred-ink` for text on the dark-red tint. `risk-orange` and `risk-orange-ink` are not a risk band: they are the third step of the four-step ramp in `tones.ts` (`SCALE_CHIP`, `SCALE_BAR`) used for priorities and confidence.
 
 Use `RISK_CHIP`, `RISK_BAR` and `RISK_LABEL`. The label is always written out: colour is never the only signal.
 

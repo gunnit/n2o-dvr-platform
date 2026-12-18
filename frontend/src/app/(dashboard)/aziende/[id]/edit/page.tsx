@@ -606,7 +606,7 @@ export default function EditAziendaPage() {
                   </Button>
                 </div>
                 {seismicLookup.kind === "not_found" && (
-                  <p className="flex items-start gap-1 text-13 text-[#8a5c23]">
+                  <p className="flex items-start gap-1 text-13 text-warning-ink">
                     <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                     Comune non trovato. Inseriscilo manualmente.
                   </p>

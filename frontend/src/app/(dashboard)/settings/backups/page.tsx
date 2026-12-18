@@ -212,7 +212,7 @@ export default function BackupsSettingsPage() {
               }
             />
             <Field
-              icon={<CheckCircle2 className="h-3.5 w-3.5 text-[#0f7a37]" />}
+              icon={<CheckCircle2 className="h-3.5 w-3.5 text-success-ink" />}
               label="Ultimo backup riuscito"
               value={formatDate(status?.last_successful_at ?? null)}
             />

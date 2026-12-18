@@ -515,7 +515,7 @@ export default function HaccpAssessmentPage() {
         </div>
       )}
       {toast && (
-        <div className="rounded-md border border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] p-3 text-sm text-[#0f7a37]">
+        <div className="rounded-md border border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] p-3 text-sm text-success-ink">
           {toast}
         </div>
       )}
@@ -599,7 +599,7 @@ export default function HaccpAssessmentPage() {
               className={cn(
                 "text-13",
                 dirty
-                  ? "text-[#8a5c23]"
+                  ? "text-warning-ink"
                   : "text-muted-foreground",
               )}
             >
@@ -928,7 +928,7 @@ export default function HaccpAssessmentPage() {
             <span
               className={cn(
                 "text-13",
-                dirty ? "text-[#8a5c23]" : "text-muted-foreground",
+                dirty ? "text-warning-ink" : "text-muted-foreground",
               )}
             >
               {dirty ? "Modifiche non salvate" : "Tutto salvato"}

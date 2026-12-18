@@ -270,7 +270,7 @@ export function MansioneCard({
         {/* Read-only aggregation */}
         <div className="grid gap-3 md:grid-cols-2">
           <div>
-            <p className="mb-1.5 text-13 font-semibold text-[#94a3b8]">
+            <p className="mb-1.5 text-13 font-semibold text-muted-foreground">
               Rischi specifici della mansione
             </p>
             {hasRischi ? (
@@ -290,7 +290,7 @@ export function MansioneCard({
             )}
           </div>
           <div>
-            <p className="mb-1.5 text-13 font-semibold text-[#94a3b8]">
+            <p className="mb-1.5 text-13 font-semibold text-muted-foreground">
               DPI assegnati
             </p>
             {item.dpi.length ? (

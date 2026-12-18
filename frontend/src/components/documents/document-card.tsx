@@ -62,7 +62,7 @@ export function DocumentCard({
         // are for things that float). Radius stays at 6px: the neighbouring
         // panels are all rounded-md and §7 rules out 12px+ on cards.
         "transition-colors hover:border-primary/40",
-        ready ? "border-[#dbe7f2]" : "border-border",
+        ready ? "border-primary/15" : "border-border",
         // Drained, but not desaturated. Saturation loss turned the navy
         // "Genera" on a DVR-blocked card grey, i.e. indistinguishable from a
         // disabled one — and that button is deliberately still clickable so the
@@ -119,7 +119,7 @@ export function DocumentCardHeader({
           {title}
         </h4>
         {eyebrow && (
-          <p className="mt-1 text-13 leading-[1.35] text-[#94a3b8]">
+          <p className="mt-1 text-13 leading-[1.35] text-muted-foreground">
             {eyebrow}
           </p>
         )}
@@ -188,7 +188,7 @@ export function DocumentCardMeta({
       {shown.map((item, i) => (
         <Fragment key={i}>
           {i > 0 && (
-            <span aria-hidden className="text-[#cbd5e1]">
+            <span aria-hidden className="text-muted-foreground/40">
               ·
             </span>
           )}

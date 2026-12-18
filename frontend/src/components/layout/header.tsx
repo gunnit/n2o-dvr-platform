@@ -41,7 +41,7 @@ export function Header({
             const isLast = i === breadcrumbs.length - 1;
             return (
               <span key={`${crumb.label}-${i}`} className="flex items-center gap-2">
-                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#c2c6d2]" strokeWidth={2} />}
+                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/40" strokeWidth={2} />}
                 {isLast ? (
                   <span className="truncate font-medium text-foreground">{crumb.label}</span>
                 ) : crumb.href ? (

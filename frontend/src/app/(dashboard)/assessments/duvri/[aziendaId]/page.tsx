@@ -719,7 +719,7 @@ export default function DuvriListPage() {
               {d.interferenze.length === 0 && (
                 <Badge
                   variant="outline"
-                  className="border-[rgba(155,104,41,0.4)] text-[#8a5c23]"
+                  className="border-[rgba(155,104,41,0.4)] text-warning-ink"
                 >
                   Nessuna interferenza analizzata
                 </Badge>
@@ -955,9 +955,9 @@ export default function DuvriListPage() {
               )}
 
               {aiSuggestions !== null && (
-                <div className="space-y-2 rounded-md border border-[#d8ccf1] bg-[#faf8ff] p-3">
+                <div className="space-y-2 rounded-md border border-ai/25 bg-ai/5 p-3">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-[#5b21b6]" />
+                    <Sparkles className="h-3.5 w-3.5 text-ai-ink" />
                     <p className="text-13 font-medium">
                       Suggerimenti AI — rivedi e accetta quelli pertinenti
                     </p>

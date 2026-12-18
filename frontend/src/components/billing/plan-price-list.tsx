@@ -108,7 +108,7 @@ export function PlanPriceList({
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-heading font-semibold">{plan.name}</h3>
                   {current && (
-                    <span className="shrink-0 text-13 font-medium text-[#0f7a37] dark:text-[#0f7a37]">
+                    <span className="shrink-0 text-13 font-medium text-success-ink dark:text-success-ink">
                       Attuale
                     </span>
                   )}
@@ -125,7 +125,7 @@ export function PlanPriceList({
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-2">
                       <Check
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f7a37] dark:text-[#0f7a37]"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-ink dark:text-success-ink"
                         strokeWidth={2.5}
                       />
                       <span>{feature}</span>

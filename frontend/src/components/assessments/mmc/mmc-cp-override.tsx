@@ -140,7 +140,7 @@ export function MmcCpOverride({
               {...form.register("worker_eta", { valueAsNumber: true })}
             />
             {form.formState.errors.worker_eta?.message && (
-              <p className="text-13 text-[#b01e2e]">
+              <p className="text-13 text-danger-ink">
                 {form.formState.errors.worker_eta.message}
               </p>
             )}
@@ -155,7 +155,7 @@ export function MmcCpOverride({
           {override === undefined ? (
             <Badge variant="secondary">Auto</Badge>
           ) : (
-            <Badge className="bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-1 ring-[rgba(245,158,11,0.36)]">
+            <Badge className="bg-[rgba(245,158,11,0.18)] text-warning-ink ring-1 ring-[rgba(245,158,11,0.36)]">
               Modificato
             </Badge>
           )}
@@ -177,7 +177,7 @@ export function MmcCpOverride({
         </div>
 
         {lookupError && (
-          <p className="text-13 text-[#8a5c23]">
+          <p className="text-13 text-warning-ink">
             {lookupError}
           </p>
         )}
@@ -210,12 +210,12 @@ export function MmcCpOverride({
                 rows={2}
                 className={cn(
                   "min-h-16 rounded-md border bg-background px-3 py-2 text-sm",
-                  motivazioneError && "border-[#c72a3a]",
+                  motivazioneError && "border-danger",
                 )}
                 {...form.register("cp_motivazione")}
               />
               {motivazioneError && (
-                <p className="text-13 text-[#b01e2e]">{motivazioneError}</p>
+                <p className="text-13 text-danger-ink">{motivazioneError}</p>
               )}
               <p className="text-13 text-muted-foreground">
                 Caratteri: {motivazione?.length ?? 0}

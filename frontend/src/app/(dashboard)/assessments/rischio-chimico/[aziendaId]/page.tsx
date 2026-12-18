@@ -127,11 +127,11 @@ function levelClass(level: string | null): string {
   switch (level) {
     case "Irrilevante":
     case "Basso":
-      return "bg-[#15BE53] text-white";
+      return "bg-risk-green text-white";
     case "Superiore":
-      return "bg-[#EF4444] text-white";
+      return "bg-risk-red text-white";
     case "Non Basso":
-      return "bg-[#F59E0B] text-white";
+      return "bg-risk-yellow text-white";
     default:
       return "bg-muted text-muted-foreground";
   }

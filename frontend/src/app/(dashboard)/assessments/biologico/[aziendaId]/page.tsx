@@ -230,7 +230,7 @@ export default function BiologicoAssessmentPage({
             {dirty && (
               <Badge
                 variant="outline"
-                className="border-[rgba(155,104,41,0.34)] bg-[rgba(155,104,41,0.1)] text-[#8a5c23]"
+                className="border-[rgba(155,104,41,0.34)] bg-[rgba(155,104,41,0.1)] text-warning-ink"
               >
                 Modifiche non salvate
               </Badge>
@@ -246,7 +246,7 @@ export default function BiologicoAssessmentPage({
       {savedSummary.length > 0 && (
         <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
           <CardContent className="py-3">
-            <p className="text-13 font-medium text-[#0c6b2f]">
+            <p className="text-13 font-medium text-success-ink">
               Valutazioni archiviate
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-2 text-13 sm:grid-cols-3">
@@ -296,7 +296,7 @@ export default function BiologicoAssessmentPage({
                   "mt-1 text-13",
                   saveMessage.startsWith("Errore")
                     ? "text-destructive"
-                    : "text-[#0c6b2f]",
+                    : "text-success-ink",
                 )}
               >
                 {saveMessage}

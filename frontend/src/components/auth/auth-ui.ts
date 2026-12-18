@@ -11,7 +11,7 @@
  */
 
 export const FIELD =
-  "h-[46px] rounded-sm border border-border bg-white px-3.5 text-[15px] text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-[#8a96ab] focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,61,116,0.13)] aria-invalid:border-[#c72a3a] aria-invalid:shadow-[0_0_0_3px_rgba(199,42,58,0.12)]";
+  "h-[46px] rounded-sm border border-border bg-white px-3.5 text-[15px] text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/75 focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,61,116,0.13)] aria-invalid:border-danger aria-invalid:shadow-[0_0_0_3px_rgba(199,42,58,0.12)]";
 
 export const FIELD_LABEL =
   "text-[11.5px] font-medium tracking-[0.09em] text-label uppercase";
@@ -26,4 +26,4 @@ export const SUBMIT =
 
 /** Outlined companion to SUBMIT — the "other account state" route out. */
 export const SECONDARY =
-  "flex h-[46px] items-center justify-center gap-2 rounded-sm border border-[#cfe0f2] text-[14.5px] font-medium text-primary transition-[background-color,border-color] duration-150 hover:border-primary-light hover:bg-primary/4";
+  "flex h-[46px] items-center justify-center gap-2 rounded-sm border border-primary/20 text-[14.5px] font-medium text-primary transition-[background-color,border-color] duration-150 hover:border-primary-light hover:bg-primary/4";

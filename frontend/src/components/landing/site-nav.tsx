@@ -254,7 +254,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
           aria-modal="true"
           aria-label="Menu"
           onKeyDown={onDialogKeyDown}
-          className="dark-section fixed inset-0 z-70 flex flex-col overflow-y-auto bg-[#061930] lg:hidden"
+          className="dark-section fixed inset-0 z-70 flex flex-col overflow-y-auto bg-foreground lg:hidden"
         >
           <div className="mx-auto flex h-[68px] w-full max-w-[1160px] shrink-0 items-center justify-between border-b border-white/10 px-6 sm:px-7">
             <Link

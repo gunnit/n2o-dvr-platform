@@ -232,7 +232,7 @@ export default function AdminBrandingPage() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-6">
-            <div className="flex h-24 w-44 items-center justify-center rounded-md border border-border bg-[#f7fafc] p-2">
+            <div className="flex h-24 w-44 items-center justify-center rounded-md border border-border bg-muted p-2">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="Logo studio" className="max-h-full max-w-full object-contain" />
