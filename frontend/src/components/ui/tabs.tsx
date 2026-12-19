@@ -33,9 +33,15 @@ const tabsListVariants = cva(
         // on a 390px phone). `justify-start` so the first tab stays reachable.
         // 40px tall with 36px tabs: the minimum control height on the
         // assessment screens (DESIGN.md §5).
+        //
+        // The heights are minimums, not fixed heights. A caller cannot undo
+        // a fixed `group-data-…:h-*` with a plain `h-auto` (the variant is
+        // more specific and tailwind-merge does not pair them), so a list
+        // that wraps (`flex-wrap`, the mansioni on the stress screen) kept
+        // one line and `overflow-y-hidden` cut the other lines off.
         default:
-          "max-w-full justify-start overflow-x-auto overflow-y-hidden bg-muted p-0.5 group-data-[orientation=horizontal]/tabs:h-10 [scrollbar-width:none]",
-        line: "gap-1 bg-transparent group-data-[orientation=horizontal]/tabs:h-8",
+          "max-w-full justify-start overflow-x-auto overflow-y-hidden bg-muted p-0.5 group-data-[orientation=horizontal]/tabs:min-h-10 [scrollbar-width:none]",
+        line: "gap-1 bg-transparent group-data-[orientation=horizontal]/tabs:min-h-8",
       },
     },
     defaultVariants: {

@@ -233,6 +233,7 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 ### Tabs (`ui/tabs.tsx`)
 
 - `line` variant for page-level tabs (navy underline on the active one). The default pill variant is for switching a view inside a panel; it scrolls horizontally when it does not fit.
+- The list has a minimum height, never a fixed one (`min-h-10` pill, `min-h-8` line). A list may wrap onto several lines (`flex-wrap`, the mansioni on the stress screen), and a caller's plain `h-auto` cannot undo a `group-data-[…]:h-*` on the primitive: the wrapped lines were cut off by `overflow-y-hidden` and could not be reached. `tests/e2e/layout-walkthrough.mjs` checks on every screen that no control is cut off by its container (`<screen>.reachable`).
 
 ### Navigation
 

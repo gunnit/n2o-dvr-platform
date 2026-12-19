@@ -208,6 +208,38 @@ const measure = () => {
       low.push(`${describe(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
     });
   }
+  // Controls cut off by an ancestor that does not scroll that way. A row of
+  // tabs that wraps inside a fixed-height `overflow-y: hidden` list is drawn
+  // nowhere and cannot be reached (the stress screen, review of 19 Dec 2026).
+  // A control that a scrolling ancestor can bring into view is not cut off:
+  // the actions of a wide table inside `overflow-x-auto` are a swipe away,
+  // whatever the card around the table clips.
+  const clipped = [];
+  document.querySelectorAll('main button, main a[href], main input:not([type=hidden]), main select, main textarea, main [role=tab]').forEach((el) => {
+    if (!visible(el)) return;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 1 && r.height <= 1) return;
+    const cx = r.left + r.width / 2; const cy = r.top + r.height / 2;
+    let scrollsX = false; let scrollsY = false;
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      const pr = p.getBoundingClientRect();
+      if (pr.height < 1 || pr.width < 1) return; // a folded section: hidden on purpose
+      const cutY = !scrollsY && ['hidden', 'clip'].includes(s.overflowY) && (cy < pr.top || cy > pr.bottom);
+      const cutX = !scrollsX && ['hidden', 'clip'].includes(s.overflowX) && (cx < pr.left || cx > pr.right);
+      if (cutY || cutX) { clipped.push(describe(el)); return; }
+      if (['auto', 'scroll'].includes(s.overflowX) && p.scrollWidth - p.clientWidth > 1) scrollsX = true;
+      if (['auto', 'scroll'].includes(s.overflowY) && p.scrollHeight - p.clientHeight > 1) scrollsY = true;
+    }
+  });
+  // A horizontal tab strip that also scrolls a few pixels vertically clips
+  // what hangs below the tabs: the underline of the active one.
+  const tabStrips = [];
+  document.querySelectorAll('main [role=tablist]').forEach((el) => {
+    if (!visible(el) || el.getAttribute('aria-orientation') === 'vertical') return;
+    if (!['auto', 'scroll'].includes(getComputedStyle(el).overflowY)) return;
+    if (el.scrollHeight - el.clientHeight > 1) tabStrips.push(`${describe(el).slice(0, 24)} scrolls ${el.scrollHeight - el.clientHeight}px vertically`);
+  });
   // Text sizes.
   const sizes = {};
   let tiny = 0; let texts = 0;
@@ -225,7 +257,7 @@ const measure = () => {
     path: location.pathname + location.search,
     scrollWidth: document.documentElement.scrollWidth, vw,
     height: document.documentElement.scrollHeight,
-    small, low, tiny, tinySamples, texts, sizes,
+    small, low, clipped, tabStrips, tiny, tinySamples, texts, sizes,
     h1: h1 ? { text: h1.textContent.trim().slice(0, 50), size: h1s.fontSize, weight: h1s.fontWeight, family: h1s.fontFamily.split(',')[0] } : null,
   };
 };
@@ -247,6 +279,10 @@ try {
 
     await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#email', { timeout: 120000 });
+    // Wait until React has taken the form over. A click before that is a
+    // plain browser submit: the page comes back empty and the run stops here
+    // (it did on 19 Dec 2026, on a busy dev server).
+    await page.waitForFunction(() => { const f = document.querySelector('form'); return Boolean(f && Object.keys(f).some((k) => k.startsWith('__reactProps'))); }, null, { timeout: 120000 });
     await page.fill('#email', EMAIL); await page.fill('#password', PASS);
     await Promise.all([page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 120000 }), page.click('button[type=submit]')]);
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -266,6 +302,7 @@ try {
       check(`${id}.overflow`, m.scrollWidth <= m.vw + 1, `scrollWidth ${m.scrollWidth} on a ${m.vw}px viewport`);
       check(`${id}.targets`, m.small.length === 0, m.small.length ? `${m.small.length} under 24px: ${m.small.slice(0, 6).join(' | ')}` : 'every control is at least 24x24');
       if (/^\/assessments\/[^/]+\/[^/]+/.test(route)) check(`${id}.controls`, m.low.length === 0, m.low.length ? `${m.low.length} under 36px: ${m.low.slice(0, 6).join(' | ')}` : 'buttons and fields are at least 36px (32px in a table row)');
+      check(`${id}.reachable`, m.clipped.length === 0 && m.tabStrips.length === 0, m.clipped.length || m.tabStrips.length ? `${m.clipped.length} cut off: ${[...m.clipped.slice(0, 6), ...m.tabStrips].join(' | ')}` : 'no control is cut off by its container');
       check(`${id}.text`, m.tiny === 0, m.tiny ? `${m.tiny} of ${m.texts} texts under 12px: ${m.tinySamples.join(' | ')}` : `${m.texts} texts, none under 12px`);
       check(`${id}.console`, errors.length === 0, errors.length ? errors.slice(0, 3).join(' | ') : 'no console errors');
       check(`${id}.requests`, failed.length === 0, failed.length ? failed.slice(0, 4).join(' | ') : 'no failed requests');
