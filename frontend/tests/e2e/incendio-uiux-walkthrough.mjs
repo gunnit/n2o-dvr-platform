@@ -156,6 +156,9 @@ try {
   await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#email', { timeout: 120000 });
   await shot(page, '01-login', false);
+  // Wait until React has taken the form over: a click before that is a plain
+  // browser submit and the page comes back empty.
+  await page.waitForFunction(() => { const f = document.querySelector('form'); return Boolean(f && Object.keys(f).some((k) => k.startsWith('__reactProps'))); }, null, { timeout: 120000 });
   await page.fill('#email', EMAIL); await page.fill('#password', PASS);
   await Promise.all([page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 120000 }), page.click('button[type=submit]')]);
   info('login.landing', 'after login → ' + page.url());
@@ -190,7 +193,12 @@ try {
   check('initial.single.area.open', JSON.stringify(await expanded()) === '[true]', 'a valutazione with one area opens on it: ' + JSON.stringify(await expanded()));
   const hdr0 = await rowText(page, 0);
   info('initial.area1.row', hdr0.slice(0, 160));
-  check('initial.area1.prefilled.band', !/Basso · 3\/9/.test(hdr0), 'a brand-new area should not already carry a computed band (defaults INF=SI=PI=1)');
+  // A new area has no scores: prefilled at 1-1-1 it read "Basso · 3/9" and
+  // could be archived unassessed (audit of 7 Sep 2026, F6).
+  check('initial.area1.prefilled.band', !/· \d\/9/.test(hdr0), 'a brand-new area carries no computed level until someone scores it: ' + hdr0.slice(0, 80));
+  check('initial.area1.unscored', (await area(0).getByRole('radio', { checked: true }).count()) === 0, `none of the three scores is chosen on a new area (chosen: ${await area(0).getByRole('radio', { checked: true }).count()})`);
+  check('initial.area1.no.complete.mark', (await header(0).getByRole('img', { name: 'Compilata' }).count()) === 0, 'a new area is not marked "Compilata"');
+  check('initial.results.incomplete', /Incompleto/.test(await resultsPanel.innerText()) && !/Livello massimo/.test(await resultsPanel.innerText()), 'the results panel shows no level before any score');
   check('initial.area1.issue', /Manca il nome/.test(hdr0), 'the row says what is missing: ' + hdr0.slice(0, 80));
   info('initial.results', (await resultsPanel.innerText()).replace(/\n+/g, ' / ').slice(0, 260));
   check('initial.results.single', (await page.locator('text=Livello di rischio incendio').count()) === 1, 'one results panel on the page');
@@ -216,8 +224,20 @@ try {
   info('page.save.buttons', 'buttons starting with Salva: ' + (await page.getByRole('button', { name: /^Salva/ }).allInnerTexts()).join(' | '));
   await shot(page, '05-linked-ambiente', true);
 
-  // ---- 5. scores → Alto
-  await setScore(0, 'inf', 3); await setScore(0, 'si', 3); await setScore(0, 'pi', 3);
+  // ---- 5. a named area is still not assessed: it needs its three scores
+  const hdrNamed = await rowText(page, 0);
+  const helpNamed = await page.locator(HELP).first().innerText();
+  check('area1.named.unscored', /Punteggi incompleti/.test(hdrNamed) && !/Da correggere/.test(hdrNamed) && !/· \d\/9/.test(hdrNamed), 'a named area without scores asks for the scores: ' + hdrNamed.slice(0, 80));
+  check('area1.unscored.save.blocked', (await saveBtn.isDisabled()) && /punteggi incompleti/.test(helpNamed), `save stays closed and says why: "${helpNamed}"`);
+  check('area1.unscored.no.error', (await area(0).locator('text=Valore consentito').count()) === 0, 'no range error under a score nobody has touched');
+  check('area1.unscored.no.measures', (await area(0).locator('text=/\\d+ \\/ \\d+ selezionate/').count()) === 0, 'no recommended measures before a level exists');
+  await setScore(0, 'inf', 3); await setScore(0, 'si', 3);
+  const hdrPartial = await rowText(page, 0);
+  check('area1.partial.unscored', /Punteggi incompleti/.test(hdrPartial) && !/· \d\/9/.test(hdrPartial) && (await saveBtn.isDisabled()), 'two scores out of three are still incomplete: ' + hdrPartial.slice(0, 80));
+  await shot(page, '05b-partial-scores', true);
+
+  // ---- 5b. scores → Alto
+  await setScore(0, 'pi', 3);
   await page.waitForTimeout(400);
   const hdrAlto = await rowText(page, 0);
   check('area1.band.alto', /Alto · 9\/9/.test(hdrAlto), 'row chip: ' + hdrAlto.slice(0, 80));
@@ -265,6 +285,7 @@ try {
   check('add.opens.new', JSON.stringify(await expanded()) === '[false,true]', 'the new area opens and the previous one folds: ' + JSON.stringify(await expanded()));
   check('add.focus.first.field', /#areas\.1\.(ambiente_select|nome)$/.test(await focusId()), 'focus lands in the first field of the new area: ' + (await focusId()));
   info('add.newrow', (await rowText(page, 1)).slice(0, 100));
+  check('add.newrow.unscored', !/· \d\/9/.test(await rowText(page, 1)) && (await header(1).getByRole('img', { name: 'Compilata' }).count()) === 0 && (await area(1).getByRole('radio', { checked: true }).count()) === 0, 'an added area has no level, no "Compilata" mark and no chosen score');
   check('fold.keeps.level', /Alto · 9\/9/.test(await rowText(page, 0)), 'folded area 1 still shows its level: ' + (await rowText(page, 0)).slice(0, 80));
   await page.locator('select[id="areas.1.ambiente_select"]').selectOption(A1.id);
   await setScore(1, 'inf', 2); await setScore(1, 'si', 2); await setScore(1, 'pi', 1);
@@ -273,6 +294,8 @@ try {
   await area(1).getByRole('button', { name: 'Duplica area' }).click(); await page.waitForTimeout(500);
   check('duplicate.count', (await areaCount()) === 3, 'duplicate creates a third area');
   check('duplicate.opens', JSON.stringify(await expanded()) === '[false,false,true]', 'the copy opens: ' + JSON.stringify(await expanded()));
+  const dupScores = await area(2).getByRole('radiogroup').evaluateAll((groups) => groups.map((g) => [...g.querySelectorAll('[role=radio]')].findIndex((r) => r.getAttribute('aria-checked') === 'true') + 1));
+  check('duplicate.copies.scores', JSON.stringify(dupScores) === '[2,2,1]', 'the copy takes the three scores of its source: ' + JSON.stringify(dupScores));
   info('duplicate.result', `dup row: ${(await rowText(page, 2)).slice(0, 60)}; name="${await page.locator('input[id="areas.2.nome"]').inputValue()}"; ambiente=${await page.locator('select[id="areas.2.ambiente_select"]').inputValue()}; note copied=${(await page.locator('textarea[id="areas.2.note"]').inputValue()) !== ''}; focus on ${await focusId()}`);
   const est2 = page.locator('input[id="areas.2.estintori_presenti"]');
   await est2.fill('-1'); await page.waitForTimeout(250);
@@ -311,6 +334,11 @@ try {
   await page.getByRole('button', { name: 'Aggiungi area' }).click(); await page.waitForTimeout(400);
   await page.locator('select[id="areas.2.ambiente_select"]').selectOption(A2.id);
   await page.waitForTimeout(300);
+  const help3 = await page.locator(HELP).first().innerText();
+  check('area3.unscored.save.blocked', (await saveBtn.isDisabled()) && /Prima di salvare: Area 3 .*\(punteggi incompleti\)/.test(help3), `one unscored area among scored ones keeps the save closed: "${help3}"`);
+  await setScore(2, 'inf', 1); await setScore(2, 'si', 1); await setScore(2, 'pi', 1);
+  await page.waitForTimeout(300);
+  check('area3.band.basso', /Basso · 3\/9/.test(await rowText(page, 2)), 'area 3 scored 1-1-1 by hand reads Basso 3/9: ' + (await rowText(page, 2)).slice(0, 80));
   info('footer.3areas', await page.locator(HELP).first().innerText());
 
   // ---- 8. save, re-save

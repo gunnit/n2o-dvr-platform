@@ -28,6 +28,7 @@ import {
   areaRowView,
   areeLabel,
   initialOpenArea,
+  newArea,
   openAfterRemove,
   toggleArea,
 } from "./incendio-areas";
@@ -143,18 +144,17 @@ export const incendioFormSchema = z.object({
 
 export type IncendioFormValues = z.infer<typeof incendioFormSchema>;
 
-export const DEFAULT_AREA: IncendioFormValues["areas"][number] = {
-  ambiente_id: null,
-  nome: "",
-  inf: 1,
-  si: 1,
-  pi: 1,
-  note: "",
-  misure_prevenzione: null,
-  estintori_presenti: 0,
-  idranti_presenti: 0,
-  uscite_emergenza: 0,
-};
+type AreaValues = IncendioFormValues["areas"][number];
+
+/**
+ * A new area for the form. `IncendioFormValues` is the shape of an area that
+ * passes the schema, and a new one does not yet: its three scores are unset
+ * until the assessor picks them (`newArea`). `computeArea`, the score control
+ * and the save guard all read the scores as possibly missing.
+ */
+function blankArea(): AreaValues {
+  return newArea() as unknown as AreaValues;
+}
 
 // ---------------------------------------------------------------------------
 // Level chips: the app's success / warning / danger tones, nothing local.
@@ -180,7 +180,7 @@ export function useIncendioForm(
   const { initial } = options;
   return useForm<IncendioFormValues>({
     resolver: zodResolver(incendioFormSchema),
-    defaultValues: initial ?? { areas: [{ ...DEFAULT_AREA }] },
+    defaultValues: initial ?? { areas: [blankArea()] },
     mode: "onChange",
   });
 }
@@ -294,19 +294,19 @@ export function IncendioForm({ form, onResultChange, ambienti = [] }: IncendioFo
   };
 
   const handleAdd = () => {
-    append({ ...DEFAULT_AREA, nome: "" }, { shouldFocus: false });
+    append(blankArea(), { shouldFocus: false });
     openNew();
   };
 
   // The copy takes the three scores and nothing else: name, quantities and
-  // notes belong to the room they were written for.
+  // notes belong to the room they were written for. Scores not yet chosen
+  // stay unset in the copy.
   const handleDuplicate = (index: number) => {
     const current = watched.areas[index];
     if (!current) return;
     append(
       {
-        ...DEFAULT_AREA,
-        nome: "",
+        ...blankArea(),
         inf: current.inf,
         si: current.si,
         pi: current.pi,

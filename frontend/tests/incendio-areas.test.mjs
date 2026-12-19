@@ -9,6 +9,7 @@ import {
   areeLabel,
   azioneConsigliata,
   initialOpenArea,
+  newArea,
   nextScore,
   openAfterRemove,
   saveHint,
@@ -52,6 +53,47 @@ test("an area whose three scores are not all set has no level yet", () => {
   const row = areaRowView(area({ livello: null, totale: null }));
   assert.equal(row.level, null);
   assert.equal(row.issue, "Punteggi incompleti");
+});
+
+// A new area has no scores, so the form schema calls it invalid. The row has
+// to say what is actually missing: "Da correggere" would send the assessor
+// looking for a wrong field that is not there.
+test("a named area that nobody has scored yet asks for the scores, not for a correction", () => {
+  const row = areaRowView(area({ livello: null, totale: null, valid: false }));
+  assert.equal(row.issue, "Punteggi incompleti");
+  assert.equal(
+    saveHint([row]),
+    "Prima di salvare: Area 1 «Magazzino vernici» (punteggi incompleti).",
+  );
+});
+
+test("a scored area with another field out of range is still to be corrected", () => {
+  assert.equal(
+    areaRowView(area({ livello: "Basso", totale: 3, valid: false })).issue,
+    "Da correggere",
+  );
+});
+
+// --- a new area ------------------------------------------------------------
+
+// Prefilled at 1-1-1 a new area read "Basso · 3/9" and could be archived
+// without anyone having assessed it (audit of 7 Sep 2026, F6).
+test("a new area starts with no name and none of the three scores", () => {
+  const blank = newArea();
+  assert.equal(blank.nome, "");
+  assert.equal(blank.ambiente_id, null);
+  for (const key of ["inf", "si", "pi"]) {
+    assert.equal(blank[key], undefined, key);
+  }
+  assert.deepEqual(
+    [blank.estintori_presenti, blank.idranti_presenti, blank.uscite_emergenza],
+    [0, 0, 0],
+  );
+  assert.equal(blank.misure_prevenzione, null);
+});
+
+test("each new area is its own object", () => {
+  assert.notEqual(newArea(), newArea());
 });
 
 // --- which area is open ----------------------------------------------------

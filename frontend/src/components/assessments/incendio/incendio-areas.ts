@@ -41,15 +41,55 @@ export function areaRowView({
   valid,
 }: AreaRowInput): AreaRowView {
   const name = nome.trim() || null;
+  // The scores come before `valid`: an area nobody has scored also fails the
+  // schema, and "Da correggere" would send the assessor looking for a wrong
+  // field that is not there.
   let issue: string | null = null;
   if (name === null) issue = "Manca il nome";
-  else if (!valid) issue = "Da correggere";
   else if (livello === null) issue = "Punteggi incompleti";
+  else if (!valid) issue = "Da correggere";
   return {
     ordinal: `Area ${index + 1}`,
     name,
     level: livello === null ? null : `${livello} · ${totale}/9`,
     issue,
+  };
+}
+
+// --- a new area --------------------------------------------------------------
+
+export interface NewAreaValues {
+  ambiente_id: null;
+  nome: string;
+  inf: number | undefined;
+  si: number | undefined;
+  pi: number | undefined;
+  note: string;
+  misure_prevenzione: null;
+  estintori_presenti: number;
+  idranti_presenti: number;
+  uscite_emergenza: number;
+}
+
+/**
+ * What a new area starts from. INF, SI and PI are left unset on purpose:
+ * prefilled at 1 the area read "Basso · 3/9" and could be archived without
+ * anyone having assessed it (audit of 7 Sep 2026, F6). Until the assessor
+ * picks the three scores the row says "Punteggi incompleti" and the save
+ * stays closed.
+ */
+export function newArea(): NewAreaValues {
+  return {
+    ambiente_id: null,
+    nome: "",
+    inf: undefined,
+    si: undefined,
+    pi: undefined,
+    note: "",
+    misure_prevenzione: null,
+    estintori_presenti: 0,
+    idranti_presenti: 0,
+    uscite_emergenza: 0,
   };
 }
 

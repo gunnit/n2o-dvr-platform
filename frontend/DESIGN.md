@@ -219,6 +219,7 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 - Inside the open item: plain sections separated by hairlines, title and description on the left and controls on the right from `lg`. No box inside the box.
 - The open row is sticky under the app header from `lg` (`lg:top-14`), so the level chip stays in view while the scores below change. Nothing else on the page is sticky.
 - One results panel per page. Do not repeat the level in a pinned summary, a list of saved rows and an "azione consigliata" card.
+- The green check means the assessor has filled the item in, so a value nobody chose must not earn it. A new area starts with INF, SI and PI unset (`incendio-areas.ts` `newArea`): its row says "Punteggi incompleti", the results panel says "Incompleto" and the save stays closed until the three scores are picked. "Duplica area" copies the scores of its source. This is the one place where the form does not prefill: a default of 1-1-1 is not survey data, it is a level of "Basso" that no one assessed.
 
 ### Score group (`incendio-area.tsx` `ScoreGroup`)
 
