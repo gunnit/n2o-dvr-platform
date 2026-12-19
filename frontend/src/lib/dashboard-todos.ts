@@ -219,10 +219,16 @@ export interface PortfolioStats {
 
 /**
  * The server's counters when they are in, the client list otherwise.
- * Two counters take the list as their floor, because the server's figure is
- * short: "completed" leaves out signed surveys ("firmato"), which every other
- * screen treats as completed, and "in progress" leaves out surveys saved up
- * to a step ("step_N").
+ * Two counters take the list as their floor, because the server counts
+ * something narrower than the label on this screen:
+ * - "completed": the server counts a client only once its survey is signed
+ *   AND a DVR Master has been generated (`aziende.py`, note B5, on purpose).
+ *   This screen has always counted every signed survey ("Completati", "pronti
+ *   per i documenti"), and it still does. The two meanings disagree for a
+ *   client that is signed and has no document yet: which one "Completati"
+ *   should mean is the product owner's call.
+ * - "in progress": the server counts the literal "in_progress" and leaves
+ *   out surveys saved up to a step ("step_N").
  */
 export function portfolioStats(
   clients: readonly TodoClient[],
