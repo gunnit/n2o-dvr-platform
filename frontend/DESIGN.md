@@ -174,6 +174,7 @@ Use the primitives in `src/components/ui/` before writing markup by hand.
 ### Callouts (`ui/callout.tsx`)
 
 - Hairline and a ~5% wash from `TONE_SURFACE`, icon on the left, 13 or 14px text. A callout must not out-shout the content it annotates: no solid fill, no heavy left bar.
+- A list that could not be loaded is not an empty list. When the request fails, show `ui/load-error.tsx` `LoadError` (danger callout, "Riprova") in place of the empty state: "Nessuna azienda registrata" over a failed request tells a consultant their portfolio is gone. `lib/list-phase.ts` `listPhase` decides between loading, error, empty and ready, and rows already on screen win over a failed refresh.
 
 ### Inputs and forms
 

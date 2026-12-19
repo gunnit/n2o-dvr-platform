@@ -21,6 +21,8 @@ import { TodoList } from "@/components/dashboard/todo-list";
 import { useSurveillanceAlerts } from "@/components/dashboard/surveillance-alerts";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 import { FigureStrip } from "@/components/ui/figure-strip";
 import { dashboardStatus } from "@/lib/dashboard-status";
 import {
@@ -71,21 +73,35 @@ export default function DashboardPage() {
   const [aziende, setAziende] = useState<Azienda[]>([]);
   const [kpis, setKpis] = useState<DashboardKpis | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!isAuthenticated) return;
+    // The figures can be missing (the strip falls back to the list); the
+    // list cannot: without it the page would report an empty portfolio.
+    let listFailed = false;
     Promise.all([
-      apiFetch<Azienda[]>("/api/v1/aziende").catch(() => [] as Azienda[]),
+      apiFetch<Azienda[]>("/api/v1/aziende").catch(() => {
+        listFailed = true;
+        return [] as Azienda[];
+      }),
       apiFetch<DashboardKpis>("/api/v1/aziende/dashboard/kpis").catch(
         () => null,
       ),
     ])
       .then(([a, k]) => {
-        setAziende(a);
+        if (!listFailed) setAziende(a);
         setKpis(k);
+        setFailed(listFailed);
       })
       .finally(() => setLoading(false));
-  }, [apiFetch, isAuthenticated]);
+  }, [apiFetch, isAuthenticated, attempt]);
+  const retry = () => {
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading, failed, count: aziende.length });
 
   const stats = useMemo(() => portfolioStats(aziende, kpis), [aziende, kpis]);
 
@@ -151,7 +167,7 @@ export default function DashboardPage() {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="type-h1">Dashboard</h1>
-            {!loading && status && (
+            {phase !== "loading" && phase !== "error" && status && (
               <span
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-sm border px-1.5 py-0.5 text-xs font-medium",
@@ -185,8 +201,10 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {loading ? (
+      {phase === "loading" ? (
         <p className="type-body">Caricamento...</p>
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
       ) : (
         <>
           <TodoList
@@ -205,7 +223,7 @@ export default function DashboardPage() {
             <h2 id="dashboard-clienti" className="type-h2">
               {vocab.companiesHeading}
             </h2>
-            {aziende.length === 0 ? (
+            {phase === "empty" ? (
               <EmptyStateCard
                 icon={Building2}
                 title="Nessuna azienda registrata"

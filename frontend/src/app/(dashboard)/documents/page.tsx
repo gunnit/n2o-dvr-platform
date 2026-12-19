@@ -53,6 +53,8 @@ import { ClientsTable } from "@/components/aziende/clients-table";
 import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
 import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 
 /**
  * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
@@ -81,6 +83,8 @@ function Documents() {
   const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [documenti, setDocumenti] = useState<DocumentoGenerato[]>([]);
   const [loadingAziende, setLoadingAziende] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [loadingDocs, setLoadingDocs] = useState(false);
   const [generatingAll, setGeneratingAll] = useState(false);
   const [generatingTypes, setGeneratingTypes] = useState<Set<string>>(new Set());
@@ -91,10 +95,18 @@ function Documents() {
   // Fetch aziende list
   useEffect(() => {
     apiCall<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoadingAziende(false));
-  }, []);
+  }, [attempt]);
+  const retry = () => {
+    setLoadingAziende(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading: loadingAziende, failed, count: aziende.length });
 
   // Fetch documents for selected azienda
   const fetchDocumenti = useCallback(async () => {
@@ -319,9 +331,11 @@ function Documents() {
 
       {/* The client is picked from the clients table (search, chips, sorting),
           not from a dropdown of every client. */}
-      {loadingAziende ? (
+      {phase === "loading" ? (
         <p className="type-body">Caricamento aziende...</p>
-      ) : aziende.length === 0 ? (
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <EmptyStateCard
           icon={FileText}
           title="Nessuna azienda registrata"

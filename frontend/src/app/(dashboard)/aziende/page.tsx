@@ -6,6 +6,8 @@ import { Building2, Plus } from "lucide-react";
 import type { Azienda } from "@/types";
 import { useApi } from "@/hooks/use-api";
 import { ClientsTable } from "@/components/aziende/clients-table";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 import { useTenantVocabulary } from "@/hooks/use-tenant-vocabulary";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
 import { Callout } from "@/components/ui/callout";
@@ -21,14 +23,24 @@ export default function AziendePage() {
   const vocab = useTenantVocabulary();
   const [aziende, setAziende] = useState<Azienda[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!isAuthenticated) return;
     apiFetch<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
-  }, [apiFetch, isAuthenticated]);
+  }, [apiFetch, isAuthenticated, attempt]);
+  const retry = () => {
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading, failed, count: aziende.length });
 
   // Plan usage, shown next to the heading. A consultant is metered on client
   // companies, a direct tenant on its own sedi — the same rows, a different
@@ -130,9 +142,11 @@ export default function AziendePage() {
         </Callout>
       )}
 
-      {loading ? (
+      {phase === "loading" ? (
         <p className="type-body">Caricamento...</p>
-      ) : aziende.length === 0 ? (
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <div className="rounded-md border border-border bg-white p-14 text-center">
           <Building2 className="mx-auto mb-4 h-10 w-10 text-muted-foreground/40" strokeWidth={1.5} />
           <p className="type-body">Nessuna azienda registrata</p>

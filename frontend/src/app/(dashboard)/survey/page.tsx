@@ -7,6 +7,8 @@ import type { Azienda } from "@/types";
 import { apiCall } from "@/lib/api-client";
 import { ClientsTable, type ClientFilter } from "@/components/aziende/clients-table";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 import { surveyStatusKey, type SurveyStatusKey } from "@/lib/ui/status-map";
 
 // Same chips and order as every other clients table, in the masculine
@@ -30,13 +32,23 @@ const CTA_LABEL: Record<SurveyStatusKey, string> = {
 export default function SurveyPage() {
   const [aziende, setAziende] = useState<Azienda[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     apiCall<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
-  }, []);
+  }, [attempt]);
+  const retry = () => {
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading, failed, count: aziende.length });
 
   return (
     <div className="space-y-6">
@@ -48,9 +60,11 @@ export default function SurveyPage() {
         </p>
       </div>
 
-      {loading ? (
+      {phase === "loading" ? (
         <p className="type-body">Caricamento...</p>
-      ) : aziende.length === 0 ? (
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <EmptyStateCard
           icon={ClipboardList}
           title="Nessuna azienda registrata"

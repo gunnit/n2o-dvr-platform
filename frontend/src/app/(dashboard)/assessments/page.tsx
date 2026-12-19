@@ -36,6 +36,8 @@ import { ClientsTable } from "@/components/aziende/clients-table";
 import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
 import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 
 type AssessmentType = {
   slug: string;
@@ -214,14 +216,24 @@ function AssessmentsIndex() {
   const [aziende, setAziende] = useState<Azienda[]>([]);
   const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [loadingAziende, setLoadingAziende] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
     apiCall<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoadingAziende(false));
-  }, []);
+  }, [attempt]);
+  const retry = () => {
+    setLoadingAziende(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading: loadingAziende, failed, count: aziende.length });
 
   const selectedAzienda = aziende.find((a) => a.id === selectedAziendaId);
 
@@ -246,9 +258,11 @@ function AssessmentsIndex() {
         </p>
       </div>
 
-      {loadingAziende ? (
+      {phase === "loading" ? (
         <p className="type-body">Caricamento aziende…</p>
-      ) : aziende.length === 0 ? (
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <EmptyStateCard
           icon={Building2}
           title="Nessuna azienda registrata"
