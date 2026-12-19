@@ -633,7 +633,9 @@ export default function DuvriListPage() {
                     {d.oggetto_appalto}
                   </CardDescription>
                 </div>
-                <div className="flex gap-2">
+                {/* The three actions wrap: in one line they are wider than a
+                    phone, and the card clipped "Elimina" out of reach. */}
+                <div className="flex flex-wrap gap-2">
                   <Button
                     variant="default"
                     onClick={() => openAnalyze(d)}
