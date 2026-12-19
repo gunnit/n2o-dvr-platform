@@ -114,7 +114,17 @@ function LoginForm() {
         Accedi per riprendere la gestione documentale.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-[34px] flex flex-col gap-[18px]">
+      {/* `method="post"` is for the moment before this page's script has
+          loaded: a submit then is the browser's own, and without a method it
+          is a GET that writes email and password into the address, the
+          history and the server's request log. With POST they travel in the
+          body and the page simply comes back. Once the script is in,
+          `handleSubmit` takes over and nothing changes. */}
+      <form
+        method="post"
+        onSubmit={handleSubmit}
+        className="mt-[34px] flex flex-col gap-[18px]"
+      >
         <div className="flex flex-col gap-[7px]">
           <label htmlFor="email" className={FIELD_LABEL}>
             Email

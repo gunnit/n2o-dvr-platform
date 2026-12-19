@@ -181,8 +181,12 @@ export function RegisterForm({ piano }: { piano: string | null }) {
         </div>
       )}
 
+      {/* `method="post"`: see the note on the sign-in form. A submit before
+          the script has loaded must not write name, email and password into
+          the address. */}
       <form
         ref={formRef}
+        method="post"
         onSubmit={handleSubmit}
         className="mt-[34px] flex flex-col gap-[18px]"
       >
