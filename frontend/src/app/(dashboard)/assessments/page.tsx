@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -30,9 +30,14 @@ import { PROTOCOLLO_SANITARIO_ENABLED } from "@/lib/features";
 import { cn } from "@/lib/utils";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
 import { isDocTypeGated } from "@/hooks/use-entitlements";
-import { Select } from "@/components/ui/select";
-import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { Input } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { ClientsTable } from "@/components/aziende/clients-table";
+import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
+import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 
 type AssessmentType = {
   slug: string;
@@ -191,22 +196,44 @@ const assessmentTypes = allAssessmentTypes.filter(
   (t) => t.slug !== "protocollo-sanitario" || PROTOCOLLO_SANITARIO_ENABLED,
 );
 
+/**
+ * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
+ * boundary above it or `next build` fails.
+ */
 export default function AssessmentsIndexPage() {
+  return (
+    <Suspense fallback={null}>
+      <AssessmentsIndex />
+    </Suspense>
+  );
+}
+
+function AssessmentsIndex() {
   // What the *organization* bought. The other visibility axis — what this
   // *person* may do — is `usePermissions`, and the sidebar already hides this
   // whole section from a role without ASSESSMENTS_WRITE.
   const { entitlements } = useEntitlementsContext();
   const [aziende, setAziende] = useState<Azienda[]>([]);
-  const [selectedAziendaId, setSelectedAziendaId] = useState<string>("");
+  const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [loadingAziende, setLoadingAziende] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
     apiCall<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoadingAziende(false));
-  }, []);
+  }, [attempt]);
+  const retry = () => {
+    setLoadingAziende(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading: loadingAziende, failed, count: aziende.length });
 
   const selectedAzienda = aziende.find((a) => a.id === selectedAziendaId);
 
@@ -231,74 +258,63 @@ export default function AssessmentsIndexPage() {
         </p>
       </div>
 
-      <div className="rounded-md border border-[#e5edf5] bg-white p-5 shadow-stripe-ambient">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
-          <div className="flex-1 space-y-1.5">
-            <Label htmlFor="azienda-select" className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-[#64748d]" strokeWidth={1.75} />
-              Seleziona Azienda
-            </Label>
-            {loadingAziende ? (
-              <p className="text-sm text-[#64748d]">Caricamento aziende…</p>
-            ) : aziende.length === 0 ? (
-              <p className="text-sm text-[#64748d]">
-                Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
-              </p>
-            ) : (
-              <Select
-                id="azienda-select"
-                value={selectedAziendaId}
-                onChange={(e) => setSelectedAziendaId(e.target.value)}
-              >
-                <option value="">— Seleziona un&apos;azienda —</option>
-                {aziende.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {aziendaOptionLabel(a)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </div>
-          <div className="flex-1 space-y-1.5">
-            <Label htmlFor="assessment-search">Cerca valutazione</Label>
-            <input
-              id="assessment-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="MMC, VDT, stress, incendio…"
-              className="h-10 w-full rounded-md border border-[#e5edf5] bg-white px-3 text-sm text-[#061b31] placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.12)]"
-            />
-          </div>
-        </div>
-      </div>
-
-      {!selectedAziendaId ? (
+      {phase === "loading" ? (
+        <p className="type-body">Caricamento aziende…</p>
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <EmptyStateCard
-          icon={FlaskConical}
-          title="Nessuna azienda selezionata"
-          body="Scegli un cliente qui sopra per aprire le sue valutazioni specialistiche."
+          icon={Building2}
+          title="Nessuna azienda registrata"
+          body="Le valutazioni si aprono sempre su un cliente. Registrane uno per iniziare."
+          action={
+            <Link
+              href="/aziende/new"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              Aggiungi azienda
+            </Link>
+          }
         />
+      ) : !selectedAzienda ? (
+        // No dropdown: the client is picked from the same table as on Aziende,
+        // with its search, status chips and sorting.
+        <section aria-labelledby="scegli-azienda" className="space-y-3">
+          <h2 id="scegli-azienda" className="type-h2">
+            Scegli l&apos;azienda
+          </h2>
+          <ClientsTable
+            clients={aziende}
+            onSelect={(a) => setSelectedAziendaId(a.id)}
+            actionLabel={() => "Apri valutazioni"}
+            label="Scegli l'azienda"
+          />
+        </section>
       ) : (
         <div className="space-y-4">
-          {selectedAzienda && (
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
-                Contesto
-              </span>
-              <span className="rounded-full bg-[#f6f9fc] px-2.5 py-0.5 text-[12px] font-medium text-[#273951]">
-                {selectedAzienda.ragione_sociale}
-                {selectedAzienda.sede_operativa_citta && (
-                  <span className="text-[#64748d]">
-                    {" · "}
-                    {selectedAzienda.sede_operativa_citta}
-                  </span>
-                )}
-              </span>
-              <span className="tnum text-[11px] text-[#94a3b8]">
-                {filtered.length} valutazion{filtered.length === 1 ? "e" : "i"}
-              </span>
+          <SelectedClientBar
+            client={selectedAzienda}
+            onChange={
+              aziende.length > 1 ? () => setSelectedAziendaId("") : undefined
+            }
+          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="w-full max-w-sm">
+              <Label htmlFor="assessment-search" className="sr-only">
+                Cerca valutazione
+              </Label>
+              <Input
+                id="assessment-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cerca valutazione: MMC, VDT, stress, incendio…"
+              />
             </div>
-          )}
+            <span className="tnum text-13 text-muted-foreground">
+              {filtered.length} valutazion{filtered.length === 1 ? "e" : "i"}
+            </span>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((t) => {
@@ -313,10 +329,10 @@ export default function AssessmentsIndexPage() {
               // route behind it would end in a 402. The "Non incluso nel piano"
               // link to /billing at the bottom is the one affordance it keeps.
               const cardClass = cn(
-                "group relative flex flex-col gap-3 rounded-md border border-[#e5edf5] bg-white p-[18px] shadow-stripe-ambient transition-[box-shadow,transform,border-color] duration-200",
+                "group relative flex flex-col gap-3 rounded-md border border-border bg-white p-[18px] transition-colors",
                 locked
-                  ? "bg-[#fafbfc] opacity-75"
-                  : "hover:-translate-y-0.5 hover:border-[#d1d9e3] hover:shadow-stripe-elevated"
+                  ? "bg-muted/50 opacity-75"
+                  : "hover:border-primary/40 hover:bg-muted/50"
               );
               const body = (
                 <>
@@ -325,33 +341,33 @@ export default function AssessmentsIndexPage() {
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </Monogram>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-heading text-[15px] font-semibold leading-[1.25] tracking-[-0.005em] text-[#061b31]">
+                      <h3 className="font-heading text-base font-semibold leading-[1.25] tracking-[-0.005em] text-foreground">
                         {t.title}
                       </h3>
-                      <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.04em] text-[#94a3b8]">
+                      <p className="mt-1 text-13 font-medium text-muted-foreground">
                         {t.metodo}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[13px] leading-[1.45] text-[#64748d]">
+                  <p className="text-13 leading-[1.45] text-muted-foreground">
                     {t.description}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between border-t border-[#eef2f7] pt-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#94a3b8]">
+                  <div className="mt-auto flex items-center justify-between border-t border-surface-high pt-3">
+                    <span className="font-mono text-13 text-muted-foreground">
                       /{t.slug}
                     </span>
                     {locked ? (
                       <Link
                         href="/billing"
-                        className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#64748d] hover:text-primary"
+                        className="inline-flex items-center gap-1 text-13 font-semibold text-muted-foreground hover:text-primary"
                       >
                         <Lock className="h-3 w-3" strokeWidth={2.25} />
                         Non incluso nel piano
                       </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-primary transition-transform group-hover:translate-x-0.5">
+                      <span className="inline-flex items-center gap-1 text-13 font-semibold text-primary transition-transform group-hover:translate-x-0.5">
                         Apri
                         <ArrowRight className="h-3 w-3" strokeWidth={2.25} />
                       </span>

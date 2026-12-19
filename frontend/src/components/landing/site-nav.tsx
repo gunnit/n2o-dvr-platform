@@ -138,14 +138,14 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
   const frosted = tone === "light";
 
   const linkTone = frosted
-    ? "text-[#64748d] hover:text-[#061b31]"
+    ? "text-muted-foreground hover:text-foreground"
     : "text-white/78 hover:text-white";
 
   return (
     <>
       <a
         href="#contenuto"
-        className="fixed top-3 left-3 z-80 -translate-y-24 rounded-md bg-white px-4 py-3 text-[14px] font-semibold text-[#061b31] shadow-stripe-deep transition-transform focus-visible:translate-y-0"
+        className="fixed top-3 left-3 z-80 -translate-y-24 rounded-md bg-white px-4 py-3 text-[14px] font-semibold text-foreground shadow-stripe-deep transition-transform focus-visible:translate-y-0"
       >
         Salta al contenuto
       </a>
@@ -156,9 +156,9 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
           // measured 1.61:1; `.dark-section` lifts it to ice blue.
           frosted ? "" : "dark-section",
           frosted
-            ? "border-[#e5edf5] bg-white/[0.86] backdrop-blur-[14px]"
+            ? "border-border bg-white/[0.86] backdrop-blur-[14px]"
             : dark
-              ? "border-white/12 bg-[#061b31]/92 backdrop-blur-[14px]"
+              ? "border-white/12 bg-foreground/92 backdrop-blur-[14px]"
               : "border-transparent bg-transparent",
         ].join(" ")}
       >
@@ -169,7 +169,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
             href="/"
             className={[
               "font-heading text-[15px] font-medium tracking-[0.16em] whitespace-nowrap transition-colors",
-              frosted ? "text-[#061b31]" : "text-white",
+              frosted ? "text-foreground" : "text-white",
             ].join(" ")}
           >
             N2O <span className="opacity-45">·</span> DVR
@@ -192,7 +192,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
                 "text-[14px] whitespace-nowrap transition-colors",
                 onPrezzi
                   ? frosted
-                    ? "font-medium text-[#061b31]"
+                    ? "font-medium text-foreground"
                     : "font-medium text-white"
                   : linkTone,
               ].join(" ")}
@@ -206,7 +206,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
               href="/login"
               className={[
                 "inline-flex h-11 items-center px-3 text-[14px] font-medium whitespace-nowrap transition-colors",
-                frosted ? "text-[#003d74] hover:text-[#1b5594]" : "text-white/88 hover:text-white",
+                frosted ? "text-primary hover:text-primary-hover" : "text-white/88 hover:text-white",
               ].join(" ")}
             >
               Accedi
@@ -216,8 +216,8 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
               className={[
                 "hidden h-10 items-center rounded-md px-4 text-[14px] font-semibold whitespace-nowrap transition-colors sm:inline-flex",
                 frosted
-                  ? "bg-[#003d74] text-white hover:bg-[#1b5594]"
-                  : "bg-white text-[#061b31] hover:bg-[#e5edf5]",
+                  ? "bg-primary text-white hover:bg-primary-hover"
+                  : "bg-white text-foreground hover:bg-surface-highest",
               ].join(" ")}
             >
               Scegli il piano
@@ -233,7 +233,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
               className={[
                 "ml-1 inline-flex size-11 items-center justify-center rounded-lg border transition-colors lg:hidden",
                 frosted
-                  ? "border-[#e5edf5] text-[#061b31] hover:bg-[#f6f9fc]"
+                  ? "border-border text-foreground hover:bg-muted"
                   : "border-white/22 text-white hover:bg-white/12",
               ].join(" ")}
             >
@@ -254,7 +254,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
           aria-modal="true"
           aria-label="Menu"
           onKeyDown={onDialogKeyDown}
-          className="dark-section fixed inset-0 z-70 flex flex-col overflow-y-auto bg-[#061930] lg:hidden"
+          className="dark-section fixed inset-0 z-70 flex flex-col overflow-y-auto bg-foreground lg:hidden"
         >
           <div className="mx-auto flex h-[68px] w-full max-w-[1160px] shrink-0 items-center justify-between border-b border-white/10 px-6 sm:px-7">
             <Link
@@ -305,7 +305,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
             <Link
               href="/prezzi"
               onClick={() => closeMenu(false)}
-              className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-md bg-white text-[15px] font-semibold text-[#061b31] transition-colors hover:bg-[#e5edf5]"
+              className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-md bg-white text-[15px] font-semibold text-foreground transition-colors hover:bg-surface-highest"
             >
               Scegli il piano
               <ArrowRight aria-hidden className="size-4" strokeWidth={1.8} />
@@ -321,7 +321,7 @@ export function SiteNav({ variant = "overlay" }: { variant?: Variant }) {
               Serve aiuto?{" "}
               <a
                 href="mailto:support@dvr-sicurezza.it"
-                className="text-[#a5c8ff] underline underline-offset-[3px]"
+                className="text-primary-light underline underline-offset-[3px]"
               >
                 support@dvr-sicurezza.it
               </a>

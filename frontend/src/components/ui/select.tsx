@@ -38,9 +38,9 @@ function Select({
     <select
       data-slot="select"
       className={cn(
-        "w-full min-w-0 appearance-none rounded-md border border-[#e5edf5] bg-white bg-no-repeat pr-9 text-sm text-[#061b31] transition-colors outline-none",
+        "w-full min-w-0 appearance-none rounded-md border border-border bg-white bg-no-repeat pr-9 text-sm text-foreground transition-colors outline-none",
         "focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20",
-        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-[#f6f9fc] disabled:opacity-60",
+        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60",
         "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         size === "sm" ? "h-9 pl-2.5" : "h-10 pl-3",
         className,

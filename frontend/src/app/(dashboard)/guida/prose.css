@@ -1,5 +1,6 @@
 /* Scoped prose styles for the user guide.
-   Matches DESIGN.md (N2O navy brand + Plus Jakarta Sans / Inter).
+   A reading surface, so it has its own steps (DESIGN.md §3 "Prose"): 15px
+   body, 24 / 20 / 16px headings at weight 600 in the app's typeface.
    Hand-tuned rather than pulling in @tailwindcss/typography. */
 
 .guida-prose {
@@ -11,20 +12,20 @@
 
 .guida-prose h1 {
   font-family: var(--font-heading);
-  font-weight: 300;
-  font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   color: #061b31;
   margin: 0 0 0.75rem;
 }
 
 .guida-prose h2 {
   font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: #061b31;
   margin: 2.5rem 0 1rem;
   padding-top: 0.5rem;
@@ -33,10 +34,10 @@
 
 .guida-prose h3 {
   font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.125rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.375;
+  letter-spacing: -0.005em;
   color: #061b31;
   margin: 1.75rem 0 0.5rem;
   scroll-margin-top: 80px;
@@ -177,9 +178,6 @@
   height: auto;
   border-radius: 8px;
   border: 1px solid #e5edf5;
-  box-shadow:
-    rgba(50, 50, 93, 0.12) 0px 12px 24px -18px,
-    rgba(0, 0, 0, 0.06) 0px 8px 16px -12px;
   display: block;
   margin: 1.25rem auto;
 }

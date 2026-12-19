@@ -43,7 +43,7 @@ export function DocumentCard({
   className,
   children,
 }: {
-  /** Category rail colour, e.g. `bg-[#003d74]`. */
+  /** Category rail colour, e.g. `bg-primary`. */
   rail: string;
   /** Category texture path; omitted for cards with no known category. */
   texture?: string;
@@ -58,12 +58,11 @@ export function DocumentCard({
     <div
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-md border bg-white",
-        // Ambient at rest, elevated on hover — DESIGN.md §6 levels 1 and 3.
-        // Radius stays at 6px: the neighbouring panels are all rounded-md and
-        // §7 rules out 12px+ on cards.
-        "shadow-stripe-ambient transition-[box-shadow,border-color] duration-200",
-        "hover:border-[#d1d9e3] hover:shadow-stripe-elevated",
-        ready ? "border-[#dbe7f2]" : "border-[#e5edf5]",
+        // Flat and outlined; hover darkens the hairline (DESIGN.md §6: shadows
+        // are for things that float). Radius stays at 6px: the neighbouring
+        // panels are all rounded-md and §7 rules out 12px+ on cards.
+        "transition-colors hover:border-primary/40",
+        ready ? "border-primary/15" : "border-border",
         // Drained, but not desaturated. Saturation loss turned the navy
         // "Genera" on a DVR-blocked card grey, i.e. indistinguishable from a
         // disabled one — and that button is deliberately still clickable so the
@@ -116,11 +115,11 @@ export function DocumentCardHeader({
         <Icon className="h-5 w-5" strokeWidth={1.75} />
       </Monogram>
       <div className="min-w-0 flex-1">
-        <h4 className="font-heading text-[14.5px] font-semibold leading-[1.3] tracking-[-0.005em] text-[#061b31]">
+        <h4 className="font-heading text-sm font-semibold leading-[1.3] tracking-[-0.005em] text-foreground">
           {title}
         </h4>
         {eyebrow && (
-          <p className="mt-1 text-[11.5px] leading-[1.35] text-[#94a3b8]">
+          <p className="mt-1 text-13 leading-[1.35] text-muted-foreground">
             {eyebrow}
           </p>
         )}
@@ -148,7 +147,7 @@ export function DocumentStatusBadge({
     <span
       title={title}
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-2 py-[3px] text-[11.5px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-md border px-2 py-[3px] text-xs font-medium whitespace-nowrap",
         DOC_STATUS_TONE_CLASS[config.tone],
         className,
       )}
@@ -182,14 +181,14 @@ export function DocumentCardMeta({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-[#64748d]",
+        "flex flex-wrap items-center gap-x-1.5 gap-y-1 text-13 text-muted-foreground",
         className,
       )}
     >
       {shown.map((item, i) => (
         <Fragment key={i}>
           {i > 0 && (
-            <span aria-hidden className="text-[#cbd5e1]">
+            <span aria-hidden className="text-muted-foreground/40">
               ·
             </span>
           )}
@@ -210,7 +209,7 @@ export function DocumentCardActions({
   return (
     <div
       className={cn(
-        "mt-auto flex flex-wrap items-center gap-1.5 border-t border-[#eef2f7] pt-3",
+        "mt-auto flex flex-wrap items-center gap-1.5 border-t border-surface-high pt-3",
         className,
       )}
     >

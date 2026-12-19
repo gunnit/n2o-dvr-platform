@@ -278,7 +278,7 @@ export const EditableParagraph = memo(function EditableParagraph({
             }}
             title="Ripristina il testo originale"
             aria-label="Ripristina il testo originale"
-            className="inline-flex items-center gap-1 rounded-sm border border-[#e5edf5] bg-white px-1.5 py-0.5 text-[10px] font-medium text-[#273951] normal-case shadow-stripe-ambient transition-colors hover:bg-[#f6f9fc]"
+            className="inline-flex items-center gap-1 rounded-sm border border-border bg-white px-1.5 py-0.5 text-[10px] font-medium text-label normal-case shadow-stripe-ambient transition-colors hover:bg-muted"
           >
             <RotateCcw className="h-2.5 w-2.5" strokeWidth={2} />
             Ripristina
@@ -317,7 +317,7 @@ export const EditableParagraph = memo(function EditableParagraph({
           onKeyDown={handleStaticKeyDown}
           className={cn(
             baseClassName,
-            "cursor-edit rounded-sm transition-shadow hover:ring-1 hover:ring-[#a5c8ff] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary",
+            "cursor-edit rounded-sm transition-shadow hover:ring-1 hover:ring-primary-light focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary",
           )}
         >
           {staticContent}

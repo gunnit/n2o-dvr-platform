@@ -57,15 +57,15 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
         "flex flex-col rounded-[10px] border p-6 sm:px-6 sm:py-7",
         "lg:row-span-7 lg:grid lg:grid-rows-subgrid lg:gap-0",
         dark
-          ? "dark-section border-[#061b31] bg-[#061b31] shadow-stripe-standard"
+          ? "dark-section border-foreground bg-foreground shadow-stripe-standard"
           : plan.featured
-            ? "border-[#003d74] bg-white shadow-stripe-elevated"
-            : "border-[#e5edf5] bg-white shadow-stripe-standard",
+            ? "border-primary bg-white shadow-stripe-elevated"
+            : "border-border bg-white shadow-stripe-standard",
       ].join(" ")}
     >
       <div className="flex items-center justify-between gap-3">
         <p
-          className={`font-heading text-[19px] font-medium tracking-[-0.015em] ${dark ? "text-white" : "text-[#061b31]"}`}
+          className={`font-heading text-[19px] font-medium tracking-[-0.015em] ${dark ? "text-white" : "text-foreground"}`}
         >
           {plan.name}
         </p>
@@ -74,7 +74,7 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
         {plan.featured && (
           <span
             className={`shrink-0 rounded-[4px] px-2 py-[3px] text-[10.5px] font-semibold tracking-[0.08em] uppercase ${
-              dark ? "bg-white text-[#061b31]" : "bg-[#003d74] text-white"
+              dark ? "bg-white text-foreground" : "bg-primary text-white"
             }`}
           >
             Consigliato
@@ -82,20 +82,20 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
         )}
       </div>
       <p
-        className={`mt-1.5 min-h-10 text-[13.5px] leading-[1.5] ${dark ? "text-white/62" : "text-[#64748d]"}`}
+        className={`mt-1.5 min-h-10 text-[13.5px] leading-[1.5] ${dark ? "text-white/62" : "text-muted-foreground"}`}
       >
         {plan.audience}
       </p>
       <p
-        className={`tnum mt-[22px] font-heading text-[34px] font-light tracking-[-0.03em] ${dark ? "text-white" : "text-[#061b31]"}`}
+        className={`tnum mt-[22px] font-heading text-[34px] font-light tracking-[-0.03em] ${dark ? "text-white" : "text-foreground"}`}
       >
         {plan.price}
       </p>
-      <p className={`mt-1 text-[12.5px] ${dark ? "text-white/60" : "text-[#64748d]"}`}>
+      <p className={`mt-1 text-[12.5px] ${dark ? "text-white/60" : "text-muted-foreground"}`}>
         {plan.priceNote}
       </p>
       <p
-        className={`mt-3 rounded-[4px] px-2.5 py-[7px] text-[12.5px] ${dark ? "bg-white/8 text-white/82" : "bg-[#f6f9fc] text-[#273951]"}`}
+        className={`mt-3 rounded-[4px] px-2.5 py-[7px] text-[12.5px] ${dark ? "bg-white/8 text-white/82" : "bg-muted text-label"}`}
       >
         {plan.setupNote}
       </p>
@@ -104,7 +104,7 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
         {plan.features.map((feature) => (
           <li
             key={feature}
-            className={`flex gap-[9px] text-[13.5px] leading-[1.45] ${dark ? "text-white/82" : "text-[#273951]"}`}
+            className={`flex gap-[9px] text-[13.5px] leading-[1.45] ${dark ? "text-white/82" : "text-label"}`}
           >
             {/* A check, not an em dash: the comparison table below uses "—"
                 to mean *not* included, and the same glyph cannot carry both
@@ -112,7 +112,7 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
             <Check
               aria-hidden
               strokeWidth={2.5}
-              className={`mt-[3px] size-[13px] shrink-0 ${dark ? "text-[#a5c8ff]" : "text-[#003d74]"}`}
+              className={`mt-[3px] size-[13px] shrink-0 ${dark ? "text-primary-light" : "text-primary"}`}
             />
             {feature}
           </li>
@@ -125,8 +125,8 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
           className={[
             "mt-6 inline-flex h-11 items-center justify-center rounded-[4px] text-[14.5px] font-medium transition-colors",
             plan.featured
-              ? "bg-[#003d74] text-white hover:bg-[#1b5594]"
-              : "border border-[#003d74] bg-white text-[#003d74] hover:bg-[#f6f9fc]",
+              ? "bg-primary text-white hover:bg-primary-hover"
+              : "border border-primary bg-white text-primary hover:bg-muted",
           ].join(" ")}
         >
           {plan.ctaLabel}
@@ -137,10 +137,10 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
           className={[
             "mt-6 inline-flex h-11 items-center justify-center rounded-[4px] text-[14.5px] font-medium transition-colors",
             dark
-              ? "bg-white text-[#061b31] hover:bg-[#e5edf5]"
+              ? "bg-white text-foreground hover:bg-surface-highest"
               : plan.featured
-                ? "bg-[#003d74] text-white hover:bg-[#1b5594]"
-                : "border border-[#003d74] bg-white text-[#003d74] hover:bg-[#f6f9fc]",
+                ? "bg-primary text-white hover:bg-primary-hover"
+                : "border border-primary bg-white text-primary hover:bg-muted",
           ].join(" ")}
         >
           {plan.ctaLabel}
@@ -153,7 +153,7 @@ function PlanCard({ plan, signedIn }: { plan: PricingPlan; signedIn: boolean }) 
 function ComparisonTable({ audience }: { audience: Audience }) {
   const table = COMPARISON[audience];
   const headCell =
-    "border-b border-[#e5edf5] px-[18px] py-3.5 text-left text-[13.5px] font-semibold";
+    "border-b border-border px-[18px] py-3.5 text-left text-[13.5px] font-semibold";
   // The label column stays pinned while the plan columns scroll, so a reader
   // 400px into the horizontal scroll still knows which row they are on.
   // `inset` shadow rather than `border-r`: with border-collapse a real border
@@ -163,19 +163,19 @@ function ComparisonTable({ audience }: { audience: Audience }) {
 
   return (
     <div className="mt-16">
-      <h2 className="font-heading text-[24px] font-light tracking-[-0.022em] text-[#061b31]">
+      <h2 className="font-heading text-[24px] font-light tracking-[-0.022em] text-foreground">
         Confronto completo
       </h2>
-      <p className="mt-1.5 text-[12.5px] text-[#64748d] lg:hidden">
+      <p className="mt-1.5 text-[12.5px] text-muted-foreground lg:hidden">
         Scorri la tabella in orizzontale per confrontare tutti i piani.
       </p>
-      <div className="mt-5 overflow-x-auto rounded-[10px] border border-[#e5edf5] bg-white shadow-stripe-standard">
+      <div className="mt-5 overflow-x-auto rounded-[10px] border border-border bg-white shadow-stripe-standard">
         <table className="w-full min-w-[760px] border-collapse text-[13.5px]">
           <thead>
-            <tr className="bg-[#f6f9fc]">
+            <tr className="bg-muted">
               <th
                 scope="col"
-                className={`${stickyLabel} z-20 border-b border-[#e5edf5] bg-[#f6f9fc] px-[22px] py-3.5 text-left text-[11.5px] font-semibold tracking-[0.08em] text-[#273951] uppercase`}
+                className={`${stickyLabel} z-20 border-b border-border bg-muted px-[22px] py-3.5 text-left text-[11.5px] font-semibold tracking-[0.08em] text-label uppercase`}
               >
                 Caratteristica
               </th>
@@ -183,7 +183,7 @@ function ComparisonTable({ audience }: { audience: Audience }) {
                 <th
                   key={col}
                   scope="col"
-                  className={`${headCell} ${i === table.highlight ? "text-[#003d74]" : "text-[#061b31]"}`}
+                  className={`${headCell} ${i === table.highlight ? "text-primary" : "text-foreground"}`}
                 >
                   {col}
                 </th>
@@ -195,7 +195,7 @@ function ComparisonTable({ audience }: { audience: Audience }) {
               <tr key={label} className="group">
                 <th
                   scope="row"
-                  className={`${stickyLabel} border-b border-[#eef2f7] bg-white px-[22px] py-[13px] text-left font-normal text-[#64748d] group-hover:bg-[#f9fbfd]`}
+                  className={`${stickyLabel} border-b border-surface-high bg-white px-[22px] py-[13px] text-left font-normal text-muted-foreground group-hover:bg-muted/60`}
                 >
                   {label}
                 </th>
@@ -203,18 +203,18 @@ function ComparisonTable({ audience }: { audience: Audience }) {
                   <td
                     key={`${label}-${table.columns[i]}`}
                     className={[
-                      "tnum border-b border-[#eef2f7] px-[18px] py-[13px]",
+                      "tnum border-b border-surface-high px-[18px] py-[13px]",
                       // Tracking a row across five columns needs a hover
                       // target; the highlighted column keeps its own tint so
                       // it stays legible as a band under the cursor.
                       i === table.highlight
-                        ? "bg-[#f6f9fc] group-hover:bg-[#eaf1f8]"
-                        : "group-hover:bg-[#f9fbfd]",
+                        ? "bg-muted group-hover:bg-surface-high"
+                        : "group-hover:bg-muted/60",
                       value === "Sì"
-                        ? "text-[#108c3d]"
+                        ? "text-success"
                         : value === "—"
-                          ? "text-[#64748d]"
-                          : "text-[#061b31]",
+                          ? "text-muted-foreground"
+                          : "text-foreground",
                     ].join(" ")}
                   >
                     {value}
@@ -225,7 +225,7 @@ function ComparisonTable({ audience }: { audience: Audience }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 max-w-[88ch] text-[13px] leading-[1.6] text-[#64748d]">
+      <p className="mt-4 max-w-[88ch] text-[13px] leading-[1.6] text-muted-foreground">
         {table.note}
       </p>
     </div>
@@ -235,31 +235,31 @@ function ComparisonTable({ audience }: { audience: Audience }) {
 function AddOns({ audience }: { audience: Audience }) {
   return (
     <div className="mt-14">
-      <h2 className="font-heading text-[24px] font-light tracking-[-0.022em] text-[#061b31]">
+      <h2 className="font-heading text-[24px] font-light tracking-[-0.022em] text-foreground">
         Add-on
       </h2>
-      <div className="mt-5 grid gap-px overflow-hidden rounded-[10px] border border-[#e5edf5] bg-[#e5edf5] sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-px overflow-hidden rounded-[10px] border border-border bg-surface-highest sm:grid-cols-2 lg:grid-cols-3">
         {ADDONS[audience].map((addon) => (
           <div key={addon.name} className="bg-white px-6 py-[22px]">
-            <p className="text-[14.5px] font-medium text-[#061b31]">{addon.name}</p>
-            <p className="tnum mt-2 font-heading text-[20px] font-light text-[#003d74]">
+            <p className="text-[14.5px] font-medium text-foreground">{addon.name}</p>
+            <p className="tnum mt-2 font-heading text-[20px] font-light text-primary">
               {addon.price}
               {addon.per && (
-                <span className="text-[13px] text-[#64748d]">{addon.per}</span>
+                <span className="text-[13px] text-muted-foreground">{addon.per}</span>
               )}
             </p>
             {addon.note && (
-              <p className="mt-2 text-[12.5px] leading-[1.5] text-[#64748d]">
+              <p className="mt-2 text-[12.5px] leading-[1.5] text-muted-foreground">
                 {addon.note}
               </p>
             )}
           </div>
         ))}
       </div>
-      <p className="mt-4 text-[13px] leading-[1.6] text-[#64748d]">
+      <p className="mt-4 text-[13px] leading-[1.6] text-muted-foreground">
         Gli add-on e i costi di onboarding sono fatturati separatamente
         dall&apos;abbonamento: scrivici a{" "}
-        <a className="text-[#003d74] hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>
+        <a className="text-primary hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>
           {SUPPORT_EMAIL}
         </a>{" "}
         e li aggiungiamo al tuo contratto.
@@ -319,7 +319,7 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
     <>
       <section
         id="top"
-        className="dark-section relative overflow-hidden bg-[#061b31] pt-[104px] sm:pt-[132px]"
+        className="dark-section relative overflow-hidden bg-foreground pt-[104px] sm:pt-[132px]"
       >
         <div
           aria-hidden
@@ -329,7 +329,7 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
             It used to be an empty `<div className="h-16" />` doing padding's
             job as a sibling of the copy. */}
         <div className="relative mx-auto w-full max-w-[1160px] px-6 pb-16 sm:px-7">
-          <p className="landing-rise mb-[18px] text-[12px] font-medium tracking-[0.16em] text-[#a5c8ff] uppercase">
+          <p className="landing-rise mb-[18px] text-[12px] font-medium tracking-[0.16em] text-primary-light uppercase">
             Prezzi
           </p>
           <h1
@@ -371,7 +371,7 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
                   className={[
                     "cursor-pointer rounded-[5px] px-[22px] py-[11px] text-[14.5px] font-medium transition-colors",
                     on
-                      ? "bg-white text-[#061b31]"
+                      ? "bg-white text-foreground"
                       : "bg-transparent text-white/78 hover:text-white",
                   ].join(" ")}
                 >
@@ -388,7 +388,7 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
         id={audience}
         role="tabpanel"
         aria-labelledby={`tab-${audience}`}
-        className="scroll-mt-20 border-b border-[#e5edf5] bg-[#f6f9fc]"
+        className="scroll-mt-20 border-b border-border bg-muted"
       >
         <div className="mx-auto w-full max-w-[1160px] px-6 pb-[84px] sm:px-7">
           <div
@@ -411,12 +411,12 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
           </div>
 
           {audience === "aziende" && (
-            <div className="mt-9 grid gap-9 rounded-[10px] border border-[#e5edf5] bg-white px-[26px] py-[22px] md:grid-cols-2">
+            <div className="mt-9 grid gap-9 rounded-[10px] border border-border bg-white px-[26px] py-[22px] md:grid-cols-2">
               <div>
-                <p className="text-[11.5px] font-semibold tracking-[0.1em] text-[#003d74] uppercase">
+                <p className="text-[11.5px] font-semibold tracking-[0.1em] text-primary uppercase">
                   Non è un DVR fai-da-te
                 </p>
-                <p className="mt-2.5 text-[14px] leading-[1.6] text-[#64748d]">
+                <p className="mt-2.5 text-[14px] leading-[1.6] text-muted-foreground">
                   Il datore di lavoro firma il documento e ne porta la
                   responsabilità. La piattaforma scrive struttura, calcoli e
                   testi; la revisione con controfirma di un RSPP certificato è
@@ -424,10 +424,10 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
                 </p>
               </div>
               <div>
-                <p className="text-[11.5px] font-semibold tracking-[0.1em] text-[#003d74] uppercase">
+                <p className="text-[11.5px] font-semibold tracking-[0.1em] text-primary uppercase">
                   A chi sono pensati
                 </p>
-                <p className="mt-2.5 text-[14px] leading-[1.6] text-[#64748d]">
+                <p className="mt-2.5 text-[14px] leading-[1.6] text-muted-foreground">
                   Imprese che documentano la propria sicurezza, entro i limiti
                   di sedi e addetti di ciascun piano. Restano fuori il POS del
                   cantiere temporaneo o mobile e il manuale HACCP: non sono
@@ -435,7 +435,7 @@ export function PricingTabs({ signedIn }: { signedIn: boolean }) {
                   partner, che mantiene il cliente. Se la tua impresa rientra in
                   questi casi{" "}
                   <a
-                    className="text-[#003d74] hover:underline"
+                    className="text-primary hover:underline"
                     href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
                       "Richiesta studio partner — N2O DVR"
                     )}`}

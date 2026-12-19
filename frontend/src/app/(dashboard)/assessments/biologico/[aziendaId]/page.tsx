@@ -224,13 +224,13 @@ export default function BiologicoAssessmentPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Rischio Biologico</Badge>
             <span>D.Lgs. 81/2008 · Titolo X</span>
             {dirty && (
               <Badge
                 variant="outline"
-                className="border-[rgba(155,104,41,0.34)] bg-[rgba(155,104,41,0.1)] text-[#8a5c23]"
+                className="border-[rgba(155,104,41,0.34)] bg-[rgba(155,104,41,0.1)] text-warning-ink"
               >
                 Modifiche non salvate
               </Badge>
@@ -246,10 +246,10 @@ export default function BiologicoAssessmentPage({
       {savedSummary.length > 0 && (
         <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
           <CardContent className="py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-[#0c6b2f]">
+            <p className="text-13 font-medium text-success-ink">
               Valutazioni archiviate
             </p>
-            <ul className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
+            <ul className="mt-2 grid grid-cols-1 gap-2 text-13 sm:grid-cols-3">
               {savedSummary.map((s) => (
                 <li
                   key={s.settore}
@@ -281,7 +281,7 @@ export default function BiologicoAssessmentPage({
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-sm font-medium">Salva valutazione</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               {result
                 ? `Livello corrente: ${result.livello}. ${
                     result.unanswered.length > 0
@@ -293,10 +293,10 @@ export default function BiologicoAssessmentPage({
             {saveMessage && (
               <p
                 className={cn(
-                  "mt-1 text-xs",
+                  "mt-1 text-13",
                   saveMessage.startsWith("Errore")
                     ? "text-destructive"
-                    : "text-[#0c6b2f]",
+                    : "text-success-ink",
                 )}
               >
                 {saveMessage}
@@ -311,7 +311,7 @@ export default function BiologicoAssessmentPage({
         </CardContent>
       </Card>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         Bozza salvata in locale (chiave: <code>biologico-draft-{aziendaId}</code>)
       </p>
     </div>

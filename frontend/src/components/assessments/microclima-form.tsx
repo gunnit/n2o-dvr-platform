@@ -143,22 +143,22 @@ function CategoryBadge({
 }) {
   if (category === "FUORI_SOGLIA") {
     return (
-      <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-xs font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+      <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
         Fuori soglia
       </span>
     );
   }
   const tone = compliant
     ? category === "A"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
       : category === "B"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
-      : "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]"
-    : "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]";
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
+      : "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]"
+    : "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]";
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium ring-1",
+        "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
         tone,
       )}
     >
@@ -189,11 +189,11 @@ function NumericField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <Label className="text-xs">
+        <Label className="text-13">
           {label}
           <span className="ml-1 font-normal text-muted-foreground">({unit})</span>
         </Label>
-        <span className="text-[11px] tabular-nums text-muted-foreground">
+        <span className="text-13 tabular-nums text-muted-foreground">
           {value.toFixed(unit === "clo" || unit === "met" || unit === "m/s" ? 2 : 1)}
         </span>
       </div>
@@ -211,7 +211,7 @@ function NumericField({
           if (!isNaN(n)) onChange(n);
         }}
       />
-      {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-13 text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -413,7 +413,7 @@ export function MicroclimaPmvForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Comfort termico (PMV/PPD)</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 ISO 7730:2006 · scala −3 (molto freddo) … +3 (molto caldo)
               </CardDescription>
             </div>
@@ -422,7 +422,7 @@ export function MicroclimaPmvForm({
                 <div className="text-2xl font-semibold tabular-nums">
                   {result ? fmtNum(result.pmv, 2) : "—"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   PMV
                 </div>
               </div>
@@ -430,7 +430,7 @@ export function MicroclimaPmvForm({
                 <div className="text-2xl font-semibold tabular-nums">
                   {result ? fmtNum(result.ppd, 1, "%") : "—"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   PPD
                 </div>
               </div>
@@ -440,7 +440,7 @@ export function MicroclimaPmvForm({
                   compliant={result.compliant}
                 />
               ) : (
-                <Badge variant="secondary" className="text-xs">
+                <Badge variant="secondary" className="text-13">
                   {loading ? "…" : "—"}
                 </Badge>
               )}
@@ -456,7 +456,7 @@ export function MicroclimaPmvForm({
                 style={{ left: `calc(${pmvPct}% - 1px)` }}
               />
             </div>
-            <div className="flex justify-between text-[10px] uppercase tracking-wide text-muted-foreground">
+            <div className="flex justify-between text-13 text-muted-foreground">
               <span>−3 freddo</span>
               <span>−1</span>
               <span>0 neutro</span>
@@ -464,7 +464,7 @@ export function MicroclimaPmvForm({
               <span>+3 caldo</span>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-13">
             <Badge variant="outline" className="tabular-nums">
               Sensazione: {result ? result.sensation : "—"}
             </Badge>
@@ -473,8 +473,8 @@ export function MicroclimaPmvForm({
               className={cn(
                 "tabular-nums",
                 result?.compliant
-                  ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
-                  : "border-[rgba(199,42,58,0.4)] text-[#b01e2e]",
+                  ? "border-[rgba(16,140,61,0.4)] text-success-ink"
+                  : "border-[rgba(199,42,58,0.4)] text-danger-ink",
               )}
             >
               {result
@@ -488,7 +488,7 @@ export function MicroclimaPmvForm({
               // result Badge in a status row, not under a submit button. It
               // still needs announcing — the calculation silently not having
               // happened is exactly what an operator must not miss.
-              <span role="alert" className="text-[11px] text-destructive">
+              <span role="alert" className="text-13 text-destructive">
                 {error}
               </span>
             )}
@@ -500,7 +500,7 @@ export function MicroclimaPmvForm({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-sm">Scenari predefiniti</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Applica valori plausibili per una tipologia di ambiente, poi modifica.
           </CardDescription>
         </CardHeader>
@@ -509,7 +509,6 @@ export function MicroclimaPmvForm({
             <Button
               key={p.id}
               variant="outline"
-              size="sm"
               onClick={() => applyPreset(p)}
               title={p.hint}
             >
@@ -523,7 +522,7 @@ export function MicroclimaPmvForm({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-sm">Parametri microclimatici</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Sei parametri per il calcolo PMV/PPD. Il calcolo server-side è
             iterativo (ISO 7730) e si aggiorna automaticamente.
           </CardDescription>
@@ -596,7 +595,7 @@ export function MicroclimaPmvForm({
         <CardContent className="space-y-3 py-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
             <div>
-              <Label htmlFor="pmv-nome-area" className="text-xs">
+              <Label htmlFor="pmv-nome-area" className="text-13">
                 Nome / identificativo area
               </Label>
               <Input
@@ -618,10 +617,10 @@ export function MicroclimaPmvForm({
           {saveMessage && (
             <p
               className={cn(
-                "text-xs",
+                "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}
@@ -632,13 +631,13 @@ export function MicroclimaPmvForm({
 
       {/* Reset */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente
         </div>
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-13 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>
@@ -695,14 +694,14 @@ export const DEFAULT_PHS_INPUTS: PhsInputs = {
 function LivelloBadge({ livello }: { livello: string }) {
   const tone =
     livello === "ACCETTABILE"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
       : livello === "LIMITE"
-      ? "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]"
-      : "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]";
+      ? "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]"
+      : "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]";
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium ring-1",
+        "inline-flex items-center rounded-md px-2.5 py-1 text-13 font-medium ring-1",
         tone,
       )}
     >
@@ -724,8 +723,9 @@ function ChoiceButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium ring-1 transition-colors",
+        "inline-flex min-h-9 min-w-10 items-center justify-center rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? "bg-primary/10 text-primary ring-primary/40"
           : "bg-background text-muted-foreground ring-border hover:bg-muted",
@@ -938,7 +938,7 @@ export function MicroclimaPhsForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Stress termico (PHS)</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 ISO 7933:2023 · Dlim = tempo massimo di esposizione
               </CardDescription>
             </div>
@@ -947,21 +947,21 @@ export function MicroclimaPhsForm({
                 <div className="text-2xl font-semibold tabular-nums">
                   {result ? fmtNum(result.d_lim, 0, "′") : "—"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   Dlim
                 </div>
               </div>
               {result ? (
                 <LivelloBadge livello={result.livello} />
               ) : (
-                <Badge variant="secondary" className="text-xs">
+                <Badge variant="secondary" className="text-13">
                   {loading ? "…" : "—"}
                 </Badge>
               )}
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-2 pt-4 text-xs sm:grid-cols-4">
+        <CardContent className="grid grid-cols-2 gap-2 pt-4 text-13 sm:grid-cols-4">
           <div className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2">
             <span className="text-muted-foreground">T corporea</span>
             <span className="font-medium tabular-nums">
@@ -988,7 +988,7 @@ export function MicroclimaPhsForm({
           </div>
         </CardContent>
         {error && (
-          <div className="border-t px-6 py-2 text-[11px] text-destructive">
+          <div className="border-t px-6 py-2 text-13 text-destructive">
             {error}
           </div>
         )}
@@ -998,7 +998,7 @@ export function MicroclimaPhsForm({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-sm">Parametri ambientali</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Range ISO 7933: Ta 15–50 °C, Tr 15–60 °C, Va 0–3 m/s, M 1.0–7.5 met,
             Icl 0.1–1.0 clo.
           </CardDescription>
@@ -1070,7 +1070,7 @@ export function MicroclimaPhsForm({
             hint="Durata turno o sessione valutata. Max 480 min."
           />
           <div className="space-y-1.5">
-            <Label className="text-xs">Postura</Label>
+            <Label className="text-13">Postura</Label>
             <div className="flex flex-wrap gap-1.5">
               <ChoiceButton
                 label="In piedi"
@@ -1090,7 +1090,7 @@ export function MicroclimaPhsForm({
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Condizioni del lavoratore</Label>
+            <Label className="text-13">Condizioni del lavoratore</Label>
             <div className="flex flex-wrap gap-1.5">
               <ChoiceButton
                 label={inputs.acclimatized ? "Acclimatato" : "Non acclimatato"}
@@ -1114,7 +1114,7 @@ export function MicroclimaPhsForm({
         <CardContent className="space-y-3 py-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
             <div>
-              <Label htmlFor="phs-nome-area" className="text-xs">
+              <Label htmlFor="phs-nome-area" className="text-13">
                 Nome / identificativo area
               </Label>
               <Input
@@ -1136,10 +1136,10 @@ export function MicroclimaPhsForm({
           {saveMessage && (
             <p
               className={cn(
-                "text-xs",
+                "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}
@@ -1150,13 +1150,13 @@ export function MicroclimaPhsForm({
 
       {/* Reset */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente
         </div>
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-13 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>
@@ -1255,10 +1255,10 @@ function FrostbiteBadge({ risk }: { risk: string }) {
   }
   const tone =
     risk === "BASSO"
-      ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
+      ? "border-[rgba(16,140,61,0.4)] text-success-ink"
       : risk === "MODERATO"
-      ? "border-[rgba(245,158,11,0.4)] text-[#8a5c23]"
-      : "border-[rgba(199,42,58,0.4)] text-[#b01e2e]";
+      ? "border-[rgba(245,158,11,0.4)] text-warning-ink"
+      : "border-[rgba(199,42,58,0.4)] text-danger-ink";
   return (
     <Badge variant="outline" className={cn("tabular-nums", tone)}>
       Congelamento: {risk}
@@ -1492,7 +1492,7 @@ export function MicroclimaIreqForm({
               <CardTitle className="text-base">
                 Stress da freddo (IREQ)
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 ISO 11079:2008 · IREQ = isolamento del vestiario richiesto
               </CardDescription>
             </div>
@@ -1501,14 +1501,14 @@ export function MicroclimaIreqForm({
                 <div className="text-2xl font-semibold tabular-nums">
                   {result ? fmtNum(result.ireq_neutral, 2) : "—"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   IREQ neutro (clo)
                 </div>
               </div>
               {result ? (
                 <LivelloBadge livello={result.livello} />
               ) : (
-                <Badge variant="secondary" className="text-xs">
+                <Badge variant="secondary" className="text-13">
                   {loading ? "…" : "—"}
                 </Badge>
               )}
@@ -1516,7 +1516,7 @@ export function MicroclimaIreqForm({
           </div>
         </CardHeader>
         <CardContent className="space-y-3 pt-4">
-          <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 text-13 sm:grid-cols-4">
             <div className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2">
               <span className="text-muted-foreground">IREQ minimo</span>
               <span className="font-medium tabular-nums">
@@ -1544,7 +1544,7 @@ export function MicroclimaIreqForm({
               </span>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-13">
             {result && <FrostbiteBadge risk={result.frostbite_risk} />}
             {result && result.delta_clo > 0 && (
               <Badge variant="outline" className="tabular-nums">
@@ -1553,7 +1553,7 @@ export function MicroclimaIreqForm({
               </Badge>
             )}
             {error && (
-              <span role="alert" className="text-[11px] text-destructive">
+              <span role="alert" className="text-13 text-destructive">
                 {error}
               </span>
             )}
@@ -1565,7 +1565,7 @@ export function MicroclimaIreqForm({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-sm">Scenari predefiniti</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Applica valori plausibili per una tipologia di ambiente freddo, poi
             modifica.
           </CardDescription>
@@ -1575,7 +1575,6 @@ export function MicroclimaIreqForm({
             <Button
               key={p.id}
               variant="outline"
-              size="sm"
               onClick={() => applyPreset(p)}
               title={p.hint}
             >
@@ -1589,7 +1588,7 @@ export function MicroclimaIreqForm({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-sm">Parametri ambientali</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-13">
             Range: Ta da −50 a +10 °C, Va 0–20 m/s (vento), M 0.8–5 met, Icl
             0–5 clo. Il calcolo segue la UNI EN ISO 11079 (IREQ + wind chill).
           </CardDescription>
@@ -1672,7 +1671,7 @@ export function MicroclimaIreqForm({
         <CardContent className="space-y-3 py-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto]">
             <div>
-              <Label htmlFor="ireq-nome-area" className="text-xs">
+              <Label htmlFor="ireq-nome-area" className="text-13">
                 Nome / identificativo area
               </Label>
               <Input
@@ -1691,10 +1690,10 @@ export function MicroclimaIreqForm({
           {saveMessage && (
             <p
               className={cn(
-                "text-xs",
+                "text-13",
                 saveMessage.startsWith("Errore")
                   ? "text-destructive"
-                  : "text-[#0c6b2f]",
+                  : "text-success-ink",
               )}
             >
               {saveMessage}
@@ -1705,13 +1704,13 @@ export function MicroclimaIreqForm({
 
       {/* Reset */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente
         </div>
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-13 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Ripristina valori predefiniti
         </button>

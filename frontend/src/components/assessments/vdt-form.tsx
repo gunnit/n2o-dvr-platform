@@ -353,7 +353,7 @@ export function VdtForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Esposizione VDT</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 Soglia D.Lgs. 81/2008 · uso VDT ≥ 20 ore/settimana ⇒ ESPOSTO
               </CardDescription>
             </div>
@@ -366,27 +366,27 @@ export function VdtForm({
                     / {summary.total}
                   </span>
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  esposti
+                <div className="text-13 text-muted-foreground">
+                  Esposti
                 </div>
               </div>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-2 pt-4 text-xs sm:grid-cols-4">
+        <CardContent className="grid grid-cols-2 gap-2 pt-4 text-13 sm:grid-cols-4">
           <div className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2">
             <span className="text-muted-foreground">Totale</span>
             <span className="font-medium tabular-nums">{summary.total}</span>
           </div>
           <div className="flex items-center justify-between rounded-md bg-[rgba(239,68,68,0.1)] px-3 py-2">
             <span className="text-muted-foreground">Esposti</span>
-            <span className="font-medium tabular-nums text-[#b01e2e]">
+            <span className="font-medium tabular-nums text-danger-ink">
               {summary.esposti}
             </span>
           </div>
           <div className="flex items-center justify-between rounded-md bg-[rgba(21,190,83,0.1)] px-3 py-2">
             <span className="text-muted-foreground">Non esposti</span>
-            <span className="font-medium tabular-nums text-[#0c6b2f]">
+            <span className="font-medium tabular-nums text-success-ink">
               {summary.non_esposti}
             </span>
           </div>
@@ -403,13 +403,13 @@ export function VdtForm({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-sm">Postazioni VDT da valutare</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 Una riga per postazione/lavoratore. Il rischio è classificato
                 in base alle ore settimanali; per gli esposti compaiono i
                 campi sulla sorveglianza sanitaria.
               </CardDescription>
             </div>
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-13">
               {workers.length} righe
             </Badge>
           </div>
@@ -433,14 +433,14 @@ export function VdtForm({
                   className="rounded-md border border-border bg-background p-3"
                 >
                   <div className="flex flex-wrap items-start gap-3">
-                    <Badge variant="outline" className="mt-2 shrink-0 text-[10px]">
+                    <Badge variant="outline" className="mt-2 shrink-0 text-13">
                       {idx + 1}
                     </Badge>
 
                     <div className="min-w-[200px] flex-1 space-y-1">
                       <Label
                         htmlFor={`${w.id}-persona`}
-                        className="text-[11px] text-muted-foreground"
+                        className="text-13 text-muted-foreground"
                       >
                         Lavoratore
                       </Label>
@@ -476,7 +476,7 @@ export function VdtForm({
                     <div className="min-w-[200px] flex-1 space-y-1">
                       <Label
                         htmlFor={`${w.id}-post`}
-                        className="text-[11px] text-muted-foreground"
+                        className="text-13 text-muted-foreground"
                       >
                         Postazione
                       </Label>
@@ -538,7 +538,7 @@ export function VdtForm({
                     <div className="min-w-[180px] flex-1 space-y-1">
                       <Label
                         htmlFor={`${w.id}-attivita`}
-                        className="text-[11px] text-muted-foreground"
+                        className="text-13 text-muted-foreground"
                       >
                         Attività
                       </Label>
@@ -557,7 +557,7 @@ export function VdtForm({
                     <div className="w-32 space-y-1">
                       <Label
                         htmlFor={`${w.id}-ore`}
-                        className="text-[11px] text-muted-foreground"
+                        className="text-13 text-muted-foreground"
                       >
                         Ore / settimana
                       </Label>
@@ -592,31 +592,30 @@ export function VdtForm({
                         w.ore_settimanali != null &&
                         w.ore_totali !== w.ore_settimanali && (
                           <span
-                            className="text-[11px] tabular-nums text-muted-foreground"
+                            className="text-13 tabular-nums text-muted-foreground"
                             title="Somma delle ore su tutte le postazioni di questo lavoratore"
                           >
                             Σ {w.ore_totali} h/sett
                           </span>
                         )}
                       {w.esposizione === "ESPOSTO" && (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-xs font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2.5 py-1 text-13 font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
                           ESPOSTO
                         </span>
                       )}
                       {w.esposizione === "NON_ESPOSTO" && (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2.5 py-1 text-xs font-medium text-[#0c6b2f] ring-1 ring-[rgba(21,190,83,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2.5 py-1 text-13 font-medium text-success-ink ring-1 ring-[rgba(21,190,83,0.34)]">
                           NON ESPOSTO
                         </span>
                       )}
                       {w.esposizione === null && (
-                        <Badge variant="secondary" className="text-xs">
+                        <Badge variant="secondary" className="text-13">
                           —
                         </Badge>
                       )}
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 px-2 text-xs"
+                        className="px-2.5"
                         onClick={() =>
                           setExpanded((e) => ({ ...e, [w.id]: !isExpanded }))
                         }
@@ -625,8 +624,7 @@ export function VdtForm({
                       </Button>
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-7 px-2 text-xs text-muted-foreground hover:text-destructive"
+                        className="px-2.5 text-muted-foreground hover:text-destructive"
                         onClick={() => removeWorker(w.id)}
                       >
                         Rimuovi
@@ -637,14 +635,14 @@ export function VdtForm({
                   {isExpanded && (
                     <div className="mt-3 space-y-4 border-t pt-3">
                       <div>
-                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                        <p className="text-13 text-muted-foreground">
                           Check-list ergonomica · {personaLabel}
                         </p>
                         <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
                           {CHECKLIST_FIELDS.map(({ key, label }) => (
                             <label
                               key={key}
-                              className="flex items-center gap-2 text-xs"
+                              className="flex items-center gap-2 text-13"
                             >
                               <input
                                 type="checkbox"
@@ -666,14 +664,14 @@ export function VdtForm({
 
                       {w.esposizione === "ESPOSTO" && (
                         <div className="rounded-md border border-[rgba(155,104,41,0.26)] bg-[rgba(155,104,41,0.05)] p-3">
-                          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8a5c23]">
+                          <p className="text-13 font-semibold text-warning-ink">
                             Sorveglianza sanitaria
                           </p>
                           <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
                             <div className="space-y-1">
                               <Label
                                 htmlFor={`${w.id}-nascita`}
-                                className="text-[11px] text-muted-foreground"
+                                className="text-13 text-muted-foreground"
                               >
                                 Data di nascita
                               </Label>
@@ -700,7 +698,7 @@ export function VdtForm({
                             <div className="space-y-1">
                               <Label
                                 htmlFor={`${w.id}-idoneita`}
-                                className="text-[11px] text-muted-foreground"
+                                className="text-13 text-muted-foreground"
                               >
                                 Idoneità visiva
                               </Label>
@@ -713,7 +711,7 @@ export function VdtForm({
                                     "idoneita_visiva",
                                     e.target.value as VdtWorker["idoneita_visiva"],
                                   )
-                                } size="sm" className="text-xs"
+                                } size="sm" className="text-13"
                               >
                                 <option value="">—</option>
                                 <option value="idoneo">Idoneo</option>
@@ -725,10 +723,10 @@ export function VdtForm({
                             </div>
 
                             <div className="space-y-1">
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="text-13 text-muted-foreground">
                                 Periodicità (calcolata dall&apos;età)
                               </span>
-                              <p className="text-xs font-medium">
+                              <p className="text-13 font-medium">
                                 {periodicitaFor(w)}
                                 {ageOn(w.data_nascita) !== null && (
                                   <span className="ml-1 font-normal text-muted-foreground">
@@ -744,7 +742,7 @@ export function VdtForm({
                       <div className="space-y-1">
                         <Label
                           htmlFor={`${w.id}-note`}
-                          className="text-[11px] text-muted-foreground"
+                          className="text-13 text-muted-foreground"
                         >
                           Note (opzionali)
                         </Label>
@@ -765,10 +763,10 @@ export function VdtForm({
             })}
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <Button variant="outline" size="sm" onClick={addWorker}>
+            <Button variant="outline" onClick={addWorker}>
               + Aggiungi postazione
             </Button>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Privacy · non inserire codice fiscale o dati clinici personali.
             </p>
           </div>
@@ -787,7 +785,7 @@ export function VdtForm({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente ·{" "}
           {summary.incompleti === 0 && summary.total > 0
             ? "tutte le righe complete"
@@ -798,7 +796,7 @@ export function VdtForm({
         <button
           type="button"
           onClick={resetDraft}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="-my-1 py-1 text-13 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
         >
           Azzera bozza
         </button>

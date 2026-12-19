@@ -447,7 +447,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
             <CardTitle className="text-sm">
               Valutazione oggettiva per mansione
             </CardTitle>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Art. 11 D.Lgs. 151/2001 — la valutazione preventiva dei rischi
               per gravidanza/allattamento è richiesta per ogni mansione svolta
               da donne, anche senza lavoratrici in gestazione. Le mansioni
@@ -496,10 +496,10 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         variant="outline"
                         className={cn(
                           item.valutazione.esito === "compatibile"
-                            ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
+                            ? "border-[rgba(16,140,61,0.4)] text-success-ink"
                             : item.valutazione.esito === "non_compatibile"
-                              ? "border-[rgba(199,42,58,0.4)] text-[#b01e2e]"
-                              : "border-[rgba(245,158,11,0.4)] text-[#8a5c23]",
+                              ? "border-[rgba(199,42,58,0.4)] text-danger-ink"
+                              : "border-[rgba(245,158,11,0.4)] text-warning-ink",
                         )}
                       >
                         {ESITO_LABELS[item.valutazione.esito]}
@@ -507,19 +507,19 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                     ) : (
                       <Badge
                         variant="outline"
-                        className="border-[rgba(245,158,11,0.4)] text-[#8a5c23]"
+                        className="border-[rgba(245,158,11,0.4)] text-warning-ink"
                       >
                         Da valutare
                       </Badge>
                     )}
                     {item.suggested_risks.length > 0 && !item.valutazione && (
-                      <span className="inline-flex items-center gap-1 text-xs text-[#8a5c23]">
+                      <span className="inline-flex items-center gap-1 text-13 text-warning-ink">
                         <AlertTriangle className="size-3.5" aria-hidden />
                         {item.suggested_risks.length} rischi suggeriti
                       </span>
                     )}
                     {item.suggested_risks.length === 0 && !item.valutazione && (
-                      <span className="inline-flex items-center gap-1 text-xs text-[#0c6b2f]">
+                      <span className="inline-flex items-center gap-1 text-13 text-success-ink">
                         <CheckCircle2 className="size-3.5" aria-hidden />
                         nessun rischio dal catalogo
                       </span>
@@ -528,7 +528,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                   <div className="flex gap-2">
                     {item.valutazione && item.num_persone === 0 && (
                       <Button
-                        size="sm"
                         variant="ghost"
                         disabled={busy}
                         onClick={() => removeValutazione(item)}
@@ -538,11 +537,10 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                       </Button>
                     )}
                     <Button
-                      size="sm"
                       variant="outline"
                       className={cn(
                         TONE_CHIP.ai,
-                        "hover:bg-[rgba(124,58,237,0.16)] hover:text-[#5b21b6]",
+                        "hover:bg-[rgba(124,58,237,0.16)] hover:text-ai-ink",
                       )}
                       disabled={busy || aiLoading}
                       onClick={() => suggestWithAi(item)}
@@ -564,7 +562,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                       )}
                     </Button>
                     <Button
-                      size="sm"
                       variant={isOpen ? "default" : "outline"}
                       onClick={() => (isOpen ? closeEditor() : openEditor(item))}
                     >
@@ -580,7 +577,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                 {isOpen && edit && (
                   <div className="mt-3 space-y-3 rounded-md bg-muted/40 p-3">
                     {aiError && (
-                      <p className="text-xs text-destructive" role="alert">
+                      <p className="text-13 text-destructive" role="alert">
                         Suggerimento AI non disponibile: {aiError}
                       </p>
                     )}
@@ -596,14 +593,14 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <AIBadge provenance="ai" size="xs" label="Proposta AI" />
-                            <span className="text-xs font-medium">
+                            <span className="text-13 font-medium">
                               Esito proposto:
                             </span>
                             <Badge
                               variant={ESITO_VARIANT[aiProposal.esito_proposto]}
                               className={cn(
                                 aiProposal.esito_proposto === "non_compatibile" &&
-                                  "font-semibold uppercase tracking-wide",
+                                  "font-semibold",
                               )}
                             >
                               {aiProposal.esito_proposto === "non_compatibile" && (
@@ -613,7 +610,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                               {" (proposta)"}
                             </Badge>
                           </div>
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-13 text-muted-foreground">
                             {aiProposal.pericoli_considerati} pericol
                             {aiProposal.pericoli_considerati === 1 ? "o" : "i"} del
                             DVR considerat
@@ -622,15 +619,15 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         </div>
 
                         {aiProposal.motivazione && (
-                          <p className="text-xs">{aiProposal.motivazione}</p>
+                          <p className="text-13">{aiProposal.motivazione}</p>
                         )}
 
                         <div className="grid gap-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-wide">
+                          <span className="text-13 font-semibold">
                             Rischi D.Lgs. 151/2001 individuati
                           </span>
                           {aiProposal.rischi_dettaglio.length === 0 ? (
-                            <p className="text-xs">
+                            <p className="text-13">
                               Nessun rischio del catalogo per questa mansione.
                             </p>
                           ) : (
@@ -638,7 +635,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                               {aiProposal.rischi_dettaglio.map((r) => (
                                 <li
                                   key={r.risk_key}
-                                  className="flex items-start gap-2 text-xs"
+                                  className="flex items-start gap-2 text-13"
                                 >
                                   <Check
                                     className="mt-0.5 size-3.5 shrink-0"
@@ -656,10 +653,10 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
 
                         {aiProposal.rischi_aggiuntivi.length > 0 && (
                           <div className="grid gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide">
+                            <span className="text-13 font-semibold">
                               Rischi aggiuntivi (fuori catalogo)
                             </span>
-                            <ul className="list-disc space-y-0.5 pl-5 text-xs">
+                            <ul className="list-disc space-y-0.5 pl-5 text-13">
                               {aiProposal.rischi_aggiuntivi.map((r) => (
                                 <li key={r}>{r}</li>
                               ))}
@@ -668,13 +665,13 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         )}
 
                         <div className="grid gap-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-wide">
+                          <span className="text-13 font-semibold">
                             Limitazioni proposte
                           </span>
                           {aiProposal.limitazioni.length === 0 ? (
-                            <p className="text-xs">Nessuna limitazione proposta.</p>
+                            <p className="text-13">Nessuna limitazione proposta.</p>
                           ) : (
-                            <ul className="list-disc space-y-0.5 pl-5 text-xs">
+                            <ul className="list-disc space-y-0.5 pl-5 text-13">
                               {aiProposal.limitazioni.map((l) => (
                                 <li key={l}>{l}</li>
                               ))}
@@ -683,13 +680,13 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         </div>
 
                         {aiProposal.riferimenti_normativi.length > 0 && (
-                          <p className="text-[11px]">
+                          <p className="text-13">
                             <span className="font-semibold">Riferimenti: </span>
                             {aiProposal.riferimenti_normativi.join(" · ")}
                           </p>
                         )}
 
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-13 text-muted-foreground">
                           L&apos;esito è una proposta per RSPP e medico
                           competente. &quot;Applica&quot; compila i campi qui
                           sotto; nulla viene salvato finché non premi
@@ -698,7 +695,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
 
                         <div className="flex gap-2">
                           <Button
-                            size="sm"
                             disabled={busy}
                             onClick={() => applyAiProposal(item)}
                           >
@@ -706,7 +702,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                             Applica
                           </Button>
                           <Button
-                            size="sm"
                             variant="outline"
                             disabled={busy}
                             onClick={clearAi}
@@ -718,7 +713,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                     )}
 
                     {edit.provenance && (
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-2 text-13 text-muted-foreground">
                         <AIBadge
                           provenance={edit.provenance}
                           size="xs"
@@ -766,7 +761,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         )}
                       </Label>
                       {universe.length === 0 ? (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-13 text-muted-foreground">
                           Nessun rischio suggerito dal catalogo per questa
                           mansione.
                         </p>
@@ -817,7 +812,7 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                         onChange={(e) => updateEdit({ misure: e.target.value })}
                       />
                       {misureMissing && (
-                        <p className="text-xs text-destructive">
+                        <p className="text-13 text-destructive">
                           Obbligatorie (min 10 caratteri) quando l&apos;esito non
                           è &quot;Compatibile&quot;.
                         </p>
@@ -839,20 +834,18 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
                     </div>
 
                     {rowMessage && (
-                      <p className="text-xs text-destructive" role="alert">
+                      <p className="text-13 text-destructive" role="alert">
                         {rowMessage}
                       </p>
                     )}
                     <div className="flex gap-2">
                       <Button
-                        size="sm"
                         disabled={busy || misureMissing}
                         onClick={() => save(item)}
                       >
                         {busy ? "Salvataggio…" : "Salva valutazione mansione"}
                       </Button>
                       <Button
-                        size="sm"
                         variant="outline"
                         disabled={busy}
                         onClick={closeEditor}
@@ -882,7 +875,6 @@ export function MansioniPanel({ aziendaId }: { aziendaId: string }) {
             }}
           />
           <Button
-            size="sm"
             variant="outline"
             disabled={adding || newMansione.trim().length < 2}
             onClick={addMansione}

@@ -43,12 +43,12 @@ type ViewMode = "grouped" | "list";
 
 function ConformitaCell({ ok }: { ok: boolean }) {
   return ok ? (
-    <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#108c3d]">
+    <span className="inline-flex items-center gap-1 text-13 font-medium text-success">
       <CheckCircle2 className="h-3.5 w-3.5" />
       Sì
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#b51648]">
+    <span className="inline-flex items-center gap-1 text-13 font-medium text-destructive">
       <XCircle className="h-3.5 w-3.5" />
       No
     </span>
@@ -179,7 +179,7 @@ export default function AttrezzatureTab({
 
           {hasNonConformi && (
             <div
-              className="flex items-start gap-2 rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] px-3 py-2.5 text-[13px] text-[#b51648]"
+              className="flex items-start gap-2 rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-13 text-destructive"
               role="status"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -211,7 +211,7 @@ export default function AttrezzatureTab({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-sm">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748d]"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={1.75}
               />
               <input
@@ -219,11 +219,11 @@ export default function AttrezzatureTab({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cerca per descrizione…"
-                className="h-9 w-full rounded-md border border-[#e5edf5] bg-white pl-8 pr-3 text-[13px] text-[#061b31] placeholder:text-[#94a3b8] focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.15)]"
+                className="h-9 w-full rounded-md border border-border bg-white pl-8 pr-3 text-13 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-[rgba(0,61,116,0.15)]"
               />
             </div>
 
-            <div className="inline-flex items-center rounded-md border border-[#e5edf5] bg-white p-0.5">
+            <div className="inline-flex items-center rounded-md border border-border bg-white p-0.5">
               <ViewToggle
                 active={viewMode === "grouped"}
                 onClick={() => setViewMode("grouped")}
@@ -240,7 +240,7 @@ export default function AttrezzatureTab({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="px-2 py-6 text-center text-[13px] text-[#64748d]">
+            <p className="px-2 py-6 text-center text-13 text-muted-foreground">
               Nessuna attrezzatura corrisponde alla ricerca.
             </p>
           ) : viewMode === "grouped" ? (
@@ -258,15 +258,15 @@ export default function AttrezzatureTab({
                     className="flex flex-col gap-2"
                   >
                     <header className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-[14px] font-medium text-[#061b31]">
+                      <h4 className="text-sm font-medium text-foreground">
                         {groupLabel}
                       </h4>
                       {tipo && (
-                        <StatusPill className="bg-[#f6f9fc] text-[#273951] border border-[#e5edf5]">
+                        <StatusPill className="bg-muted text-label border border-border">
                           {canonicalTipoLabel(tipo)}
                         </StatusPill>
                       )}
-                      <span className="tnum text-[12px] text-[#64748d]">
+                      <span className="tnum text-13 text-muted-foreground">
                         ({NUM_FORMAT.format(group.items.length)}{" "}
                         {group.items.length === 1
                           ? "attrezzatura"
@@ -287,7 +287,7 @@ export default function AttrezzatureTab({
                         <TableBody>
                           {group.items.map((e) => (
                             <TableRow key={e.id}>
-                              <TableCell className="text-[13px] text-[#061b31]">
+                              <TableCell className="text-13 text-foreground">
                                 {e.descrizione}
                               </TableCell>
                               <TableCell>
@@ -306,7 +306,7 @@ export default function AttrezzatureTab({
               })}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-md border border-[#e5edf5]">
+            <div className="overflow-hidden rounded-md border border-border">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -321,12 +321,12 @@ export default function AttrezzatureTab({
                     const ambiente = ambienteById.get(e.ambiente_id);
                     return (
                       <TableRow key={e.id}>
-                        <TableCell className="text-[13px] text-[#061b31]">
+                        <TableCell className="text-13 text-foreground">
                           {e.descrizione}
                         </TableCell>
-                        <TableCell className="text-[13px] text-[#273951]">
+                        <TableCell className="text-13 text-label">
                           {ambiente?.nome ?? (
-                            <span className="text-[#64748d]">
+                            <span className="text-muted-foreground">
                               Non assegnata
                             </span>
                           )}
@@ -362,10 +362,10 @@ function ViewToggle({
   label: string;
 }) {
   const base =
-    "inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-[12px] font-medium transition-colors";
+    "inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-13 font-medium transition-colors";
   const styles = active
     ? "bg-primary text-white"
-    : "text-[#273951] hover:bg-[#f6f9fc]";
+    : "text-label hover:bg-muted";
   return (
     <button type="button" onClick={onClick} className={`${base} ${styles}`}>
       <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />

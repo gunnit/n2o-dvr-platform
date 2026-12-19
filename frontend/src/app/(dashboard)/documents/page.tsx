@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   FileText,
@@ -15,7 +15,6 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
-import { Label } from "@/components/ui/label";
 import { formatRelative } from "@/lib/ui/relative-time";
 import {
   Dialog,
@@ -49,11 +48,27 @@ import { useEntitlementsContext } from "@/components/billing/entitlements-provid
 import { isDocTypeGated } from "@/hooks/use-entitlements";
 import { usePermissions } from "@/hooks/use-permissions";
 import { DOCUMENTS_GENERATE } from "@/lib/permissions";
-import { Select } from "@/components/ui/select";
-import { aziendaOptionLabel } from "@/lib/ui/azienda-label";
+import { buttonVariants } from "@/components/ui/button";
+import { ClientsTable } from "@/components/aziende/clients-table";
+import { SelectedClientBar } from "@/components/aziende/selected-client-bar";
+import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
+import { LoadError } from "@/components/ui/load-error";
+import { listPhase } from "@/lib/list-phase";
 
+/**
+ * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
+ * boundary above it or `next build` fails.
+ */
 export default function DocumentsPage() {
+  return (
+    <Suspense fallback={null}>
+      <Documents />
+    </Suspense>
+  );
+}
+
+function Documents() {
   const vocab = useTenantVocabulary();
   // Plan gating is advisory here: `isDocTypeGated` returns false whenever we
   // cannot be sure (no entitlements loaded, backend still in shadow mode), and
@@ -65,9 +80,11 @@ export default function DocumentsPage() {
   const { can } = usePermissions();
   const canGenerate = can(DOCUMENTS_GENERATE);
   const [aziende, setAziende] = useState<Azienda[]>([]);
-  const [selectedAziendaId, setSelectedAziendaId] = useState<string>("");
+  const [selectedAziendaId, setSelectedAziendaId] = useAziendaSelection(aziende);
   const [documenti, setDocumenti] = useState<DocumentoGenerato[]>([]);
   const [loadingAziende, setLoadingAziende] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [loadingDocs, setLoadingDocs] = useState(false);
   const [generatingAll, setGeneratingAll] = useState(false);
   const [generatingTypes, setGeneratingTypes] = useState<Set<string>>(new Set());
@@ -78,10 +95,18 @@ export default function DocumentsPage() {
   // Fetch aziende list
   useEffect(() => {
     apiCall<Azienda[]>("/api/v1/aziende")
-      .then(setAziende)
-      .catch(() => {})
+      .then((rows) => {
+        setAziende(rows);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true))
       .finally(() => setLoadingAziende(false));
-  }, []);
+  }, [attempt]);
+  const retry = () => {
+    setLoadingAziende(true);
+    setAttempt((n) => n + 1);
+  };
+  const phase = listPhase({ loading: loadingAziende, failed, count: aziende.length });
 
   // Fetch documents for selected azienda
   const fetchDocumenti = useCallback(async () => {
@@ -292,7 +317,7 @@ export default function DocumentsPage() {
             type="button"
             onClick={handleGenerateAll}
             disabled={generatingAll}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-stripe-ambient transition-colors hover:bg-[#1b5594] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {generatingAll ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -304,50 +329,48 @@ export default function DocumentsPage() {
         )}
       </div>
 
-      {/* Azienda Selector */}
-      <div className="rounded-md border border-[#e5edf5] bg-white p-6 shadow-stripe-ambient">
-        <div className="space-y-2">
-          <Label htmlFor="azienda-select">Seleziona Azienda</Label>
-          {loadingAziende ? (
-            <p className="text-sm text-[#64748d]">Caricamento aziende...</p>
-          ) : aziende.length === 0 ? (
-            <p className="text-sm text-[#64748d]">
-              Nessuna azienda registrata. Aggiungi un&apos;azienda per iniziare.
-            </p>
-          ) : (
-            <Select
-              id="azienda-select"
-              value={selectedAziendaId}
-              onChange={(e) => setSelectedAziendaId(e.target.value)}
-              className="max-w-md"
-            >
-              <option value="">— Seleziona un&apos;azienda —</option>
-              {aziende.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {aziendaOptionLabel(a)}
-                </option>
-              ))}
-            </Select>
-          )}
-        </div>
-      </div>
-
-      {/* Document Grid */}
-      {!selectedAziendaId ? (
+      {/* The client is picked from the clients table (search, chips, sorting),
+          not from a dropdown of every client. */}
+      {phase === "loading" ? (
+        <p className="type-body">Caricamento aziende...</p>
+      ) : phase === "error" ? (
+        <LoadError what="l'elenco delle aziende" onRetry={retry} />
+      ) : phase === "empty" ? (
         <EmptyStateCard
           icon={FileText}
-          title="Nessuna azienda selezionata"
-          body="Scegli un cliente qui sopra per vedere i documenti già pronti e generare quelli mancanti."
+          title="Nessuna azienda registrata"
+          body="I documenti si generano dal sopralluogo di un cliente. Registrane uno per iniziare."
+          action={
+            <Link
+              href="/aziende/new"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              Aggiungi azienda
+            </Link>
+          }
         />
+      ) : !selectedAzienda ? (
+        <section aria-labelledby="scegli-azienda" className="space-y-3">
+          <h2 id="scegli-azienda" className="type-h2">
+            Scegli l&apos;azienda
+          </h2>
+          <ClientsTable
+            clients={aziende}
+            onSelect={(a) => setSelectedAziendaId(a.id)}
+            actionLabel={() => "Apri documenti"}
+            label="Scegli l'azienda"
+          />
+        </section>
       ) : loadingDocs ? (
         <p className="text-muted-foreground">Caricamento documenti...</p>
       ) : (
         <>
-          {selectedAzienda && (
-            <p className="text-sm text-muted-foreground">
-              Documenti per <span className="font-medium text-foreground">{selectedAzienda.ragione_sociale}</span>
-            </p>
-          )}
+          <SelectedClientBar
+            client={selectedAzienda}
+            onChange={
+              aziende.length > 1 ? () => setSelectedAziendaId("") : undefined
+            }
+          />
           {generateError && (
             <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
               {generateError}
@@ -367,12 +390,12 @@ export default function DocumentsPage() {
             const catMeta = CATEGORY_META[category];
             return (
               <div key={category} className="space-y-3">
-                <div className="flex items-baseline gap-3 border-b border-dashed border-[#e5edf5] pb-2">
+                <div className="flex items-baseline gap-3 border-b border-dashed border-border pb-2">
                   <span className={cn("h-2 w-2 rounded-full", catMeta.rail)} />
-                  <h3 className="font-heading text-[14px] font-semibold text-[#061b31]">
+                  <h3 className="font-heading text-sm font-semibold text-foreground">
                     {catMeta.label}
                   </h3>
-                  <span className="tnum text-[12px] text-[#94a3b8]">
+                  <span className="tnum text-13 text-muted-foreground">
                     {items.length} document{items.length === 1 ? "o" : "i"}
                   </span>
                 </div>
@@ -431,7 +454,7 @@ export default function DocumentsPage() {
                                 }
                               />
                             ) : (
-                              <span className="rounded-md border border-dashed border-[#e5edf5] px-2 py-[3px] text-[11.5px] font-medium text-[#94a3b8] whitespace-nowrap">
+                              <span className="rounded-md border border-dashed border-border px-2 py-[3px] text-xs font-medium text-muted-foreground whitespace-nowrap">
                                 Mai generato
                               </span>
                             )
@@ -439,7 +462,7 @@ export default function DocumentsPage() {
                         />
 
                         {blockedByDvr && (
-                          <Callout tone="warn" dense className="px-2 py-1 text-[11.5px]">
+                          <Callout tone="warn" dense className="px-2 py-1 text-13">
                             Genera prima il DVR Master
                           </Callout>
                         )}
@@ -448,7 +471,7 @@ export default function DocumentsPage() {
                           <Callout
                             tone="warn"
                             dense
-                            className="px-2 py-1.5 text-[11.5px]"
+                            className="px-2 py-1.5 text-13"
                             icon={<Lock className="h-3 w-3" strokeWidth={2} />}
                             action={
                               <Link
@@ -468,7 +491,7 @@ export default function DocumentsPage() {
                             items={[
                               <span
                                 key="v"
-                                className="tnum font-semibold text-[#273951]"
+                                className="tnum font-semibold text-label"
                               >
                                 v{existing.versione}
                               </span>,
@@ -485,7 +508,7 @@ export default function DocumentsPage() {
                               isEditedInline(existing) && (
                                 <span
                                   key="edited"
-                                  className="inline-flex items-center gap-1 text-[#273951]"
+                                  className="inline-flex items-center gap-1 text-label"
                                   title="Versione creata con modifiche fatte nell'editor del browser"
                                 >
                                   <Pencil
@@ -500,7 +523,7 @@ export default function DocumentsPage() {
                         )}
 
                         {status === "bozza" && existing?.error_message && (
-                          <p className="text-[11.5px] text-[#8a5c23]">
+                          <p className="text-13 text-warning-ink">
                             {existing.error_message}
                           </p>
                         )}
@@ -619,7 +642,7 @@ export default function DocumentsPage() {
           </DialogHeader>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">
+              <span className="text-13 text-muted-foreground">
                 {haccpSelected.size} di {HACCP_FORM_CODES.length} selezionate
               </span>
               <div className="flex gap-2">
@@ -649,7 +672,7 @@ export default function DocumentsPage() {
                 return (
                   <label
                     key={f.code}
-                    className="flex items-start gap-2 rounded-md border border-input p-2 text-xs transition-colors hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+                    className="flex items-start gap-2 rounded-md border border-input p-2 text-13 transition-colors hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary/5"
                   >
                     <input
                       type="checkbox"

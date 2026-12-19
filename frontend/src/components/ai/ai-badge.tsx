@@ -73,7 +73,7 @@ export function AIBadge({ provenance, timestamp, label, className, size = "sm" }
     <Badge
       data-ai-provenance={provenance}
       variant={spec.variant}
-      className={cn(size === "xs" && "h-[18px] px-1.5 text-[11px]", className)}
+      className={cn(size === "xs" && "h-[18px] px-1.5 text-13", className)}
       title={tooltipParts.join(" ")}
     >
       <Icon className={cn("mr-1", size === "xs" ? "h-2.5 w-2.5" : "h-3 w-3")} />

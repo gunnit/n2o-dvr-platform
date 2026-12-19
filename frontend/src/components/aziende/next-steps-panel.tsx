@@ -1,71 +1,61 @@
 "use client";
 
+import { useId, useState } from "react";
 import {
-  CheckCircle2,
-  Circle,
   AlertTriangle,
-  Lock,
   ArrowRight,
-  ClipboardList,
-  FileText,
-  Sparkles,
-  ShieldAlert,
-  Target,
+  CheckCircle2,
+  ChevronRight,
+  Circle,
+  Lock,
 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  computeNextSteps,
+  summarizeNextSteps,
+  type NextStep,
+  type StepAction,
+  type StepStatus,
+} from "@/lib/next-steps";
+import { TONE_CHIP } from "@/lib/ui/tones";
+import { cn } from "@/lib/utils";
 import type {
   Ambiente,
   Azienda,
-  ValutazioneRischio,
   DocumentoGenerato,
+  ValutazioneRischio,
 } from "@/types";
-
-type StepStatus = "done" | "todo" | "warning" | "blocked";
-
-type Step = {
-  id: string;
-  status: StepStatus;
-  title: string;
-  detail: string;
-  cta?: { label: string; onClick: () => void; primary?: boolean };
-  icon: typeof ClipboardList;
-};
 
 const STATUS_META: Record<
   StepStatus,
-  { iconBg: string; iconColor: string; ring: string; pill: string; label: string }
+  { icon: typeof Circle; iconClass: string; pill: string; label: string }
 > = {
   done: {
-    iconBg: "bg-[rgba(21,190,83,0.16)]",
-    iconColor: "text-[#108c3d]",
-    ring: "border-[rgba(21,190,83,0.3)]",
-    pill: "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+    icon: CheckCircle2,
+    iconClass: "text-success",
+    pill: TONE_CHIP.success,
     label: "Completato",
   },
   todo: {
-    iconBg: "bg-[#f6f9fc]",
-    iconColor: "text-[#64748d]",
-    ring: "border-[#e5edf5]",
-    pill: "bg-[#eef4ff] text-[#1b5594] border border-[#dbe6fe]",
+    icon: Circle,
+    iconClass: "text-muted-foreground",
+    pill: TONE_CHIP.info,
     label: "Da fare",
   },
   warning: {
-    iconBg: "bg-[rgba(155,104,41,0.12)]",
-    iconColor: "text-[#9b6829]",
-    ring: "border-[rgba(155,104,41,0.3)]",
-    pill: "bg-[rgba(155,104,41,0.12)] text-[#9b6829] border border-[rgba(155,104,41,0.3)]",
+    icon: AlertTriangle,
+    iconClass: "text-warning",
+    pill: TONE_CHIP.warning,
     label: "Attenzione",
   },
   blocked: {
-    iconBg: "bg-[#f6f9fc]",
-    iconColor: "text-[#94a3b8]",
-    ring: "border-[#e5edf5]",
-    pill: "bg-[#f6f9fc] text-[#64748d] border border-[#e5edf5]",
+    icon: Lock,
+    iconClass: "text-muted-foreground",
+    pill: TONE_CHIP.neutral,
     label: "Bloccato",
   },
 };
-
-const DOWNLOADABLE = new Set(["completed", "ready", "pronto"]);
-const SURVEY_DELIVERED = new Set(["completed", "firmato"]);
 
 export type NextStepsCallbacks = {
   onResumeSurvey: () => void;
@@ -81,6 +71,17 @@ export type NextStepsCallbacks = {
   generatingDocs: boolean;
 };
 
+/**
+ * "Prossimi passi", folded to one line.
+ *
+ * The panel used to list every step, open, above the tabs: 370px of the first
+ * screen on a desktop and two full screens on a phone, most of it steps already
+ * done. Folded, it says how far the fascicolo is and names the one step that is
+ * next; the full list is one click away and unchanged.
+ *
+ * Which steps exist, which is next and which button the folded line shows are
+ * decided in `lib/next-steps.ts` (unit-tested); this file is markup.
+ */
 export function NextStepsPanel({
   azienda,
   ambienti = [],
@@ -92,311 +93,205 @@ export function NextStepsPanel({
   azienda: Azienda;
   // Environments belonging to the azienda. Drives the Valutazione Rischi
   // step: "done" when every ambiente has at least one risk with P and D set.
-  // Defaults to [] so the panel compiles even if the parent hasn't been
-  // updated to pass it yet (step falls back to "todo").
   ambienti?: Ambiente[];
   rischi: ValutazioneRischio[];
   documenti: DocumentoGenerato[];
-  // Count of rows in the misure_miglioramento table for the azienda.
-  // Drives the Piano di Miglioramento step status — null means we haven't
-  // loaded yet (the step renders as a neutral 'todo' until the parent fills
-  // it in, so the panel doesn't lie about progress).
+  // Count of rows in the misure_miglioramento table for the azienda. Null
+  // means not loaded yet: the step is left out rather than shown as "todo".
   miglioramentoCount: number | null;
   callbacks: NextStepsCallbacks;
 }) {
-  const steps = computeSteps(
-    azienda,
-    ambienti,
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+
+  const steps = computeNextSteps({
+    surveyStatus: azienda.survey_status,
+    descrizione: azienda.descrizione_attivita,
+    ambienteIds: ambienti.map((a) => a.id),
     rischi,
     documenti,
     miglioramentoCount,
-    callbacks,
-  );
-  const doneCount = steps.filter((s) => s.status === "done").length;
-  const total = steps.length;
-  const progress = Math.round((doneCount / total) * 100);
+    generatingDocs: callbacks.generatingDocs,
+  });
+  const summary = summarizeNextSteps(steps);
+  const progress =
+    summary.total > 0 ? Math.round((summary.done / summary.total) * 100) : 0;
+
+  const run: Record<StepAction, () => void> = {
+    "resume-survey": callbacks.onResumeSurvey,
+    "open-descrizione": callbacks.onOpenDescrizione,
+    "open-rischi": callbacks.onOpenRischi,
+    "edit-rischi": callbacks.onEditRischi,
+    "open-miglioramento": callbacks.onOpenMiglioramento,
+    "open-assessments": callbacks.onOpenAssessments,
+    "generate-docs": callbacks.onGenerateDocs,
+    "open-documenti": callbacks.onOpenDocumenti,
+  };
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-[#e5edf5] bg-white shadow-stripe-ambient">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-[#003d74]" />
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5edf5] px-6 py-4">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[rgba(0,61,116,0.08)]">
-            <Sparkles className="h-3.5 w-3.5 text-[#003d74]" strokeWidth={2} />
-          </span>
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-[#061b31]">
+    <section
+      aria-label="Prossimi passi"
+      className="rounded-md border border-border bg-white"
+    >
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 p-1.5">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((v) => !v)}
+          className="flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded-sm px-2.5 py-1.5 text-left transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3.5"
+        >
+          <ChevronRight
+            aria-hidden
+            className={cn(
+              "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+              open && "rotate-90",
+            )}
+            strokeWidth={2}
+          />
+          <span className="text-sm font-semibold text-foreground">
             Prossimi passi
-          </h3>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <span className="tnum text-[12.5px] text-[#64748d]">
-            {doneCount}/{total} completati
           </span>
-          <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#f0f4f9]">
-            <div
-              className="h-full bg-[#003d74] transition-all"
+          <span className="tnum text-13 text-muted-foreground">
+            {summary.done} di {summary.total} completati
+          </span>
+          <span
+            aria-hidden
+            className="hidden h-1 w-20 overflow-hidden rounded-full bg-muted sm:block"
+          >
+            <span
+              className="block h-full bg-primary transition-all"
               style={{ width: `${progress}%` }}
             />
-          </div>
-        </div>
+          </span>
+          {summary.allDone ? (
+            <span className="inline-flex items-center gap-1.5 text-13 font-medium text-success">
+              <CheckCircle2 aria-hidden className="h-4 w-4" strokeWidth={2} />
+              Tutti i passi completati
+            </span>
+          ) : (
+            summary.next && (
+              <span className="min-w-0 text-13 text-muted-foreground">
+                Prossimo:{" "}
+                <span className="font-medium text-foreground">
+                  {summary.next.title}
+                </span>
+              </span>
+            )
+          )}
+        </button>
+        {/* Folded only: once the list is open the step's own row has the
+            button, and two of them a few lines apart is one too many. */}
+        {!open && summary.nextCta && (
+          <Button
+            type="button"
+            variant="outline"
+            className="mr-1 shrink-0"
+            onClick={run[summary.nextCta.action]}
+          >
+            {summary.nextCta.label}
+            <ArrowRight aria-hidden strokeWidth={2} />
+          </Button>
+        )}
       </div>
-      <ol className="divide-y divide-[#eef2f7]">
+      {/* Kept in the DOM and hidden, so `aria-controls` always points at
+          something and opening it does not shift focus. */}
+      <ol
+        id={listId}
+        hidden={!open}
+        className="divide-y divide-border border-t border-border"
+      >
         {steps.map((step, idx) => (
-          <StepRow key={step.id} step={step} index={idx + 1} />
+          <StepRow
+            key={step.id}
+            step={step}
+            index={idx + 1}
+            isNext={step.id === summary.next?.id}
+            onAction={step.cta ? run[step.cta.action] : undefined}
+          />
         ))}
       </ol>
-    </div>
+    </section>
   );
 }
 
-function StepRow({ step, index }: { step: Step; index: number }) {
+function StepRow({
+  step,
+  index,
+  isNext,
+  onAction,
+}: {
+  step: NextStep;
+  index: number;
+  /** The one step whose button is filled: one primary per panel. */
+  isNext: boolean;
+  onAction: (() => void) | undefined;
+}) {
   const meta = STATUS_META[step.status];
-  const Icon =
-    step.status === "done"
-      ? CheckCircle2
-      : step.status === "warning"
-        ? AlertTriangle
-        : step.status === "blocked"
-          ? Lock
-          : Circle;
+  const Icon = meta.icon;
 
   return (
-    // The CTA is `shrink-0` and the copy column was only `min-w-0 flex-1`, so
-    // on a phone the button took its 176px and the text took whatever was left
-    // — 33px on the Sopralluogo row, which rendered its description as a
-    // ~150px-tall ribbon one or two characters wide. Nothing overflowed, so it
-    // read as "fits". A 12rem floor on the copy makes the button wrap beneath
-    // it instead; above `sm` the row is nowhere near that tight and is
-    // unchanged.
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 py-4">
-      <span className="tnum w-5 shrink-0 text-[12px] font-medium text-[#94a3b8]">
+    // `min-w-[12rem]` on the copy: the button is `shrink-0`, and without a
+    // floor the text column shrank to a ribbon one or two characters wide on a
+    // phone. With it the button wraps beneath the copy instead.
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5">
+      <span className="tnum w-4 shrink-0 text-13 font-medium text-muted-foreground">
         {index}
       </span>
-      <span
-        className={
-          "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md " +
-          meta.iconBg
-        }
-      >
-        <Icon className={"h-4 w-4 " + meta.iconColor} strokeWidth={2} />
-      </span>
+      <Icon
+        aria-hidden
+        className={cn("h-4 w-4 shrink-0", meta.iconClass)}
+        strokeWidth={2}
+      />
       <div className="min-w-[12rem] flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={
-              "text-[14px] font-medium " +
-              (step.status === "done"
-                ? "text-[#64748d] line-through decoration-[#cbd5e0]"
-                : step.status === "blocked"
-                  ? "text-[#94a3b8]"
-                  : "text-[#061b31]")
-            }
+            className={cn(
+              "text-sm font-medium",
+              step.status === "done" || step.status === "blocked"
+                ? "text-muted-foreground"
+                : "text-foreground",
+            )}
           >
             {step.title}
           </span>
-          {step.status !== "todo" && (
+          {/* "Da fare" is the default state and says nothing a missing tick
+              does not; an optional step says so instead. */}
+          {step.optional ? (
             <span
-              className={
-                "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium " +
-                meta.pill
-              }
+              className={cn(
+                "inline-flex items-center rounded-sm border px-1.5 py-0.5 text-xs font-medium",
+                TONE_CHIP.neutral,
+              )}
             >
-              {meta.label}
+              Se applicabili
             </span>
+          ) : (
+            step.status !== "todo" && (
+              <span
+                className={cn(
+                  "inline-flex items-center rounded-sm border px-1.5 py-0.5 text-xs font-medium",
+                  meta.pill,
+                )}
+              >
+                {meta.label}
+              </span>
+            )
           )}
         </div>
-        <p className="mt-0.5 text-[13px] leading-[1.45] text-[#64748d]">
-          {step.detail}
-        </p>
+        <p className="mt-0.5 text-13 text-muted-foreground">{step.detail}</p>
       </div>
-      {step.cta && (
-        <button
+      {step.cta && onAction && (
+        <Button
           type="button"
-          onClick={step.cta.onClick}
-          className={
-            "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3.5 text-[13px] font-medium transition-colors " +
-            (step.cta.primary
-              ? "bg-primary text-white shadow-stripe-ambient hover:bg-[#1b5594]"
-              : "border border-[#e5edf5] bg-white text-[#273951] hover:bg-[#f6f9fc]")
-          }
+          variant={isNext ? "default" : "outline"}
+          className="shrink-0"
+          onClick={onAction}
         >
           {step.cta.label}
-          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
-        </button>
+          <ArrowRight aria-hidden strokeWidth={2} />
+        </Button>
       )}
     </li>
   );
-}
-
-function computeSteps(
-  azienda: Azienda,
-  ambienti: Ambiente[],
-  rischi: ValutazioneRischio[],
-  documenti: DocumentoGenerato[],
-  miglioramentoCount: number | null,
-  cb: NextStepsCallbacks,
-): Step[] {
-  const surveyDelivered = SURVEY_DELIVERED.has(
-    (azienda.survey_status ?? "").toLowerCase(),
-  );
-
-  const hasDescrizione = (azienda.descrizione_attivita ?? "").trim().length > 0;
-
-  const applicableRisks = rischi.filter((r) => r.applicabile);
-
-  const docsCompleted = documenti.filter((d) => DOWNLOADABLE.has(d.status));
-  const docsStale = documenti.filter((d) => d.stale_snapshot);
-  // #17b — Misure di prevenzione / miglioramento are at the operator's
-  // discretion ("LE MISURE SONO A DISCREZIONE DI CHI REDIGE IL DVR",
-  // feedback 2026-05-18). We only hard-block generation on the sopralluogo
-  // gate; missing measures stay surfaced as a warning step above but no
-  // longer prevent the operator from generating the DVR.
-  const docsBlocked = !surveyDelivered;
-
-  const steps: Step[] = [];
-
-  // 1. Sopralluogo
-  steps.push({
-    id: "sopralluogo",
-    status: surveyDelivered ? "done" : "todo",
-    title: "Sopralluogo",
-    detail: surveyDelivered
-      ? "Dati anagrafici, ambienti, persone e attrezzature consegnati."
-      : "Compila ambienti, persone, attrezzature e rischi sul cantiere.",
-    icon: ClipboardList,
-    cta: surveyDelivered
-      ? undefined
-      : {
-          label: "Riprendi sopralluogo",
-          onClick: cb.onResumeSurvey,
-          primary: true,
-        },
-  });
-
-  // 2. Descrizione attività
-  steps.push({
-    id: "descrizione",
-    status: hasDescrizione ? "done" : "todo",
-    title: "Descrizione attività",
-    detail: hasDescrizione
-      ? "Compilata e pronta per il DVR."
-      : "Genera con AI da visura camerale o scrivi manualmente.",
-    icon: FileText,
-    cta: hasDescrizione
-      ? undefined
-      : { label: "Apri", onClick: cb.onOpenDescrizione },
-  });
-
-  // 3. Valutazione Rischi — "done" when every ambiente has at least one
-  // risk with P and D set, "warning" when some but not all are covered,
-  // "todo" otherwise. Surfaced once the sopralluogo is delivered.
-  if (surveyDelivered) {
-    const evaluatedAmbienteIds = new Set(
-      rischi
-        .filter((r) => r.probabilita_p != null && r.danno_d != null)
-        .map((r) => r.ambiente_id),
-    );
-    const allEvaluated =
-      ambienti.length > 0 && evaluatedAmbienteIds.size >= ambienti.length;
-    const someEvaluated = evaluatedAmbienteIds.size > 0;
-
-    let riskStatus: StepStatus;
-    if (allEvaluated) {
-      riskStatus = "done";
-    } else if (someEvaluated) {
-      riskStatus = "warning";
-    } else {
-      riskStatus = "todo";
-    }
-
-    steps.push({
-      id: "valuta-rischi",
-      status: riskStatus,
-      title: "Valutazione Rischi",
-      detail: "Valutare i rischi presenti all'interno dell'azienda",
-      icon: ShieldAlert,
-      cta: {
-        label: allEvaluated ? "Rivedi rischi" : "Apri valutazione",
-        onClick: allEvaluated ? cb.onEditRischi : cb.onOpenRischi,
-        primary: !allEvaluated,
-      },
-    });
-  }
-
-  // 4. Piano di Miglioramento — surfaces once the operator has at least
-  // one applicable risk so they have something to generate measures from.
-  // Status reflects whether any misure_miglioramento rows exist; the page
-  // itself has the "Genera con AI" CTA, so we just point the operator at
-  // it. Skipped until the parent loads miglioramentoCount (null) to avoid
-  // misreporting a "todo" before we know.
-  if (applicableRisks.length > 0 && miglioramentoCount !== null) {
-    const hasMisure = miglioramentoCount > 0;
-    steps.push({
-      id: "miglioramento",
-      status: hasMisure ? "done" : "todo",
-      title: "Piano di Miglioramento",
-      detail: hasMisure
-        ? `${miglioramentoCount} ${miglioramentoCount === 1 ? "misura" : "misure"} nel Programma di Miglioramento (DVR §4.1).`
-        : "Genera con AI o aggiungi manualmente le misure di prevenzione per ogni pericolo valutato.",
-      icon: Target,
-      cta: {
-        label: hasMisure ? "Apri piano" : "Apri e genera",
-        onClick: cb.onOpenMiglioramento,
-        primary: !hasMisure,
-      },
-    });
-  }
-
-  // 5. Valutazioni specialistiche — informational. We can't compute
-  // applicability client-side without backend hints, so we just point
-  // the user at the dedicated page when the sopralluogo is closed.
-  if (surveyDelivered) {
-    steps.push({
-      id: "valutazioni",
-      status: "todo",
-      title: "Valutazioni specialistiche",
-      detail:
-        "Verifica MMC, VDT, Stress, Incendio, Microclima, Biologico, Gestanti — solo se applicabili.",
-      icon: ClipboardList,
-      cta: { label: "Apri valutazioni", onClick: cb.onOpenAssessments },
-    });
-  }
-
-  // 6. Genera documenti
-  let docStatus: StepStatus;
-  let docDetail: string;
-  let docCta: Step["cta"];
-
-  if (docsBlocked) {
-    docStatus = "blocked";
-    docDetail = "Disponibile dopo la firma del sopralluogo.";
-    docCta = undefined;
-  } else if (docsCompleted.length === 0) {
-    docStatus = "todo";
-    docDetail = "Pronto per generare DVR Master e fino a 16 allegati.";
-    docCta = {
-      label: cb.generatingDocs ? "Avvio in corso..." : "Genera documenti",
-      onClick: cb.onGenerateDocs,
-      primary: true,
-    };
-  } else if (docsStale.length > 0) {
-    docStatus = "warning";
-    docDetail = `${docsStale.length} ${docsStale.length === 1 ? "documento" : "documenti"} da rigenerare: il sopralluogo è stato modificato dopo l'ultima generazione.`;
-    docCta = { label: "Apri documenti", onClick: cb.onOpenDocumenti };
-  } else {
-    docStatus = "done";
-    docDetail = `${docsCompleted.length} ${docsCompleted.length === 1 ? "documento pronto" : "documenti pronti"} al download.`;
-    docCta = { label: "Apri documenti", onClick: cb.onOpenDocumenti };
-  }
-
-  steps.push({
-    id: "documenti",
-    status: docStatus,
-    title: "Documenti",
-    detail: docDetail,
-    icon: FileText,
-    cta: docCta,
-  });
-
-  return steps;
 }

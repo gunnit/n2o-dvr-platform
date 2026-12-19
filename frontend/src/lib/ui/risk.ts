@@ -45,8 +45,8 @@ export const RISK_RANGE: Record<LivelloRischio, string> = {
  * the printed DVR read the same. The generic SCALE_* ramp keeps its orange
  * third step for the other bands (basso / medio / alto).
  */
-const GRAVE_CHIP = "border-[rgba(239,68,68,0.32)] bg-[rgba(239,68,68,0.16)] text-[#b01e2e]";
-const GRAVISSIMO_CHIP = "border-[rgba(185,28,28,0.45)] bg-[rgba(185,28,28,0.24)] text-[#7f1d1d]";
+const GRAVE_CHIP = "border-[rgba(239,68,68,0.32)] bg-[rgba(239,68,68,0.16)] text-danger-ink";
+const GRAVISSIMO_CHIP = "border-[rgba(185,28,28,0.45)] bg-[rgba(185,28,28,0.24)] text-risk-darkred-ink";
 
 /** Tinted pill: fill + hairline + label, sized by the caller. */
 export const RISK_CHIP: Record<LivelloRischio, string> = {
@@ -60,8 +60,8 @@ export const RISK_CHIP: Record<LivelloRischio, string> = {
 export const RISK_BAR: Record<LivelloRischio, string> = {
   ACCETTABILE: SCALE_BAR[0],
   MODESTO: SCALE_BAR[1],
-  GRAVE: "bg-[#ef4444]",
-  GRAVISSIMO: "bg-[#b91c1c]",
+  GRAVE: "bg-risk-red",
+  GRAVISSIMO: "bg-risk-darkred",
 };
 
 /**

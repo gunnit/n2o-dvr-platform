@@ -63,10 +63,10 @@ export default async function PrezziPage() {
         <section id="fatturazione" className="section-y scroll-mt-20 bg-white">
           <div className="mx-auto w-full max-w-[1160px] px-6 sm:px-7">
             <Reveal>
-              <p className="mb-[18px] text-[12px] font-medium tracking-[0.16em] text-[#003d74] uppercase">
+              <p className="mb-[18px] text-[12px] font-medium tracking-[0.16em] text-primary uppercase">
                 Fatturazione
               </p>
-              <h2 className="max-w-[22ch] font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.12] font-light tracking-[-0.028em] text-balance text-[#061b31]">
+              <h2 className="max-w-[22ch] font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.12] font-light tracking-[-0.028em] text-balance text-foreground">
                 Come funziona il pagamento.
               </h2>
             </Reveal>
@@ -74,18 +74,18 @@ export default async function PrezziPage() {
             <Reveal className="mt-11 grid gap-11 md:grid-cols-2 md:gap-x-18">
               {BILLING_FAQ.map((item) => (
                 <div key={item.question}>
-                  <h3 className="text-[15.5px] font-semibold text-[#061b31]">
+                  <h3 className="text-[15.5px] font-semibold text-foreground">
                     {item.question}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#64748d]">
+                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-muted-foreground">
                     {item.answer}
                   </p>
                 </div>
               ))}
             </Reveal>
 
-            <Reveal className="mt-13 rounded-[10px] border border-[#e5edf5] bg-[#f6f9fc] px-[30px] py-[26px]">
-              <p className="max-w-[92ch] text-[14.5px] leading-[1.65] text-[#273951]">
+            <Reveal className="mt-13 rounded-[10px] border border-border bg-muted px-[30px] py-[26px]">
+              <p className="max-w-[92ch] text-[14.5px] leading-[1.65] text-label">
                 Un DVR privo di data certa espone a una sanzione compresa fra{" "}
                 <strong className="tnum font-semibold">€1.228,50 e €2.457,02</strong>{" "}
                 (Cass. 14579/2026), e il documento va aggiornato entro trenta
@@ -98,7 +98,7 @@ export default async function PrezziPage() {
         </section>
 
         {/* ================= Chiusura ================= */}
-        <section id="richiesta" className="dark-section section-y-loose scroll-mt-20 bg-[#18244e]">
+        <section id="richiesta" className="dark-section section-y-loose scroll-mt-20 bg-sidebar">
           <div className="mx-auto grid w-full max-w-[1160px] items-center gap-16 px-6 sm:px-7 md:grid-cols-2">
             <div>
               <h2 className="font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.12] font-light tracking-[-0.028em] text-balance text-white">
@@ -112,7 +112,7 @@ export default async function PrezziPage() {
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <Link
                   href={session ? "/billing" : "/register"}
-                  className="inline-flex h-[46px] items-center rounded-[4px] bg-white px-[26px] text-[15px] font-medium text-[#061b31] transition-colors hover:bg-[#e5edf5]"
+                  className="inline-flex h-[46px] items-center rounded-[4px] bg-white px-[26px] text-[15px] font-medium text-foreground transition-colors hover:bg-surface-highest"
                 >
                   {session ? "Vai all'abbonamento" : "Crea un account"}
                 </Link>
@@ -125,7 +125,7 @@ export default async function PrezziPage() {
               </div>
             </div>
             <div className="rounded-[10px] border border-white/14 bg-white/6 px-8 py-[30px]">
-              <p className="text-[11.5px] font-semibold tracking-[0.1em] text-[#a5c8ff] uppercase">
+              <p className="text-[11.5px] font-semibold tracking-[0.1em] text-primary-light uppercase">
                 Studio di riferimento
               </p>
               <p className="mt-3.5 text-[15.5px] leading-[1.68] font-light text-white/82">

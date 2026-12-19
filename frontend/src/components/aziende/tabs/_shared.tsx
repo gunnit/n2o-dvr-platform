@@ -16,39 +16,39 @@ export const PANEL_ACCENT: Record<
   { rail: string; icon: string; bg: string }
 > = {
   navy: {
-    rail: "bg-[#003d74]",
-    icon: "text-[#003d74]",
+    rail: "bg-primary",
+    icon: "text-primary",
     bg: "bg-[rgba(0,61,116,0.08)]",
   },
   sky: {
-    rail: "bg-[#0ea5e9]",
-    icon: "text-[#0ea5e9]",
+    rail: "bg-category-sky",
+    icon: "text-category-sky",
     bg: "bg-[rgba(14,165,233,0.1)]",
   },
   violet: {
-    rail: "bg-[#7c3aed]",
-    icon: "text-[#7c3aed]",
+    rail: "bg-ai",
+    icon: "text-ai",
     bg: "bg-[rgba(124,58,237,0.1)]",
   },
   emerald: {
-    rail: "bg-[#059669]",
-    icon: "text-[#059669]",
+    rail: "bg-category-emerald",
+    icon: "text-category-emerald",
     bg: "bg-[rgba(5,150,105,0.1)]",
   },
   amber: {
-    rail: "bg-[#d97706]",
-    icon: "text-[#d97706]",
+    rail: "bg-category-amber",
+    icon: "text-category-amber",
     bg: "bg-[rgba(217,119,6,0.1)]",
   },
   slate: {
-    rail: "bg-[#94a3b8]",
-    icon: "text-[#64748d]",
-    bg: "bg-[#f6f9fc]",
+    rail: "bg-muted-foreground",
+    icon: "text-muted-foreground",
+    bg: "bg-muted",
   },
   ruby: {
-    rail: "bg-[#b51648]",
-    icon: "text-[#b51648]",
-    bg: "bg-[rgba(234,34,97,0.08)]",
+    rail: "bg-destructive",
+    icon: "text-destructive",
+    bg: "bg-destructive/10",
   },
 };
 
@@ -62,7 +62,7 @@ export function StatusPill({
   return (
     <span
       className={
-        "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium " +
+        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium " +
         className
       }
     >
@@ -102,7 +102,7 @@ export function InfoRow({
       <span className="type-eyebrow">{label}</span>
       <span
         className={
-          "text-[14px] leading-[1.4] text-[#061b31] " + (tnum ? "tnum" : "")
+          "text-sm leading-[1.4] text-foreground " + (tnum ? "tnum" : "")
         }
       >
         {hasValue ? value : "-"}
@@ -114,26 +114,23 @@ export function InfoRow({
 export function Panel({
   children,
   className = "",
-  accent,
 }: {
   children: ReactNode;
   className?: string;
+  /**
+   * Kept so call sites do not have to change: it used to draw a 2px coloured
+   * rail across the top of the panel. Panels are plain outlined boxes now
+   * (DESIGN.md §6); the accent still tints the header icon via `PanelHeader`.
+   */
   accent?: PanelAccent;
 }) {
-  const accentClass = accent ? PANEL_ACCENT[accent].rail : "";
   return (
     <div
       className={
-        "relative overflow-hidden rounded-md border border-[#e5edf5] bg-white shadow-stripe-ambient " +
+        "relative overflow-hidden rounded-md border border-border bg-white " +
         className
       }
     >
-      {accent && (
-        <span
-          aria-hidden
-          className={"absolute inset-x-0 top-0 h-[2px] " + accentClass}
-        />
-      )}
       {children}
     </div>
   );
@@ -160,7 +157,7 @@ export function PanelHeader({
     // floor of 11rem so it is the *action* that wraps rather than the heading
     // shrinking to an ellipsis beside it; `Panel` is `overflow-hidden`, so
     // anything that does not fit is not merely cramped, it is invisible.
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#e5edf5] px-6 py-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border px-6 py-4">
       <div className="flex min-w-[11rem] flex-1 items-center gap-2.5">
         {Icon &&
           (accentMeta ? (
@@ -176,14 +173,16 @@ export function PanelHeader({
               />
             </span>
           ) : (
-            <Icon className="h-4 w-4 text-[#64748d]" strokeWidth={1.75} />
+            <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
           ))}
         <div className="min-w-0">
-          <h3 className="font-heading text-[15px] font-semibold tracking-[-0.005em] text-[#061b31] truncate">
+          <h3 className="font-heading text-base font-semibold tracking-[-0.005em] text-foreground truncate">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-[12px] text-[#64748d] truncate">{subtitle}</p>
+            // Wraps rather than truncates: a subtitle that is cut off is
+            // instructions the operator never gets to read.
+            <p className="text-13 text-muted-foreground">{subtitle}</p>
           )}
         </div>
       </div>
@@ -219,27 +218,27 @@ export function StatTile({
 }) {
   const toneClass =
     tone === "ok"
-      ? "text-[#108c3d]"
+      ? "text-success"
       : tone === "warn"
-        ? "text-[#9b6829]"
+        ? "text-warning"
         : tone === "danger"
-          ? "text-[#b51648]"
+          ? "text-destructive"
           : tone === "navy"
             ? "text-primary"
-            : "text-[#061b31]";
+            : "text-foreground";
   return (
-    <div className="flex flex-col gap-1 rounded-md border border-[#e5edf5] bg-white px-4 py-3 shadow-stripe-ambient">
+    <div className="flex flex-col gap-1 rounded-md border border-border bg-white px-4 py-3">
       <span className="type-eyebrow">{label}</span>
       <span
         className={
-          "tnum font-heading text-[22px] font-semibold leading-none tracking-[-0.01em] " +
+          "tnum font-heading text-2xl font-semibold leading-none tracking-[-0.01em] " +
           toneClass
         }
       >
         {value}
       </span>
       {sublabel && (
-        <span className="text-[12px] text-[#64748d] tnum">{sublabel}</span>
+        <span className="text-13 text-muted-foreground tnum">{sublabel}</span>
       )}
     </div>
   );

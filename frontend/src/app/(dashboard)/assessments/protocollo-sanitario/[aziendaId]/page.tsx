@@ -23,6 +23,7 @@ import { Callout } from "@/components/ui/callout";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 import { useApi } from "@/hooks/use-api";
 import { PROTOCOLLO_SANITARIO_ENABLED } from "@/lib/features";
+import { cn } from "@/lib/utils";
 import type { Azienda } from "@/types";
 
 import { MansioneCard } from "@/components/assessments/protocollo-sanitario/mansione-card";
@@ -49,7 +50,7 @@ function ProtocolloSanitarioNonAttivo() {
         action={
           <Link
             href="/assessments"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={cn(buttonVariants({ variant: "outline" }))}
           >
             Torna alle valutazioni
           </Link>
@@ -169,7 +170,7 @@ function ProtocolloSanitarioContent() {
           <p className="type-body mt-2">
             {azienda ? (
               <>
-                <span className="font-medium text-[#273951]">
+                <span className="font-medium text-label">
                   {azienda.ragione_sociale}
                 </span>
                 {" · "}
@@ -181,7 +182,7 @@ function ProtocolloSanitarioContent() {
         </div>
         <Link
           href={`/aziende/${aziendaId}`}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={cn(buttonVariants({ variant: "outline" }))}
         >
           Torna all&apos;azienda
         </Link>
@@ -202,7 +203,7 @@ function ProtocolloSanitarioContent() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#64748d]">Caricamento mansioni…</p>
+        <p className="text-sm text-muted-foreground">Caricamento mansioni…</p>
       ) : overview && overview.items.length === 0 ? (
         <EmptyStateCard
           icon={Users}
@@ -211,7 +212,7 @@ function ProtocolloSanitarioContent() {
           action={
             <Link
               href={`/aziende/${aziendaId}`}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={cn(buttonVariants({ variant: "outline" }))}
             >
               Vai all&apos;azienda
             </Link>
@@ -220,8 +221,8 @@ function ProtocolloSanitarioContent() {
       ) : overview ? (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Stethoscope className="h-4 w-4 text-[#64748d]" strokeWidth={1.75} />
-            <span className="tnum text-[12px] text-[#64748d]">
+            <Stethoscope className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
+            <span className="tnum text-13 text-muted-foreground">
               {overview.items.length} mansion
               {overview.items.length === 1 ? "e" : "i"} ·{" "}
               {overview.items.filter((i) => i.protocollo).length} con protocollo

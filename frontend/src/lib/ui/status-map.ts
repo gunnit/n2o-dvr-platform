@@ -1,5 +1,7 @@
 import type { AccentKey } from "@/components/cards/Monogram";
 
+import { SURVEY_STEP_COUNT } from "../survey-steps.ts";
+
 export type SurveyStatusKey =
   | "draft"
   | "in_progress"
@@ -16,38 +18,63 @@ export type StatusMeta = {
 export const SURVEY_STATUS_META: Record<SurveyStatusKey, StatusMeta> = {
   draft: {
     label: "Bozza",
-    badge: "bg-[#eef4ff] text-[#1b5594] border border-[#dbe6fe]",
+    badge: "bg-info/10 text-info border border-info/25",
     accent: "sky",
   },
   in_progress: {
     label: "In corso",
     badge:
-      "bg-[rgba(0,61,116,0.08)] text-[#003d74] border border-[rgba(0,61,116,0.2)]",
+      "bg-[rgba(0,61,116,0.08)] text-primary border border-[rgba(0,61,116,0.2)]",
     accent: "amber",
   },
   completed: {
     label: "Completato",
     badge:
-      "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+      "bg-[rgba(21,190,83,0.18)] text-success border border-[rgba(21,190,83,0.4)]",
     accent: "emerald",
   },
   firmato: {
     label: "Firmato",
     badge:
-      "bg-[rgba(21,190,83,0.18)] text-[#108c3d] border border-[rgba(21,190,83,0.4)]",
+      "bg-[rgba(21,190,83,0.18)] text-success border border-[rgba(21,190,83,0.4)]",
     accent: "navy",
   },
   in_revisione: {
     label: "In revisione",
-    badge: "bg-[rgba(27,85,148,0.1)] text-[#1b5594] border border-[rgba(27,85,148,0.28)]",
+    badge: "bg-[rgba(27,85,148,0.1)] text-info border border-[rgba(27,85,148,0.28)]",
     accent: "sky",
   },
 };
 
 const FALLBACK: SurveyStatusKey = "draft";
 
+/**
+ * Steps of the sopralluogo wizard (the API accepts step 1 to 7). The number
+ * is the wizard's own list, so "Passo N di 7" cannot drift from it.
+ */
+export const SURVEY_STEPS = SURVEY_STEP_COUNT;
+
+const STEP_STATUS = /^step_(\d+)$/;
+
+/**
+ * The step saved last, when the status is "step_N": what the API stores once
+ * a step has been saved through `PUT /survey/step/N` (backend survey.py). Any
+ * other status names no step.
+ */
+export function surveyStep(raw: string | undefined | null): number | null {
+  const match = STEP_STATUS.exec(raw ?? "");
+  if (!match) return null;
+  const step = Number(match[1]);
+  return step >= 1 ? Math.min(step, SURVEY_STEPS) : null;
+}
+
 export function surveyStatusKey(raw: string | undefined | null): SurveyStatusKey {
-  if (raw && raw in SURVEY_STATUS_META) return raw as SurveyStatusKey;
+  if (raw && Object.hasOwn(SURVEY_STATUS_META, raw)) {
+    return raw as SurveyStatusKey;
+  }
+  // A survey with a saved step is under way: it used to fall through to the
+  // draft badge and sat under the wrong chip.
+  if (surveyStep(raw) !== null) return "in_progress";
   return FALLBACK;
 }
 

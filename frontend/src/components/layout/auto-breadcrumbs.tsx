@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Header, type Breadcrumb } from "./header";
+import { assessmentsHubHref } from "@/lib/azienda-selection";
 
 // Static path-segment labels. Routes with dynamic ids (e.g. /aziende/[id])
 // just append the segment under the next-to-last label's href.
@@ -92,7 +93,12 @@ export function AutoBreadcrumbs({ actions }: { actions?: React.ReactNode }) {
       !isLast && (LINKABLE_PATHS.has(acc) || isDynamicId(segments[i]));
     crumbs.push({
       label: labelFor(segments[i]),
-      href: linkable ? acc : undefined,
+      // From inside a valutazione the hub reopens on the same client.
+      href: !linkable
+        ? undefined
+        : acc === "/assessments"
+          ? assessmentsHubHref(pathname)
+          : acc,
     });
   }
 

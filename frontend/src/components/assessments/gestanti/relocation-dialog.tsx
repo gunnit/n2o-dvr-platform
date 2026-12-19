@@ -118,10 +118,10 @@ export function RelocationDialog({
             }
             className="w-full resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
-          <p className="text-[11px] text-muted-foreground">Minimo 10 caratteri.</p>
-          <p className="text-xs text-muted-foreground">{fieldHint}</p>
+          <p className="text-13 text-muted-foreground">Minimo 10 caratteri.</p>
+          <p className="text-13 text-muted-foreground">{fieldHint}</p>
           {isAccept && match.suggested_alternative_mansione && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Suggerimento sistema:
               {" "}
               <span className="font-medium text-foreground">
@@ -130,7 +130,7 @@ export function RelocationDialog({
             </p>
           )}
           {error && (
-            <p className="text-xs text-destructive" role="alert">
+            <p className="text-13 text-destructive" role="alert">
               {error}
             </p>
           )}

@@ -490,7 +490,7 @@ export function MmcForm({
               <CardTitle className="text-base">
                 Indice di Sollevamento (IR)
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 NIOSH ISO 11228-1 · PLR = CP x A x B x C x D x E x F · IR = Peso / PLR
               </CardDescription>
             </div>
@@ -503,7 +503,7 @@ export function MmcForm({
                     ? worst.ir.toFixed(2)
                     : "∞"}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <div className="text-13 text-muted-foreground">
                   IR peggiore
                 </div>
               </div>
@@ -512,18 +512,18 @@ export function MmcForm({
                   className={cn(
                     "px-3 py-1 text-sm ring-1",
                     worst.zona === "VERDE" &&
-                      "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
+                      "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
                     worst.zona === "GIALLA" &&
-                      "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
+                      "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
                     worst.zona === "ROSSA" &&
-                      "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+                      "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
                   )}
                 >
                   {worst.zona}
                 </Badge>
               )}
               {isDirty && (
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-13">
                   Modifiche non salvate
                 </Badge>
               )}
@@ -568,7 +568,7 @@ export function MmcForm({
           <Plus className="mr-2 h-4 w-4" /> Aggiungi sollevamento
         </Button>
         {form.formState.errors.lifts?.message && (
-          <p className="text-xs text-[#b01e2e]">
+          <p className="text-13 text-danger-ink">
             {form.formState.errors.lifts.message}
           </p>
         )}
@@ -580,7 +580,7 @@ export function MmcForm({
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-sm font-medium">Conferma valutazione</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               {worst
                 ? `IR peggiore ${
                     isFinite(worst.ir) ? worst.ir.toFixed(2) : "∞"
@@ -590,7 +590,7 @@ export function MmcForm({
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
             {submitError && (
-              <p role="alert" className="text-xs font-medium text-destructive">
+              <p role="alert" className="text-13 font-medium text-destructive">
                 {submitError}
               </p>
             )}

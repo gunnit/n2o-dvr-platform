@@ -42,7 +42,7 @@ export default function SettingsPage() {
   const isAdmin = can(ADMIN_TOOLS);
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div>
         <h1 className="type-h1">Impostazioni</h1>
         <p className="type-body mt-2">Gestione account e preferenze</p>
@@ -68,7 +68,7 @@ export default function SettingsPage() {
             </p>
             <Link
               href="/settings/backups"
-              className="inline-flex h-9 items-center justify-center rounded-md border border-[#e5edf5] bg-white px-4 text-[13px] font-medium text-[#273951] transition-colors hover:bg-[#f6f9fc]"
+              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-white px-4 text-13 font-medium text-label transition-colors hover:bg-muted"
             >
               Apri pannello backup
             </Link>
@@ -94,7 +94,7 @@ export default function SettingsPage() {
             </p>
             <Link
               href="/admin/ai-feedback"
-              className="inline-flex h-9 items-center justify-center rounded-md border border-[#e5edf5] bg-white px-4 text-[13px] font-medium text-[#273951] transition-colors hover:bg-[#f6f9fc]"
+              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-white px-4 text-13 font-medium text-label transition-colors hover:bg-muted"
             >
               Apri pannello feedback AI
             </Link>
@@ -182,7 +182,7 @@ function ProfileCard() {
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" value={me.email} disabled readOnly />
-                <p className="text-xs text-[#64748d]">
+                <p className="text-13 text-muted-foreground">
                   L&apos;email di accesso non può essere modificata.
                 </p>
               </div>
@@ -200,7 +200,7 @@ function ProfileCard() {
                 <div className="flex items-center gap-2">
                   <code
                     id="org"
-                    className="flex h-10 flex-1 items-center overflow-x-auto rounded-md border border-[#e5edf5] bg-[#f6f9fc] px-3 font-mono text-xs text-[#273951]"
+                    className="flex h-10 flex-1 items-center overflow-x-auto rounded-md border border-border bg-muted px-3 font-mono text-13 text-label"
                   >
                     {me.organization_id}
                   </code>
@@ -222,7 +222,7 @@ function ProfileCard() {
                     <Copy className="h-3.5 w-3.5" />
                   </Button>
                 </div>
-                <p className="text-xs text-[#64748d]">
+                <p className="text-13 text-muted-foreground">
                   Identificatore tecnico — utile in caso di assistenza.
                 </p>
               </div>
@@ -310,7 +310,7 @@ function PasswordCard() {
                 autoComplete="new-password"
                 required
               />
-              <p className="text-xs text-[#64748d]">Almeno 8 caratteri.</p>
+              <p className="text-13 text-muted-foreground">Almeno 8 caratteri.</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="confirm_password">Conferma nuova password</Label>
@@ -325,7 +325,7 @@ function PasswordCard() {
                 aria-invalid={mismatch || undefined}
               />
               {mismatch && (
-                <p className="text-xs text-destructive">
+                <p className="text-13 text-destructive">
                   Le password non coincidono.
                 </p>
               )}

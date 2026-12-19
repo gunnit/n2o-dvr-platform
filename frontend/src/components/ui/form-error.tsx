@@ -33,7 +33,7 @@ export function FormError({
         className
       )}
     >
-      <span className="mt-px flex shrink-0 text-[#c72a3a]">
+      <span className="mt-px flex shrink-0 text-danger">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
           <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.4" />
           <path
@@ -45,7 +45,7 @@ export function FormError({
           />
         </svg>
       </span>
-      <p className="text-[13px] leading-[1.45] text-[#c72a3a]">{children}</p>
+      <p className="text-13 leading-[1.45] text-danger">{children}</p>
     </div>
   );
 }
@@ -69,7 +69,7 @@ export function FieldError({
   if (!children) return null;
 
   return (
-    <p id={id} className="text-xs text-destructive">
+    <p id={id} className="text-13 text-destructive">
       {children}
     </p>
   );

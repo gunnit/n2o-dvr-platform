@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useApi } from "@/hooks/use-api";
+import { cn } from "@/lib/utils";
 import type { Ambiente } from "@/types";
 
 interface SchedaProposal {
@@ -61,11 +62,17 @@ export interface SchedaAmbienteFieldsProps {
   ambiente: Ambiente;
   /** Fires with the server's copy after a successful save. */
   onSaved?: (ambiente: Ambiente) => void;
+  /**
+   * No box of its own: for a host that already sets the block apart, such as
+   * a section of the incendio area.
+   */
+  plain?: boolean;
 }
 
 export function SchedaAmbienteFields({
   ambiente,
   onSaved,
+  plain = false,
 }: SchedaAmbienteFieldsProps) {
   const { apiFetch } = useApi();
   const [draft, setDraft] = useState<SchedaDraft>(() => draftFrom(ambiente));
@@ -183,16 +190,21 @@ export function SchedaAmbienteFields({
   const fieldId = (key: keyof SchedaDraft) => `scheda-${ambiente.id}-${key}`;
 
   return (
-    <div className="space-y-3 rounded-md border bg-muted/10 p-3">
+    <div
+      className={cn(
+        "space-y-3",
+        !plain && "rounded-md border bg-muted/10 p-3",
+      )}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-medium">Scheda ambiente</h4>
-            <Badge variant="outline" className="text-[10px]">
+            <h4 className="type-h3">Scheda ambiente</h4>
+            <Badge variant="outline" className="text-13">
               Condivisa con Rischio Incendio e PEE
             </Badge>
           </div>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 text-13 text-muted-foreground">
             Descrizione del locale, materiali presenti, affollamento massimo e
             sorgenti di innesco. Inserita una volta, stampata in entrambi gli
             allegati.
@@ -201,7 +213,6 @@ export function SchedaAmbienteFields({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={extract}
           disabled={extracting || saving}
           title="Propone descrizione, materiali e sorgenti di innesco dalle foto caricate per questo ambiente (4 crediti AI). Persone max resta a cura dell'operatore."
@@ -216,9 +227,9 @@ export function SchedaAmbienteFields({
       </div>
 
       {proposal && (
-        <div className="space-y-2 rounded-md border border-[rgba(0,61,116,0.25)] bg-[rgba(0,61,116,0.04)] p-3 text-xs">
+        <div className="space-y-2 rounded-md border border-[rgba(0,61,116,0.25)] bg-[rgba(0,61,116,0.04)] p-3 text-13">
           <div className="flex items-center gap-2">
-            <Badge variant="ai" className="text-[9px]">
+            <Badge variant="ai" className="text-13">
               Proposta AI
             </Badge>
             <span className="text-muted-foreground">
@@ -241,12 +252,11 @@ export function SchedaAmbienteFields({
             <p className="italic text-muted-foreground">{proposal.motivazione}</p>
           )}
           <div className="flex gap-2 pt-1">
-            <Button type="button" size="sm" onClick={applyProposal}>
+            <Button type="button" onClick={applyProposal}>
               Inserisci nei campi
             </Button>
             <Button
               type="button"
-              size="sm"
               variant="ghost"
               onClick={() => setProposal(null)}
             >
@@ -258,10 +268,10 @@ export function SchedaAmbienteFields({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <Label htmlFor={fieldId("descrizione_locale")} className="text-[11px] uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={fieldId("descrizione_locale")} className="text-13 text-muted-foreground">
             Descrizione del locale
             {aiFilled.has("descrizione_locale") && (
-              <Badge variant="ai" className="ml-2 text-[9px]">AI · da verificare</Badge>
+              <Badge variant="ai" className="ml-2 text-13">AI · da verificare</Badge>
             )}
           </Label>
           <Textarea
@@ -273,10 +283,10 @@ export function SchedaAmbienteFields({
           />
         </div>
         <div>
-          <Label htmlFor={fieldId("materiali_presenti")} className="text-[11px] uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={fieldId("materiali_presenti")} className="text-13 text-muted-foreground">
             Materiali presenti
             {aiFilled.has("materiali_presenti") && (
-              <Badge variant="ai" className="ml-2 text-[9px]">AI · da verificare</Badge>
+              <Badge variant="ai" className="ml-2 text-13">AI · da verificare</Badge>
             )}
           </Label>
           <Textarea
@@ -288,10 +298,10 @@ export function SchedaAmbienteFields({
           />
         </div>
         <div>
-          <Label htmlFor={fieldId("sorgenti_innesco")} className="text-[11px] uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={fieldId("sorgenti_innesco")} className="text-13 text-muted-foreground">
             Possibili sorgenti di innesco
             {aiFilled.has("sorgenti_innesco") && (
-              <Badge variant="ai" className="ml-2 text-[9px]">AI · da verificare</Badge>
+              <Badge variant="ai" className="ml-2 text-13">AI · da verificare</Badge>
             )}
           </Label>
           <Textarea
@@ -303,7 +313,7 @@ export function SchedaAmbienteFields({
           />
         </div>
         <div>
-          <Label htmlFor={fieldId("max_persone")} className="text-[11px] uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={fieldId("max_persone")} className="text-13 text-muted-foreground">
             Persone max presenti
           </Label>
           <Input
@@ -316,7 +326,7 @@ export function SchedaAmbienteFields({
             value={draft.max_persone}
             onChange={(e) => setField("max_persone", e.target.value)}
           />
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-13 text-muted-foreground">
             Dato dell&apos;operatore: non viene proposto dalle foto.
           </p>
         </div>
@@ -324,11 +334,10 @@ export function SchedaAmbienteFields({
 
       <div className="flex items-center justify-end gap-2">
         {dirty && (
-          <span className="text-[11px] text-muted-foreground">Modifiche non salvate</span>
+          <span className="text-13 text-muted-foreground">Modifiche non salvate</span>
         )}
         <Button
           type="button"
-          size="sm"
           onClick={save}
           disabled={!dirty || saving || extracting}
         >

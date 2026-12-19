@@ -163,10 +163,10 @@ const FORMA_GIURIDICA_OPTIONS = [
 function AiBadge({ meta }: { meta: AziendaAutofillFieldMeta }) {
   const tone =
     meta.confidence === "high"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] border-[rgba(21,190,83,0.32)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink border-[rgba(21,190,83,0.32)]"
       : meta.confidence === "medium"
-      ? "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] border-[rgba(245,158,11,0.34)]"
-      : "bg-[rgba(249,115,22,0.16)] text-[#9a3d0a] border-[rgba(249,115,22,0.32)]";
+      ? "bg-[rgba(245,158,11,0.18)] text-warning-ink border-[rgba(245,158,11,0.34)]"
+      : "bg-[rgba(249,115,22,0.16)] text-risk-orange-ink border-[rgba(249,115,22,0.32)]";
   const label =
     meta.confidence === "high"
       ? "Verificato"
@@ -180,7 +180,7 @@ function AiBadge({ meta }: { meta: AziendaAutofillFieldMeta }) {
           ? "Fonte autoritativa."
           : "Controlla il valore prima di salvare."
       }`}
-      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${tone}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-xs font-medium ${tone}`}
     >
       <Sparkles className="h-2.5 w-2.5" strokeWidth={2.5} />
       {label}
@@ -773,7 +773,7 @@ export default function NewAziendaPage() {
                 {visuraFile && !visuraLoading && (
                   <div
                     role="status"
-                    className="flex items-center gap-2 rounded-md border border-[#e5edf5] bg-[#f6f9fc] px-3 py-2 text-xs text-[#64748d]"
+                    className="flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-13 text-muted-foreground"
                   >
                     <FileUp className="h-3.5 w-3.5 flex-shrink-0 text-primary" strokeWidth={2} />
                     <span className="min-w-0 flex-1 truncate">
@@ -783,7 +783,7 @@ export default function NewAziendaPage() {
                     <button
                       type="button"
                       onClick={() => setVisuraFile(null)}
-                      className="flex-shrink-0 rounded p-0.5 text-[#64748d] hover:bg-[#e5edf5] hover:text-foreground"
+                      className="flex-shrink-0 rounded p-0.5 text-muted-foreground hover:bg-surface-highest hover:text-foreground"
                       title="Non allegare la visura"
                       aria-label="Rimuovi visura"
                     >
@@ -799,13 +799,13 @@ export default function NewAziendaPage() {
                   <div
                     role="status"
                     aria-live="polite"
-                    className="flex items-start gap-2 rounded-md border border-[#e5edf5] bg-[#f6f9fc] px-3 py-2"
+                    className="flex items-start gap-2 rounded-md border border-border bg-muted px-3 py-2"
                   >
                     <Loader2
                       className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 animate-spin text-primary"
                       strokeWidth={2}
                     />
-                    <p className="text-xs text-[#64748d]">
+                    <p className="text-13 text-muted-foreground">
                       Interrogazione dei registri pubblici in corso — di norma
                       richiede fino a 30 secondi. Puoi lasciare la pagina aperta:
                       i campi si compilano da soli appena la ricerca finisce.
@@ -851,13 +851,13 @@ export default function NewAziendaPage() {
                     CF is the titolare's personal CF (16 alphanumeric chars),
                     not the company P.IVA. Show a hint + soft validation. */}
                 {form.forma_giuridica === "Ditta Individuale" && (
-                  <p className="text-[11px] text-[#64748d]">
+                  <p className="text-13 text-muted-foreground">
                     Per ditta individuale: inserisci il codice fiscale del
                     titolare (persona fisica, 16 caratteri).
                   </p>
                 )}
                 {fieldErrors.codice_fiscale && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-13 text-destructive">
                     {fieldErrors.codice_fiscale}
                   </p>
                 )}
@@ -937,7 +937,7 @@ export default function NewAziendaPage() {
             </div>
 
             {/* Sede Legale */}
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <h3 className="type-eyebrow">Sede Legale</h3>
               <div className="grid gap-4 sm:grid-cols-6">
                 <div className="space-y-1.5 sm:col-span-3">
@@ -997,21 +997,21 @@ export default function NewAziendaPage() {
             </div>
 
             {/* Sede Operativa */}
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="type-eyebrow">Sede Operativa</h3>
-                <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#273951]">
+                <label className="flex cursor-pointer items-center gap-2 text-13 text-label">
                   <input
                     type="checkbox"
                     checked={stessaSede}
                     onChange={(e) => setStessaSede(e.target.checked)}
-                    className="h-4 w-4 cursor-pointer rounded border-[#cbd5e1] text-primary focus:ring-2 focus:ring-primary/20"
+                    className="h-4 w-4 cursor-pointer rounded border-muted-foreground/40 text-primary focus:ring-2 focus:ring-primary/20"
                   />
                   <span>Stessa sede legale</span>
                 </label>
               </div>
               {stessaSede ? (
-                <p className="rounded-md border border-dashed border-[#cbd5e1] bg-[#f6f9fc] px-3 py-2 text-[12px] text-[#64748d]">
+                <p className="rounded-md border border-dashed border-muted-foreground/40 bg-muted px-3 py-2 text-13 text-muted-foreground">
                   La sede operativa verrà compilata con i valori della sede
                   legale al momento del salvataggio.
                 </p>
@@ -1096,7 +1096,7 @@ export default function NewAziendaPage() {
             )}
 
             {/* Contatti */}
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <h3 className="type-eyebrow">Contatti</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -1152,16 +1152,16 @@ export default function NewAziendaPage() {
             {/* Dati amministrativi — optional, off by default. The toggle
                 lives in the section header so the operator can choose to
                 expand only when they actually have visura/CCIAA data on hand. */}
-            <div className="space-y-3 border-t border-[#e5edf5] pt-6">
+            <div className="space-y-3 border-t border-border pt-6">
               <label className="flex cursor-pointer items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={adminOpen}
                   onChange={(e) => setAdminOpen(e.target.checked)}
-                  className="h-4 w-4 cursor-pointer rounded border-[#cbd5e1] text-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-4 w-4 cursor-pointer rounded border-muted-foreground/40 text-primary focus:ring-2 focus:ring-primary/20"
                 />
                 <span className="type-eyebrow">Compila Dati Amministrativi</span>
-                <span className="text-[12px] text-[#64748d]">
+                <span className="text-13 text-muted-foreground">
                   (capitale sociale, REA, data costituzione, n° dipendenti — opzionale)
                 </span>
               </label>
@@ -1228,7 +1228,7 @@ export default function NewAziendaPage() {
             </div>
 
             {/* Operativi */}
-            <div className="grid gap-4 border-t border-[#e5edf5] pt-6 sm:grid-cols-3">
+            <div className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="orario_lavoro">Orario di Lavoro</Label>
                 <Input
@@ -1255,7 +1255,7 @@ export default function NewAziendaPage() {
                   {seismicLookup.kind === "found" && (
                     <Badge
                       variant="success"
-                      className="text-[10px]"
+                      className="text-13"
                       title={`Compilata dal lookup comune "${seismicLookup.comune}" (OPCM 3519/2006).`}
                     >
                       <Check className="mr-1 h-2.5 w-2.5" />
@@ -1307,7 +1307,7 @@ export default function NewAziendaPage() {
                   </Button>
                 </div>
                 {seismicLookup.kind === "not_found" && (
-                  <p className="flex items-start gap-1 text-[11px] text-[#8a5c23]">
+                  <p className="flex items-start gap-1 text-13 text-warning-ink">
                     <AlertTriangle className="mt-0.5 h-3 w-3 flex-shrink-0" />
                     Comune non trovato. Inseriscilo manualmente.
                   </p>
@@ -1316,7 +1316,7 @@ export default function NewAziendaPage() {
             </div>
 
             <FormError>{error}</FormError>
-            <div className="flex gap-3 border-t border-[#e5edf5] pt-6">
+            <div className="flex gap-3 border-t border-border pt-6">
               <Button type="submit" disabled={loading}>
                 {loading ? "Salvataggio..." : "Salva Azienda"}
               </Button>

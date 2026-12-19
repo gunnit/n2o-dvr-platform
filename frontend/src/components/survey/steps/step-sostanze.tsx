@@ -303,7 +303,7 @@ function SDSUploadZone({
   return (
     <div>
       <div className="mb-6">
-        <h3 className="flex items-center gap-2 font-heading text-xl font-bold text-on-surface">
+        <h3 className="flex items-center gap-2 font-heading text-base font-semibold text-on-surface">
           <Sparkles className="h-5 w-5 text-primary" />
           Carica schede di sicurezza delle sostanze chimiche (SDS)
         </h3>
@@ -332,7 +332,7 @@ function SDSUploadZone({
           <p className="text-sm font-medium">
             Trascina i PDF qui o clicca per selezionare
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             {isUploading ? "Caricamento in corso..." : "Max 20 file, 10 MB l'uno"}
           </p>
           <input
@@ -358,7 +358,7 @@ function SDSUploadZone({
                 </span>
                 {r.kind === "rejected" && (
                   <>
-                    <Badge variant="destructive" className="text-xs">
+                    <Badge variant="destructive" className="text-13">
                       <AlertCircle className="mr-1 h-3 w-3" />
                       {r.reason}
                     </Badge>
@@ -372,13 +372,13 @@ function SDSUploadZone({
                   </>
                 )}
                 {r.kind === "tracked" && r.status === "queued" && (
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge variant="secondary" className="text-13">
                     <Loader2 className="mr-1 h-3 w-3 animate-spin" />
                     In coda
                   </Badge>
                 )}
                 {r.kind === "tracked" && r.status === "processing" && (
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge variant="secondary" className="text-13">
                     <Loader2 className="mr-1 h-3 w-3 animate-spin" />
                     Estrazione in corso
                   </Badge>
@@ -387,7 +387,7 @@ function SDSUploadZone({
                   <>
                     <Badge
                       variant="success"
-                      className="text-xs"
+                      className="text-13"
                     >
                       <CheckCircle2 className="mr-1 h-3 w-3" />
                       Completata{" "}
@@ -405,13 +405,13 @@ function SDSUploadZone({
                 )}
                 {r.kind === "tracked" && r.status === "failed" && (
                   <>
-                    <Badge variant="destructive" className="text-xs">
+                    <Badge variant="destructive" className="text-13">
                       <AlertCircle className="mr-1 h-3 w-3" />
                       Estrazione fallita
                     </Badge>
                     {r.error && (
                       <span
-                        className="text-xs text-muted-foreground"
+                        className="text-13 text-muted-foreground"
                         title={r.error}
                       >
                         {r.error.slice(0, 40)}
@@ -511,7 +511,7 @@ function TagInput({
           className="min-w-[120px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         Premi Invio, virgola o esci dal campo per aggiungere
       </p>
     </div>
@@ -927,7 +927,7 @@ export function StepSostanze({
                         }
                         placeholder="Es. Detergente professionale per superfici dure"
                       />
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-13 text-muted-foreground">
                         Uso identificato dal produttore (SDS § 1.2). Compilato
                         automaticamente dall&apos;estrazione AI quando
                         disponibile.
@@ -943,7 +943,7 @@ export function StepSostanze({
                           key={p.code}
                           type="button"
                           onClick={() => togglePittogramma(index, p.code)}
-                          className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                          className={`rounded-lg border px-3 py-1.5 text-13 font-medium transition-colors ${
                             (sost.pittogrammi ?? []).includes(p.code)
                               ? "border-primary bg-primary/10 text-primary"
                               : "border-input text-muted-foreground hover:bg-muted"

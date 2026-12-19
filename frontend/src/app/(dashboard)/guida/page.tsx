@@ -84,7 +84,7 @@ export default async function GuidaPage() {
           <p className="type-body max-w-2xl">{meta.description}</p>
         )}
         {meta.updated && (
-          <p className="type-caption text-[#64748d]">
+          <p className="type-caption text-muted-foreground">
             Ultimo aggiornamento: {meta.updated}
           </p>
         )}

@@ -127,11 +127,11 @@ function levelClass(level: string | null): string {
   switch (level) {
     case "Irrilevante":
     case "Basso":
-      return "bg-[#15BE53] text-white";
+      return "bg-risk-green text-white";
     case "Superiore":
-      return "bg-[#EF4444] text-white";
+      return "bg-risk-red text-white";
     case "Non Basso":
-      return "bg-[#F59E0B] text-white";
+      return "bg-risk-yellow text-white";
     default:
       return "bg-muted text-muted-foreground";
   }
@@ -359,7 +359,7 @@ export default function RischioChimicoAssessmentPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="flex items-center gap-2 text-13 text-muted-foreground">
           <Badge variant="secondary">Allegato Rischio Chimico</Badge>
           <span>Titolo IX Capo I D.Lgs. 81/2008 · MoVaRisCh</span>
         </div>
@@ -389,7 +389,7 @@ export default function RischioChimicoAssessmentPage() {
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {senzaScheda.map((s) => (
-              <Button key={s.id} variant="outline" size="sm" onClick={() => startNew(s.id)}>
+              <Button key={s.id} variant="outline" onClick={() => startNew(s.id)}>
                 <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
                 {s.nome_prodotto}
               </Button>
@@ -455,7 +455,7 @@ export default function RischioChimicoAssessmentPage() {
           </div>
 
           {form.sostanza_id && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Frasi H:{" "}
               {(sostanzaById.get(form.sostanza_id)?.frasi_h ?? []).join(", ") || "nessuna"}
               {" · "}Stato:{" "}
@@ -469,7 +469,7 @@ export default function RischioChimicoAssessmentPage() {
               {suggesting ? "Proposta in corso…" : "Proponi con AI"}
             </Button>
             {motivazione && (
-              <p className="flex-1 text-xs text-muted-foreground">{motivazione}</p>
+              <p className="flex-1 text-13 text-muted-foreground">{motivazione}</p>
             )}
           </div>
 
@@ -584,10 +584,10 @@ export default function RischioChimicoAssessmentPage() {
                         </span>
                       </td>
                       <td className="py-2 text-right whitespace-nowrap">
-                        <Button variant="ghost" size="sm" onClick={() => startEdit(r)} aria-label="Modifica">
+                        <Button variant="ghost" onClick={() => startEdit(r)} aria-label="Modifica">
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => remove(r.id)} aria-label="Elimina">
+                        <Button variant="ghost" onClick={() => remove(r.id)} aria-label="Elimina">
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </td>

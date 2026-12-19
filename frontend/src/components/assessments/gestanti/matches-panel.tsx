@@ -46,17 +46,17 @@ export function MatchesPanel({ data, onDecide }: Props) {
     return (
       <Card className="border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]">
         <CardContent className="flex items-start gap-3 py-4">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#0c6b2f]" />
+          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success-ink" />
           <div>
             <p className="text-sm font-semibold text-emerald-950">
               Nessun rischio identificato
             </p>
-            <p className="text-xs text-[#0c6b2f]">
+            <p className="text-13 text-success-ink">
               La mansione{" "}
               <span className="font-medium text-foreground">
                 {data.worker_mansione ?? "—"}
               </span>{" "}
-              di {data.worker_nominativo} non presenta incompatibilita' con gli
+              di {data.worker_nominativo} non presenta incompatibilità con gli
               Allegati A, B o C del D.Lgs. 151/2001. Nessuna riallocazione
               necessaria.
             </p>
@@ -73,7 +73,7 @@ export function MatchesPanel({ data, onDecide }: Props) {
           <CardTitle className="text-sm">
             Rischi incompatibili rilevati ({data.matches.length})
           </CardTitle>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Lavoratrice:{" "}
             <span className="font-medium text-foreground">
               {data.worker_nominativo}
@@ -84,7 +84,7 @@ export function MatchesPanel({ data, onDecide }: Props) {
             </span>
           </p>
         </div>
-        <AlertTriangle className="size-5 text-[#f59e0b]" aria-hidden />
+        <AlertTriangle className="size-5 text-risk-yellow" aria-hidden />
       </CardHeader>
       <CardContent className="divide-y p-0">
         {data.matches.map((match) => (
@@ -112,7 +112,7 @@ function MatchRow({
           {match.is_new && (
             <Badge
               variant="secondary"
-              className="bg-[rgba(245,158,11,0.18)] text-[#8a5c23]"
+              className="bg-[rgba(245,158,11,0.18)] text-warning-ink"
               title="Questo rischio è stato introdotto dopo l'ultima valutazione salvata per questa lavoratrice."
             >
               Nuovo
@@ -123,8 +123,8 @@ function MatchRow({
               variant="outline"
               className={cn(
                 match.decision === "accept"
-                  ? "border-[rgba(16,140,61,0.4)] text-[#0c6b2f]"
-                  : "border-[rgba(199,42,58,0.4)] text-[#b01e2e]",
+                  ? "border-[rgba(16,140,61,0.4)] text-success-ink"
+                  : "border-[rgba(199,42,58,0.4)] text-danger-ink",
               )}
             >
               {match.decision === "accept" ? "Accettata" : "Rifiutata"}
@@ -133,7 +133,7 @@ function MatchRow({
         </div>
         <p className="text-sm text-foreground">{match.descrizione}</p>
         {match.suggested_alternative_mansione && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Riallocazione suggerita:{" "}
             <span className="font-medium text-foreground">
               {match.suggested_alternative_mansione}
@@ -141,7 +141,7 @@ function MatchRow({
           </p>
         )}
         {hasDecision && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             <span className="font-medium">
               {match.decision === "accept" ? "Motivazione" : "Misura alternativa"}:
             </span>{" "}
@@ -153,14 +153,12 @@ function MatchRow({
       </div>
       <div className="flex shrink-0 gap-2">
         <Button
-          size="sm"
           variant={match.decision === "accept" ? "default" : "outline"}
           onClick={() => onDecide(match, "accept")}
         >
           Accetta riallocazione
         </Button>
         <Button
-          size="sm"
           variant={match.decision === "reject" ? "default" : "outline"}
           onClick={() => onDecide(match, "reject")}
         >

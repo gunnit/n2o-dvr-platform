@@ -19,35 +19,35 @@ export function Header({
   const { open, toggle } = useNavDrawer();
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[#e5edf5] bg-white/90 px-4 text-[13px] backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-white/90 px-4 text-13 backdrop-blur-xl sm:px-6 lg:px-8">
       <button
         type="button"
         onClick={toggle}
         aria-label="Apri il menu"
         aria-expanded={open}
-        className="-ml-1 shrink-0 rounded-md p-2 text-[#273951] transition-colors hover:bg-[#f6f9fc] lg:hidden"
+        className="-ml-1 shrink-0 rounded-md p-2 text-label transition-colors hover:bg-muted lg:hidden"
       >
         <Menu className="h-5 w-5" strokeWidth={2} />
       </button>
 
       <nav
-        className="flex min-w-0 flex-1 items-center gap-2 text-[#64748d]"
+        className="flex min-w-0 flex-1 items-center gap-2 text-muted-foreground"
         aria-label="Breadcrumb"
       >
         {breadcrumbs.length === 0 ? (
-          <span className="font-medium text-[#061b31]">Dashboard</span>
+          <span className="font-medium text-foreground">Dashboard</span>
         ) : (
           breadcrumbs.map((crumb, i) => {
             const isLast = i === breadcrumbs.length - 1;
             return (
               <span key={`${crumb.label}-${i}`} className="flex items-center gap-2">
-                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#c2c6d2]" strokeWidth={2} />}
+                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/40" strokeWidth={2} />}
                 {isLast ? (
-                  <span className="truncate font-medium text-[#061b31]">{crumb.label}</span>
+                  <span className="truncate font-medium text-foreground">{crumb.label}</span>
                 ) : crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="truncate transition-colors hover:text-primary"
+                    className="truncate py-1.5 transition-colors hover:text-primary"
                   >
                     {crumb.label}
                   </Link>

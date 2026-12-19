@@ -612,7 +612,7 @@ export default function DuvriListPage() {
               title="Nessun DUVRI registrato"
               body="Serve un DUVRI per ogni contratto di appalto. I dati del committente sono già ereditati dall'azienda."
               action={
-                <Button onClick={openCreate} variant="outline" size="sm">
+                <Button onClick={openCreate} variant="outline">
                   <Plus className="h-4 w-4" />
                   Aggiungi appaltatore
                 </Button>
@@ -633,10 +633,11 @@ export default function DuvriListPage() {
                     {d.oggetto_appalto}
                   </CardDescription>
                 </div>
-                <div className="flex gap-2">
+                {/* The three actions wrap: in one line they are wider than a
+                    phone, and the card clipped "Elimina" out of reach. */}
+                <div className="flex flex-wrap gap-2">
                   <Button
                     variant="default"
-                    size="sm"
                     onClick={() => openAnalyze(d)}
                   >
                     <Search className="mr-1 h-3.5 w-3.5" />
@@ -644,7 +645,6 @@ export default function DuvriListPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => openEdit(d)}
                   >
                     <Pencil className="mr-1 h-3.5 w-3.5" />
@@ -652,7 +652,6 @@ export default function DuvriListPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => setDeleteTarget(d)}
                   >
                     <Trash2 className="mr-1 h-3.5 w-3.5" />
@@ -674,19 +673,19 @@ export default function DuvriListPage() {
               )}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs font-medium uppercase text-muted-foreground">
+                  <p className="text-13 font-medium text-muted-foreground">
                     Committente
                   </p>
                   <p>{d.committente_snapshot?.ragione_sociale ?? "—"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium uppercase text-muted-foreground">
+                  <p className="text-13 font-medium text-muted-foreground">
                     P. IVA appaltatore
                   </p>
                   <p>{d.appaltatore_partita_iva || "—"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium uppercase text-muted-foreground">
+                  <p className="text-13 font-medium text-muted-foreground">
                     Periodo
                   </p>
                   <p className="flex items-center gap-1">
@@ -697,19 +696,19 @@ export default function DuvriListPage() {
               </div>
               {d.interferenze.length > 0 && (
                 <div>
-                  <p className="text-xs font-medium uppercase text-muted-foreground">
+                  <p className="text-13 font-medium text-muted-foreground">
                     Interferenze identificate ({d.interferenze.length})
                   </p>
                   <ul className="mt-1 space-y-1">
                     {d.interferenze.slice(0, 3).map((it, i) => (
-                      <li key={i} className="text-xs text-muted-foreground">
+                      <li key={i} className="text-13 text-muted-foreground">
                         • <span className="font-medium">{it.rischio}</span>{" "}
                         — {it.misure.slice(0, 80)}
                         {it.misure.length > 80 ? "…" : ""}
                       </li>
                     ))}
                     {d.interferenze.length > 3 && (
-                      <li className="text-xs text-muted-foreground">
+                      <li className="text-13 text-muted-foreground">
                         ...e altre {d.interferenze.length - 3}
                       </li>
                     )}
@@ -719,7 +718,7 @@ export default function DuvriListPage() {
               {d.interferenze.length === 0 && (
                 <Badge
                   variant="outline"
-                  className="border-[rgba(155,104,41,0.4)] text-[#8a5c23]"
+                  className="border-[rgba(155,104,41,0.4)] text-warning-ink"
                 >
                   Nessuna interferenza analizzata
                 </Badge>
@@ -849,7 +848,7 @@ export default function DuvriListPage() {
                 )}
               </div>
               {riskMasterEquipmentLoading ? (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   Caricamento attrezzature del Rischio Master...
                 </p>
               ) : riskMasterEquipmentError ? (
@@ -858,7 +857,7 @@ export default function DuvriListPage() {
                   {riskMasterEquipmentError}
                 </Callout>
               ) : riskMasterEquipment.length === 0 ? (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   Nessuna attrezzatura registrata nel Rischio Master.
                 </p>
               ) : (
@@ -866,7 +865,7 @@ export default function DuvriListPage() {
                   {riskMasterEquipment.map((equipment) => (
                     <div
                       key={equipment.id}
-                      className="grid min-w-0 gap-1 rounded border border-input bg-background px-2.5 py-2 text-xs sm:grid-cols-2 sm:gap-3"
+                      className="grid min-w-0 gap-1 rounded border border-input bg-background px-2.5 py-2 text-13 sm:grid-cols-2 sm:gap-3"
                     >
                       <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere] font-medium">
                         {equipment.description}
@@ -882,7 +881,7 @@ export default function DuvriListPage() {
 
             <div className="space-y-2">
               <Label>Attrezzature / attività appaltatore</Label>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 Seleziona le attività che l&apos;appaltatore porterà sul
                 sito. Useremo questa lista per suggerire le interferenze tipiche
                 tramite &quot;Analizza interferenze&quot; sulla card.
@@ -918,7 +917,6 @@ export default function DuvriListPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={generateAiInterferenze}
                     disabled={
                       aiLoading || form.attrezzature_appaltatore.length === 0
@@ -939,7 +937,6 @@ export default function DuvriListPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={addInterferenza}
                   >
                     <Plus className="mr-1 h-3 w-3" />
@@ -949,24 +946,24 @@ export default function DuvriListPage() {
               </div>
 
               {aiError && (
-                <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+                <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-13 text-destructive">
                   {aiError}
                 </div>
               )}
 
               {aiSuggestions !== null && (
-                <div className="space-y-2 rounded-md border border-[#d8ccf1] bg-[#faf8ff] p-3">
+                <div className="space-y-2 rounded-md border border-ai/25 bg-ai/5 p-3">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-[#5b21b6]" />
-                    <p className="text-xs font-medium">
+                    <Sparkles className="h-3.5 w-3.5 text-ai-ink" />
+                    <p className="text-13 font-medium">
                       Suggerimenti AI — rivedi e accetta quelli pertinenti
                     </p>
                   </div>
                   {aiSintesi && (
-                    <p className="text-xs text-muted-foreground">{aiSintesi}</p>
+                    <p className="text-13 text-muted-foreground">{aiSintesi}</p>
                   )}
                   {aiSuggestions.length === 0 && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-13 text-muted-foreground">
                       Nessun ulteriore rischio interferenziale suggerito.
                       Le interferenze già identificate coprono il contesto.
                     </p>
@@ -977,29 +974,28 @@ export default function DuvriListPage() {
                       className="space-y-1 rounded-md border border-input bg-background p-3"
                     >
                       <p className="text-sm font-medium">{s.titolo}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-13 text-muted-foreground">
                         <span className="font-medium">Rischio: </span>
                         {s.rischio}
                       </p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-13 text-muted-foreground">
                         <span className="font-medium">Misure: </span>
                         {s.misure}
                       </p>
                       {s.dpi.length > 0 && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-13 text-muted-foreground">
                           <span className="font-medium">DPI: </span>
                           {s.dpi.join(", ")}
                         </p>
                       )}
                       {s.riferimento && (
-                        <p className="text-[11px] italic text-muted-foreground">
+                        <p className="text-13 italic text-muted-foreground">
                           Rif. {s.riferimento}
                         </p>
                       )}
                       <div className="flex gap-2 pt-1">
                         <Button
                           type="button"
-                          size="sm"
                           onClick={() => acceptAiSuggestion(idx)}
                         >
                           <Check className="mr-1 h-3.5 w-3.5" />
@@ -1007,7 +1003,6 @@ export default function DuvriListPage() {
                         </Button>
                         <Button
                           type="button"
-                          size="sm"
                           variant="ghost"
                           onClick={() => dismissAiSuggestion(idx)}
                         >
@@ -1021,7 +1016,7 @@ export default function DuvriListPage() {
               )}
 
               {form.interferenze.length === 0 && (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   Nessuna interferenza ancora aggiunta. Useremo l&apos;analisi
                   automatica nel passo successivo (US-4.6).
                 </p>
@@ -1032,13 +1027,12 @@ export default function DuvriListPage() {
                   className="space-y-2 rounded-md border border-input p-3"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-medium text-muted-foreground">
+                    <p className="text-13 font-medium text-muted-foreground">
                       Interferenza #{idx + 1}
                     </p>
                     <Button
                       type="button"
                       variant="ghost"
-                      size="sm"
                       onClick={() => removeInterferenza(idx)}
                       className="h-6 w-6 p-0"
                     >
@@ -1146,48 +1140,47 @@ export default function DuvriListPage() {
                       s.decision === "accept" &&
                         "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)]",
                       s.decision === "reject" &&
-                        "border-[#e5edf5] bg-[#f6f9fc] opacity-70"
+                        "border-border bg-muted opacity-70"
                     )}
                   >
                     <div className="mb-2 flex flex-wrap items-center gap-1.5">
                       <span className="text-sm font-medium">{s.titolo}</span>
-                      <Badge variant="outline" className="text-[11px]">
+                      <Badge variant="outline" className="text-13">
                         {EQUIPMENT_LABELS[s.contractor_eq] || s.contractor_eq}
                       </Badge>
                       {s.decision === "accept" && (
-                        <Badge variant="success" className="text-[11px]">
+                        <Badge variant="success" className="text-13">
                           <Check className="mr-1 h-2.5 w-2.5" />
                           Accettata
                         </Badge>
                       )}
                       {s.decision === "reject" && (
-                        <Badge variant="neutral" className="text-[11px]">
+                        <Badge variant="neutral" className="text-13">
                           <ThumbsDown className="mr-1 h-2.5 w-2.5" />
                           Rifiutata
                         </Badge>
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-13 text-muted-foreground">
                       <span className="font-medium">Rischio: </span>
                       {s.rischio}
                     </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-13 text-muted-foreground">
                       <span className="font-medium">Misure: </span>
                       {s.misure}
                     </p>
                     {s.dpi && dpiToString(s.dpi) && (
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-13 text-muted-foreground">
                         <span className="font-medium">DPI: </span>
                         {dpiToString(s.dpi)}
                       </p>
                     )}
-                    <p className="mt-1 text-[11px] italic text-muted-foreground">
+                    <p className="mt-1 text-13 italic text-muted-foreground">
                       Rif. {s.riferimento}
                     </p>
                     <div className="mt-2 flex gap-2">
                       {s.decision !== "accept" && (
                         <Button
-                          size="sm"
                           onClick={() => recordDecision(s.rule_id, "accept")}
                           disabled={isPending}
                         >
@@ -1201,7 +1194,6 @@ export default function DuvriListPage() {
                       )}
                       {s.decision !== "reject" && (
                         <Button
-                          size="sm"
                           variant="ghost"
                           onClick={() => recordDecision(s.rule_id, "reject")}
                           disabled={isPending}
@@ -1212,7 +1204,6 @@ export default function DuvriListPage() {
                       )}
                       {s.decision && (
                         <Button
-                          size="sm"
                           variant="ghost"
                           onClick={() =>
                             recordDecision(

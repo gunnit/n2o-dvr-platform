@@ -158,7 +158,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
         aria-hidden
         onClick={close}
         className={cn(
-          "fixed inset-0 z-40 bg-[#061b31]/45 transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-foreground/45 transition-opacity duration-200 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -170,7 +170,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
         inert={!isDesktop && !open}
         aria-label="Navigazione principale"
         className={cn(
-          "fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-sidebar py-6 font-body text-[13px]",
+          "fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-sidebar py-6 font-body text-13",
           "transition-transform duration-200 ease-out lg:translate-x-0 lg:transition-none",
           open ? "translate-x-0 shadow-2xl" : "-translate-x-full",
         )}
@@ -187,10 +187,10 @@ export function Sidebar({ user }: { user: SidebarUser }) {
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="font-heading text-[15px] font-medium tracking-tight text-white">
+            <h1 className="font-heading text-base font-medium tracking-tight text-white">
               N2O DVR
             </h1>
-            <p className="text-[11px] text-white/50">Sicurezza sul lavoro</p>
+            <p className="text-xs text-white/50">Sicurezza sul lavoro</p>
           </div>
           <button
             type="button"
@@ -242,7 +242,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
 
           {adminItems.length > 0 && (
             <>
-              <div className="mt-6 mb-2 px-3 text-[10px] font-medium uppercase tracking-wider text-white/40">
+              <div className="mt-6 mb-2 px-3 text-xs font-medium text-white/60">
                 Amministrazione
               </div>
               {adminItems.map((item) => {
@@ -275,20 +275,20 @@ export function Sidebar({ user }: { user: SidebarUser }) {
 
         <div className="mt-auto shrink-0 border-t border-white/10 px-4 pt-4">
           <div className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-white/5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[11px] font-medium text-white ring-1 ring-white/15">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white ring-1 ring-white/15">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12px] font-medium text-white">
+              <p className="truncate text-xs font-medium text-white">
                 {user.name ?? user.email ?? "Utente"}
               </p>
               {/* The human label, not the identifier: this line used to read
                   "operatore_ufficio" to the operator it described. */}
-              <p className="truncate text-[10px] text-white/50">{roleLabel}</p>
+              <p className="truncate text-xs text-white/50">{roleLabel}</p>
             </div>
             <button
               onClick={() => signOut()}
-              className="rounded-sm p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+              className="grid size-8 shrink-0 place-items-center rounded-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Esci"
             >
               <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -324,11 +324,11 @@ function PlanTracker() {
           href="/billing"
           className="block rounded-md border border-white/10 bg-white/5 p-3 transition-colors hover:bg-white/10"
         >
-          <p className="text-[10px] font-medium uppercase tracking-wider text-white/40">
+          <p className="text-xs font-medium text-white/60">
             Piano
           </p>
-          <p className="mt-0.5 text-[12.5px] font-medium text-white">Nessun piano</p>
-          <span className="mt-2.5 flex h-7 items-center justify-center rounded-md bg-primary px-3 text-[11.5px] font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-[#1b5594]">
+          <p className="mt-0.5 text-13 font-medium text-white">Nessun piano</p>
+          <span className="mt-2.5 flex h-7 items-center justify-center rounded-md bg-primary px-3 text-xs font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-primary-hover">
             Attiva un piano
           </span>
         </Link>
@@ -342,10 +342,10 @@ function PlanTracker() {
   // red at 90%. Warn before the wall, not at it.
   const fill =
     percent !== null && percent >= 90
-      ? "bg-[#ef4444]"
+      ? "bg-risk-red"
       : percent !== null && percent >= 75
-        ? "bg-[#f59e0b]"
-        : "bg-[#15be53]";
+        ? "bg-risk-yellow"
+        : "bg-risk-green";
 
   return (
     <div className="mt-4 shrink-0 px-4">
@@ -354,16 +354,16 @@ function PlanTracker() {
         className="block rounded-md border border-white/10 bg-white/5 p-3 transition-colors hover:bg-white/10"
       >
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[10px] font-medium uppercase tracking-wider text-white/40">
+          <span className="text-xs font-medium text-white/60">
             Piano
           </span>
-          <span className="truncate text-[12px] font-medium text-white">
+          <span className="truncate text-xs font-medium text-white">
             {planDisplayName(ent)}
           </span>
         </div>
         {/* "Crediti AI 0 / 9000" beside an empty bar read as "no credits left",
             the opposite of the truth. The label carries the direction now. */}
-        <div className="mt-2 flex items-baseline justify-between gap-2 text-[11px]">
+        <div className="mt-2 flex items-baseline justify-between gap-2 text-xs">
           <span className="text-white/55">Crediti AI usati</span>
           <span className="tnum text-white/80">
             {ent.usage.ai_credits_used.toLocaleString("it-IT")} /{" "}

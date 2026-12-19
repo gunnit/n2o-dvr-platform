@@ -580,7 +580,7 @@ export default function PosDpiMatrixPage() {
                   onClick={() => toggleRole(role)}
                   onBlur={persistSelection}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-sm transition",
+                    "inline-flex min-h-9 items-center rounded-md border px-3 py-1 text-sm transition",
                     selected
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-input bg-background hover:bg-muted"
@@ -596,14 +596,14 @@ export default function PosDpiMatrixPage() {
             {customRoles.map((role) => (
               <span
                 key={role}
-                className="inline-flex items-center gap-1 rounded-full border border-primary bg-primary px-3 py-1 text-sm text-primary-foreground"
+                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-primary bg-primary py-1 pl-3 pr-1.5 text-sm text-primary-foreground"
               >
                 {labelRole(role)}
                 <button
                   type="button"
                   aria-label={`Rimuovi ruolo ${labelRole(role)}`}
                   onClick={() => removeCustomRole(role)}
-                  className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full hover:bg-primary-foreground/20"
+                  className="inline-flex size-6 items-center justify-center rounded-sm hover:bg-primary-foreground/20"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -626,7 +626,6 @@ export default function PosDpiMatrixPage() {
             />
             <Button
               type="button"
-              size="sm"
               variant="outline"
               onClick={addCustomRole}
               disabled={!customRoleInput.trim()}
@@ -659,7 +658,7 @@ export default function PosDpiMatrixPage() {
                   onClick={() => togglePhase(phase)}
                   onBlur={persistSelection}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-sm transition",
+                    "inline-flex min-h-9 items-center rounded-md border px-3 py-1 text-sm transition",
                     selected
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-input bg-background hover:bg-muted"
@@ -673,14 +672,14 @@ export default function PosDpiMatrixPage() {
             {customPhases.map((phase) => (
               <span
                 key={phase}
-                className="inline-flex items-center gap-1 rounded-full border border-primary bg-primary px-3 py-1 text-sm text-primary-foreground"
+                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-primary bg-primary py-1 pl-3 pr-1.5 text-sm text-primary-foreground"
               >
                 {labelPhase(phase)}
                 <button
                   type="button"
                   aria-label={`Rimuovi fase ${labelPhase(phase)}`}
                   onClick={() => removeCustomPhase(phase)}
-                  className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full hover:bg-primary-foreground/20"
+                  className="inline-flex size-6 items-center justify-center rounded-sm hover:bg-primary-foreground/20"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -702,7 +701,6 @@ export default function PosDpiMatrixPage() {
             />
             <Button
               type="button"
-              size="sm"
               variant="outline"
               onClick={addCustomPhase}
               disabled={!customPhaseInput.trim()}
@@ -726,7 +724,6 @@ export default function PosDpiMatrixPage() {
           </div>
           <div className="flex shrink-0 gap-2">
             <Button
-              size="sm"
               onClick={suggestWithAI}
               disabled={!hasMatrix || aiRunning || regenRunning}
               title="Compila i DPI delle celle vuote con AI (gpt-5.4-mini) in base a ruolo e lavorazione. Non sovrascrive le celle già impostate."
@@ -745,7 +742,6 @@ export default function PosDpiMatrixPage() {
             </Button>
             <Button
               variant="outline"
-              size="sm"
               onClick={() => setRegenOpen(true)}
               disabled={!hasMatrix || regenRunning || aiRunning}
             >
@@ -813,11 +809,11 @@ export default function PosDpiMatrixPage() {
                                   {/* Feedback #61: visualizza "Non effettua"
                                       come stato distinto da "Nessun DPI". */}
                                   {isNonEffettua ? (
-                                    <span className="text-xs italic text-muted-foreground">
+                                    <span className="text-13 italic text-muted-foreground">
                                       Non effettua questa operazione
                                     </span>
                                   ) : realCodes.length === 0 ? (
-                                    <span className="text-xs italic text-muted-foreground">
+                                    <span className="text-13 italic text-muted-foreground">
                                       Nessun DPI
                                     </span>
                                   ) : (
@@ -825,7 +821,7 @@ export default function PosDpiMatrixPage() {
                                       <Badge
                                         key={c}
                                         variant="secondary"
-                                        className="text-[11px]"
+                                        className="text-13"
                                       >
                                         {catalog.dpi_catalog[c] ?? c}
                                       </Badge>
@@ -845,7 +841,7 @@ export default function PosDpiMatrixPage() {
                                     operazione". Quando attiva, la cella
                                     contiene solo il sentinel e le checkbox
                                     DPI sono disabilitate. */}
-                                <label className="mb-2 flex items-center gap-2 text-xs font-medium">
+                                <label className="mb-2 flex items-center gap-2 text-13 font-medium">
                                   <input
                                     type="checkbox"
                                     checked={isNonEffettua}
@@ -855,7 +851,7 @@ export default function PosDpiMatrixPage() {
                                   />
                                   <span>Non effettua questa operazione</span>
                                 </label>
-                                <div className="mb-1 border-t pt-2 text-xs font-medium text-muted-foreground">
+                                <div className="mb-1 border-t pt-2 text-13 font-medium text-muted-foreground">
                                   DPI richiesti
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -865,7 +861,7 @@ export default function PosDpiMatrixPage() {
                                       <label
                                         key={code}
                                         className={cn(
-                                          "flex items-center gap-2 text-xs",
+                                          "flex items-center gap-2 text-13",
                                           isNonEffettua &&
                                             "opacity-50",
                                         )}
@@ -886,7 +882,6 @@ export default function PosDpiMatrixPage() {
                                 <div className="mt-2 flex justify-end">
                                   <Button
                                     variant="ghost"
-                                    size="sm"
                                     onClick={() => setOpenCell(null)}
                                   >
                                     <Save className="mr-1 h-3 w-3" />
