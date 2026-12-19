@@ -157,7 +157,7 @@ export function IncendioMeasures({
                 type="button"
                 onClick={() => toggle(m)}
                 aria-pressed={isSelected}
-                className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-1 text-left text-13 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="-mx-1.5 flex min-h-9 w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-2 text-left text-13 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <span
                   aria-hidden="true"
