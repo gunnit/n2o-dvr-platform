@@ -62,25 +62,25 @@ export const CATEGORY_META: Record<
   dvr: {
     label: "Documento principale",
     accent: "navy",
-    rail: "bg-[#003d74]",
+    rail: "bg-primary",
     texture: "/documents/texture-dvr.webp",
   },
   allegati: {
     label: "Allegati DVR",
     accent: "sky",
-    rail: "bg-[#0ea5e9]",
+    rail: "bg-category-sky",
     texture: "/documents/texture-allegati.webp",
   },
   emergenza: {
     label: "Piani di emergenza",
     accent: "amber",
-    rail: "bg-[#d97706]",
+    rail: "bg-category-amber",
     texture: "/documents/texture-emergenza.webp",
   },
   haccp: {
     label: "HACCP — alimentare",
     accent: "emerald",
-    rail: "bg-[#059669]",
+    rail: "bg-category-emerald",
     texture: "/documents/texture-haccp.webp",
   },
   // Slate rather than violet: the five category rails are a categorical
@@ -88,7 +88,7 @@ export const CATEGORY_META: Record<
   contratti: {
     label: "Appalti e cantieri",
     accent: "slate",
-    rail: "bg-[#64748d]",
+    rail: "bg-muted-foreground",
     texture: "/documents/texture-contratti.webp",
   },
 };
@@ -153,11 +153,11 @@ export function docCategoryFor(key: string): DocCategory {
 export type DocStatusTone = "neutral" | "busy" | "ok" | "warn" | "danger";
 
 export const DOC_STATUS_TONE_CLASS: Record<DocStatusTone, string> = {
-  neutral: "bg-[#f6f9fc] text-[#273951] border-[#e5edf5]",
-  busy: "bg-[rgba(245,158,11,0.12)] text-[#9b6829] border-[rgba(245,158,11,0.3)]",
-  ok: "bg-[rgba(21,190,83,0.14)] text-[#108c3d] border-[rgba(21,190,83,0.4)]",
-  warn: "bg-[rgba(155,104,41,0.12)] text-[#9b6829] border-[rgba(155,104,41,0.3)]",
-  danger: "bg-[rgba(186,26,26,0.1)] text-[#ba1a1a] border-[rgba(186,26,26,0.3)]",
+  neutral: "bg-muted text-label border-border",
+  busy: "bg-[rgba(245,158,11,0.12)] text-warning border-[rgba(245,158,11,0.3)]",
+  ok: "bg-[rgba(21,190,83,0.14)] text-success border-[rgba(21,190,83,0.4)]",
+  warn: "bg-[rgba(155,104,41,0.12)] text-warning border-[rgba(155,104,41,0.3)]",
+  danger: "bg-[rgba(186,26,26,0.1)] text-destructive border-[rgba(186,26,26,0.3)]",
 };
 
 export const DOC_STATUS: Record<

@@ -26,8 +26,6 @@ export type TenantVocabulary = {
   listLead: string;
   /** Primary "create" action. */
   addCompany: string;
-  /** Small caption under a quick-action tile. */
-  addCompanyHint: string;
   /** KPI tile label. */
   activeCompanies: string;
   /** KPI empty state. */
@@ -46,7 +44,6 @@ const CONSULTANT: TenantVocabulary = {
   companiesTitle: "Aziende",
   listLead: "Gestione clienti",
   addCompany: "Aggiungi cliente",
-  addCompanyHint: "registra cliente",
   activeCompanies: "Clienti attivi",
   noCompanies: "nessun cliente",
   companiesHeading: "Aziende Clienti",
@@ -59,7 +56,6 @@ const DIRECT: TenantVocabulary = {
   companiesTitle: "La mia azienda",
   listLead: "La tua impresa e le sue unità locali",
   addCompany: "Aggiungi sede",
-  addCompanyHint: "registra sede",
   activeCompanies: "Sedi attive",
   noCompanies: "nessuna sede",
   companiesHeading: "La mia azienda",

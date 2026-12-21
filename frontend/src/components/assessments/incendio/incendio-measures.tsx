@@ -126,64 +126,69 @@ export function IncendioMeasures({
   const allItems = [...measures, ...customMeasures];
 
   return (
-    <div className="rounded-md border bg-background p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-medium">
-          Misure consigliate — livello {livello}
-        </div>
-        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="type-h3">Misure consigliate — livello {livello}</h4>
+        <div className="tnum text-13 text-muted-foreground">
           {selected.size} / {allItems.length} selezionate
         </div>
       </div>
 
       {loading && (
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-2 text-13 text-muted-foreground">
           Caricamento misure…
         </p>
       )}
       {error && (
-        <p className="mt-2 text-[11px] text-destructive" role="alert">
+        <p className="mt-2 text-13 text-destructive" role="alert">
           {error}
         </p>
       )}
 
-      <ul className="mt-2 space-y-1.5">
+      <ul className="mt-2 space-y-0.5">
         {allItems.map((m) => {
           const isSelected = selected.has(m);
           return (
-            <li key={m} className="flex items-start gap-2 text-[12px]">
+            <li key={m}>
+              {/* The whole row is the control: a 16px box alone was too
+                  small to hit on a tablet and had no name for a screen
+                  reader (audit of 7 Sep 2026, F9). */}
               <button
                 type="button"
                 onClick={() => toggle(m)}
                 aria-pressed={isSelected}
-                className={cn(
-                  "mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-sm border transition-colors",
-                  isSelected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-background hover:bg-muted",
-                )}
+                className="-mx-1.5 flex min-h-9 w-[calc(100%+0.75rem)] items-start gap-2 rounded-sm px-1.5 py-2 text-left text-13 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                {isSelected && (
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-3 w-3"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 8l3 3 7-7" />
-                  </svg>
-                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-sm border transition-colors",
+                    isSelected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-input bg-background",
+                  )}
+                >
+                  {isSelected && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-3 w-3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M3 8l3 3 7-7" />
+                    </svg>
+                  )}
+                </span>
+                <span
+                  className={cn(
+                    "leading-relaxed",
+                    !isSelected && "text-muted-foreground line-through",
+                  )}
+                >
+                  {m}
+                </span>
               </button>
-              <span
-                className={cn(
-                  "leading-relaxed",
-                  !isSelected && "text-muted-foreground line-through",
-                )}
-              >
-                {m}
-              </span>
             </li>
           );
         })}
@@ -205,11 +210,10 @@ export function IncendioMeasures({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={addCustom}
           disabled={!custom.trim()}
         >
-          <Plus className="mr-1 h-4 w-4" />
+          <Plus aria-hidden strokeWidth={2} />
           Aggiungi
         </Button>
       </div>

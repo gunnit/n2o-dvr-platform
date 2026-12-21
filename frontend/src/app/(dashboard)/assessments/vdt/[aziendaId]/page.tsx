@@ -280,7 +280,7 @@ export default function VdtAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Rischio VDT</Badge>
             <span>D.Lgs. 81/2008 Titolo VII · ISO 9241</span>
           </div>
@@ -292,7 +292,7 @@ export default function VdtAssessmentPage() {
       </div>
 
       {actionError && (
-        <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+        <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-13 text-destructive">
           {actionError}
         </div>
       )}
@@ -310,12 +310,12 @@ export default function VdtAssessmentPage() {
                 Valutazioni salvate: {existingValutazioni.length}
               </Badge>
               {savedEsposti > 0 && (
-                <span className="text-xs font-medium text-[#b01e2e]">
+                <span className="text-13 font-medium text-danger-ink">
                   {savedEsposti} esposti
                 </span>
               )}
             </div>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-13 text-muted-foreground">
               Archiviate nel fascicolo cliente.
             </span>
           </div>
@@ -342,19 +342,19 @@ export default function VdtAssessmentPage() {
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="text-xs tabular-nums text-muted-foreground">
+                      <span className="text-13 tabular-nums text-muted-foreground">
                         {v.ore_settimanali} h/sett
                       </span>
                       {v.esposto ? (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2 py-0.5 text-xs font-medium text-[#b01e2e] ring-1 ring-[rgba(239,68,68,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(239,68,68,0.16)] px-2 py-0.5 text-xs font-medium text-danger-ink ring-1 ring-[rgba(239,68,68,0.34)]">
                           ESPOSTO
                         </span>
                       ) : (
-                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2 py-0.5 text-xs font-medium text-[#0c6b2f] ring-1 ring-[rgba(21,190,83,0.34)]">
+                        <span className="inline-flex items-center rounded-md bg-[rgba(21,190,83,0.16)] px-2 py-0.5 text-xs font-medium text-success-ink ring-1 ring-[rgba(21,190,83,0.34)]">
                           NON ESPOSTO
                         </span>
                       )}
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-13 text-muted-foreground">
                         {formatDateIt(v.created_at)}
                       </span>
                       <button
@@ -364,7 +364,7 @@ export default function VdtAssessmentPage() {
                         onClick={() =>
                           deleteValutazione(v.id, `${v.postazione} — ${nominativo}`)
                         }
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-[rgba(199,42,58,0.1)] hover:text-danger-ink"
                       >
                         ×
                       </button>
@@ -389,7 +389,7 @@ export default function VdtAssessmentPage() {
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-sm font-medium">Conferma valutazione</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               {summary.total === 0
                 ? "Aggiungi almeno una postazione per confermare."
                 : allClassified
@@ -399,10 +399,10 @@ export default function VdtAssessmentPage() {
             {finalizeMessage && (
               <p
                 className={cn(
-                  "mt-1 whitespace-pre-line text-xs",
+                  "mt-1 whitespace-pre-line text-13",
                   finalizeMessage.startsWith("Errore")
                     ? "text-destructive"
-                    : "text-[#0c6b2f]",
+                    : "text-success-ink",
                 )}
               >
                 {finalizeMessage}
@@ -417,7 +417,7 @@ export default function VdtAssessmentPage() {
         </CardContent>
       </Card>
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-13 text-muted-foreground">
         Bozza salvata in locale (chiave: <code>vdt-draft-{aziendaId}</code>).
         Al salvataggio le righe vengono archiviate sul server.
       </p>

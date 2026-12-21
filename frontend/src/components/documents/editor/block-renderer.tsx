@@ -62,7 +62,7 @@ function InlineDocImage({
     return (
       <span
         title="Immagine non disponibile"
-        className="my-1 inline-flex max-w-full items-center justify-center gap-1.5 overflow-hidden rounded-sm border border-[#e5edf5] bg-[#f6f9fc] px-2 py-1 font-body text-[11px] font-normal text-[#64748d] not-italic normal-case"
+        className="my-1 inline-flex max-w-full items-center justify-center gap-1.5 overflow-hidden rounded-sm border border-border bg-muted px-2 py-1 font-body text-[11px] font-normal text-muted-foreground not-italic normal-case"
         style={{
           width: image.width_px ?? undefined,
           height: image.height_px ?? undefined,
@@ -77,7 +77,7 @@ function InlineDocImage({
     return (
       <span
         aria-hidden
-        className="my-1 inline-block max-w-full animate-pulse rounded-sm bg-[#eef2f7]"
+        className="my-1 inline-block max-w-full animate-pulse rounded-sm bg-surface-high"
         style={{
           width: image.width_px ?? 160,
           height: image.height_px ?? 90,

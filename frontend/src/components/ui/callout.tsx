@@ -67,9 +67,9 @@ export function Callout({
     <div
       className={cn(
         // Type sizing lives on the root, not on the text node, so a caller in a
-        // denser context can shrink it with `className="text-[11.5px]"` and let
+        // denser context can shrink it with `className="text-13"` and let
         // tailwind-merge win the conflict.
-        "flex items-start gap-2.5 rounded-md border text-[13px] leading-[1.45]",
+        "flex items-start gap-2.5 rounded-md border text-13 leading-[1.45]",
         dense ? "px-3 py-2" : "px-3.5 py-3",
         TONE_SURFACE[TONE_KEY[tone]],
         className

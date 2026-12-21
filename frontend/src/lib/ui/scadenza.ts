@@ -29,8 +29,8 @@ export function formatScadenza(iso: string | null | undefined): ScadenzaInfo | n
 }
 
 export const SCADENZA_TONE_CLASS: Record<ScadenzaTone, string> = {
-  danger: "text-[#ba1a1a]",
-  warn: "text-[#9b6829]",
-  ok: "text-[#108c3d]",
-  muted: "text-[#64748d]",
+  danger: "text-destructive",
+  warn: "text-warning",
+  ok: "text-success",
+  muted: "text-muted-foreground",
 };

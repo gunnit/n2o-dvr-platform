@@ -11,7 +11,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex flex-none items-center rounded-full px-2 py-[3px] text-[11px] font-semibold whitespace-nowrap",
+        "inline-flex flex-none items-center rounded-full px-2 py-[3px] text-xs font-semibold whitespace-nowrap",
         className,
       )}
     >

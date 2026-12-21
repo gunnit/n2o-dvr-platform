@@ -1,346 +1,329 @@
-# N2O DVR Design System (Stripe-inspired)
+# N2O DVR Design System
 
-## 0. N2O Brand Overrides (READ FIRST)
+The contract for colour, type, spacing, surfaces and radius in the frontend. Read §0 first: it says which rules apply where.
 
-This project uses Stripe's structural design language -- typography, spacing, shadows, radius scale, data-density principles -- but keeps N2O's navy brand identity. When this section conflicts with sections below, **this section wins**.
+## 0. Brand and scope (READ FIRST)
 
-| Concern | Stripe default | **N2O override** |
+There are two surfaces and they do not look the same on purpose.
+
+| Surface | Routes | Look |
 |---|---|---|
-| Primary / CTA color | `#533afd` (purple) | `#003d74` (N2O navy) |
-| Primary hover | `#4434d4` | `#1b5594` |
-| Heading color | `#061b31` | **keep** `#061b31` (warmer than black, pairs with navy) |
-| Body text | `#64748d` | **keep** `#64748d` |
-| Label text | `#273951` | **keep** `#273951` |
-| Border default | `#e5edf5` | **keep** `#e5edf5` |
-| Typeface (display/body) | `sohne-var` | `Plus Jakarta Sans` (headings) + `Inter` (body) |
-| Typeface (monospace) | `SourceCodePro` | system monospace in the app; `IBM Plex Mono` (`font-plex`) on the public landing only, for formulas, norm references and document codes |
-| `"ss01"` OpenType | required on every glyph | **N/A** -- Plus Jakarta Sans has no ss01; rely on tight tracking + weight 300 instead |
-| `"tnum"` tabular nums | financial data | **keep** -- apply to KPI numerals, table dates, counts |
-| Dark brand section bg | `#1c1e54` (indigo) | `#18244e` (N2O sidebar navy) |
-| Accent decorative | Ruby `#ea2261` / Magenta `#f96bee` | **do not use** -- N2O is a safety/industrial domain, decorative pink accents are off-brand. Use N2O primary-light `#a5c8ff` for emphasis gradients if needed. |
-| Success | `#15be53` / `#108c3d` | **keep** |
+| **The signed-in app** | everything under `src/app/(dashboard)/` | Geist, six text sizes, titles at weight 600, outlined panels with no shadow. Sections 1 to 8 describe it. |
+| **The public pages** | landing, `/prezzi`, sign-in and registration | Plus Jakarta Sans and Inter, layered blue-tinted shadows, larger display type. See §9. |
 
-**Everything else from sections 1-9 applies as written**: weight-300 display type, negative letter-spacing at display sizes, blue-tinted layered shadows, 4-8px radius scale, 8px spacing unit, dense-data / generous-chrome principle. The navy substitution is the only colour change; the structural DNA is pure Stripe.
+How the split is made: `(dashboard)/layout.tsx` puts `data-app-shell` on its root and loads Geist there. `globals.css` hangs the app's overrides off `body:has([data-app-shell])`, not off the shell, because dialogs, menus, tooltips and toasts are portalled to `<body>`.
+
+Shared by both surfaces, and never changed for decoration:
+
+| Concern | Value |
+|---|---|
+| Primary / call to action | `#003d74` (N2O navy), hover `#1b5594` |
+| Heading and strong text | `#061b31` (deep navy, never pure black) |
+| Label text | `#273951` |
+| Border | `#e5edf5` |
+| Sidebar and dark sections | `#18244e` |
+| Radius | 4px small, 6px default, 8px large. Nothing pill-shaped except status badges |
+| Tabular numerals | `tnum` on figures, counts, dates in tables |
+
+Two rules that hold everywhere:
+
+- **Tailwind's default palette is not this project's palette.** No `amber-100`, `red-500`, `slate-400`. Colours come from the theme tokens in `globals.css` or from `src/lib/ui/tones.ts` and `src/lib/ui/risk.ts`.
+- **Colour carries meaning, never decoration.** N2O works in safety: no pink, ruby or magenta accents, no random accent per client, no gradient or glow on figures. Violet is reserved for "a model produced this, check it".
+
+The generated documents (and the document editor's sheet, `components/documents/editor/`) are a third thing with their own kit, set in Arial: see `docs/context/DESIGN_KIT.md`. Nothing in this file applies inside a sheet.
 
 ---
 
-## 1. Visual Theme & Atmosphere
+## 1. Visual theme
 
-Stripe's website is the gold standard of fintech design -- a system that manages to feel simultaneously technical and luxurious, precise and warm. The page opens on a clean white canvas (`#ffffff`) with deep navy headings (`#061b31`) and a signature purple (`#533afd`) that functions as both brand anchor and interactive accent. This isn't the cold, clinical purple of enterprise software; it's a rich, saturated violet that reads as confident and premium. The overall impression is of a financial institution redesigned by a world-class type foundry.
+A working tool for safety consultants: they open it between site visits, often on a tablet, to review data the system has prefilled. The page is a white canvas with a dark navy sidebar. Content sits in outlined panels separated by hairlines. Hierarchy comes from size, weight and spacing, not from colour blocks or elevation.
 
-The custom `sohne-var` variable font is the defining element of Stripe's visual identity. Every text element enables the OpenType `"ss01"` stylistic set, which modifies character shapes for a distinctly geometric, modern feel. At display sizes (48px-56px), sohne-var runs at weight 300 -- an extraordinarily light weight for headlines that creates an ethereal, almost whispered authority. This is the opposite of the "bold hero headline" convention; Stripe's headlines feel like they don't need to shout. The negative letter-spacing (-1.4px at 56px, -0.96px at 48px) tightens the text into dense, engineered blocks. At smaller sizes, the system also uses weight 300 with proportionally reduced tracking, and tabular numerals via `"tnum"` for financial data display.
+Key characteristics:
 
-What truly distinguishes Stripe is its shadow system. Rather than the flat or single-layer approach of most sites, Stripe uses multi-layer, blue-tinted shadows: the signature `rgba(50,50,93,0.25)` combined with `rgba(0,0,0,0.1)` creates shadows with a cool, almost atmospheric depth -- like elements are floating in a twilight sky. The blue-gray undertone of the primary shadow color (50,50,93) ties directly to the navy-purple brand palette, making even elevation feel on-brand.
+- One typeface, Geist, with Geist Mono for codes (ATECO, P.IVA, formula values).
+- Six text sizes and no others (§3). Titles are weight 600. Labels are sentence case.
+- Panels are a 1px `#e5edf5` border on white. No shadow, no coloured top border, no gradient.
+- Shadows mean "this floats above the page": menus, dialogs, tooltips, the sticky save bar.
+- Colour is spent on state: the risk scale, success, warning, danger, and the navy primary action.
+- Dense data, generous chrome: tables and forms are compact, the space around them is not.
 
-**Key Characteristics:**
-- sohne-var with OpenType `"ss01"` on all text -- a custom stylistic set that defines the brand's letterforms
-- Weight 300 as the signature headline weight -- light, confident, anti-convention
-- Negative letter-spacing at display sizes (-1.4px at 56px, progressive relaxation downward)
-- Blue-tinted multi-layer shadows using `rgba(50,50,93,0.25)` -- elevation that feels brand-colored
-- Deep navy (`#061b31`) headings instead of black -- warm, premium, financial-grade
-- Conservative border-radius (4px-8px) -- nothing pill-shaped, nothing harsh
-- Ruby (`#ea2261`) and magenta (`#f96bee`) accents for gradient and decorative elements
-- `SourceCodePro` as the monospace companion for code and technical labels
+## 2. Colour
 
-## 2. Color Palette & Roles
+All colours are theme tokens (`@theme` in `src/app/globals.css`). A hand-typed hex in a class (`text-[#64748d]`) is a lint **error** (`no-restricted-syntax` in `eslint.config.mjs`): use the token. When a shade sits between two tokens, take the nearest token or an opacity step of it (`border-info/25`, `bg-muted/50`, `text-muted-foreground/75`), not a new hex. A new token is added only for a new meaning, with a comment in `globals.css` that says what it is for.
 
-### Primary
-- **Stripe Purple** (`#533afd`): Primary brand color, CTA backgrounds, link text, interactive highlights. A saturated blue-violet that anchors the entire system.
-- **Deep Navy** (`#061b31`): `--hds-color-heading-solid`. Primary heading color. Not black, not gray -- a very dark blue that adds warmth and depth to text.
-- **Pure White** (`#ffffff`): Page background, card surfaces, button text on dark backgrounds.
+### Text
 
-### Brand & Dark
-- **Brand Dark** (`#1c1e54`): `--hds-color-util-brand-900`. Deep indigo for dark sections, footer backgrounds, and immersive brand moments.
-- **Dark Navy** (`#0d253d`): `--hds-color-core-neutral-975`. The darkest neutral -- almost-black with a blue undertone for maximum depth without harshness.
+| Token (class) | Value | Use |
+|---|---|---|
+| `foreground` / `heading` | `#061b31` | Titles, values, primary text |
+| `label` | `#273951` | Form labels, strong secondary text |
+| `muted-foreground` / `body` | `#5b6b82` in the app (`#64748d` on public pages) | Secondary text, descriptions, captions |
 
-### Accent Colors
-- **Ruby** (`#ea2261`): `--hds-color-accentColorMode-ruby-icon-solid`. Warm red-pink for icons, alerts, and accent elements.
-- **Magenta** (`#f96bee`): `--hds-color-accentColorMode-magenta-icon-gradientMiddle`. Vivid pink-purple for gradients and decorative highlights.
-- **Magenta Light** (`#ffd7ef`): `--hds-color-util-accent-magenta-100`. Tinted surface for magenta-themed cards and badges.
+`#5b6b82` is 5.4:1 on white and 4.6:1 on the darkest tint it sits on. The public value `#64748d` drops to 4.0:1 on tints, which is why the app overrides it. Never use a lighter grey for text. Decorative icons, separators and the dash in an empty cell use an opacity step of `muted-foreground` (`/40`, `/30`).
 
-### Interactive
-- **Primary Purple** (`#533afd`): Primary link color, active states, selected elements.
-- **Purple Hover** (`#4434d4`): Darker purple for hover states on primary elements.
-- **Purple Deep** (`#2e2b8c`): `--hds-color-button-ui-iconHover`. Dark purple for icon hover states.
-- **Purple Light** (`#b9b9f9`): `--hds-color-action-bg-subduedHover`. Soft lavender for subdued hover backgrounds.
-- **Purple Mid** (`#665efd`): `--hds-color-input-selector-text-range`. Range selector and input highlight color.
+### Surfaces and borders
 
-### Neutral Scale
-- **Heading** (`#061b31`): Primary headings, nav text, strong labels.
-- **Label** (`#273951`): `--hds-color-input-text-label`. Form labels, secondary headings.
-- **Body** (`#64748d`): Secondary text, descriptions, captions.
-- **Success Green** (`#15be53`): Status badges, success indicators (with 0.2-0.4 alpha for backgrounds/borders).
-- **Success Text** (`#108c3d`): Success badge text color.
-- **Lemon** (`#9b6829`): `--hds-color-core-lemon-500`. Warning and highlight accent.
+| Token | Value | Use |
+|---|---|---|
+| `background`, `card`, `popover` | `#ffffff` | Page and panels |
+| `muted` / `surface-low` | `#f6f9fc` | Quiet fills: table header, hover row, read-only field |
+| `surface-high` | `#eef2f7` | Selected row, pressed state |
+| `surface-highest` | `#e5edf5` | Track of a progress bar |
+| `border`, `input` | `#e5edf5` | Every hairline. A bare `border` class resolves to this |
+| `sidebar` | `#18244e` | Sidebar only |
 
-### Surface & Borders
-- **Border Default** (`#e5edf5`): Standard border color for cards, dividers, and containers.
-- **Border Purple** (`#b9b9f9`): Active/selected state borders on buttons and inputs.
-- **Border Soft Purple** (`#d6d9fc`): Subtle purple-tinted borders for secondary elements.
-- **Border Magenta** (`#ffd7ef`): Pink-tinted borders for magenta-themed elements.
-- **Border Dashed** (`#362baa`): Dashed borders for drop zones and placeholder elements.
+### Brand and state
 
-### Shadow Colors
-- **Shadow Blue** (`rgba(50,50,93,0.25)`): The signature -- blue-tinted primary shadow color.
-- **Shadow Dark Blue** (`rgba(3,3,39,0.25)`): Deeper blue shadow for elevated elements.
-- **Shadow Black** (`rgba(0,0,0,0.1)`): Secondary shadow layer for depth reinforcement.
-- **Shadow Ambient** (`rgba(23,23,23,0.08)`): Soft ambient shadow for subtle elevation.
-- **Shadow Soft** (`rgba(23,23,23,0.06)`): Minimal ambient shadow for light lift.
+| Token | Value | Use |
+|---|---|---|
+| `primary` | `#003d74` | The one primary action on a screen, links, focus ring, selected tab |
+| `primary-hover` | `#1b5594` | Hover of the above |
+| `info` | `#1b5594` | Informational tone |
+| `success` | `#0c6b2f` in the app (`#108c3d` on public pages) | Success text and icons. On its tint: 5.5:1 |
+| `warning` | `#9b6829` | Warning tone (text on a warning tint uses the darker value in `tones.ts`) |
+| `destructive` / `danger` | `#ba1a1a` | Destructive actions, errors |
+| `success-ink`, `warning-ink`, `danger-ink` | `#0c6b2f`, `#8a5c23`, `#b01e2e` | Text on the matching tint, where the base tone is too light for 12 to 13px text |
+| `ai`, `ai-ink` | `#7c3aed`, `#5b21b6` | Anything an AI wrote or will write: the "Suggerisci con AI" buttons, AI drafts. Never for a plain action |
+| `category-sky`, `category-emerald`, `category-amber` | `#0ea5e9`, `#059669`, `#d97706` | The coloured rail and icon that tell document families and client-page panels apart. Decoration only, never text: none of them reaches 4.5:1 on white |
 
-## 3. Typography Rules
+Tinted boxes and chips do not pick colours by hand. `src/lib/ui/tones.ts` defines them once:
 
-### Font Family
-- **Primary**: `sohne-var`, with fallback: `SF Pro Display`
-- **Monospace**: `SourceCodePro`, with fallback: `SFMono-Regular`
-- **OpenType Features**: `"ss01"` enabled globally on all sohne-var text; `"tnum"` for tabular numbers on financial data and captions.
+- `TONE_SURFACE`: callouts and tinted panels, about a 5% wash under a hairline.
+- `TONE_CHIP`: badges, 10 to 14% tint with a darker label so 12px text clears AA.
+- `TONE_SOLID`: dots, bars and progress fills.
 
-### Hierarchy
+### The risk scale
 
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Features | Notes |
-|------|------|------|--------|-------------|----------------|----------|-------|
-| Display Hero | sohne-var | 56px (3.50rem) | 300 | 1.03 (tight) | -1.4px | ss01 | Maximum size, whisper-weight authority |
-| Display Large | sohne-var | 48px (3.00rem) | 300 | 1.15 (tight) | -0.96px | ss01 | Secondary hero headlines |
-| Section Heading | sohne-var | 32px (2.00rem) | 300 | 1.10 (tight) | -0.64px | ss01 | Feature section titles |
-| Sub-heading Large | sohne-var | 26px (1.63rem) | 300 | 1.12 (tight) | -0.26px | ss01 | Card headings, sub-sections |
-| Sub-heading | sohne-var | 22px (1.38rem) | 300 | 1.10 (tight) | -0.22px | ss01 | Smaller section heads |
-| Body Large | sohne-var | 18px (1.13rem) | 300 | 1.40 | normal | ss01 | Feature descriptions, intro text |
-| Body | sohne-var | 16px (1.00rem) | 300-400 | 1.40 | normal | ss01 | Standard reading text |
-| Button | sohne-var | 16px (1.00rem) | 400 | 1.00 (tight) | normal | ss01 | Primary button text |
-| Button Small | sohne-var | 14px (0.88rem) | 400 | 1.00 (tight) | normal | ss01 | Secondary/compact buttons |
-| Link | sohne-var | 14px (0.88rem) | 400 | 1.00 (tight) | normal | ss01 | Navigation links |
-| Caption | sohne-var | 13px (0.81rem) | 400 | normal | normal | ss01 | Small labels, metadata |
-| Caption Small | sohne-var | 12px (0.75rem) | 300-400 | 1.33-1.45 | normal | ss01 | Fine print, timestamps |
-| Caption Tabular | sohne-var | 12px (0.75rem) | 300-400 | 1.33 | -0.36px | tnum | Financial data, numbers |
-| Micro | sohne-var | 10px (0.63rem) | 300 | 1.15 (tight) | 0.1px | ss01 | Tiny labels, axis markers |
-| Micro Tabular | sohne-var | 10px (0.63rem) | 300 | 1.15 (tight) | -0.3px | tnum | Chart data, small numbers |
-| Nano | sohne-var | 8px (0.50rem) | 300 | 1.07 (tight) | normal | ss01 | Smallest labels |
-| Code Body | SourceCodePro | 12px (0.75rem) | 500 | 2.00 (relaxed) | normal | -- | Code blocks, syntax |
-| Code Bold | SourceCodePro | 12px (0.75rem) | 700 | 2.00 (relaxed) | normal | -- | Bold code, keywords |
-| Code Label | SourceCodePro | 12px (0.75rem) | 500 | 2.00 (relaxed) | normal | uppercase | Technical labels |
-| Code Micro | SourceCodePro | 9px (0.56rem) | 500 | 1.00 (tight) | normal | ss01 | Tiny code annotations |
+The risk index is `I = 2*D + P` (3 to 12). Its four bands have fixed colours that match the printed documents, defined in `src/lib/ui/risk.ts`:
 
-### Principles
-- **Light weight as signature**: Weight 300 at display sizes is Stripe's most distinctive typographic choice. Where others use 600-700 to command attention, Stripe uses lightness as luxury -- the text is so confident it doesn't need weight to be authoritative.
-- **ss01 everywhere**: The `"ss01"` stylistic set is non-negotiable. It modifies specific glyphs (likely alternate `a`, `g`, `l` forms) to create a more geometric, contemporary feel across all sohne-var text.
-- **Two OpenType modes**: `"ss01"` for display/body text, `"tnum"` for tabular numerals in financial data. These never overlap -- a number in a paragraph uses ss01, a number in a data table uses tnum.
-- **Progressive tracking**: Letter-spacing tightens proportionally with size: -1.4px at 56px, -0.96px at 48px, -0.64px at 32px, -0.26px at 26px, normal at 16px and below.
-- **Two-weight simplicity**: Primarily 300 (body and headings) and 400 (UI/buttons). No bold (700) in the primary font -- SourceCodePro uses 500/700 for code contrast.
+| Band | Index | Chip |
+|---|---|---|
+| Accettabile | 3-4 | green |
+| Modesto | 5-6 | amber |
+| Grave | 7-8 | red `#ef4444` |
+| Gravissimo | 9-12 | dark red `#b91c1c` |
 
-## 4. Component Stylings
+The tokens behind them are `risk-green`, `risk-yellow`, `risk-red`, `risk-darkred`, with `risk-darkred-ink` for text on the dark-red tint. `risk-orange` and `risk-orange-ink` are not a risk band: they are the third step of the four-step ramp in `tones.ts` (`SCALE_CHIP`, `SCALE_BAR`) used for priorities and confidence.
 
-### Buttons
+Use `RISK_CHIP`, `RISK_BAR` and `RISK_LABEL`. The label is always written out: colour is never the only signal.
 
-**Primary Purple**
-- Background: `#533afd`
-- Text: `#ffffff`
-- Padding: 8px 16px
-- Radius: 4px
-- Font: 16px sohne-var weight 400, `"ss01"`
-- Hover: `#4434d4` background
-- Use: Primary CTA ("Start now", "Contact sales")
+## 3. Typography
 
-**Ghost / Outlined**
-- Background: transparent
-- Text: `#533afd`
-- Padding: 8px 16px
-- Radius: 4px
-- Border: `1px solid #b9b9f9`
-- Font: 16px sohne-var weight 400, `"ss01"`
-- Hover: background shifts to `rgba(83,58,253,0.05)`
-- Use: Secondary actions
+### Families
 
-**Transparent Info**
-- Background: transparent
-- Text: `#2874ad`
-- Padding: 8px 16px
-- Radius: 4px
-- Border: `1px solid rgba(43,145,223,0.2)`
-- Use: Tertiary/info-level actions
+- **Geist** for everything in the app: `font-heading` and `font-body` both resolve to it under the app shell.
+- **Geist Mono** (`font-mono`) for codes and values that are compared character by character: ATECO, partita IVA, document codes, formula terms.
+- OpenType: `tnum` (class `tnum` or `tabular-nums`) on numbers in tables and figures. No stylistic sets.
 
-**Neutral Ghost**
-- Background: transparent (`rgba(255,255,255,0)`)
-- Text: `rgba(16,16,16,0.3)`
-- Padding: 8px 16px
-- Radius: 4px
-- Outline: `1px solid rgb(212,222,233)`
-- Use: Disabled or muted actions
+### The scale: six sizes, no others
 
-### Cards & Containers
-- Background: `#ffffff`
-- Border: `1px solid #e5edf5` (standard) or `1px solid #061b31` (dark accent)
-- Radius: 4px (tight), 5px (standard), 6px (comfortable), 8px (featured)
-- Shadow (standard): `rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px`
-- Shadow (ambient): `rgba(23,23,23,0.08) 0px 15px 35px 0px`
-- Hover: shadow intensifies, often adding the blue-tinted layer
+| Size | Class | Weight | Use |
+|---|---|---|---|
+| 28px | `text-figure` or `.type-numeral` | 600 | Figures (KPI numerals) |
+| 24px | `text-2xl` or `.type-h1` | 600 | Page title, one per screen |
+| 16px | `text-base` or `.type-h2` | 600 | Section and panel titles |
+| 14px | `text-sm` or `.type-body` | 400 (500 for emphasis, 600 for sub-titles `.type-h3`) | Body, form fields, buttons, table cells |
+| 13px | `text-13` or `.type-caption` | 400 or 500 | Secondary text: descriptions, hints, metadata |
+| 12px | `text-xs` | 500 or 600 | Badges, counters and table column headers only |
 
-### Badges / Tags / Pills
-**Neutral Pill**
-- Background: `#ffffff`
-- Text: `#000000`
-- Padding: 0px 6px
-- Radius: 4px
-- Border: `1px solid #f6f9fc`
-- Font: 11px weight 400
+Rules:
 
-**Success Badge**
-- Background: `rgba(21,190,83,0.2)`
-- Text: `#108c3d`
-- Padding: 1px 6px
-- Radius: 4px
-- Border: `1px solid rgba(21,190,83,0.4)`
-- Font: 10px weight 300
+- Nothing under 12px. No `text-[11px]`, no `text-[13.5px]`: pick a step.
+- 12px is not for sentences. If it is a sentence, it is 13px or 14px.
+- Titles are 600. No 700 or 800, no light (300) headings.
+- **Labels are sentence case.** Uppercase with letter-spacing is for table column headers only. The class `.type-eyebrow` survives for the small label above a value: 13px, weight 500, sentence case.
+- Negative letter-spacing only on 24px and 28px (`-0.015em`, `-0.02em`).
+- Line height: 1.25 for titles, 1.5 for body, 1.4 for 13px.
 
-### Inputs & Forms
-- Border: `1px solid #e5edf5`
-- Radius: 4px
-- Focus: `1px solid #533afd` or purple ring
-- Label: `#273951`, 14px sohne-var
-- Text: `#061b31`
-- Placeholder: `#64748d`
+`text-13` and `text-figure` are custom names. `src/lib/utils.ts` declares them to tailwind-merge; without that, `cn("text-13", "text-foreground")` would drop one of the two. Add any new `--text-*` size there too (`tests/class-merge.test.mjs` covers it).
+
+### Prose
+
+The user guide (`/guida`) is a reading surface and has its own steps in `guida/prose.css`: 15px body at 1.65, headings 24 / 20 / 16px at weight 600. Do not use those sizes in the app's chrome.
+
+## 4. Components
+
+Use the primitives in `src/components/ui/` before writing markup by hand.
+
+### Buttons (`ui/button.tsx`)
+
+- Height 36px (`h-9`) by default, 40px (`lg`) for the main action of a form or wizard, 28px (`sm`) only in dense toolbars and table rows of list screens.
+- On the assessment screens (`/assessments/<tipo>/<azienda>`) nothing the operator presses is under 36px: buttons are the default size, answer toggles (SI / NO / N/A), preset chips and pill tabs have `min-h-9`. Two exceptions: a control inside a table row may be 32px, and an action written as a text link ("Azzera bozza") follows the 24px rule. `tests/e2e/layout-walkthrough.mjs` checks this on every assessment screen (`<screen>.controls`).
+- One primary (navy fill, white text) per screen or panel. Other actions are `outline` or `ghost`. Destructive actions use the `destructive` variant and sit in a "…" menu or a confirm dialog, not next to the primary action.
+- Text 14px weight 500. Radius 6px. No shadow.
+
+### Panels and cards (`ui/card.tsx`, `aziende/tabs/_shared.tsx` `Panel`)
+
+- White, `1px solid` border token, radius 6px, no shadow.
+- Title 16px/600 with an optional 13px description under it. Padding 16 to 20px.
+- A clickable card shows it on hover with a darker hairline (`hover:border-primary/40`) and a faint fill, not by lifting.
+- Do not nest an outlined box inside an outlined box. Inside a panel, separate groups with a hairline divider (`border-t`) or spacing.
+- A dark outline is reserved for the selected option in a choice group.
+
+### Figures (`ui/figure-strip.tsx`)
+
+- A row of numbers under a page header: no box, no icon, a hairline above and below, a hairline between figures from `lg`. Label 13px `muted-foreground`, value `text-figure` weight 600 with `tnum`, an optional 13px hint under it.
+- The value is `foreground`. `text-destructive` only on a figure the operator has to act on (critical risks, overdue visits), and only when it is not zero.
+- One strip per page. Do not repeat the same counts in a panel lower down.
+
+### Badges (`ui/badge.tsx`, `StatusBadge`)
+
+- 12px weight 500, tinted fill with a matching hairline, radius 4px (status pills may be fully rounded). Colours from `TONE_CHIP` or `RISK_CHIP`.
+- Never a solid saturated fill, never a shadow.
+
+### Callouts (`ui/callout.tsx`)
+
+- Hairline and a ~5% wash from `TONE_SURFACE`, icon on the left, 13 or 14px text. A callout must not out-shout the content it annotates: no solid fill, no heavy left bar.
+- A list that could not be loaded is not an empty list. When the request fails, show `ui/load-error.tsx` `LoadError` (danger callout, "Riprova") in place of the empty state: "Nessuna azienda registrata" over a failed request tells a consultant their portfolio is gone. `lib/list-phase.ts` `listPhase` decides between loading, error, empty and ready, and rows already on screen win over a failed refresh.
+
+### Inputs and forms
+
+- Fields are 40px (`h-10`) by default, which is what the survey wizard uses on a tablet on site. 36px (`size="sm"`) in dense assessment forms, and never under 32px, which is allowed only inside a table row.
+- `border-input` hairline, radius 6px, text 14px `foreground`, placeholder `muted-foreground`.
+- Label above the field: 14px weight 500 `label`. Hint under it: 13px `muted-foreground`.
+- Focus: 2px navy outline, offset 2px. Never remove it.
+- Native checkboxes and radios are 16px in navy; the wrapping label is the target and is at least 24px tall.
+- Prefill, do not ask: the operator reviews, they do not type (see the repo's guiding principle).
+
+### Tables (`ui/table.tsx`)
+
+- Column header: 12px weight 600, uppercase with wide tracking, `muted-foreground`. This is the only uppercase text in the app.
+- Cells 13px (the primitive's default) or 14px for the main column, header row 44px, hairline between rows, no zebra.
+- Numbers right-aligned with `tnum`.
+- On phones a wide table becomes two-line rows; it does not scroll sideways unless it is a true matrix.
+
+### Rows that fold (`rischi/rischi-editor.tsx`, `survey/pericoli-panel.tsx`)
+
+- A table whose rows hold controls is built from `div`s with the table roles (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`), not from `<table>`: one grid template, shared by the header row and every row, lays it out as columns from a breakpoint up, and below it the same cells form a block. Nothing is rendered twice, so a panel with its own state inside a row is never remounted by a resize.
+- Valutazione rischi: six columns from `xl`. Below it a category is two lines: name and switch, then P, D and the result. Under 640px P and D fill the second line and the result moves up beside the switch.
+- Dettaglio pericoli: seven columns from `md`. Below it a pericolo is its name with the remove button, then P, D and the result on one line.
+- P and D of a category are a 1-to-4 radio group like the score group above; the "Applicabile" switch is `role="switch"` with the category in its name. Controls are 36px high below the table breakpoint and 32px inside the table.
+- A row that does not apply mutes its name only. Its switch or checkbox keeps full contrast: it is what turns the row back on.
+- Levels are written in sentence case from `RISK_LABEL` ("Modesto"), never the stored constant ("MODESTO").
+
+### The clients table (`aziende/clients-table.tsx`)
+
+- **One table for every list of clients**: Aziende, Sopralluoghi, the dashboard and the client pickers of Valutazioni and Documenti. Do not build a card grid or a dropdown of clients beside it.
+- Search, the status chips with their counts (always in the order of the work: all, drafts, in progress, in revision, completed) and sortable column headers (`aria-sort`). Below `md` it becomes a two-line list with an "Ordina per" select.
+- The name is the control and fills its cell; the rest of the row is a click convenience. A page passes `hrefFor` (the row is a link) or `onSelect` (the row picks the client), an optional `actionLabel`, and `limit` plus `moreHref` for a short version.
+- Search, chips and sorting are pure functions in `lib/clients-table.ts`, with tests. Statuses go through `lib/ui/status-map.ts`: a survey saved up to a step (`step_N`) is "in progress".
+
+### The to-do list (`dashboard/todo-list.tsx`)
+
+- The first thing on the dashboard: overdue visits, visits coming due, open surveys, drafts, in that order (`lib/dashboard-todos.ts`). One row per item with a tone chip, the subject, the date and a chevron. No second list of the same things in a side column.
+- Folded at five rows. Unfolded it shows every visit and open survey but only ten drafts, with one line for the rest.
+
+### The folding list (`assessments/incendio/incendio-area.tsx`)
+
+- For a form that repeats per item (the areas of the Rischio incendio). Each item is a row in one outlined panel: chevron, "Area N", the name, a warning chip that says what is missing, the level chip, and a green check when nothing is missing. One item is open at a time; a single item opens by itself, several open folded.
+- The form under a row stays mounted while folded, so values and errors are kept, and a folded row with a problem keeps its warning chip. The line beside the save button names the rows that block the save (`incendio-areas.ts` `saveHint`).
+- Inside the open item: plain sections separated by hairlines, title and description on the left and controls on the right from `lg`. No box inside the box.
+- The open row is sticky under the app header from `lg` (`lg:top-14`), so the level chip stays in view while the scores below change. Nothing else on the page is sticky.
+- One results panel per page. Do not repeat the level in a pinned summary, a list of saved rows and an "azione consigliata" card.
+- The green check means the assessor has filled the item in, so a value nobody chose must not earn it. A new area starts with INF, SI and PI unset (`incendio-areas.ts` `newArea`): its row says "Punteggi incompleti", the results panel says "Incompleto" and the save stays closed until the three scores are picked. "Duplica area" copies the scores of its source. This is the one place where the form does not prefill: a default of 1-1-1 is not survey data, it is a level of "Basso" that no one assessed.
+
+### Score group (`incendio-area.tsx` `ScoreGroup`)
+
+- A 1-2-3 choice is a real radio group: `role="radiogroup"` with a label, `role="radio"` and `aria-checked` on each option, one tab stop, arrows and Home/End move the choice. Options are 40px high, three across from `sm` and stacked below it.
+
+### The step list (`survey/survey-step-nav.tsx`)
+
+- A multi-step flow has one progress element. From `xl` it is a list of the steps to the left of the form (14rem column, sticky at `top-20`): a 24px marker with the number, a navy fill on the current step, a green check on a done one, "Facoltativo" under an optional one, and "Passo N di 7" above. Below `xl` it is one line ("Passo 2 di 7" and the step's name) over a 4px bar, and the same list opens under it on request.
+- No row of numbered circles, no percentage ring, no second list in a side panel, and no step count in the bottom bar. The rows and their rules are in `lib/survey-steps.ts`.
+- The bottom bar is fixed, white, with a hairline on top: saved state on the left, then `outline` Indietro and the primary action, both `lg`. On a phone the reason that holds Avanti gets a line of its own above the buttons.
+
+### Tabs (`ui/tabs.tsx`)
+
+- `line` variant for page-level tabs (navy underline on the active one). The default pill variant is for switching a view inside a panel; it scrolls horizontally when it does not fit.
+- The list has a minimum height, never a fixed one (`min-h-10` pill, `min-h-8` line). A list may wrap onto several lines (`flex-wrap`, the mansioni on the stress screen), and a caller's plain `h-auto` cannot undo a `group-data-[…]:h-*` on the primitive: the wrapped lines were cut off by `overflow-y-hidden` and could not be reached. `tests/e2e/layout-walkthrough.mjs` checks on every screen that no control is cut off by its container (`<screen>.reachable`).
 
 ### Navigation
-- Clean horizontal nav on white, sticky with blur backdrop
-- Brand logotype left-aligned
-- Links: sohne-var 14px weight 400, `#061b31` text with `"ss01"`
-- Radius: 6px on nav container
-- CTA: purple button right-aligned ("Sign in", "Start now")
-- Mobile: hamburger toggle with 6px radius
 
-### Decorative Elements
-**Dashed Borders**
-- `1px dashed #362baa` (purple) for placeholder/drop zones
-- `1px dashed #ffd7ef` (magenta) for magenta-themed decorative borders
+- Sidebar `#18244e`, items 13px weight 500, the active item on a lighter fill. Breadcrumb in the header, 13px.
 
-**Gradient Accents**
-- Ruby-to-magenta gradients (`#ea2261` to `#f96bee`) for hero decorations
-- Brand dark sections use `#1c1e54` backgrounds with white text
+## 5. Layout
 
-## 5. Layout Principles
+- Spacing on a 4px grid; the common steps are 4, 8, 12, 16, 20, 24, 32.
+- Page padding 32px desktop, 16px phone. Gap between panels 20 to 24px.
+- Forms use a centred column of at most 768px (`mx-auto max-w-3xl`): Nuova azienda, Modifica azienda, Impostazioni. Tables and dashboards use the full width.
+- A grid of equal cards never leaves one card alone on its last row beside empty columns. The plan grids on Abbonamento turn that card into a full-width band from `xl` (`isBandPlan` and `BAND` in `components/billing/plan-grid.ts`).
+- One page title (24px), then content. A screen's main action sits at the top right of the title row.
+- Long screens fold: repeated sections (areas, phases) collapse to a row with a name and a status, one open at a time.
 
-### Spacing System
-- Base unit: 8px
-- Scale: 1px, 2px, 4px, 6px, 8px, 10px, 11px, 12px, 14px, 16px, 18px, 20px
-- Notable: The scale is dense at the small end (every 2px from 4-12), reflecting Stripe's precision-oriented UI for financial data
+### Radius
 
-### Grid & Container
-- Max content width: approximately 1080px
-- Hero: centered single-column with generous padding, lightweight headlines
-- Feature sections: 2-3 column grids for feature cards
-- Full-width dark sections with `#1c1e54` background for brand immersion
-- Code/dashboard previews as contained cards with blue-tinted shadows
+| Token | Value | Use |
+|---|---|---|
+| `rounded-sm` | 4px | Badges, small controls |
+| `rounded-md` (default) | 6px | Buttons, inputs, panels |
+| `rounded-lg` | 8px | Dialogs |
 
-### Whitespace Philosophy
-- **Precision spacing**: Unlike the vast emptiness of minimalist systems, Stripe uses measured, purposeful whitespace. Every gap is a deliberate typographic choice.
-- **Dense data, generous chrome**: Financial data displays (tables, charts) are tightly packed, but the UI chrome around them is generously spaced. This creates a sense of controlled density -- like a well-organized spreadsheet in a beautiful frame.
-- **Section rhythm**: White sections alternate with dark brand sections (`#1c1e54`), creating a dramatic light/dark cadence that prevents monotony without introducing arbitrary color.
+No 12px+ radius on cards or buttons.
 
-### Border Radius Scale
-- Micro (1px): Fine-grained elements, subtle rounding
-- Standard (4px): Buttons, inputs, badges, cards -- the workhorse
-- Comfortable (5px): Standard card containers
-- Relaxed (6px): Navigation, larger interactive elements
-- Large (8px): Featured cards, hero elements
-- Compound: `0px 0px 6px 6px` for bottom-rounded containers (tab panels, dropdown footers)
-
-## 6. Depth & Elevation
+## 6. Depth and elevation
 
 | Level | Treatment | Use |
-|-------|-----------|-----|
-| Flat (Level 0) | No shadow | Page background, inline text |
-| Ambient (Level 1) | `rgba(23,23,23,0.06) 0px 3px 6px` | Subtle card lift, hover hints |
-| Standard (Level 2) | `rgba(23,23,23,0.08) 0px 15px 35px` | Standard cards, content panels |
-| Elevated (Level 3) | `rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px` | Featured cards, dropdowns, popovers |
-| Deep (Level 4) | `rgba(3,3,39,0.25) 0px 14px 21px -14px, rgba(0,0,0,0.1) 0px 8px 17px -8px` | Modals, floating panels |
-| Ring (Accessibility) | `2px solid #533afd` outline | Keyboard focus ring |
+|---|---|---|
+| Flat | No shadow, hairline border | Everything in the page flow: panels, cards, tables, buttons |
+| Raised | `shadow-sm` | The sticky save bar, the active pill of a pill-tab |
+| Floating | `shadow-stripe-elevated` / `shadow-stripe-deep` | Dropdown menus, popovers, tooltips, dialogs, sheets |
 
-**Shadow Philosophy**: Stripe's shadow system is built on a principle of chromatic depth. Where most design systems use neutral gray or black shadows, Stripe's primary shadow color (`rgba(50,50,93,0.25)`) is a deep blue-gray that echoes the brand's navy palette. This creates shadows that don't just add depth -- they add brand atmosphere. The multi-layer approach pairs this blue-tinted shadow with a pure black secondary layer (`rgba(0,0,0,0.1)`) at a different offset, creating a parallax-like depth where the branded shadow sits farther from the element and the neutral shadow sits closer. The negative spread values (-30px, -18px) ensure shadows don't extend beyond the element's footprint horizontally, keeping elevation vertical and controlled.
+A shadow says "this is above the page". If it scrolls with the page, it has no shadow. No hover-lift, no coloured top rail on panels, no glass or blur on in-flow cards.
 
-### Decorative Depth
-- Dark brand sections (`#1c1e54`) create immersive depth through background color contrast
-- Gradient overlays with ruby-to-magenta transitions for hero decorations
-- Shadow color `rgba(0,55,112,0.08)` (`--hds-color-shadow-sm-top`) for top-edge shadows on sticky elements
-
-## 7. Do's and Don'ts
+## 7. Do and don't
 
 ### Do
-- Use sohne-var with `"ss01"` on every text element -- the stylistic set IS the brand
-- Use weight 300 for all headlines and body text -- lightness is the signature
-- Apply blue-tinted shadows (`rgba(50,50,93,0.25)`) for all elevated elements
-- Use `#061b31` (deep navy) for headings instead of `#000000` -- the warmth matters
-- Keep border-radius between 4px-8px -- conservative rounding is intentional
-- Use `"tnum"` for any tabular/financial number display
-- Layer shadows: blue-tinted far + neutral close for depth parallax
-- Use `#533afd` purple as the primary interactive/CTA color
+
+- Use the six sizes and the tokens. Use `cn()` to combine classes.
+- Give every screen one page title and one primary action.
+- Write labels in sentence case, in Italian.
+- Keep the risk colours and their labels exactly as `risk.ts` defines them.
+- Use `tnum` for numbers that are compared.
+- Check a new screen at 390px wide: no sideways scroll, targets at least 24px.
 
 ### Don't
-- Don't use weight 600-700 for sohne-var headlines -- weight 300 is the brand voice
-- Don't use large border-radius (12px+, pill shapes) on cards or buttons -- Stripe is conservative
-- Don't use neutral gray shadows -- always tint with blue (`rgba(50,50,93,...)`)
-- Don't skip `"ss01"` on any sohne-var text -- the alternate glyphs define the personality
-- Don't use pure black (`#000000`) for headings -- always `#061b31` deep navy
-- Don't use warm accent colors (orange, yellow) for interactive elements -- purple is primary
-- Don't apply positive letter-spacing at display sizes -- Stripe tracks tight
-- Don't use the magenta/ruby accents for buttons or links -- they're decorative/gradient only
 
-## 8. Responsive Behavior
+- Don't type a hex colour into a class. Don't use Tailwind's default colour names.
+- Don't add a text size outside the scale, or a title weight other than 600.
+- Don't use uppercase eyebrow labels outside table headers.
+- Don't add a shadow, gradient, glow or coloured top border to an in-flow panel.
+- Don't use pill shapes or 12px+ radius on buttons and cards.
+- Don't use violet for anything a model did not produce, or any accent "for variety".
+- Don't make a callout or badge louder than the data next to it (no solid saturated fills).
+- Don't remove the focus outline.
 
-### Breakpoints
-| Name | Width | Key Changes |
-|------|-------|-------------|
-| Mobile | <640px | Single column, reduced heading sizes, stacked cards |
-| Tablet | 640-1024px | 2-column grids, moderate padding |
-| Desktop | 1024-1280px | Full layout, 3-column feature grids |
-| Large Desktop | >1280px | Centered content with generous margins |
+## 8. Responsive behaviour
 
-### Touch Targets
-- Buttons use comfortable padding (8px-16px vertical)
-- Navigation links at 14px with adequate spacing
-- Badges have 6px horizontal padding minimum for tap targets
-- Mobile nav toggle with 6px radius button
+| Name | Width | What changes |
+|---|---|---|
+| Phone | under 640px | One column, sidebar becomes a drawer, tables become two-line rows |
+| Tablet | 640 to 1024px | Two columns where they fit |
+| Desktop | 1024px and up | Full layout with the sidebar |
 
-### Collapsing Strategy
-- Hero: 56px display -> 32px on mobile, weight 300 maintained
-- Navigation: horizontal links + CTAs -> hamburger toggle
-- Feature cards: 3-column -> 2-column -> single column stacked
-- Dark brand sections: maintain full-width treatment, reduce internal padding
-- Financial data tables: horizontal scroll on mobile
-- Section spacing: 64px+ -> 40px on mobile
-- Typography scale compresses: 56px -> 48px -> 32px hero sizes across breakpoints
+- **Targets:** at least 24 by 24px for every control (WCAG 2.2 SC 2.5.8), 36px for buttons and fields, 40px in the survey wizard. An icon-only button is at least 28px.
+- **No sideways scroll** at 390px, except inside a tab strip or a true matrix.
+- **Text never shrinks on phones.** The scale is the same at every width.
+- Sticky bars (wizard navigation, save bar) stay reachable and never cover the last field.
+- Public pages: section spacing steps down from 64px or more to about 40px on phones (the `clamp` rhythm classes in `globals.css`).
 
-### Image Behavior
-- Dashboard/product screenshots maintain blue-tinted shadow at all sizes
-- Hero gradient decorations simplify on mobile
-- Code blocks maintain `SourceCodePro` treatment, may horizontally scroll
-- Card images maintain consistent 4px-6px border-radius
+`tests/e2e/layout-walkthrough.mjs` walks every screen at 1440 and 390px and reports sideways overflow, targets under 24px, text under 12px and console errors. Run it after a layout change.
 
-## 9. Agent Prompt Guide
+## 9. Public pages
 
-### Quick Color Reference
-- Primary CTA: Stripe Purple (`#533afd`)
-- CTA Hover: Purple Dark (`#4434d4`)
-- Background: Pure White (`#ffffff`)
-- Heading text: Deep Navy (`#061b31`)
-- Body text: Slate (`#64748d`)
-- Label text: Dark Slate (`#273951`)
-- Border: Soft Blue (`#e5edf5`)
-- Link: Stripe Purple (`#533afd`)
-- Dark section: Brand Dark (`#1c1e54`)
-- Success: Green (`#15be53`)
-- Accent decorative: Ruby (`#ea2261`), Magenta (`#f96bee`)
+The landing page, `/prezzi`, sign-in and registration keep the earlier look and are out of scope for sections 1 to 8:
 
-### Example Component Prompts
-- "Create a hero section on white background. Headline at 48px sohne-var weight 300, line-height 1.15, letter-spacing -0.96px, color #061b31, font-feature-settings 'ss01'. Subtitle at 18px weight 300, line-height 1.40, color #64748d. Purple CTA button (#533afd, 4px radius, 8px 16px padding, white text) and ghost button (transparent, 1px solid #b9b9f9, #533afd text, 4px radius)."
-- "Design a card: white background, 1px solid #e5edf5 border, 6px radius. Shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px. Title at 22px sohne-var weight 300, letter-spacing -0.22px, color #061b31, 'ss01'. Body at 16px weight 300, #64748d."
-- "Build a success badge: rgba(21,190,83,0.2) background, #108c3d text, 4px radius, 1px 6px padding, 10px sohne-var weight 300, border 1px solid rgba(21,190,83,0.4)."
-- "Create navigation: white sticky header with backdrop-filter blur(12px). sohne-var 14px weight 400 for links, #061b31 text, 'ss01'. Purple CTA 'Start now' right-aligned (#533afd bg, white text, 4px radius). Nav container 6px radius."
-- "Design a dark brand section: #1c1e54 background, white text. Headline 32px sohne-var weight 300, letter-spacing -0.64px, 'ss01'. Body 16px weight 300, rgba(255,255,255,0.7). Cards inside use rgba(255,255,255,0.1) border with 6px radius."
+- Plus Jakarta Sans for headings, Inter for body, `IBM Plex Mono` (`font-plex`) for formulas and norm references.
+- Larger display sizes, light or regular heading weights, negative tracking at display sizes.
+- Blue-tinted layered shadows (`shadow-stripe-ambient`, `-standard`, `-elevated`, `-deep`) on cards and screenshots.
+- Secondary text `#64748d`, success `#108c3d`.
 
-### Iteration Guide
-1. Always enable `font-feature-settings: "ss01"` on sohne-var text -- this is the brand's typographic DNA
-2. Weight 300 is the default; use 400 only for buttons/links/navigation
-3. Shadow formula: `rgba(50,50,93,0.25) 0px Y1 B1 -S1, rgba(0,0,0,0.1) 0px Y2 B2 -S2` where Y1/B1 are larger (far shadow) and Y2/B2 are smaller (near shadow)
-4. Heading color is `#061b31` (deep navy), body is `#64748d` (slate), labels are `#273951` (dark slate)
-5. Border-radius stays in the 4px-8px range -- never use pill shapes or large rounding
-6. Use `"tnum"` for any numbers in tables, charts, or financial displays
-7. Dark sections use `#1c1e54` -- not black, not gray, but a deep branded indigo
-8. SourceCodePro for code at 12px/500 with 2.00 line-height (very generous for readability)
+They share the navy, the border colour, the 4 to 8px radius and the two rules in §0. If you restyle them, do it as its own change with its own design decision; do not import app rules there by accident, and do not import theirs here.
+
+## 10. Quick reference
+
+- Page title: `<h1 className="type-h1">`. Section title: `type-h2`. Body: `text-sm`. Secondary: `text-13 text-muted-foreground`. Badge and table header: `text-xs`.
+- Panel: `rounded-md border border-border bg-white p-5`. No shadow.
+- Primary button: `<Button>`. Secondary: `<Button variant="outline">`.
+- Status colours: `TONE_CHIP[tone]`, `TONE_SURFACE[tone]`. Risk: `RISK_CHIP[level]` with `RISK_LABEL[level]`.
+- Text colours: `text-foreground`, `text-label`, `text-muted-foreground`, `text-primary`, `text-destructive`.
+- Floating things only: `shadow-stripe-elevated` (menus), `shadow-stripe-deep` (dialogs).

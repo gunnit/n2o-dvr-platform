@@ -26,6 +26,8 @@ import { Callout } from "@/components/ui/callout";
 import { PLANS, SUPPORT_EMAIL, type Audience } from "@/components/landing/pricing-data";
 import { cn } from "@/lib/utils";
 
+import { BAND, isBandPlan } from "./plan-grid";
+
 /**
  * Which price list belongs to this tenant.
  *
@@ -60,7 +62,7 @@ export function PlanPriceList({
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">Piani disponibili</h2>
+        <h2 className="font-heading text-base font-medium">Piani disponibili</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Prezzi annuali, IVA esclusa. I costi di attivazione una tantum sono
           fatturati a parte.
@@ -93,39 +95,48 @@ export function PlanPriceList({
         </Callout>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {plans.map((plan) => {
+          {plans.map((plan, index) => {
             const current = plan.planCode === currentPlanCode;
             const highlighted = !current && plan.planCode === preselected;
+            const band = isBandPlan(index, plans.length);
             return (
               <div
                 key={plan.planCode}
                 className={cn(
                   "flex flex-col rounded-lg border p-4",
+                  band && BAND.card,
                   current && "border-[rgba(16,140,61,0.5)] bg-[rgba(16,140,61,0.05)]",
                   highlighted && "border-primary ring-1 ring-primary/30"
                 )}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-heading font-semibold">{plan.name}</h3>
-                  {current && (
-                    <span className="shrink-0 text-xs font-medium text-[#0f7a37] dark:text-[#0f7a37]">
-                      Attuale
-                    </span>
-                  )}
+                <div className={cn(band && BAND.head)}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-heading font-semibold">{plan.name}</h3>
+                    {current && (
+                      <span className="shrink-0 text-13 font-medium text-success-ink">
+                        Attuale
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-13 text-muted-foreground">{plan.audience}</p>
+
+                  <p className="mt-3 font-heading text-2xl font-semibold tabular-nums">
+                    {plan.price}
+                  </p>
+                  <p className="text-13 text-muted-foreground">{plan.priceNote}</p>
+                  <p className="mt-1 text-13 text-muted-foreground">{plan.setupNote}</p>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{plan.audience}</p>
 
-                <p className="mt-3 font-heading text-2xl font-semibold tabular-nums">
-                  {plan.price}
-                </p>
-                <p className="text-xs text-muted-foreground">{plan.priceNote}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{plan.setupNote}</p>
-
-                <ul className="mt-4 flex-1 space-y-1.5 text-sm text-muted-foreground">
+                <ul
+                  className={cn(
+                    "mt-4 flex-1 space-y-1.5 text-sm text-muted-foreground",
+                    band && BAND.list
+                  )}
+                >
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-2">
                       <Check
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f7a37] dark:text-[#0f7a37]"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-ink dark:text-success-ink"
                         strokeWidth={2.5}
                       />
                       <span>{feature}</span>
@@ -137,7 +148,7 @@ export function PlanPriceList({
                     when provisioning lands, and a missing button reads as a
                     plan that cannot be bought at all. */}
                 <Button
-                  className="mt-4 w-full"
+                  className={cn("mt-4 w-full", band && BAND.action)}
                   variant={highlighted ? "default" : "outline"}
                   disabled
                   title="Attivazione tramite il supporto"

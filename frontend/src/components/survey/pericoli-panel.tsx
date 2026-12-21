@@ -24,7 +24,6 @@
  *      POST /rischi/{id}/pericoli/batch.
  */
 import {
-  Fragment,
   useCallback,
   useEffect,
   useMemo,
@@ -44,7 +43,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useApi } from "@/hooks/use-api";
-import { RISK_CHIP, livelloFor } from "@/lib/ui/risk";
+import { RISK_CHIP, RISK_LABEL, livelloFor } from "@/lib/ui/risk";
 import { cn } from "@/lib/utils";
 import type {
   LivelloRischio,
@@ -218,6 +217,17 @@ function normalizeSpecialRows(
 
 const getLivello = livelloFor;
 const LIVELLO_STYLE = RISK_CHIP;
+
+// Seven columns from `md`, shared by the header row and every pericolo so
+// they line up without a <table>. Below `md` a pericolo is a block.
+const PERICOLI_COLS =
+  "md:grid-cols-[2.25rem_minmax(0,1fr)_5rem_5rem_3.5rem_7.5rem_2.5rem]";
+
+// Controls inside a row: 36px where the panel is used by touch, 32px in the
+// dense table from `md`.
+const ROW_BUTTON = "h-9 px-2.5 md:h-8";
+const ROW_SELECT =
+  "h-9 w-14 rounded-sm border border-input bg-background text-center text-sm md:h-8";
 
 export function PericoliPanel({
   aziendaId,
@@ -666,8 +676,9 @@ export function PericoliPanel({
     <div className="border-t bg-muted/30">
       <button
         type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between px-4 py-2 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50"
+        className="flex min-h-9 w-full items-center justify-between px-2 py-2 text-left text-13 font-medium text-muted-foreground transition-colors hover:bg-muted/50 sm:px-4"
       >
         <span className="inline-flex items-center gap-2">
           {expanded ? (
@@ -677,7 +688,7 @@ export function PericoliPanel({
           )}
           Dettaglio pericoli — {categoriaLong}
           {summary.total > 0 && (
-            <Badge variant="outline" className="ml-1 text-[10px]">
+            <Badge variant="outline" className="ml-1">
               {summary.applied}/{summary.total} righe
             </Badge>
           )}
@@ -686,13 +697,12 @@ export function PericoliPanel({
       </button>
 
       {expanded && (
-        <div className="space-y-3 px-4 pb-4">
+        <div className="space-y-3 px-2 pb-3 sm:px-4 sm:pb-4">
           {loadError && !loading && (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+            <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-13 text-destructive">
               <span>Caricamento pericoli non riuscito: {loadError}</span>
               <Button
                 type="button"
-                size="sm"
                 variant="outline"
                 onClick={() => void loadInitial()}
               >
@@ -702,7 +712,7 @@ export function PericoliPanel({
           )}
 
           {!loadError && pericoli.length === 0 && !loading && (
-            <p className="text-xs italic text-muted-foreground">
+            <p className="text-13 italic text-muted-foreground">
               Nessun pericolo applicabile dal catalogo per questa
               combinazione (tipo ambiente + attrezzature). Aggiungi un
               pericolo personalizzato sotto.
@@ -725,7 +735,8 @@ export function PericoliPanel({
                   <Button
                     type="button"
                     variant="outline"
-                    size="xs"
+                    size="sm"
+                    className={ROW_BUTTON}
                     onClick={() => bulkSetReferenceAttached(!allFlagged)}
                     title={
                       allFlagged
@@ -743,245 +754,326 @@ export function PericoliPanel({
           )}
 
           {pericoli.length > 0 && (
-            <div className="overflow-hidden rounded-md border bg-background">
-              <table className="w-full text-xs">
-                <thead className="bg-muted/50 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  <tr>
-                    <th className="w-[28px] p-2"></th>
-                    <th className="p-2 text-left">Pericolo</th>
-                    <th className="w-[80px] p-2 text-center">P</th>
-                    <th className="w-[80px] p-2 text-center">D</th>
-                    <th className="w-[60px] p-2 text-center">I</th>
-                    <th className="w-[120px] p-2 text-center">Livello</th>
-                    <th className="w-[36px] p-2"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pericoli.map((p) => {
-                    const isEditing = editingId === p.id;
-                    const isDelegated = p.valutazione_riferimento != null;
-                    const showGestantiToggle =
-                      specialKindOf(p, codeById) === "gestanti" &&
-                      hasGestantiAllegato;
-                    const pVal = p.probabilita_p;
-                    const dVal = p.danno_d;
-                    const indice =
-                      pVal != null && dVal != null
-                        ? calcIndice(pVal, dVal)
-                        : null;
-                    const livello = indice != null ? getLivello(indice) : null;
-                    return (
-                      <Fragment key={p.id}>
-                        <tr
+            // Not a <table>, for the same reason as the categories above it:
+            // below `md` a pericolo is a block (name and remove, then P, D and
+            // the result). As a table its last columns were cut off on a phone.
+            <div
+              role="table"
+              aria-label={`Pericoli: ${categoriaLong}`}
+              className="overflow-hidden rounded-md border bg-background text-13"
+            >
+              <div
+                role="rowgroup"
+                className="hidden border-b bg-muted/50 text-xs font-semibold tracking-wide text-muted-foreground uppercase md:block"
+              >
+                <div
+                  role="row"
+                  className={cn("grid items-center", PERICOLI_COLS)}
+                >
+                  <div role="columnheader" className="p-2">
+                    <span className="sr-only">Applicabile</span>
+                  </div>
+                  <div role="columnheader" className="p-2">
+                    Pericolo
+                  </div>
+                  <div role="columnheader" className="p-2 text-center">
+                    P
+                  </div>
+                  <div role="columnheader" className="p-2 text-center">
+                    D
+                  </div>
+                  <div role="columnheader" className="p-2 text-center">
+                    I
+                  </div>
+                  <div role="columnheader" className="p-2 text-center">
+                    Livello
+                  </div>
+                  <div role="columnheader" className="p-2">
+                    <span className="sr-only">Rimuovi</span>
+                  </div>
+                </div>
+              </div>
+              {pericoli.map((p) => {
+                const isEditing = editingId === p.id;
+                const isDelegated = p.valutazione_riferimento != null;
+                const showGestantiToggle =
+                  specialKindOf(p, codeById) === "gestanti" &&
+                  hasGestantiAllegato;
+                const pVal = p.probabilita_p;
+                const dVal = p.danno_d;
+                const indice =
+                  pVal != null && dVal != null ? calcIndice(pVal, dVal) : null;
+                const livello = indice != null ? getLivello(indice) : null;
+                // P and D are chosen here unless the row points to an
+                // attached assessment.
+                const scored = p.applicabile && !isDelegated;
+                const hasResult = p.applicabile && (scored || indice != null);
+                return (
+                  <div
+                    key={p.id}
+                    role="rowgroup"
+                    className="border-b last:border-b-0"
+                  >
+                    <div
+                      role="row"
+                      className={cn(
+                        "group grid cursor-pointer grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-start gap-y-1 py-1.5 transition-colors hover:bg-muted/30 md:items-center md:gap-y-0 md:py-0",
+                        PERICOLI_COLS,
+                        isEditing && "bg-muted/40",
+                      )}
+                      onClick={() => setEditingId(isEditing ? null : p.id)}
+                    >
+                      <div
+                        role="cell"
+                        className="col-start-1 row-start-1 flex justify-center md:col-auto md:row-auto"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <label className="inline-flex size-9 cursor-pointer items-center justify-center md:size-8">
+                          <input
+                            type="checkbox"
+                            checked={p.applicabile}
+                            onChange={(e) =>
+                              updatePericolo(p.id, {
+                                applicabile: e.target.checked,
+                              })
+                            }
+                            aria-label={`Applicabile: ${p.pericolo}`}
+                            className="h-4 w-4 accent-primary"
+                          />
+                        </label>
+                      </div>
+
+                      <div
+                        role="rowheader"
+                        className="col-start-2 row-start-1 flex min-w-0 flex-col items-start gap-1 py-1.5 md:col-auto md:row-auto md:p-2"
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isEditing}
+                          onClick={(e) => {
+                            // The whole row is clickable; stop here so we
+                            // don't toggle twice when the label is the
+                            // actual click target.
+                            e.stopPropagation();
+                            setEditingId(isEditing ? null : p.id);
+                          }}
                           className={cn(
-                            "group cursor-pointer border-t transition-colors hover:bg-muted/30",
-                            !p.applicabile && "opacity-50",
-                            isEditing && "bg-muted/40",
+                            "flex items-start gap-1.5 text-left text-13 font-medium hover:text-primary",
+                            !p.applicabile && "text-muted-foreground",
                           )}
-                          onClick={() =>
-                            setEditingId(isEditing ? null : p.id)
-                          }
+                          title="Clicca per espandere/modificare"
                         >
-                          <td
-                            className="p-2 text-center"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={p.applicabile}
-                              onChange={(e) =>
-                                updatePericolo(p.id, {
-                                  applicabile: e.target.checked,
-                                })
-                              }
-                              className="h-3.5 w-3.5 accent-primary"
+                          {isEditing ? (
+                            <ChevronDown
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-foreground"
+                              aria-hidden
                             />
-                          </td>
-                          <td className="p-2">
-                            <div className="flex flex-col gap-0.5">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  // The whole row is clickable; stop here so
-                                  // we don't toggle twice when the label is
-                                  // the actual click target.
-                                  e.stopPropagation();
-                                  setEditingId(isEditing ? null : p.id);
-                                }}
-                                className="flex items-center gap-1.5 text-left text-xs font-medium hover:text-primary"
-                                title="Clicca per espandere/modificare"
+                          ) : (
+                            <ChevronRight
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-foreground"
+                              aria-hidden
+                            />
+                          )}
+                          <span>{p.pericolo}</span>
+                        </button>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {p.source === "custom" && (
+                            <Badge variant="info">Personalizzato</Badge>
+                          )}
+                          {isDelegated && (
+                            <Badge variant="ai">
+                              {p.valutazione_riferimento}
+                            </Badge>
+                          )}
+                          {showGestantiToggle && (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className={ROW_BUTTON}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleGestantiMode(p);
+                              }}
+                            >
+                              {isDelegated
+                                ? "Scegli indice di rischio"
+                                : "Usa documento allegato"}
+                            </Button>
+                          )}
+                          {!showGestantiToggle && p.applicabile && (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className={ROW_BUTTON}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleDelegated(p);
+                              }}
+                              title={
+                                isDelegated
+                                  ? "Torna alla valutazione con indice di rischio (P, D, I)"
+                                  : "Rinvia questo pericolo alla valutazione allegata"
+                              }
+                            >
+                              {isDelegated
+                                ? "Scegli indice di rischio"
+                                : "Come da documenti allegati"}
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* P, D, index and level: one line under the name
+                          below `md`, four columns from `md` (the wrapper
+                          steps aside). */}
+                      <div
+                        className={cn(
+                          hasResult
+                            ? "col-span-full row-start-2 flex flex-wrap items-center gap-x-3 gap-y-2 px-2 pb-1 md:contents"
+                            : "hidden md:contents",
+                        )}
+                      >
+                        <div
+                          role="cell"
+                          className={cn(
+                            "items-center gap-1.5 md:flex md:justify-center md:p-2",
+                            scored ? "flex" : "hidden",
+                          )}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {scored && (
+                            <>
+                              <span
+                                aria-hidden
+                                className="text-13 font-semibold text-muted-foreground md:hidden"
                               >
-                                {isEditing ? (
-                                  <ChevronDown className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:text-foreground" />
-                                ) : (
-                                  <ChevronRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:text-foreground" />
-                                )}
-                                <span>{p.pericolo}</span>
-                              </button>
-                              <div className="flex flex-wrap items-center gap-1">
-                                {p.source === "custom" && (
-                                  <Badge
-                                    variant="info"
-                                    className="text-[9px]"
-                                  >
-                                    Personalizzato
-                                  </Badge>
-                                )}
-                                {isDelegated && (
-                                  <Badge
-                                    variant="ai"
-                                    className="text-[9px]"
-                                  >
-                                    {p.valutazione_riferimento}
-                                  </Badge>
-                                )}
-                                {showGestantiToggle && (
-                                  <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="xs"
-                                    className="h-5 px-1.5 text-[9px]"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      toggleGestantiMode(p);
-                                    }}
-                                  >
-                                    {isDelegated
-                                      ? "Scegli indice di rischio"
-                                      : "Usa documento allegato"}
-                                  </Button>
-                                )}
-                                {!showGestantiToggle && p.applicabile && (
-                                  <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="xs"
-                                    className="h-5 px-1.5 text-[9px]"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      toggleDelegated(p);
-                                    }}
-                                    title={
-                                      isDelegated
-                                        ? "Torna alla valutazione con indice di rischio (P, D, I)"
-                                        : "Rinvia questo pericolo alla valutazione allegata"
-                                    }
-                                  >
-                                    {isDelegated
-                                      ? "Scegli indice di rischio"
-                                      : "Come da documenti allegati"}
-                                  </Button>
-                                )}
-                              </div>
-                            </div>
-                          </td>
-                          <td
-                            className="p-2 text-center"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {p.applicabile && !isDelegated && (
+                                P
+                              </span>
                               <select
+                                aria-label="Probabilità (P)"
                                 value={pVal ?? 1}
                                 onChange={(e) =>
                                   updatePericolo(p.id, {
                                     probabilita_p: Number(e.target.value),
                                   })
                                 }
-                                className="h-6 w-14 rounded border bg-background text-center text-xs"
+                                className={ROW_SELECT}
                               >
                                 <option value={1}>1</option>
                                 <option value={2}>2</option>
                                 <option value={3}>3</option>
                                 <option value={4}>4</option>
                               </select>
-                            )}
-                          </td>
-                          <td
-                            className="p-2 text-center"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {p.applicabile && !isDelegated && (
+                            </>
+                          )}
+                        </div>
+                        <div
+                          role="cell"
+                          className={cn(
+                            "items-center gap-1.5 md:flex md:justify-center md:p-2",
+                            scored ? "flex" : "hidden",
+                          )}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {scored && (
+                            <>
+                              <span
+                                aria-hidden
+                                className="text-13 font-semibold text-muted-foreground md:hidden"
+                              >
+                                D
+                              </span>
                               <select
+                                aria-label="Danno (D)"
                                 value={dVal ?? 1}
                                 onChange={(e) =>
                                   updatePericolo(p.id, {
                                     danno_d: Number(e.target.value),
                                   })
                                 }
-                                className="h-6 w-14 rounded border bg-background text-center text-xs"
+                                className={ROW_SELECT}
                               >
                                 <option value={1}>1</option>
                                 <option value={2}>2</option>
                                 <option value={3}>3</option>
                                 <option value={4}>4</option>
                               </select>
-                            )}
-                          </td>
-                          <td className="p-2 text-center font-bold">
-                            {p.applicabile && indice != null ? indice : "—"}
-                          </td>
-                          <td className="p-2 text-center">
-                            {p.applicabile && livello && (
-                              <Badge
-                                variant="outline"
-                                className={cn(
-                                  "text-[10px] font-semibold",
-                                  LIVELLO_STYLE[livello],
-                                )}
-                              >
-                                {livello}
-                              </Badge>
-                            )}
-                          </td>
-                          <td
-                            className="p-2 text-center"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => deletePericolo(p.id)}
-                              className="text-muted-foreground hover:text-[#b01e2e]"
-                              title="Rimuovi pericolo"
+                            </>
+                          )}
+                        </div>
+                        <div
+                          role="cell"
+                          className="tnum text-sm font-semibold text-foreground md:p-2 md:text-center"
+                        >
+                          <span className="sr-only md:hidden">Indice </span>
+                          {p.applicabile && indice != null ? indice : "—"}
+                        </div>
+                        <div role="cell" className="md:p-2 md:text-center">
+                          {p.applicabile && livello && (
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                "font-semibold",
+                                LIVELLO_STYLE[livello],
+                              )}
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </td>
-                        </tr>
-                        {isEditing && (
-                          <tr className="border-t bg-muted/20">
-                            <td colSpan={7} className="space-y-2 p-3">
-                              <PericoloEditor
-                                pericolo={p}
-                                onChange={(patch) =>
-                                  updatePericolo(p.id, patch)
-                                }
-                                onClose={() => setEditingId(null)}
-                              />
-                            </td>
-                          </tr>
-                        )}
-                      </Fragment>
-                    );
-                  })}
-                </tbody>
-              </table>
+                              {RISK_LABEL[livello]}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+
+                      <div
+                        role="cell"
+                        className="col-start-3 row-start-1 flex justify-center md:col-auto md:row-auto"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => deletePericolo(p.id)}
+                          className="inline-flex size-9 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary md:size-8"
+                          title="Rimuovi pericolo"
+                          aria-label={`Rimuovi pericolo: ${p.pericolo}`}
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden />
+                        </button>
+                      </div>
+                    </div>
+                    {isEditing && (
+                      <div role="row" className="border-t bg-muted/20">
+                        <div
+                          role="cell"
+                          aria-colspan={7}
+                          className="space-y-2 p-3"
+                        >
+                          <PericoloEditor
+                            pericolo={p}
+                            onChange={(patch) => updatePericolo(p.id, patch)}
+                            onClose={() => setEditingId(null)}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 
           <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
-              size="sm"
               variant="outline"
               onClick={addCustom}
-              className="h-7 text-xs"
             >
-              <Plus className="mr-1 h-3 w-3" />
+              <Plus className="mr-1 h-4 w-4" />
               Aggiungi pericolo personalizzato
             </Button>
             {availableSuggestions.length > 0 && (
-              <details className="text-xs">
-                <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+              <details className="text-13">
+                <summary className="cursor-pointer py-2 text-muted-foreground hover:text-foreground">
                   + {availableSuggestions.length} dal catalogo non ancora
                   applicati
                 </summary>
@@ -992,14 +1084,14 @@ export function PericoliPanel({
                       className="flex items-start justify-between gap-2 rounded border bg-background px-2 py-1.5"
                     >
                       <div className="flex-1">
-                        <div className="text-xs font-medium">
+                        <div className="text-13 font-medium">
                           {s.pericolo.pericolo}
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1">
                           {s.matches_ambiente && (
                             <Badge
                               variant="success"
-                              className="text-[9px]"
+                              className="text-13"
                             >
                               <Sparkles className="mr-0.5 h-2.5 w-2.5" />
                               Adatto all&apos;ambiente
@@ -1008,7 +1100,7 @@ export function PericoliPanel({
                           {s.triggered_by_attrezzature.length > 0 && (
                             <Badge
                               variant="warning"
-                              className="text-[9px]"
+                              className="text-13"
                             >
                               <Wrench className="mr-0.5 h-2.5 w-2.5" />
                               {s.triggered_by_attrezzature.join(", ")}
@@ -1020,7 +1112,7 @@ export function PericoliPanel({
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+                        className={ROW_BUTTON}
                         onClick={() => addSuggestion(s)}
                       >
                         Aggiungi
@@ -1034,12 +1126,12 @@ export function PericoliPanel({
                 stays reachable, including the ones the automatic filter
                 left out — each with the reason and a Ripristina button. */}
             {availableExcluded.length > 0 && (
-              <details className="text-xs">
-                <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+              <details className="text-13">
+                <summary className="cursor-pointer py-2 text-muted-foreground hover:text-foreground">
                   {availableExcluded.length} esclusi dal suggerimento
                   automatico — ripristinabili
                 </summary>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-13 text-muted-foreground">
                   Rischi del catalogo di questa categoria che il filtro (tipo
                   di ambiente + attrezzature) ha lasciato fuori. Se uno
                   riguarda davvero questo ambiente, ripristinalo.
@@ -1051,11 +1143,11 @@ export function PericoliPanel({
                       className="flex items-start justify-between gap-2 rounded border border-dashed bg-background px-2 py-1.5"
                     >
                       <div className="flex-1">
-                        <div className="text-xs font-medium">
+                        <div className="text-13 font-medium">
                           {s.pericolo.pericolo}
                         </div>
                         {s.exclusion_reason && (
-                          <div className="mt-0.5 text-[11px] text-muted-foreground">
+                          <div className="mt-0.5 text-13 text-muted-foreground">
                             {s.exclusion_reason}
                           </div>
                         )}
@@ -1064,7 +1156,7 @@ export function PericoliPanel({
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="h-6 px-2 text-xs"
+                        className={ROW_BUTTON}
                         onClick={() => addSuggestion(s)}
                       >
                         Ripristina
@@ -1091,7 +1183,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
   return (
     <div className="space-y-2">
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Pericolo
           </span>
@@ -1099,10 +1191,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
             value={pericolo.pericolo}
             onChange={(e) => onChange({ pericolo: e.target.value })}
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded-sm border border-input bg-background p-2 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Condizioni di impiego o esposizione
           </span>
@@ -1112,10 +1204,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
               onChange({ condizioni_esposizione: e.target.value || null })
             }
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded-sm border border-input bg-background p-2 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Rischio
           </span>
@@ -1123,10 +1215,10 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
             value={pericolo.rischio ?? ""}
             onChange={(e) => onChange({ rischio: e.target.value || null })}
             rows={2}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded-sm border border-input bg-background p-2 text-13"
           />
         </label>
-        <label className="text-xs">
+        <label className="text-13">
           <span className="mb-1 block font-medium text-muted-foreground">
             Misure di prevenzione e DPI
           </span>
@@ -1136,7 +1228,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
               onChange({ misure_prevenzione: e.target.value || null })
             }
             rows={3}
-            className="w-full rounded border bg-background p-1.5 text-xs"
+            className="w-full rounded-sm border border-input bg-background p-2 text-13"
           />
         </label>
       </div>
@@ -1144,9 +1236,7 @@ function PericoloEditor({ pericolo, onChange, onClose }: PericoloEditorProps) {
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={onClose}
-          className="h-7 text-xs"
         >
           Chiudi
         </Button>

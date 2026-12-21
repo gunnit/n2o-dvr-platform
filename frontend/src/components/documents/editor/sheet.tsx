@@ -149,7 +149,7 @@ function SheetArt({
       {missing && (
         // A missing picture leaves a white page with its live title, as
         // in the printed document; this note is app chrome, not paper.
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-sm border border-[#e5edf5] bg-white px-2 py-1 font-body text-[11px] font-normal text-[#64748d] not-italic normal-case">
+        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-sm border border-border bg-white px-2 py-1 font-body text-[11px] font-normal text-muted-foreground not-italic normal-case">
           <ImageOff className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
           Immagine di sfondo non disponibile
         </span>

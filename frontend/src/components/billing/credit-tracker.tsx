@@ -33,15 +33,15 @@ import {
 import { cn } from "@/lib/utils";
 
 const TONE_BAR: Record<string, string> = {
-  ok: "bg-[#15be53]",
-  warn: "bg-[#f59e0b]",
-  bad: "bg-[#ef4444]",
+  ok: "bg-risk-green",
+  warn: "bg-risk-yellow",
+  bad: "bg-risk-red",
 };
 
 const TONE_TEXT: Record<string, string> = {
-  ok: "text-[#0f7a37] dark:text-[#0f7a37]",
-  warn: "text-[#8a5c23] dark:text-[#8a5c23]",
-  bad: "text-[#b01e2e] dark:text-[#b01e2e]",
+  ok: "text-success-ink dark:text-success-ink",
+  warn: "text-warning-ink dark:text-warning-ink",
+  bad: "text-danger-ink dark:text-danger-ink",
 };
 
 export function CreditTracker({
@@ -68,7 +68,7 @@ export function CreditTracker({
             <Zap className="h-4 w-4" strokeWidth={1.75} />
           </span>
           <div>
-            <h2 className="font-heading text-[15px] font-medium">Crediti AI</h2>
+            <h2 className="font-heading text-base font-medium">Crediti AI</h2>
             <p className="text-sm text-muted-foreground">
               {unmetered
                 ? "Il tuo piano non ha un tetto di crediti."
@@ -83,18 +83,18 @@ export function CreditTracker({
             "∞ rimanenti" next to a progress bar at 0% reads as a bug. */}
         <div className="text-right">
           {unmetered ? (
-            <p className="font-heading text-3xl font-semibold tabular-nums">Illimitati</p>
+            <p className="font-heading text-figure font-semibold tabular-nums">Illimitati</p>
           ) : (
             <>
               <p
                 className={cn(
-                  "font-heading text-3xl font-semibold tabular-nums",
+                  "font-heading text-figure font-semibold tabular-nums",
                   TONE_TEXT[tone]
                 )}
               >
                 {formatNumber(usage.ai_credits_remaining ?? 0)}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 crediti rimanenti su {formatNumber(usage.ai_credits_allowance ?? 0)}
               </p>
             </>
@@ -116,7 +116,7 @@ export function CreditTracker({
                 aria-label="Crediti AI consumati"
               />
             </div>
-            <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
+            <div className="flex flex-wrap justify-between gap-2 text-13 text-muted-foreground">
               <span>
                 {formatNumber(usage.ai_credits_used)} usati ({percent ?? 0}%)
               </span>
@@ -149,7 +149,7 @@ export function CreditTracker({
 
           {breakdown.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className="text-13 font-medium text-muted-foreground">
                 Dove sono andati
               </p>
               <ul className="space-y-2">

@@ -73,7 +73,7 @@ function hasAnyRole(p: Persona): boolean {
 
 function PersonaRoleBadges({ persona }: { persona: Persona }) {
   const active = ROLE_DEFS.filter((r) => persona[r.field] === true);
-  if (active.length === 0) return <span className="text-[#64748d]">—</span>;
+  if (active.length === 0) return <span className="text-muted-foreground">—</span>;
   return (
     <div className="flex flex-wrap gap-1">
       {active.map((r) => (
@@ -94,13 +94,13 @@ function SpecialEquipmentBadges({
   codes: AttrezzaturaSpecialeCode[];
 }) {
   if (!codes || codes.length === 0)
-    return <span className="text-[#64748d]">—</span>;
+    return <span className="text-muted-foreground">—</span>;
   return (
     <div className="flex flex-wrap gap-1">
       {codes.map((code) => (
         <StatusPill
           key={code}
-          className="bg-[#f6f9fc] text-[#273951] border border-[#e5edf5]"
+          className="bg-muted text-label border border-border"
         >
           {SPECIAL_LABEL[code] ?? code}
         </StatusPill>
@@ -213,10 +213,10 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
             type="button"
             onClick={() => setActiveRole(null)}
             className={
-              "rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors " +
+              "rounded-md px-3 py-1.5 text-13 font-medium transition-colors " +
               (activeRole === null
                 ? "bg-primary text-white"
-                : "border border-[#e5edf5] text-[#273951] hover:bg-[#f6f9fc]")
+                : "border border-border text-label hover:bg-muted")
             }
           >
             Tutti
@@ -229,10 +229,10 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                 type="button"
                 onClick={() => setActiveRole(active ? null : r.key)}
                 className={
-                  "rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors " +
+                  "rounded-md px-3 py-1.5 text-13 font-medium transition-colors " +
                   (active
                     ? "bg-primary text-white"
-                    : "border border-[#e5edf5] text-[#273951] hover:bg-[#f6f9fc]")
+                    : "border border-border text-label hover:bg-muted")
                 }
               >
                 {r.label}
@@ -243,23 +243,23 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
 
         <div className="relative max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#64748d]"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
             strokeWidth={1.75}
           />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca per nominativo o mansione…"
-            className="h-9 pl-8 text-[13px]"
+            className="h-9 pl-8 text-13"
           />
         </div>
 
         {filtered.length === 0 ? (
-          <p className="px-1 py-6 text-center text-[13px] text-[#64748d]">
+          <p className="px-1 py-6 text-center text-13 text-muted-foreground">
             Nessun risultato per i filtri selezionati.
           </p>
         ) : (
-          <div className="rounded-md border border-[#e5edf5]">
+          <div className="rounded-md border border-border">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -296,21 +296,21 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                       <TableCell>
                         <div className="flex flex-col gap-0.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-medium text-[#061b31]">
+                            <span className="font-medium text-foreground">
                               {p.nominativo}
                             </span>
                             {p.is_esterno && (
-                              <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide text-[#8a5c23]">
+                              <span className="rounded-sm border border-[rgba(155,104,41,0.3)] bg-[rgba(155,104,41,0.12)] px-1.5 py-0 text-xs font-medium text-warning-ink">
                                 Esterno
                               </span>
                             )}
                             {p.training_recente_completato && (
-                              <span className="rounded-sm border border-[rgba(16,140,61,0.3)] bg-[rgba(16,140,61,0.14)] px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide text-[#0c6b2f]">
+                              <span className="rounded-sm border border-[rgba(16,140,61,0.3)] bg-[rgba(16,140,61,0.14)] px-1.5 py-0 text-xs font-medium text-success-ink">
                                 Formaz. OK
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#64748d] tnum">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-13 text-muted-foreground tnum">
                             {cfMasked && <span>{cfMasked}</span>}
                             {sexAge && (
                               <>
@@ -321,11 +321,11 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="text-[#273951]">
+                      <TableCell className="text-label">
                         <div className="flex flex-col gap-1">
                           <span>
                             {p.mansione || (
-                              <span className="text-[#64748d]">—</span>
+                              <span className="text-muted-foreground">—</span>
                             )}
                           </span>
                           {(p.attrezzature_speciali?.length ?? 0) > 0 && (
@@ -336,26 +336,26 @@ export default function PersoneTab({ persone, ambienti }: PersoneTabProps) {
                           {p.qualifiche && (
                             <span
                               title={p.qualifiche}
-                              className="block max-w-[260px] truncate text-[11px] italic text-[#64748d]"
+                              className="block max-w-[260px] truncate text-13 italic text-muted-foreground"
                             >
                               {p.qualifiche}
                             </span>
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="hidden text-[#273951] md:table-cell">
+                      <TableCell className="hidden text-label md:table-cell">
                         {p.tipologia_contrattuale || (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
-                      <TableCell className="text-[#273951]">
+                      <TableCell className="text-label">
                         {ambNames.length === 0 ? (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         ) : (
                           <span title={ambNames.join(", ")}>
                             {visibleAmb.join(", ")}
                             {extraAmb > 0 && (
-                              <span className="text-[#64748d]">
+                              <span className="text-muted-foreground">
                                 {" "}+ {extraAmb} altri
                               </span>
                             )}

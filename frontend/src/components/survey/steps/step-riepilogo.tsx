@@ -299,8 +299,8 @@ export function StepRiepilogo({
   return (
     <div className="space-y-4">
       <div className="mb-4">
-        <h2 className="font-heading text-xl font-bold text-on-surface">
-          Riepilogo Sopralluogo
+        <h2 className="font-heading text-base font-semibold text-on-surface">
+          Riepilogo sopralluogo
         </h2>
         <p className="mt-1 text-sm text-on-surface-variant">
           Verifica i dati inseriti prima di completare il sopralluogo
@@ -310,7 +310,7 @@ export function StepRiepilogo({
       {/* Azienda */}
       <Card>
         <SectionHeader
-          title="Dati Azienda"
+          title="Dati azienda"
           icon={Building2}
           step={STEP_INDEX.azienda}
           onEdit={onGoToStep}
@@ -383,7 +383,7 @@ export function StepRiepilogo({
                   This was the silent case where persone added before ambienti
                   never got linked — their count came out as 0 in the DVR. */}
               {persone.some((p) => (p.ambiente_ids ?? []).length === 0) && (
-                <div className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(234,34,97,0.3)] bg-[rgba(234,34,97,0.06)] px-3 py-2 text-[13px] text-[#b51648]">
+                <div className="mb-4 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-13 text-destructive">
                   <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <div className="space-y-1">
                     <div className="font-medium">
@@ -394,7 +394,7 @@ export function StepRiepilogo({
                       }{" "}
                       persona/e senza ambiente assegnato
                     </div>
-                    <div className="text-[12px] text-[#b51648]/80">
+                    <div className="text-13 text-destructive/80">
                       Apri la persona dalla scheda Persone e spunta gli
                       ambienti rilevanti per farla comparire nelle tabelle del
                       DVR.
@@ -437,7 +437,7 @@ export function StepRiepilogo({
                                 <Badge
                                   key={r}
                                   variant="secondary"
-                                  className="text-xs"
+                                  className="text-13"
                                 >
                                   {r}
                                 </Badge>
@@ -458,7 +458,7 @@ export function StepRiepilogo({
       {/* Ambienti */}
       <Card>
         <SectionHeader
-          title="Ambienti di Lavoro"
+          title="Ambienti di lavoro"
           icon={MapPin}
           step={STEP_INDEX.ambienti}
           count={ambienti.length}
@@ -485,7 +485,7 @@ export function StepRiepilogo({
                       : ""}
                   </div>
                   {a.descrizione_attivita && (
-                    <div className="mt-1 text-xs text-muted-foreground">
+                    <div className="mt-1 text-13 text-muted-foreground">
                       {a.descrizione_attivita}
                     </div>
                   )}
@@ -558,7 +558,7 @@ export function StepRiepilogo({
             {aziendaId && !isSigned && (
               <Link
                 href={`/assessments/risk/${aziendaId}`}
-                className="inline-flex h-8 items-center rounded-md px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                className="inline-flex h-8 items-center rounded-md px-3 text-13 font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 Apri valutazione
               </Link>
@@ -576,7 +576,7 @@ export function StepRiepilogo({
       {/* Sostanze Chimiche */}
       <Card>
         <SectionHeader
-          title="Sostanze Chimiche"
+          title="Sostanze chimiche"
           icon={FlaskConical}
           step={STEP_INDEX.sostanze}
           count={sostanze.length}
@@ -632,7 +632,7 @@ export function StepRiepilogo({
                                 <Badge
                                   key={p}
                                   variant="outline"
-                                  className="text-xs"
+                                  className="text-13"
                                 >
                                   {p}
                                 </Badge>
@@ -731,7 +731,7 @@ export function StepRiepilogo({
 
               {/* Signature canvas */}
               <div>
-                <p className="mb-2 text-xs text-muted-foreground">
+                <p className="mb-2 text-13 text-muted-foreground">
                   Disegna la tua firma nel riquadro sottostante
                 </p>
                 <canvas
@@ -805,7 +805,7 @@ function DetailRow({
   if (!hasValue && !showWhenEmpty) return null;
   return (
     <div className="flex flex-col">
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-13 text-muted-foreground">{label}</span>
       <span className="text-sm font-medium">{hasValue ? value : "-"}</span>
     </div>
   );

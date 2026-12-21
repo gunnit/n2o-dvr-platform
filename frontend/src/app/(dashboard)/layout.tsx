@@ -1,3 +1,4 @@
+import { Geist, Geist_Mono } from "next/font/google";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { Sidebar } from "@/components/layout/sidebar";
@@ -6,6 +7,12 @@ import { AutoBreadcrumbs } from "@/components/layout/auto-breadcrumbs";
 import { Providers } from "@/components/providers";
 import { EntitlementsProvider } from "@/components/billing/entitlements-provider";
 import { PlanRequiredBanner } from "@/components/billing/plan-required-banner";
+
+// The app's typeface. Loaded here rather than in the root layout so the
+// landing and sign-in pages do not preload it. globals.css refers to the
+// families by name ("Geist", "Geist Mono") under `body:has([data-app-shell])`.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -29,7 +36,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
             unconditional margin left the operatore di campo — whose whole job is
             filling the sopralluogo on site — with 134px of usable width. */}
         <NavDrawerProvider>
-          <div className="min-h-screen bg-background">
+          <div
+            data-app-shell
+            className={`${geist.variable} ${geistMono.variable} min-h-screen bg-background`}
+          >
             <Sidebar user={user} />
             <div className="flex min-h-screen flex-col lg:ml-64">
               <AutoBreadcrumbs />

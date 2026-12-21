@@ -95,7 +95,7 @@ export function NoticeDialog({
       <DialogContent>
         <DialogHeader>
           <div className="flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(27,85,148,0.1)] text-[#1b5594]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(27,85,148,0.1)] text-info">
               <Icon className="size-4" aria-hidden />
             </span>
             <div className="space-y-2">

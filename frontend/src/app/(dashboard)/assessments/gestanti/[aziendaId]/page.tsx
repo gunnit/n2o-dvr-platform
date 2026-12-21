@@ -440,11 +440,11 @@ export default function GestantiAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Gestanti</Badge>
             <span>D.Lgs. 151/2001 · Allegati A / B / C</span>
             {dirty && (
-              <Badge variant="outline" className="border-[rgba(155,104,41,0.4)] text-[#8a5c23]">
+              <Badge variant="outline" className="border-[rgba(155,104,41,0.4)] text-warning-ink">
                 Modifiche non salvate
               </Badge>
             )}
@@ -464,7 +464,7 @@ export default function GestantiAssessmentPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2 md:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-2 text-13 sm:grid-cols-2 md:grid-cols-3">
               {savedRows.map((r) => {
                 const w = workers.find((x) => x.id === r.persona_id);
                 return (
@@ -474,7 +474,7 @@ export default function GestantiAssessmentPage() {
                   >
                     <button
                       type="button"
-                      className="truncate text-left hover:underline"
+                      className="-my-1 truncate py-1 text-left hover:underline"
                       onClick={() => setSelectedId(r.persona_id)}
                     >
                       {w?.nominativo || "Lavoratrice"}
@@ -650,7 +650,7 @@ export default function GestantiAssessmentPage() {
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="text-sm font-medium">Salva valutazione</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-13 text-muted-foreground">
               Le decisioni di riallocazione vengono salvate in tempo reale.
               Firme e stato vengono persistiti al click di &quot;Salva&quot;.
             </p>
@@ -658,8 +658,8 @@ export default function GestantiAssessmentPage() {
               <p
                 className={
                   saveMessage.startsWith("Errore")
-                    ? "mt-1 text-xs text-destructive"
-                    : "mt-1 text-xs text-[#0c6b2f]"
+                    ? "mt-1 text-13 text-destructive"
+                    : "mt-1 text-13 text-success-ink"
                 }
               >
                 {saveMessage}

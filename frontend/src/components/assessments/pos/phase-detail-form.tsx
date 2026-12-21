@@ -78,7 +78,7 @@ function CsvField({
 
   return (
     <div className="space-y-1">
-      <Label className="text-xs">{label}</Label>
+      <Label className="text-13">{label}</Label>
       <Input
         value={draft}
         placeholder={placeholder}
@@ -93,7 +93,7 @@ function CsvField({
         }}
         onBlur={commitDraft}
       />
-      <p className="text-[10px] text-muted-foreground">Separa con virgole.</p>
+      <p className="text-13 text-muted-foreground">Separa con virgole.</p>
     </div>
   );
 }
@@ -197,7 +197,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <Label className="text-xs">Peso sollevato (kg)</Label>
+                <Label className="text-13">Peso sollevato (kg)</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -209,7 +209,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">CP</Label>
+                <Label className="text-13">CP</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -221,7 +221,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore A</Label>
+                <Label className="text-13">Fattore A</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -233,7 +233,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore B</Label>
+                <Label className="text-13">Fattore B</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -245,7 +245,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore C</Label>
+                <Label className="text-13">Fattore C</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -257,7 +257,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore D</Label>
+                <Label className="text-13">Fattore D</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -269,7 +269,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore E</Label>
+                <Label className="text-13">Fattore E</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -281,7 +281,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fattore F</Label>
+                <Label className="text-13">Fattore F</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -295,7 +295,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Label className="text-xs">PLR (kg)</Label>
+                <Label className="text-13">PLR (kg)</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -305,7 +305,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">IR</Label>
+                <Label className="text-13">IR</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -315,7 +315,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Zona</Label>
+                <Label className="text-13">Zona</Label>
                 <Controller
                   control={control}
                   name={`${base}.niosh.livello` as const}
@@ -340,7 +340,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.niosh` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi NIOSH
@@ -350,7 +349,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.niosh` as const, { ...DEFAULT_NIOSH }, { shouldDirty: true })
             }
@@ -366,7 +364,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Label className="text-xs">LEX,8h (dB(A))</Label>
+                <Label className="text-13">LEX,8h (dB(A))</Label>
                 <Input
                   type="number"
                   step="0.1"
@@ -378,7 +376,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">Fascia</Label>
+                <Label className="text-13">Fascia</Label>
                 <Controller
                   control={control}
                   name={`${base}.rumore.fascia` as const}
@@ -405,11 +403,11 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                   className="h-4 w-4"
                   {...register(`${base}.rumore.dpi_obbligatori` as const)}
                 />
-                <Label className="text-xs">DPI uditivi obbligatori</Label>
+                <Label className="text-13">DPI uditivi obbligatori</Label>
               </div>
             </div>
             <div>
-              <Label className="text-xs">Note</Label>
+              <Label className="text-13">Note</Label>
               <Textarea
                 rows={2}
                 maxLength={500}
@@ -419,7 +417,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.rumore` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi Rumore
@@ -429,7 +426,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.rumore` as const, { ...DEFAULT_RUMORE }, { shouldDirty: true })
             }
@@ -445,7 +441,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Label className="text-xs">A(8) mano-braccio (m/s²)</Label>
+                <Label className="text-13">A(8) mano-braccio (m/s²)</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -457,7 +453,7 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                 />
               </div>
               <div>
-                <Label className="text-xs">A(8) corpo intero (m/s²)</Label>
+                <Label className="text-13">A(8) corpo intero (m/s²)</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -474,11 +470,11 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
                   className="h-4 w-4"
                   {...register(`${base}.vibrazioni.entro_limiti` as const)}
                 />
-                <Label className="text-xs">Entro i limiti di legge</Label>
+                <Label className="text-13">Entro i limiti di legge</Label>
               </div>
             </div>
             <div>
-              <Label className="text-xs">Note</Label>
+              <Label className="text-13">Note</Label>
               <Textarea
                 rows={2}
                 maxLength={500}
@@ -488,7 +484,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               onClick={() => setValue(`${base}.vibrazioni` as const, null, { shouldDirty: true })}
             >
               <Trash2 className="mr-1 h-3 w-3" /> Rimuovi Vibrazioni
@@ -498,7 +493,6 @@ export function PhaseDetailForm({ form, phaseIndex }: Props) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() =>
               setValue(`${base}.vibrazioni` as const, { ...DEFAULT_VIBRAZIONI }, { shouldDirty: true })
             }

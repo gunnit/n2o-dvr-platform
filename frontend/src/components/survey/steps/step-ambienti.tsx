@@ -429,7 +429,7 @@ function AmbienteFotoGrid({ aziendaId, ambienteId }: AmbienteFotoGridProps) {
 
   if (available === false) {
     return (
-      <div className="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
+      <div className="rounded-md border border-dashed p-3 text-13 text-muted-foreground">
         Salva l&apos;ambiente prima di caricare foto.
       </div>
     );
@@ -441,13 +441,13 @@ function AmbienteFotoGrid({ aziendaId, ambienteId }: AmbienteFotoGridProps) {
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <Label className="text-sm font-medium">Foto</Label>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-13 text-muted-foreground">
           {foto.length} / {MAX_FOTO}
         </span>
       </div>
 
       {uploading && (
-        <div className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-13 text-muted-foreground">
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
           Caricamento in corso
         </div>
@@ -493,12 +493,12 @@ function AmbienteFotoGrid({ aziendaId, ambienteId }: AmbienteFotoGridProps) {
                   </button>
                 </div>
                 <p
-                  className="mt-1 truncate text-[10px] font-medium"
+                  className="mt-1 truncate text-13 font-medium"
                   title={f.filename}
                 >
                   {f.filename}
                 </p>
-                <p className="text-[10px] text-muted-foreground">
+                <p className="text-13 text-muted-foreground">
                   {formatBytes(f.size_bytes)}
                 </p>
               </div>
@@ -799,8 +799,8 @@ export function StepAmbienti({
     <div className="space-y-6">
       <div>
         <div className="mb-6">
-          <h3 className="font-heading text-xl font-bold text-on-surface">
-            Ambienti di Lavoro
+          <h3 className="font-heading text-base font-semibold text-on-surface">
+            Ambienti di lavoro
           </h3>
           <p className="mt-1 text-sm text-on-surface-variant">
             Definisci gli ambienti di lavoro dell&apos;azienda

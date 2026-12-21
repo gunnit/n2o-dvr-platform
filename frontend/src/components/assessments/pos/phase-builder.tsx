@@ -216,18 +216,17 @@ export function PhaseBuilder({
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-base">Fasi lavorative</CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-13">
               Trascina per riordinare. Espandi una fase per assegnare
               rischi/DPI, snapshot NIOSH/rumore/vibrazioni e predecessori.
             </CardDescription>
           </div>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={addPhase}>
+            <Button type="button" variant="outline" onClick={addPhase}>
               <Plus className="mr-1 h-3 w-3" /> Aggiungi fase
             </Button>
             <Button
               type="submit"
-              size="sm"
               disabled={saving || !isDirty}
               aria-label="Salva fasi"
             >
@@ -277,9 +276,9 @@ export function PhaseBuilder({
             <CardTitle className="text-base">
               Quadro sinottico (Gantt logico)
             </CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-13">
               Anteprima di come le fasi compariranno nel POS .docx. La colonna
-              "Dipende da" rispecchia i predecessori scelti per ogni fase.
+              «Dipende da» rispecchia i predecessori scelti per ogni fase.
             </CardDescription>
           </CardHeader>
           <CardContent>

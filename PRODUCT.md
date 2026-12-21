@@ -26,7 +26,7 @@ Stripe-grade precision applied to an industrial/regulatory domain. Three words: 
 
 - **Consumer SaaS cheer** — no playful illustrations, mascots, gradient-drenched hero cards, or celebratory confetti. This is regulated professional work.
 - **Generic Bootstrap/admin-template look** — no card-grid monotony, no flat gray dashboards, no pill buttons.
-- **Decorative pink/ruby accents** — explicitly off-brand for a safety/industrial domain (the DESIGN.md Stripe base allows them; the N2O override bans them).
+- **Decorative pink/ruby accents** — explicitly off-brand for a safety/industrial domain (`frontend/DESIGN.md` §0 bans them).
 - **AI slop tells** — gradient text, glassmorphism-as-default, hero-metric template, tiny tracked eyebrows on every section.
 
 ## Design Principles

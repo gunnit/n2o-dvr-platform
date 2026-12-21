@@ -45,18 +45,18 @@ export function FilterTabs<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors",
+              "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-13 font-medium transition-colors",
               active
-                ? "border-[#061b31] bg-[#061b31] text-white"
-                : "border-[#e5edf5] bg-white text-[#273951] hover:border-[#d1d9e3]",
+                ? "border-foreground bg-foreground text-white"
+                : "border-border bg-white text-label hover:border-muted-foreground/40",
             )}
           >
             {tab.label}
             {tab.count !== undefined && (
               <span
                 className={cn(
-                  "tnum text-[11.5px]",
-                  active ? "opacity-70" : "text-[#94a3b8]",
+                  "tnum text-xs",
+                  active ? "opacity-70" : "text-muted-foreground",
                 )}
               >
                 {tab.count}

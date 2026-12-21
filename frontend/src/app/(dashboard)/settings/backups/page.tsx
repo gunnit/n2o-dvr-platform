@@ -212,7 +212,7 @@ export default function BackupsSettingsPage() {
               }
             />
             <Field
-              icon={<CheckCircle2 className="h-3.5 w-3.5 text-[#0f7a37]" />}
+              icon={<CheckCircle2 className="h-3.5 w-3.5 text-success-ink" />}
               label="Ultimo backup riuscito"
               value={formatDate(status?.last_successful_at ?? null)}
             />
@@ -222,7 +222,7 @@ export default function BackupsSettingsPage() {
               value={status?.alert_email ?? "—"}
             />
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             Per eseguire un ripristino, accedi al pannello{" "}
             <a
               className="underline"
@@ -266,17 +266,17 @@ export default function BackupsSettingsPage() {
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <ActionBadge action={evt.action} />
-                      <span className="text-xs font-mono text-muted-foreground">
+                      <span className="text-13 font-mono text-muted-foreground">
                         {evt.backup_id ?? "—"}
                       </span>
                     </div>
                     {evt.message && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-13 text-muted-foreground">
                         {evt.message}
                       </p>
                     )}
                   </div>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">
+                  <span className="text-13 text-muted-foreground whitespace-nowrap">
                     {formatDate(evt.occurred_at)}
                   </span>
                 </div>
@@ -300,7 +300,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1">
-      <p className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-13 text-muted-foreground">
         {icon}
         {label}
       </p>

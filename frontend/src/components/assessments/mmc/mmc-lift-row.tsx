@@ -23,7 +23,7 @@ interface Props {
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="text-[11px] text-[#b01e2e]">{message}</p>;
+  return <p className="text-13 text-danger-ink">{message}</p>;
 }
 
 interface PesoFieldProps {
@@ -54,7 +54,7 @@ function PesoField({ index, control, register, hasError, errorMessage }: PesoFie
 
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={`lift-${index}-peso_reale`} className="text-xs">
+      <Label htmlFor={`lift-${index}-peso_reale`} className="text-13">
         Peso sollevato (kg)
       </Label>
       <Input
@@ -64,12 +64,12 @@ function PesoField({ index, control, register, hasError, errorMessage }: PesoFie
         step="0.1"
         min={0}
         max={200}
-        className={cn(hasError && "border-[#c72a3a]")}
+        className={cn(hasError && "border-danger")}
         {...register(`lifts.${index}.peso_reale` as const, { valueAsNumber: true })}
       />
       <FieldError message={errorMessage} />
       {!errorMessage && warning && (
-        <p className="text-[11px] text-[#8a5c23]" role="alert">
+        <p className="text-13 text-warning-ink" role="alert">
           ⚠ {warning}
         </p>
       )}
@@ -91,11 +91,11 @@ export function MmcLiftRow({
 
   const bandClass =
     result?.zona === "VERDE"
-      ? "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]"
+      ? "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]"
       : result?.zona === "GIALLA"
-      ? "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]"
+      ? "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]"
       : result?.zona === "ROSSA"
-      ? "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]"
+      ? "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]"
       : "bg-muted text-muted-foreground";
 
   return (
@@ -121,7 +121,7 @@ export function MmcLiftRow({
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-4 pt-4 md:grid-cols-2">
         <div className="grid gap-1.5 md:col-span-2">
-          <Label htmlFor={`lift-${index}-name`} className="text-xs">
+          <Label htmlFor={`lift-${index}-name`} className="text-13">
             Etichetta (opzionale)
           </Label>
           <Input
@@ -141,7 +141,7 @@ export function MmcLiftRow({
 
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-altezza`} className="text-xs">
+          <Label htmlFor={`lift-${index}-altezza`} className="text-13">
             Altezza inizio presa (cm)
           </Label>
           <Input
@@ -151,14 +151,14 @@ export function MmcLiftRow({
             step="1"
             min={0}
             max={175}
-            className={cn(liftErrors?.altezza && "border-[#c72a3a]")}
+            className={cn(liftErrors?.altezza && "border-danger")}
             {...register(`lifts.${index}.altezza` as const, { valueAsNumber: true })}
           />
           <FieldError message={liftErrors?.altezza?.message} />
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-dislocazione`} className="text-xs">
+          <Label htmlFor={`lift-${index}-dislocazione`} className="text-13">
             Dislocazione verticale (cm)
           </Label>
           <Input
@@ -168,14 +168,14 @@ export function MmcLiftRow({
             step="1"
             min={0}
             max={175}
-            className={cn(liftErrors?.dislocazione && "border-[#c72a3a]")}
+            className={cn(liftErrors?.dislocazione && "border-danger")}
             {...register(`lifts.${index}.dislocazione` as const, { valueAsNumber: true })}
           />
           <FieldError message={liftErrors?.dislocazione?.message} />
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-distanza`} className="text-xs">
+          <Label htmlFor={`lift-${index}-distanza`} className="text-13">
             Distanza orizzontale caviglie-carico (cm)
           </Label>
           <Input
@@ -185,14 +185,14 @@ export function MmcLiftRow({
             step="1"
             min={25}
             max={63}
-            className={cn(liftErrors?.distanza && "border-[#c72a3a]")}
+            className={cn(liftErrors?.distanza && "border-danger")}
             {...register(`lifts.${index}.distanza` as const, { valueAsNumber: true })}
           />
           <FieldError message={liftErrors?.distanza?.message} />
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-angolo`} className="text-xs">
+          <Label htmlFor={`lift-${index}-angolo`} className="text-13">
             Angolo di asimmetria (°)
           </Label>
           <Input
@@ -202,20 +202,20 @@ export function MmcLiftRow({
             step="5"
             min={0}
             max={135}
-            className={cn(liftErrors?.angolo && "border-[#c72a3a]")}
+            className={cn(liftErrors?.angolo && "border-danger")}
             {...register(`lifts.${index}.angolo` as const, { valueAsNumber: true })}
           />
           <FieldError message={liftErrors?.angolo?.message} />
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-presa`} className="text-xs">
+          <Label htmlFor={`lift-${index}-presa`} className="text-13">
             Qualità della presa
           </Label>
           <Select
             id={`lift-${index}-presa`}
             size="sm"
-            className={cn(liftErrors?.presa && "border-[#c72a3a]")}
+            className={cn(liftErrors?.presa && "border-danger")}
             {...register(`lifts.${index}.presa` as const)}
           >
             <option value="buona">Buona</option>
@@ -226,7 +226,7 @@ export function MmcLiftRow({
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-frequenza`} className="text-xs">
+          <Label htmlFor={`lift-${index}-frequenza`} className="text-13">
             Frequenza (atti/min)
           </Label>
           <Input
@@ -236,20 +236,20 @@ export function MmcLiftRow({
             step="0.1"
             min={0.2}
             max={15}
-            className={cn(liftErrors?.frequenza && "border-[#c72a3a]")}
+            className={cn(liftErrors?.frequenza && "border-danger")}
             {...register(`lifts.${index}.frequenza` as const, { valueAsNumber: true })}
           />
           <FieldError message={liftErrors?.frequenza?.message} />
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`lift-${index}-durata`} className="text-xs">
+          <Label htmlFor={`lift-${index}-durata`} className="text-13">
             Durata del compito
           </Label>
           <Select
             id={`lift-${index}-durata`}
             size="sm"
-            className={cn(liftErrors?.durata && "border-[#c72a3a]")}
+            className={cn(liftErrors?.durata && "border-danger")}
             {...register(`lifts.${index}.durata` as const)}
           >
             <option value="breve">Breve (&lt;1h)</option>

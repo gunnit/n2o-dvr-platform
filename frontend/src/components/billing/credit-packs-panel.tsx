@@ -88,7 +88,7 @@ export function CreditPacksPanel({
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="flex items-center gap-2 font-heading text-[15px] font-medium">
+        <h2 className="flex items-center gap-2 font-heading text-base font-medium">
           <Plus className="h-4 w-4" strokeWidth={1.75} />
           Crediti aggiuntivi
         </h2>
@@ -120,7 +120,7 @@ export function CreditPacksPanel({
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-medium">{pack.display_name}</h3>
                 {pack.recommended && (
-                  <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
+                  <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                     Consigliato
                   </span>
                 )}
@@ -128,7 +128,7 @@ export function CreditPacksPanel({
               <p className="mt-2 font-heading text-2xl font-semibold">
                 {formatEuro(pack.price_cents)}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-13 text-muted-foreground">
                 una tantum, IVA esclusa ·{" "}
                 {/* The unit price is what makes the tiers comparable at a
                     glance; three decimals because the biggest pack is under
@@ -179,13 +179,13 @@ export function CreditPacksPanel({
 function PurchaseHistory({ purchases }: { purchases: CreditPurchase[] }) {
   return (
     <div className="space-y-2 border-t pt-4">
-      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <p className="text-13 font-medium text-muted-foreground">
         Acquisti recenti
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[32rem] text-sm">
           <thead>
-            <tr className="text-left text-xs text-muted-foreground">
+            <tr className="text-left text-13 text-muted-foreground">
               <th className="py-2 pr-4 font-medium">Data</th>
               <th className="py-2 pr-4 font-medium">Pacchetto</th>
               <th className="py-2 pr-4 text-right font-medium">Crediti</th>
@@ -209,11 +209,11 @@ function PurchaseHistory({ purchases }: { purchases: CreditPurchase[] }) {
                 <td className="py-2">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 whitespace-nowrap text-xs",
+                      "inline-flex items-center gap-1 whitespace-nowrap text-13",
                       p.status === "completed"
-                        ? "text-[#0f7a37] dark:text-[#0f7a37]"
+                        ? "text-success-ink dark:text-success-ink"
                         : p.status === "pending"
-                          ? "text-[#8a5c23] dark:text-[#8a5c23]"
+                          ? "text-warning-ink dark:text-warning-ink"
                           : "text-muted-foreground"
                     )}
                   >

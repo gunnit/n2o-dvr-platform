@@ -296,9 +296,9 @@ const AREA_LABELS: Record<AreaCode, string> = {
 };
 
 const BAND_CLASS: Record<Livello, string> = {
-  BASSO: "bg-[rgba(21,190,83,0.16)] text-[#0c6b2f] ring-[rgba(21,190,83,0.34)]",
-  MEDIO: "bg-[rgba(245,158,11,0.18)] text-[#8a5c23] ring-[rgba(245,158,11,0.36)]",
-  ALTO: "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]",
+  BASSO: "bg-[rgba(21,190,83,0.16)] text-success-ink ring-[rgba(21,190,83,0.34)]",
+  MEDIO: "bg-[rgba(245,158,11,0.18)] text-warning-ink ring-[rgba(245,158,11,0.36)]",
+  ALTO: "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]",
 };
 
 function LivelloBadge({
@@ -336,11 +336,12 @@ function AnswerButton({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium ring-1 transition-colors",
+        "inline-flex min-h-9 min-w-10 items-center justify-center rounded-md px-2.5 py-1 text-13 font-medium ring-1 transition-colors",
         active
           ? tone === "danger"
-            ? "bg-[rgba(239,68,68,0.16)] text-[#b01e2e] ring-[rgba(239,68,68,0.34)]"
+            ? "bg-[rgba(239,68,68,0.16)] text-danger-ink ring-[rgba(239,68,68,0.34)]"
             : "bg-primary/10 text-primary ring-primary/40"
           : "bg-background text-muted-foreground ring-border hover:bg-muted",
       )}
@@ -458,7 +459,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
     }
   }, [storageKey]);
 
-  const groups = useMemo(groupIndicators, []);
+  const groups = useMemo(() => groupIndicators(), []);
   const answeredCount = INDICATORS.length - result.unanswered.length;
   const progressPct = Math.round((answeredCount / INDICATORS.length) * 100);
   const unansweredSet = useMemo(
@@ -482,15 +483,15 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base">Punteggio complessivo</CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-13">
                 INAIL — Metodo Indicatori Oggettivi · formula: A conv. + B tot. + C tot.
               </CardDescription>
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
                 <div className="text-2xl font-semibold tabular-nums">{result.totale}</div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  su 67
+                <div className="text-13 text-muted-foreground">
+                  Su 67
                 </div>
               </div>
               <LivelloBadge livello={result.livello} className="px-3 py-1 text-sm" />
@@ -504,26 +505,26 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                 <div
                   className={cn(
                     "h-full transition-all duration-200",
-                    result.livello === "BASSO" && "bg-[#15be53]",
-                    result.livello === "MEDIO" && "bg-[#f59e0b]",
-                    result.livello === "ALTO" && "bg-[#ef4444]",
+                    result.livello === "BASSO" && "bg-risk-green",
+                    result.livello === "MEDIO" && "bg-risk-yellow",
+                    result.livello === "ALTO" && "bg-risk-red",
                   )}
                   style={{ width: `${(Math.max(result.totale, 0) / 67) * 100}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between text-[10px] uppercase tracking-wide text-muted-foreground">
+              <div className="mt-1 flex justify-between text-13 text-muted-foreground">
                 <span>0</span>
                 <span>17</span>
                 <span>34</span>
                 <span>67</span>
               </div>
             </div>
-            <Badge variant="secondary" className="gap-1 text-xs">
+            <Badge variant="secondary" className="gap-1 text-13">
               <span className="tabular-nums">{answeredCount}/{INDICATORS.length}</span>
               risposte ({progressPct}%)
             </Badge>
           </div>
-          <div className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 pt-1 text-13 sm:grid-cols-3">
             <div className="flex items-center justify-between rounded-md bg-muted/50 px-3 py-2">
               <span className="text-muted-foreground">Area A (conv.)</span>
               <span className="flex items-center gap-2 font-medium">
@@ -574,7 +575,7 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <CardTitle className="text-sm">{group.label}</CardTitle>
-                  <CardDescription className="text-xs">
+                  <CardDescription className="text-13">
                     {group.indicators.length} indicatori · punteggio {score.label}
                   </CardDescription>
                 </div>
@@ -582,9 +583,9 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                   <LivelloBadge livello={score.badge} />
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => toggleCollapse(group.code)}
-                    className="h-7 px-2 text-xs"
+                    aria-expanded={!isCollapsed}
+                    className="px-2.5"
                   >
                     {isCollapsed ? "Espandi" : "Comprimi"}
                   </Button>
@@ -606,15 +607,17 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
                           flagged && "bg-[rgba(245,158,11,0.14)] -mx-3 rounded-md px-3",
                         )}
                       >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-[10px]">
+                        {/* A 16rem basis, not 0: on a phone the answers wrap
+                            under the question instead of covering it. */}
+                        <div className="min-w-0 flex-[1_1_16rem]">
+                          <div className="flex items-baseline gap-2">
+                            <Badge variant="outline" className="shrink-0 text-13">
                               {ind.id}
                             </Badge>
-                            <span className="text-sm">{ind.text}</span>
+                            <span className="min-w-0 text-sm">{ind.text}</span>
                           </div>
                           {ind.note && (
-                            <p className="mt-0.5 text-[11px] text-muted-foreground">
+                            <p className="mt-0.5 text-13 text-muted-foreground">
                               {ind.note}
                             </p>
                           )}
@@ -673,11 +676,11 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
 
       {/* Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-13 text-muted-foreground">
           Bozza salvata automaticamente · {answeredCount}/{INDICATORS.length} risposte
         </div>
         <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={resetDraft}>
+          <Button variant="ghost" onClick={resetDraft}>
             Azzera bozza
           </Button>
           <Button
@@ -692,7 +695,6 @@ export function StressChecklist({ aziendaId, mansione, onResultChange }: StressC
             }}
             disabled={result.unanswered.length === 0}
             variant={result.unanswered.length === 0 ? "ghost" : "default"}
-            size="sm"
           >
             Evidenzia {result.unanswered.length} mancanti
           </Button>

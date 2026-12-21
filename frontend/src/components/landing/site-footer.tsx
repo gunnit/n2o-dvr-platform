@@ -27,35 +27,35 @@ const COLUMNS: { label: string; links: { href: string; label: string }[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e5edf5] bg-white">
+    <footer className="border-t border-border bg-white">
       <div className="mx-auto w-full max-w-[1160px] px-6 pt-12 pb-8 sm:px-7 sm:pt-16 sm:pb-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-12">
           <div>
-            <p className="font-heading text-[15px] font-medium tracking-[0.16em] text-[#061b31]">
-              N2O <span className="text-[#64748d]">·</span> DVR
+            <p className="font-heading text-[15px] font-medium tracking-[0.16em] text-foreground">
+              N2O <span className="text-muted-foreground">·</span> DVR
             </p>
-            <p className="mt-3 max-w-[300px] text-[14px] leading-[1.6] text-[#64748d]">
+            <p className="mt-3 max-w-[300px] text-[14px] leading-[1.6] text-muted-foreground">
               DVR, allegati e piani operativi dai dati del sopralluogo, conformi al
               D.Lgs.&nbsp;81/2008.
             </p>
           </div>
           {COLUMNS.map((column) => (
             <nav key={column.label} aria-label={column.label}>
-              <p className="text-[12.5px] font-medium text-[#64748d]">{column.label}</p>
+              <p className="text-[12.5px] font-medium text-muted-foreground">{column.label}</p>
               <ul className="mt-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
                     {link.href.startsWith("/") && !link.href.includes("#") ? (
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-11 items-center text-[14px] text-[#273951] transition-colors hover:text-[#061b31] sm:min-h-9"
+                        className="inline-flex min-h-11 items-center text-[14px] text-label transition-colors hover:text-foreground sm:min-h-9"
                       >
                         {link.label}
                       </Link>
                     ) : (
                       <a
                         href={link.href}
-                        className="inline-flex min-h-11 items-center text-[14px] text-[#273951] transition-colors hover:text-[#061b31] sm:min-h-9"
+                        className="inline-flex min-h-11 items-center text-[14px] text-label transition-colors hover:text-foreground sm:min-h-9"
                       >
                         {link.label}
                       </a>
@@ -66,7 +66,7 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <p className="mt-10 border-t border-[#e5edf5] pt-6 text-[13px] text-[#64748d] sm:mt-12">
+        <p className="mt-10 border-t border-border pt-6 text-[13px] text-muted-foreground sm:mt-12">
           © {new Date().getFullYear()} N2O SRL · Conforme D.Lgs. 81/2008 · Powered by Niuexa
         </p>
       </div>

@@ -252,7 +252,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={handleSuggest}
             disabled={suggesting}
           >
@@ -270,7 +269,7 @@ export function MansioneCard({
         {/* Read-only aggregation */}
         <div className="grid gap-3 md:grid-cols-2">
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
+            <p className="mb-1.5 text-13 font-semibold text-muted-foreground">
               Rischi specifici della mansione
             </p>
             {hasRischi ? (
@@ -282,7 +281,7 @@ export function MansioneCard({
                 ))}
               </div>
             ) : (
-              <p className="text-[13px] text-[#64748d]">
+              <p className="text-13 text-muted-foreground">
                 Nessun rischio specifico flaggato sulle persone con questa
                 mansione: compila i flag nel censimento persone per un
                 protocollo mirato.
@@ -290,7 +289,7 @@ export function MansioneCard({
             )}
           </div>
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#94a3b8]">
+            <p className="mb-1.5 text-13 font-semibold text-muted-foreground">
               DPI assegnati
             </p>
             {item.dpi.length ? (
@@ -302,7 +301,7 @@ export function MansioneCard({
                 ))}
               </div>
             ) : (
-              <p className="text-[13px] text-[#64748d]">Nessun DPI assegnato.</p>
+              <p className="text-13 text-muted-foreground">Nessun DPI assegnato.</p>
             )}
           </div>
         </div>
@@ -315,12 +314,11 @@ export function MansioneCard({
             title="Proposta AI"
             action={
               <div className="flex gap-2">
-                <Button type="button" size="sm" onClick={applyProposta}>
+                <Button type="button" onClick={applyProposta}>
                   Applica
                 </Button>
                 <Button
                   type="button"
-                  size="sm"
                   variant="ghost"
                   onClick={() => setProposta(null)}
                 >
@@ -341,7 +339,7 @@ export function MansioneCard({
                   <li key={i}>
                     <span className="font-medium">{a.esame}</span> —{" "}
                     {a.periodicita}
-                    <span className="text-[#64748d]"> · {a.motivazione}</span>
+                    <span className="text-muted-foreground"> · {a.motivazione}</span>
                   </li>
                 ))}
               </ul>
@@ -359,7 +357,7 @@ export function MansioneCard({
         <div className="space-y-2">
           <Label>Accertamenti sanitari</Label>
           {state.accertamenti.length === 0 && (
-            <p className="text-[13px] text-[#64748d]">
+            <p className="text-13 text-muted-foreground">
               Nessun accertamento: aggiungi almeno la visita medica.
             </p>
           )}
@@ -412,7 +410,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="secondary"
-            size="sm"
             onClick={() =>
               edit((s) => ({
                 ...s,
@@ -450,7 +447,7 @@ export function MansioneCard({
         <div className="space-y-2">
           <Label>Malattie professionali correlate</Label>
           {item.malattie_riferimento.length === 0 ? (
-            <p className="text-[13px] text-[#64748d]">
+            <p className="text-13 text-muted-foreground">
               Nessuna voce della tabella (D.M. 9/4/2008) corrisponde ai rischi
               specifici flaggati. Puoi aggiungere una malattia a mano.
             </p>
@@ -465,7 +462,7 @@ export function MansioneCard({
                         "flex cursor-pointer items-start gap-2.5 rounded-md border px-3 py-2 transition-colors",
                         checked
                           ? "border-[rgba(0,61,116,0.25)] bg-[rgba(0,61,116,0.04)]"
-                          : "border-[#e5edf5] bg-white hover:bg-[#f6f9fc]",
+                          : "border-border bg-white hover:bg-muted",
                       )}
                     >
                       <input
@@ -483,13 +480,13 @@ export function MansioneCard({
                         }
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#061b31]">
+                        <span className="flex flex-wrap items-center gap-1.5 text-13 font-medium text-foreground">
                           {m.malattia}
                           {!m.tabellata && (
                             <Badge variant="neutral">non tabellata</Badge>
                           )}
                         </span>
-                        <span className="block text-[12px] text-[#64748d]">
+                        <span className="block text-13 text-muted-foreground">
                           {m.agente_o_rischio} · {m.tabella}
                         </span>
                       </span>
@@ -549,7 +546,6 @@ export function MansioneCard({
           <Button
             type="button"
             variant="secondary"
-            size="sm"
             onClick={() =>
               edit((s) => ({
                 ...s,
@@ -577,8 +573,8 @@ export function MansioneCard({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eef2f7] pt-4">
-          <p className="text-[12px] text-[#64748d]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-high pt-4">
+          <p className="text-13 text-muted-foreground">
             Il protocollo è per mansione e viene riportato nel DVR §4.3; la
             validazione finale spetta al Medico Competente (art. 41 D.Lgs.
             81/2008).
@@ -588,7 +584,6 @@ export function MansioneCard({
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 onClick={handleDelete}
                 disabled={deleting}
               >
@@ -598,7 +593,6 @@ export function MansioneCard({
             )}
             <Button
               type="button"
-              size="sm"
               onClick={handleSave}
               disabled={saving || (!dirty && !!saved)}
             >

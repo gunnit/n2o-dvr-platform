@@ -90,12 +90,12 @@ export function SchedeAmbientiSection({ aziendaId }: { aziendaId: string }) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-medium">{amb.nome}</span>
               {amb.tipo && (
-                <Badge variant="secondary" className="text-[10px]">
+                <Badge variant="secondary" className="text-13">
                   {amb.tipo}
                 </Badge>
               )}
               {amb.superficie_mq != null && (
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-13 text-muted-foreground">
                   {amb.superficie_mq} mq
                 </span>
               )}

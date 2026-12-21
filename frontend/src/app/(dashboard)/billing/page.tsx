@@ -17,11 +17,13 @@ import { Button } from "@/components/ui/button";
 import { Meter, Notice, StatusPill, planDisplayName } from "@/components/billing/billing-ui";
 import { CreditTracker } from "@/components/billing/credit-tracker";
 import { CreditPacksPanel } from "@/components/billing/credit-packs-panel";
+import { BAND, isBandPlan } from "@/components/billing/plan-grid";
 import { PlanPriceList } from "@/components/billing/plan-price-list";
 import { useEntitlementsContext } from "@/components/billing/entitlements-provider";
 import { useApi } from "@/hooks/use-api";
 import { useCreditPacks, usePlans } from "@/hooks/use-entitlements";
 import { usePermissions } from "@/hooks/use-permissions";
+import { cn } from "@/lib/utils";
 import { useTenantVocabulary } from "@/hooks/use-tenant-vocabulary";
 import { BILLING_MANAGE } from "@/lib/permissions";
 import {
@@ -362,7 +364,7 @@ function PlanSummary({ ent }: { ent: Entitlements }) {
             <CreditCard className="h-4 w-4" strokeWidth={1.75} />
           </span>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-13 font-medium text-muted-foreground">
               Piano attuale
             </p>
             {/* `plan_code` is an internal identifier: the customer bought
@@ -421,7 +423,7 @@ function PlanSummary({ ent }: { ent: Entitlements }) {
           </Notice>
         )}
         {!ent.enforced && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-13 text-muted-foreground">
             I limiti sono attualmente indicativi: nessuna operazione viene bloccata.
           </p>
         )}
@@ -445,7 +447,7 @@ function PlanLimits({ ent }: { ent: Entitlements }) {
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">Limiti del piano</h2>
+        <h2 className="font-heading text-base font-medium">Limiti del piano</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Quanto del piano stai usando, oltre ai crediti AI.
         </p>
@@ -524,7 +526,7 @@ function LimitRow({
         </span>
         <span className="tabular-nums text-muted-foreground">{value}</span>
       </div>
-      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-13 text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -615,7 +617,7 @@ function PlanPicker({
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b p-6">
-        <h2 className="font-heading text-[15px] font-medium">
+        <h2 className="font-heading text-base font-medium">
           {ent.subscribed ? "Cambia piano" : "Piani disponibili"}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -637,30 +639,39 @@ function PlanPicker({
         )}
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {plans.map((plan) => {
+          {plans.map((plan, index) => {
             const current = plan.plan_code === ent.plan_code;
             const highlighted = wanted?.plan_code === plan.plan_code;
+            const band = isBandPlan(index, plans.length);
             return (
               <div
                 key={plan.plan_code}
-                className={
-                  "flex flex-col rounded-lg border p-4 " +
-                  (current
+                className={cn(
+                  "flex flex-col rounded-lg border p-4",
+                  band && BAND.card,
+                  current
                     ? "border-[rgba(16,140,61,0.5)] bg-[rgba(16,140,61,0.05)]"
-                    : highlighted
-                      ? "border-primary ring-1 ring-primary/30"
-                      : "")
-                }
+                    : highlighted && "border-primary ring-1 ring-primary/30"
+                )}
               >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">{plan.display_name}</h3>
-                  {current && (
-                    <CheckCircle2 className="h-4 w-4 text-[#0f7a37]" aria-label="Piano attuale" />
-                  )}
+                <div className={cn(band && BAND.head)}>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold">{plan.display_name}</h3>
+                    {current && (
+                      <CheckCircle2 className="h-4 w-4 text-success-ink" aria-label="Piano attuale" />
+                    )}
+                  </div>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums">
+                    {formatEuro(plan.price_year_cents)}
+                  </p>
+                  <p className="text-13 text-muted-foreground">all&apos;anno, IVA esclusa</p>
                 </div>
-                <p className="mt-2 text-2xl font-semibold">{formatEuro(plan.price_year_cents)}</p>
-                <p className="text-xs text-muted-foreground">all&apos;anno, IVA esclusa</p>
-                <ul className="mt-3 flex-1 space-y-1 text-sm text-muted-foreground">
+                <ul
+                  className={cn(
+                    "mt-3 flex-1 space-y-1 text-sm text-muted-foreground",
+                    band && BAND.list
+                  )}
+                >
                   <li>{plan.seats} utenti</li>
                   {/* The two channels meter different things: a consultant plan
                       caps client companies, a direct plan caps the company's own
@@ -679,7 +690,7 @@ function PlanPicker({
                   </li>
                 </ul>
                 <Button
-                  className="mt-4"
+                  className={cn("mt-4", band && BAND.action)}
                   disabled={current || busy !== null}
                   onClick={() => void start(plan)}
                 >
@@ -703,7 +714,7 @@ function PlanPicker({
               {busy === "cancel" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Disdici abbonamento
             </Button>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-13 text-muted-foreground">
               Manterrai l&apos;accesso fino alla fine del periodo già pagato e potrai
               sempre scaricare i documenti già generati.
             </p>

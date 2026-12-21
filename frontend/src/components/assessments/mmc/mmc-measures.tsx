@@ -63,13 +63,13 @@ export function MmcMeasures({
   return (
     <Card className="border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)]">
       <CardHeader className="flex flex-row items-center gap-2 border-b">
-        <AlertTriangle className="h-5 w-5 text-[#b01e2e]" />
+        <AlertTriangle className="h-5 w-5 text-danger-ink" />
         <CardTitle className="text-sm">
           Misure obbligatorie — zona ROSSA (IR &gt; 1.00)
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 pt-4">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-13 text-muted-foreground">
           Misure di prevenzione primaria richieste ai sensi dell&apos;art. 168
           D.Lgs. 81/2008 quando l&apos;indice di sollevamento supera 1.00.
           Rivedere ciascuna misura e adattarla alla realta aziendale.

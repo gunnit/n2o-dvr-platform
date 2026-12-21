@@ -519,7 +519,7 @@ export default function MmcAssessmentPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-2 text-13 text-muted-foreground">
             <Badge variant="secondary">Allegato Rischio MMC</Badge>
             <span>D.Lgs. 81/2008 · NIOSH ISO 11228-1</span>
           </div>
@@ -537,11 +537,11 @@ export default function MmcAssessmentPage() {
               <Badge variant="success">
                 Già valutati: {personeGiaValutate.length}
               </Badge>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-13 text-muted-foreground">
                 Lavoratori con almeno un sollevamento MMC in archivio.
               </span>
             </div>
-            <ul className="flex flex-wrap gap-2 text-xs">
+            <ul className="flex flex-wrap gap-2 text-13">
               {personeGiaValutate.map((p) => {
                 const v = valutatePerPersona.get(p.id);
                 const isBeingEdited =
@@ -552,26 +552,26 @@ export default function MmcAssessmentPage() {
                     className={cn(
                       "flex items-center gap-1 rounded-md border bg-white px-2 py-1",
                       isBeingEdited
-                        ? "border-[rgba(27,85,148,0.4)] bg-[rgba(27,85,148,0.07)] text-[#1b5594]"
-                        : "border-[rgba(16,140,61,0.34)] text-[#0c6b2f]",
+                        ? "border-[rgba(27,85,148,0.4)] bg-[rgba(27,85,148,0.07)] text-info"
+                        : "border-[rgba(16,140,61,0.34)] text-success-ink",
                     )}
                   >
                     <span
                       aria-hidden
                       className={
-                        isBeingEdited ? "text-[#1b5594]" : "text-[#0f7a37]"
+                        isBeingEdited ? "text-info" : "text-success-ink"
                       }
                     >
                       {isBeingEdited ? "..." : "✓"}
                     </span>
                     <span className="font-medium">{p.nominativo}</span>
                     {v && !isBeingEdited ? (
-                      <span className="text-[#0c6b2f]/80">
+                      <span className="text-success-ink/80">
                         — Valutato il {formatDateIt(v.created_at)}
                       </span>
                     ) : null}
                     {isBeingEdited ? (
-                      <span className="text-[#1b5594]/80">— In modifica</span>
+                      <span className="text-info/80">— In modifica</span>
                     ) : null}
                     {v && !isBeingEdited ? (
                       <button
@@ -579,9 +579,9 @@ export default function MmcAssessmentPage() {
                         aria-label={`Modifica valutazione di ${p.nominativo}`}
                         title="Modifica valutazione"
                         onClick={() => startEditing(p.id)}
-                        className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-[#1b5594]"
+                        className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded text-success-ink/70 hover:bg-[rgba(27,85,148,0.1)] hover:text-primary-hover"
                       >
-                        <Pencil className="h-3 w-3" />
+                        <Pencil className="h-3.5 w-3.5" />
                       </button>
                     ) : null}
                     {v ? (
@@ -590,9 +590,9 @@ export default function MmcAssessmentPage() {
                         aria-label={`Elimina valutazione di ${p.nominativo}`}
                         title="Elimina valutazione"
                         onClick={() => deleteValutazione(p.id, p.nominativo)}
-                        className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded text-[#0f7a37]/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-[#b01e2e]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded text-success-ink/70 hover:bg-[rgba(199,42,58,0.1)] hover:text-danger-ink"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     ) : null}
                   </li>
@@ -607,7 +607,7 @@ export default function MmcAssessmentPage() {
         <div className="rounded-md border bg-card px-4 py-3">
           <label
             htmlFor="mmc-persona"
-            className="block text-xs font-medium uppercase tracking-wide text-muted-foreground"
+            className="block text-13 font-medium text-muted-foreground"
           >
             Lavoratore valutato
           </label>
@@ -632,7 +632,7 @@ export default function MmcAssessmentPage() {
             })}
           </Select>
           {cfDerived && (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-13 text-muted-foreground">
               (età {cfDerived.age}
               {cfDerived.sex ? `, sesso ${cfDerived.sex}` : ""}, dedotta da CF)
             </p>
@@ -645,8 +645,8 @@ export default function MmcAssessmentPage() {
           className={cn(
             "rounded-md border px-4 py-3 text-sm",
             finalizeMessage.startsWith("Errore")
-              ? "border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] text-[#b01e2e]"
-              : "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] text-[#0c6b2f]",
+              ? "border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] text-danger-ink"
+              : "border-[rgba(16,140,61,0.26)] bg-[rgba(16,140,61,0.05)] text-success-ink",
           )}
         >
           {finalizeMessage}
@@ -654,7 +654,7 @@ export default function MmcAssessmentPage() {
       )}
 
       {editingIds !== null && (
-        <div className="flex items-center justify-between rounded-md border border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] px-4 py-3 text-sm text-[#1b5594]">
+        <div className="flex items-center justify-between rounded-md border border-[rgba(27,85,148,0.24)] bg-[rgba(27,85,148,0.045)] px-4 py-3 text-sm text-info">
           <span>
             Valutazione esistente caricata: il form mostra i dati già salvati
             nel DVR. Le modifiche sovrascriveranno i dati precedenti.
@@ -662,9 +662,8 @@ export default function MmcAssessmentPage() {
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             onClick={cancelEditing}
-            className="text-[#1b5594] hover:text-[#1b5594]"
+            className="text-info hover:text-primary-hover"
           >
             <X className="mr-1 h-4 w-4" />
             Annulla modifiche

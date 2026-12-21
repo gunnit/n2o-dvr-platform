@@ -187,7 +187,7 @@ const LIVELLO_BAR = RISK_BAR;
 const LIVELLO_PILL = RISK_CHIP;
 
 const NEUTRAL_PILL =
-  "bg-[#f6f9fc] text-[#273951] border border-[#e5edf5]";
+  "bg-muted text-label border border-border";
 
 function normalizeLivello(raw: string | null | undefined): LivelloRischio | null {
   if (!raw) return null;
@@ -225,7 +225,7 @@ function PriorityCell({ priorita }: { priorita: string | null }) {
     );
   }
   if (!priorita || priorita.trim() === "") {
-    return <span className="text-[#64748d]">—</span>;
+    return <span className="text-muted-foreground">—</span>;
   }
   return <StatusPill className={NEUTRAL_PILL}>{priorita}</StatusPill>;
 }
@@ -605,7 +605,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
 
       <div className="p-6">
         {error && (
-          <div className="mb-4 rounded-md border border-[rgba(234,34,97,0.25)] bg-[rgba(234,34,97,0.04)] px-3 py-2 text-[13px] text-[#b51648]">
+          <div className="mb-4 rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2 text-13 text-destructive">
             {error}
           </div>
         )}
@@ -642,7 +642,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
             }
           />
         ) : (
-          <div className="overflow-hidden rounded-md border border-[#e5edf5]">
+          <div className="overflow-hidden rounded-md border border-border">
             <Table className="table-fixed w-full">
               <TableHeader>
                 <TableRow>
@@ -661,7 +661,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                   <TableRow>
                     <TableCell
                       colSpan={8}
-                      className="py-8 text-center text-[13px] text-[#64748d]"
+                      className="py-8 text-center text-13 text-muted-foreground"
                     >
                       Caricamento...
                     </TableCell>
@@ -681,7 +681,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                                 ...d,
                                 priorita: e.target.value,
                               }))
-                            } size="sm" className="text-[13px]"
+                            } size="sm" className="text-13"
                           >
                             <option value="">—</option>
                             {LIVELLO_OPTIONS.map((o) => (
@@ -711,7 +711,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                             placeholder="Descrivi il rischio identificato"
                           />
                         ) : (
-                          <p className="whitespace-pre-wrap break-words text-[13px] leading-[1.5] text-[#061b31] line-clamp-3">
+                          <p className="whitespace-pre-wrap break-words text-13 leading-[1.5] text-foreground line-clamp-3">
                             {row.misura}
                           </p>
                         )}
@@ -733,11 +733,11 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                             placeholder="Misura di prevenzione/protezione"
                           />
                         ) : row.misura_miglioramento ? (
-                          <p className="whitespace-pre-wrap break-words text-[13px] leading-[1.5] text-[#061b31] line-clamp-3">
+                          <p className="whitespace-pre-wrap break-words text-13 leading-[1.5] text-foreground line-clamp-3">
                             {row.misura_miglioramento}
                           </p>
                         ) : (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
 
@@ -757,11 +757,11 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                             placeholder="Attività correlata"
                           />
                         ) : row.procedura ? (
-                          <p className="whitespace-pre-wrap break-words text-[13px] leading-[1.5] text-[#273951] line-clamp-3">
+                          <p className="whitespace-pre-wrap break-words text-13 leading-[1.5] text-label line-clamp-3">
                             {row.procedura}
                           </p>
                         ) : (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
 
@@ -780,11 +780,11 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                             placeholder="Risorse necessarie"
                           />
                         ) : row.risorse ? (
-                          <span className="block break-words text-[13px] text-[#273951]" title={row.risorse}>
+                          <span className="block break-words text-13 text-label" title={row.risorse}>
                             {row.risorse}
                           </span>
                         ) : (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
 
@@ -798,7 +798,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                                 ...d,
                                 responsabile: e.target.value,
                               }))
-                            } size="sm" className="text-[13px]"
+                            } size="sm" className="text-13"
                           >
                             <option value="">—</option>
                             {RESPONSABILE_OPTIONS.map((o) => (
@@ -816,11 +816,11 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                               )}
                           </Select>
                         ) : row.responsabile ? (
-                          <span className="block break-words text-[13px] text-[#273951]" title={row.responsabile}>
+                          <span className="block break-words text-13 text-label" title={row.responsabile}>
                             {row.responsabile}
                           </span>
                         ) : (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
 
@@ -839,11 +839,11 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                             placeholder="Es. Entro 6 mesi"
                           />
                         ) : row.scadenza ? (
-                          <span className="block break-words text-[13px] text-[#273951]" title={row.scadenza}>
+                          <span className="block break-words text-13 text-label" title={row.scadenza}>
                             {row.scadenza}
                           </span>
                         ) : (
-                          <span className="text-[#64748d]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
 
@@ -874,7 +874,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                           </div>
                         ) : savedFlashId === row.id ? (
                           <div className="flex justify-end">
-                            <span className="inline-flex h-7 items-center gap-1 rounded-md bg-[rgba(21,190,83,0.12)] px-2 text-[12px] font-medium text-[#108c3d]">
+                            <span className="inline-flex h-7 items-center gap-1 rounded-md bg-[rgba(21,190,83,0.12)] px-2 text-13 font-medium text-success">
                               <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                               Salvato
                             </span>
@@ -899,7 +899,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
                               size="icon-sm"
                               onClick={() => setDeleteRow(row)}
                               title="Elimina misura"
-                              className="text-[#b51648] hover:bg-[rgba(234,34,97,0.06)] hover:text-[#b51648]"
+                              className="text-destructive hover:bg-destructive/5 hover:text-destructive"
                             >
                               <Trash2
                                 className="h-3.5 w-3.5"
@@ -931,7 +931,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
           <div className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="misura-misura">
-                Rischio <span className="text-[#b51648]">*</span>
+                Rischio <span className="text-destructive">*</span>
               </Label>
               <Textarea
                 id="misura-misura"
@@ -1091,13 +1091,13 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
               return (
                 <div
                   key={item.label}
-                  className="flex items-start justify-between gap-3 rounded-md border border-[#e5edf5] bg-[#f9fbfd] px-3 py-2.5"
+                  className="flex items-start justify-between gap-3 rounded-md border border-border bg-muted/60 px-3 py-2.5"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <p className="text-[13px] font-medium text-[#061b31]">
+                    <p className="text-13 font-medium text-foreground">
                       {item.label}
                     </p>
-                    <p className="text-[12px] leading-[1.5] text-[#64748d] break-words">
+                    <p className="text-13 leading-[1.5] text-muted-foreground break-words">
                       {item.draft.misura_miglioramento}
                     </p>
                   </div>
@@ -1150,8 +1150,8 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
         <DialogContent>
           <DialogHeader>
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-[rgba(234,34,97,0.08)]">
-                <Trash2 className="h-4 w-4 text-[#b51648]" strokeWidth={2} />
+              <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-destructive/10">
+                <Trash2 className="h-4 w-4 text-destructive" strokeWidth={2} />
               </span>
               <div className="space-y-1.5">
                 <DialogTitle>Eliminare misura?</DialogTitle>
@@ -1175,7 +1175,7 @@ export default function MiglioramentoTab({ aziendaId }: MiglioramentoTabProps) {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="bg-[#b51648] text-white hover:bg-[#9b1340] focus-visible:ring-[#b51648]/30"
+              className="bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/30"
             >
               {deleting ? "Eliminazione..." : "Elimina"}
             </Button>
