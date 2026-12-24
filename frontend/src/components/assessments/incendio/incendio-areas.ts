@@ -20,6 +20,11 @@ export interface AreaRowInput {
   totale: number | null;
   /** Whether the area's fields pass the form schema. */
   valid: boolean;
+  /**
+   * How many selected measures are recommended for another level than the
+   * area's own (`staleMeasures`). Unknown counts as none.
+   */
+  staleMeasures?: number;
 }
 
 export interface AreaRowView {
@@ -31,6 +36,12 @@ export interface AreaRowView {
   level: string | null;
   /** Why this area blocks the save, null when it is in order. */
   issue: string | null;
+  /**
+   * Something to look at that does not block the save: an area in order
+   * whose saved measures belong to another level. Null beside an issue,
+   * which comes first.
+   */
+  note: string | null;
 }
 
 export function areaRowView({
@@ -39,6 +50,7 @@ export function areaRowView({
   livello,
   totale,
   valid,
+  staleMeasures = 0,
 }: AreaRowInput): AreaRowView {
   const name = nome.trim() || null;
   // The scores come before `valid`: an area nobody has scored also fails the
@@ -53,6 +65,7 @@ export function areaRowView({
     name,
     level: livello === null ? null : `${livello} · ${totale}/9`,
     issue,
+    note: issue === null && staleMeasures > 0 ? "Misure da rivedere" : null,
   };
 }
 

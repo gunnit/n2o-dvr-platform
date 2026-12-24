@@ -120,7 +120,7 @@ const SURVEY_LABEL: Partial<
 const surveyLabel = (c: TodoClient) =>
   SURVEY_LABEL[surveyStatusKey(c.survey_status)];
 
-/** "Passo 3 di 7" when the status names the step saved last. */
+/** "Passo 3 di 7" when the status names the furthest step saved. */
 function surveyStepLabel(status: string | null | undefined): string {
   const step = surveyStep(status);
   return step === null ? "" : `Passo ${step} di ${SURVEY_STEPS}`;
@@ -227,8 +227,9 @@ export interface PortfolioStats {
  *   per i documenti"), and it still does. The two meanings disagree for a
  *   client that is signed and has no document yet: which one "Completati"
  *   should mean is the product owner's call.
- * - "in progress": the server counts the literal "in_progress" and leaves
- *   out surveys saved up to a step ("step_N").
+ * - "in progress": the server counts surveys saved up to a step ("step_N")
+ *   since 24 Dec 2026. An API still on the older count, which left them out,
+ *   is why the list stays the floor here too.
  */
 export function portfolioStats(
   clients: readonly TodoClient[],
@@ -238,8 +239,8 @@ export function portfolioStats(
   for (const c of clients) local[statusBucketFor(c.survey_status)] += 1;
   return {
     total: kpis?.clienti_attivi ?? clients.length,
-    // The server counts only the literal "in_progress": a survey saved up to
-    // a step ("step_N") is missing from its figure, so the list is the floor.
+    // The list is the floor: it is what the rows on this screen show, and it
+    // covers an API deployed before it counted "step_N" as in progress.
     inProgress: Math.max(kpis?.sopralluoghi_in_corso ?? 0, local.in_progress),
     completed: Math.max(kpis?.sopralluoghi_completati ?? 0, local.completed),
     drafts: kpis?.bozze ?? local.draft,

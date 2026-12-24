@@ -405,6 +405,64 @@ try {
   await openPage(page);
   info('unsaved.lost', 'unsaved note text present after returning: ' + ((await page.locator('text=MODIFICA NON SALVATA').count()) > 0));
 
+  // ---- 10b. the measures after a change of level
+  // "Magazzino vernici" is Alto (9/9) with a selection of its own: one
+  // recommended measure off and one measure added. The lists of the three
+  // levels share nothing, so a selection made at one level names no measure
+  // of another.
+  const canon = Object.fromEntries(await Promise.all(['Basso', 'Medio', 'Alto'].map(async (l) => [l, (await api(`/calculate/fire-measures?livello=${l}`)).misure])));
+  const OWN_MEASURE = 'Verifica semestrale porte REI del magazzino';
+  const pressedOf = async (text) => { const b = mag.locator('button[aria-pressed]', { hasText: text }).first(); return (await b.count()) ? b.getAttribute('aria-pressed') : null; };
+  const statesOf = (list) => Promise.all(list.map(pressedOf));
+  const linesOf = (value) => (value ?? '').split('\n').map((m) => m.trim()).filter(Boolean);
+  const sameLevel = (saved, level) => String(saved ?? '').toLowerCase() === level.toLowerCase(); // the API answers MEDIO, ALTO
+  const savedRow = async () => (await api(`/aziende/${AZID}/incendio-valutazioni`, { token })).find((r) => r.ambiente_id === A0.id);
+  const saveNow = async () => { await saveBtn.click(); await page.waitForFunction(() => !document.body.innerText.includes('Salvataggio in corso'), null, { timeout: 60000 }); await page.waitForTimeout(500); };
+  await openArea(magIdx); await waitMeasures(page);
+  await setScore(magIdx, 'pi', 1); await waitMeasures(page); // 3 + 3 + 1 = 7: Medio
+  const medioStates = await statesOf(canon.Medio);
+  check('level-change.new.measures.selected', medioStates.every((st) => st === 'true'), `Alto → Medio with a selection of its own: the ${canon.Medio.length} measures of Medio are ${JSON.stringify(medioStates)}`);
+  const altoLeft = (await statesOf(canon.Alto)).filter((st) => st !== null).length;
+  check('level-change.old.measures.gone', altoLeft === 0, `measures of Alto still in the checklist: ${altoLeft}`);
+  check('level-change.own.measure.kept', (await pressedOf(OWN_MEASURE)) === 'true', `the measure the assessor added is ${await pressedOf(OWN_MEASURE)}`);
+  const changeNotice = mag.getByRole('status').filter({ hasText: /Medio/ }).first();
+  check('level-change.notice', await changeNotice.isVisible().catch(() => false), 'the assessor is told: "' + (await changeNotice.innerText().catch(() => '(nothing)')).replace(/\s+/g, ' ').slice(0, 160) + '"');
+  // The measures are two screens below the scores: the notice has to be where
+  // the assessor is looking when the level changes, not down there.
+  const noticeBox = await changeNotice.boundingBox().catch(() => null);
+  const viewH = page.viewportSize().height;
+  check('level-change.notice.in.view', !!noticeBox && noticeBox.y >= 0 && noticeBox.y + noticeBox.height <= viewH, `the notice is on screen where the score was changed: ${noticeBox ? `top ${Math.round(noticeBox.y)}, bottom ${Math.round(noticeBox.y + noticeBox.height)} of ${viewH}` : 'not rendered'}`);
+  await shot(page, '10b-level-changed', false);
+  await saveNow();
+  let lvRow = await savedRow();
+  check('level-change.saved', sameLevel(lvRow?.livello_rischio, 'Medio') && JSON.stringify(linesOf(lvRow?.misure_prevenzione)) === JSON.stringify([...canon.Medio, OWN_MEASURE]), `saved for the allegato: ${lvRow?.livello_rischio}, ${linesOf(lvRow?.misure_prevenzione).length} measures, ${linesOf(lvRow?.misure_prevenzione).filter((m) => canon.Alto.includes(m)).length} of them from Alto`);
+
+  // A row saved before this was handled can hold another level's measures.
+  await api(`/aziende/${AZID}/incendio-valutazioni/${lvRow.id}`, { method: 'PATCH', token, body: { misure_prevenzione: [canon.Basso[0], OWN_MEASURE].join('\n') } });
+  await openPage(page); await openArea(magIdx); await waitMeasures(page);
+  const staleWarning = mag.getByRole('alert').filter({ hasText: /altro livello/ }).first();
+  check('stale.warning', await staleWarning.isVisible().catch(() => false), 'a saved selection with a measure of Basso at Medio is flagged: "' + (await staleWarning.innerText().catch(() => '(nothing)')).replace(/\s+/g, ' ').slice(0, 160) + '"');
+  check('stale.saved.untouched', !(await dirtyBadge.isVisible()), 'opening the area does not change what was saved');
+  // The row says it too, so the area is found without opening every one.
+  const staleRow = await rowText(page, magIdx);
+  check('stale.row.note', /Misure da rivedere/.test(staleRow), 'the row of the area carries the note: ' + staleRow.slice(0, 90));
+  await staleWarning.scrollIntoViewIfNeeded().catch(() => {}); // the checklist is below the fold
+  await shot(page, '10b-stale-warning', false);
+  await staleWarning.getByRole('button', { name: /Usa le misure del livello Medio/ }).click().catch(() => {});
+  await page.waitForTimeout(300);
+  const fixedStates = await statesOf(canon.Medio);
+  check('stale.fixed', fixedStates.every((st) => st === 'true') && (await pressedOf(canon.Basso[0])) === null && (await pressedOf(OWN_MEASURE)) === 'true' && !(await staleWarning.isVisible().catch(() => false)), `after the button: Medio ${JSON.stringify(fixedStates)}, the Basso measure ${await pressedOf(canon.Basso[0])}, the assessor's own ${await pressedOf(OWN_MEASURE)}`);
+  const fixedRow = await rowText(page, magIdx);
+  check('stale.row.note.gone', !/Misure da rivedere/.test(fixedRow), 'once the selection is the level\'s own, the note leaves the row: ' + fixedRow.slice(0, 90));
+
+  // Back to Alto, so the rest of the walkthrough finds the area as it was.
+  await setScore(magIdx, 'pi', 3); await waitMeasures(page);
+  const altoStates = await statesOf(canon.Alto);
+  check('level-change.back.to.alto', altoStates.every((st) => st === 'true') && (await pressedOf(OWN_MEASURE)) === 'true', `Medio → Alto: the measures of Alto are ${JSON.stringify(altoStates)}`);
+  await saveNow();
+  lvRow = await savedRow();
+  check('level-change.back.saved', sameLevel(lvRow?.livello_rischio, 'Alto') && linesOf(lvRow?.misure_prevenzione).every((m) => canon.Alto.includes(m) || m === OWN_MEASURE), `saved again as ${lvRow?.livello_rischio} with ${linesOf(lvRow?.misure_prevenzione).length} measures`);
+
   // ---- 11. failure states
   await page.route('**/incendio-valutazioni', (route) => route.request().method() === 'GET' ? route.fulfill({ status: 503, contentType: 'text/plain', body: 'Service Unavailable' }) : route.continue());
   await openPage(page);

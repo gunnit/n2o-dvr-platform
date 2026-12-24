@@ -187,7 +187,17 @@ async def dashboard_kpis(
             Azienda.survey_status == status,
         )
 
-    in_progress = (await db.execute(_count_by_status("in_progress"))).scalar() or 0
+    # A survey under way is stored as "step_N", the furthest step the wizard
+    # saved (survey.py). "in_progress" is the older literal: nothing writes it
+    # any more, but rows that carry it are still surveys under way.
+    in_progress_stmt = select(func.count(Azienda.id)).where(
+        Azienda.organization_id == org_id,
+        or_(
+            Azienda.survey_status == "in_progress",
+            Azienda.survey_status.startswith("step_", autoescape=True),
+        ),
+    )
+    in_progress = (await db.execute(in_progress_stmt)).scalar() or 0
     # B5 — "completati" must reflect documents-on-disk, not just a flag the
     # operator clicked. We count aziende whose survey is at least signed
     # AND that have at least one DVR Master in completed/ready state. This

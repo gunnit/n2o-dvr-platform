@@ -1,11 +1,12 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { useFormContext } from "react-hook-form";
 import { CheckCircle2, ChevronRight, Copy, Trash2 } from "lucide-react";
 
 import { SchedaAmbienteFields } from "@/components/ambienti/scheda-ambiente-fields";
 import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,15 +14,18 @@ import { TONE_CHIP } from "@/lib/ui/tones";
 import { cn } from "@/lib/utils";
 import type { Ambiente } from "@/types";
 
-import { areaRowView, nextScore } from "./incendio-areas";
+import { areaRowView, nextScore, type FireLevel } from "./incendio-areas";
 import {
   FIRE_CHIP,
+  computeArea,
   type AreaResult,
   type FireScore,
   type IncendioFormValues,
 } from "./incendio-form";
+import { selectionForLevel, staleMeasures } from "./incendio-measure-selection";
 import { IncendioMeasures } from "./incendio-measures";
 import { incendioAreaNameIsReadOnly } from "./incendio-roundtrip";
+import { useFireMeasures } from "./use-fire-measures";
 
 // ---------------------------------------------------------------------------
 // Parameter copy — Italian labels from REFERENCE_DATA.md section 4.1.
@@ -223,8 +227,14 @@ export function IncendioArea({
     register,
     setValue,
     watch,
-    formState: { errors },
+    formState: { errors, dirtyFields },
   } = useFormContext<IncendioFormValues>();
+  const catalogue = useFireMeasures();
+  // The last change of level that replaced this area's selection of measures.
+  const [levelChange, setLevelChange] = useState<{
+    from: FireLevel;
+    to: FireLevel;
+  } | null>(null);
 
   const current = watch(`areas.${index}`);
   const areaErrors = errors.areas?.[index];
@@ -236,20 +246,69 @@ export function IncendioArea({
     ? ambienti.find((amb) => amb.id === current.ambiente_id)
     : undefined;
 
+  // Counted here so that the row says it while the area is closed: a
+  // selection saved before the measures followed the level is found without
+  // opening every area.
+  const staleCount =
+    result?.livello && catalogue.byLevel
+      ? staleMeasures(
+          current?.misure_prevenzione ?? null,
+          result.livello,
+          catalogue.byLevel,
+        ).length
+      : 0;
   const row = areaRowView({
     index,
     nome: current?.nome ?? "",
     livello: result?.livello ?? null,
     totale: result?.totale ?? null,
     valid: result?.valid ?? false,
+    staleMeasures: staleCount,
   });
+  // Said until the assessor edits the checklist or saves: after that the
+  // selection is theirs again.
+  const levelNotice =
+    levelChange &&
+    levelChange.to === result?.livello &&
+    dirtyFields.areas?.[index]?.misure_prevenzione
+      ? levelChange
+      : null;
   const headerId = `incendio-area-${index}-header`;
   const panelId = `incendio-area-${index}-panel`;
-  const set = (key: "inf" | "si" | "pi", value: FireScore) =>
+  const set = (key: "inf" | "si" | "pi", value: FireScore) => {
     setValue(`areas.${index}.${key}`, value, {
       shouldValidate: true,
       shouldDirty: true,
     });
+
+    // The measures are one list per level and the lists share nothing. A
+    // selection the assessor made at the old level names none of the new
+    // level's measures, so it is replaced here, in the same step as the score,
+    // by the new level's measures plus the assessor's own. An untouched
+    // checklist (`null`) already follows the level by itself.
+    const from = result?.livello ?? null;
+    const to = computeArea({
+      nome: current?.nome ?? "",
+      inf: current?.inf,
+      si: current?.si,
+      pi: current?.pi,
+      [key]: value,
+    }).livello;
+    if (!from || !to || from === to) return;
+    const selection = current?.misure_prevenzione ?? null;
+    if (selection === null || !catalogue.byLevel) {
+      // Nothing was replaced. Without the lists the selection stays as it is
+      // and the checklist flags it once they arrive.
+      setLevelChange(null);
+      return;
+    }
+    setValue(
+      `areas.${index}.misure_prevenzione`,
+      selectionForLevel(selection, to, catalogue.byLevel),
+      { shouldValidate: true, shouldDirty: true },
+    );
+    setLevelChange({ from, to });
+  };
 
   return (
     <li className="border-b border-border last:border-b-0">
@@ -290,12 +349,15 @@ export function IncendioArea({
           {row.issue && (
             <span className={cn(CHIP, TONE_CHIP.warning)}>{row.issue}</span>
           )}
+          {row.note && (
+            <span className={cn(CHIP, TONE_CHIP.warning)}>{row.note}</span>
+          )}
           {row.level && result?.livello && (
             <span className={cn(CHIP, "tnum", FIRE_CHIP[result.livello])}>
               {row.level}
             </span>
           )}
-          {!row.issue && (
+          {!row.issue && !row.note && (
             <CheckCircle2
               role="img"
               aria-label="Compilata"
@@ -448,6 +510,19 @@ export function IncendioArea({
           );
         })}
 
+        {/* Right under the scores: the checklist it speaks of is two screens
+            further down, and the assessor is looking here. */}
+        {levelNotice && (
+          <div className="px-4 py-4">
+            <Callout tone="info" role="status">
+              Il livello è passato da {levelNotice.from} a {levelNotice.to}.
+              Le misure consigliate, più sotto, sono ora quelle del livello{" "}
+              {levelNotice.to}, tutte selezionate; le misure aggiunte a mano
+              sono rimaste. Controlla la selezione prima di salvare.
+            </Callout>
+          </div>
+        )}
+
         <AreaSection
           title="Dotazioni antincendio presenti"
           description="Indica le quantità presenti nell'area valutata."
@@ -512,15 +587,16 @@ export function IncendioArea({
         {result?.complete && result.livello && (
           <div className="px-4 py-5">
             <IncendioMeasures
-              areaIndex={index}
               livello={result.livello}
+              catalogue={catalogue}
               value={current?.misure_prevenzione ?? null}
-              onChange={(value) =>
+              onChange={(value) => {
+                setLevelChange(null);
                 setValue(`areas.${index}.misure_prevenzione`, value, {
                   shouldValidate: true,
                   shouldDirty: true,
-                })
-              }
+                });
+              }}
             />
           </div>
         )}

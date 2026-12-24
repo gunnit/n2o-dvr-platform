@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { cn } from "@/lib/utils";
 
+import { loadStressDraft, stressDraftKey } from "./stress-draft";
+
 // ---------------------------------------------------------------------------
 // Indicator catalog — mirrors backend/app/services/stress_calculator.py
 // so the UI can render + score instantly without waiting for the API. The
@@ -385,46 +387,40 @@ function groupIndicators(): AreaGroup[] {
   }));
 }
 
-export function StressChecklist({ aziendaId, mansione, onResultChange }: StressChecklistProps) {
+/** `null` on the server and in a browser that refuses storage. */
+function browserStorage(): Storage | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function StressChecklist(props: StressChecklistProps) {
   // Feedback #17: scope localStorage by mansione so each role has
   // its own draft. NULL mansione uses the "__generale__" suffix.
-  const mansioneSuffix = mansione ?? "__generale__";
-  const storageKey = `stress-draft-${aziendaId}-${mansioneSuffix}`;
+  const storageKey = stressDraftKey(props.aziendaId, props.mansione);
+  // One checklist per company and mansione: it reads its own draft when it
+  // mounts, and nothing of the previous one is left to be written under the
+  // new key.
+  return <StressChecklistBody key={storageKey} storageKey={storageKey} {...props} />;
+}
 
-  const [answers, setAnswers] = useState<AnswersMap>({});
+function StressChecklistBody({
+  storageKey,
+  aziendaId,
+  mansione,
+  onResultChange,
+}: StressChecklistProps & { storageKey: string }) {
+  // Read once, from the browser: the page mounts the checklist only after it
+  // has loaded the saved assessment, so this never runs on the server. The
+  // read also takes over the draft saved before drafts were per mansione
+  // (see `loadStressDraft`).
+  const [answers, setAnswers] = useState<AnswersMap>(() =>
+    loadStressDraft<AnswersMap>(browserStorage(), aziendaId, mansione),
+  );
   const [showUnanswered, setShowUnanswered] = useState(false);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-
-  // Hydrate from localStorage on mount or aziendaId/mansione change.
-  // Includes migration from the legacy key format (pre-feedback-#17).
-  useEffect(() => {
-    try {
-      let raw = typeof window !== "undefined" ? window.localStorage.getItem(storageKey) : null;
-
-      // Migrate legacy key (stress-draft-{aziendaId}) to the new
-      // mansione-scoped key (stress-draft-{aziendaId}-__generale__)
-      // when loading the Generale tab for the first time.
-      if (!raw && mansione == null && typeof window !== "undefined") {
-        const legacyKey = `stress-draft-${aziendaId}`;
-        const legacyRaw = window.localStorage.getItem(legacyKey);
-        if (legacyRaw) {
-          raw = legacyRaw;
-          window.localStorage.setItem(storageKey, legacyRaw);
-          window.localStorage.removeItem(legacyKey);
-        }
-      }
-
-      if (raw) {
-        const parsed = JSON.parse(raw) as AnswersMap;
-        setAnswers(parsed ?? {});
-      } else {
-        setAnswers({});
-      }
-    } catch {
-      setAnswers({});
-    }
-    setShowUnanswered(false);
-  }, [storageKey, aziendaId, mansione]);
 
   // Persist on change
   useEffect(() => {

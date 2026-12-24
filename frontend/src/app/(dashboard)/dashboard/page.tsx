@@ -32,6 +32,7 @@ import {
   type DashboardKpis,
 } from "@/lib/dashboard-todos";
 import { sortClients } from "@/lib/clients-table";
+import { activityFor } from "@/lib/dashboard-activity";
 import { formatRelative } from "@/lib/ui/relative-time";
 import { TONE_CHIP } from "@/lib/ui/tones";
 import {
@@ -407,21 +408,4 @@ function ActivityPanel({
       )}
     </section>
   );
-}
-
-function activityFor(status: string): {
-  label: string;
-  tone: "ok" | "info" | "warn";
-} {
-  switch (status) {
-    case "firmato":
-    case "completed":
-      return { label: "DVR completato ·", tone: "ok" };
-    case "in_progress":
-      return { label: "Sopralluogo aggiornato ·", tone: "info" };
-    case "in_revisione":
-      return { label: "Revisione in corso ·", tone: "warn" };
-    default:
-      return { label: "Nuova azienda ·", tone: "info" };
-  }
 }

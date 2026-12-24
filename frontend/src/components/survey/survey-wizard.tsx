@@ -10,7 +10,9 @@ import {
   STEP_INDEX,
   SURVEY_STEP_LIST as STEPS,
   stepRows,
+  stepToReport,
 } from "@/lib/survey-steps";
+import { isSurveySubmitted } from "@/lib/next-steps";
 import { cn } from "@/lib/utils";
 import { validateCodiceAteco } from "@/lib/validators/azienda";
 import {
@@ -439,6 +441,47 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
     [],
   );
 
+  // Tells the server how far the survey got, which is what moves it from
+  // "Bozza" to "In corso" on the dashboard and in the clients list. The
+  // fields themselves are saved as the operator types (step 1) or through
+  // their own endpoints (the other steps), so the body carries no data.
+  // Best effort, like the autosave: a failed call costs a label, never the
+  // operator's work, and the next "Avanti" reports again.
+  const reportStep = useCallback(
+    async (stepIndex: number) => {
+      const step = stepToReport(stepIndex, surveyStatus);
+      if (step === null) return;
+      try {
+        const sessionRes = await fetch("/api/auth/session");
+        const session = await sessionRes.json();
+        const token = session?.accessToken;
+        const res = await fetch(
+          `${API_URL}/api/v1/aziende/${aziendaId}/survey/step/${step}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify({ data: {} }),
+          },
+        );
+        if (!res.ok) return;
+        const payload = (await res.json()) as { survey_status?: string };
+        const next = payload.survey_status;
+        if (!next) return;
+        // An answer that arrives after the signature must not unlock the
+        // wizard again: a status that says "handed in" is never replaced by
+        // a step.
+        setSurveyStatus((prev) => (isSurveySubmitted(prev) ? prev : next));
+      } catch {
+        // Offline on site, or the session ran out: nothing to tell the
+        // operator here, the screens that save data do that.
+      }
+    },
+    [aziendaId, surveyStatus],
+  );
+
   const goNext = useCallback(() => {
     if (isSigned) return;
     const meta = STEPS[currentStep];
@@ -459,6 +502,7 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
       return;
     }
     if (currentStep < STEPS.length - 1) {
+      void reportStep(currentStep);
       setDirection(1);
       const nextStep = currentStep + 1;
       setCurrentStep(nextStep);
@@ -470,7 +514,13 @@ export function SurveyWizard({ aziendaId, initialData }: SurveyWizardProps) {
         return next;
       });
     }
-  }, [currentStep, isSigned, validationForStep, scrollFirstInvalidIntoView]);
+  }, [
+    currentStep,
+    isSigned,
+    validationForStep,
+    scrollFirstInvalidIntoView,
+    reportStep,
+  ]);
 
   const goPrev = useCallback(() => {
     if (isSigned) return;

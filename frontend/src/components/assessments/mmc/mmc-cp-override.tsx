@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { localNioshCp, resolveAutoCp, type ServerNioshCp } from "./mmc-cp";
 import type { MmcFormValues } from "./mmc-form";
 import { Select } from "@/components/ui/select";
 
@@ -29,8 +30,16 @@ export function MmcCpOverride({
   const override = form.watch("cp_override");
   const motivazione = form.watch("cp_motivazione");
 
-  const [autoCp, setAutoCp] = useState<number | null>(null);
-  const [fascia, setFascia] = useState<string | null>(null);
+  // The proposal is computed, not stored: the local table at once, so the
+  // display is right *immediately* for the current (sesso, eta) pair (the
+  // "stale 20 kg until next interaction" flash QA flagged as H-04, US-3.2),
+  // and the server's canonical NIOSH value once it has answered for this
+  // same worker.
+  const local = useMemo(() => localNioshCp(sesso, eta), [sesso, eta]);
+  const [server, setServer] = useState<ServerNioshCp | null>(null);
+  const proposal = resolveAutoCp(local, server, sesso, eta);
+  const autoCp = proposal?.cp ?? null;
+  const fascia = proposal?.fascia ?? null;
   const [editing, setEditing] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
 
@@ -44,43 +53,11 @@ export function MmcCpOverride({
   }, [motivazioneError]);
 
   useEffect(() => {
-    if (!sesso || !eta || Number.isNaN(eta) || eta < 15) {
-      // Defer so we don't trigger cascading renders inside the effect body.
-      const t = setTimeout(() => {
-        setAutoCp(null);
-        setFascia(null);
-        onAutoCpChange?.(null);
-      }, 0);
-      return () => clearTimeout(t);
-    }
+    onAutoCpChange?.(autoCp);
+  }, [autoCp, onAutoCpChange]);
 
-    // Optimistic local lookup so the display is correct *immediately* for the
-    // current (sesso, eta) pair — eliminates the "stale 20 kg until next
-    // interaction" flash that QA flagged as H-04 (US-3.2) when rapidly editing
-    // worker attributes. The server-side fetch below overwrites with the
-    // canonical NIOSH reference value once it resolves.
-    const localLookup = () => {
-      const cp =
-        sesso === "M"
-          ? eta <= 17
-            ? 20
-            : eta <= 45
-              ? 25
-              : 20
-          : eta <= 17
-            ? 15
-            : eta <= 45
-              ? 20
-              : 15;
-      const fasciaLbl =
-        eta <= 17 ? "giovane" : eta <= 45 ? "adulto" : "anziano";
-      return { cp, fascia: fasciaLbl };
-    };
-    const local = localLookup();
-    setAutoCp(local.cp);
-    setFascia(local.fascia);
-    onAutoCpChange?.(local.cp);
-
+  useEffect(() => {
+    if (!local) return;
     const ctrl = new AbortController();
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
     fetch(
@@ -89,19 +66,17 @@ export function MmcCpOverride({
     )
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: { cp: number; fascia: string }) => {
-        setAutoCp(d.cp);
-        setFascia(d.fascia);
+        setServer({ sesso, eta, cp: d.cp, fascia: d.fascia });
         setLookupError(null);
-        onAutoCpChange?.(d.cp);
       })
       .catch((err) => {
         if (err?.name === "AbortError") return;
-        // Fallback: optimistic local value is already applied above; just
-        // surface the offline hint.
+        // The local value is already on screen; just surface the offline
+        // hint.
         setLookupError("Lookup offline — valore calcolato localmente");
       });
     return () => ctrl.abort();
-  }, [sesso, eta, onAutoCpChange]);
+  }, [sesso, eta, local]);
 
   const effectiveCp = override ?? autoCp;
 
