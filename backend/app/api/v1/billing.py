@@ -95,7 +95,7 @@ class EntitlementsOut(BaseModel):
     # False = never purchased. Distinct from `is_active`, which is also false
     # for a lapsed subscription — "attiva un piano" vs "rinnova".
     subscribed: bool
-    # None = all 17 document types.
+    # None = all 18 document types.
     allowed_doc_types: list[str] | None
     seats: int
     max_companies: int | None

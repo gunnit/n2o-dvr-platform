@@ -483,7 +483,7 @@ function PlanLimits({ ent }: { ent: Entitlements }) {
           label="Tipi di documento"
           value={
             ent.allowed_doc_types === null
-              ? "tutti e 17"
+              ? "tutti e 18"
               : `${ent.allowed_doc_types.length} inclusi`
           }
           hint={

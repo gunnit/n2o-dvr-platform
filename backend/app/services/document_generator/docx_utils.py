@@ -24,7 +24,7 @@ from docx.text.paragraph import Paragraph
 
 
 # ---------------------------------------------------------------------------
-# Design tokens — one look for all 17 documents: N2O's DVR model of
+# Design tokens — one look for all 18 documents: N2O's DVR model of
 # 2026-10-20 (docs/superpowers/specs/2026-11-10-document-layout-redesign-design.md
 # §4.1.1). The navy is the web app's --color-primary, so product and paperwork
 # still read as one family; the table blue and the black grid come from the
