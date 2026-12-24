@@ -1,96 +1,61 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Callout } from "@/components/ui/callout";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-import type { FireLivello } from "./incendio-form";
+import type { FireLevel } from "./incendio-areas";
+import {
+  measureLines,
+  selectionForLevel,
+  staleMeasures,
+} from "./incendio-measure-selection";
+import type { FireMeasuresCatalogue } from "./use-fire-measures";
 
 // ---------------------------------------------------------------------------
-// Measures checklist. Fetches the canonical list for the band from the
+// Measures checklist. The recommended measures come from the
 // `/api/v1/calculate/fire-measures` endpoint (backed by
-// `app/data/fire_measures.py`). The displayed default remains local until the
-// operator edits it; edits are mirrored into the owning form so persisted
-// choices survive load/edit/save.
+// `app/data/fire_measures.py`), one list per level, loaded once for the screen
+// by `useFireMeasures`. The displayed default remains local until the operator
+// edits it; edits are mirrored into the owning form so persisted choices
+// survive load/edit/save.
 // ---------------------------------------------------------------------------
 
 export interface IncendioMeasuresProps {
-  /**
-   * Current risk band for this area. The component re-fetches whenever the
-   * band changes so the operator sees band-appropriate measures only.
-   */
-  livello: FireLivello;
-  /**
-   * Stable area identifier (index or array-field id) — keeps each async
-   * recommendation fetch scoped to the area that requested it.
-   */
-  areaIndex: number;
+  /** Current risk level of this area: its list is the one offered. */
+  livello: FireLevel;
+  /** The recommended measures of every level, shared by all the areas. */
+  catalogue: FireMeasuresCatalogue;
   /** Newline-delimited persisted selection for this area. */
   value: string | null;
   /** Writes the newline-delimited selection back to the owning form. */
   onChange: (value: string) => void;
 }
 
-const apiUrl =
-  (typeof process !== "undefined" &&
-    (process.env.NEXT_PUBLIC_API_URL as string | undefined)) ||
-  "http://localhost:8000";
-
-function measureLines(value: string | null): string[] {
-  return (value ?? "")
-    .split("\n")
-    .map((measure) => measure.trim())
-    .filter(Boolean);
-}
+const NO_MEASURES: readonly string[] = [];
 
 export function IncendioMeasures({
   livello,
-  areaIndex,
+  catalogue,
   value,
   onChange,
 }: IncendioMeasuresProps) {
-  const [measures, setMeasures] = useState<string[]>([]);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [custom, setCustom] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { byLevel, error, loading } = catalogue;
+  const measures = byLevel?.[livello] ?? NO_MEASURES;
 
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      setLoading(true);
-      setError(null);
-      try {
-        const res = await fetch(
-          `${apiUrl}/api/v1/calculate/fire-measures?livello=${encodeURIComponent(livello)}`,
-        );
-        if (!res.ok) throw new Error(`Errore ${res.status}`);
-        const data = (await res.json()) as { misure: string[] };
-        if (!cancelled) {
-          setMeasures(data.misure);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Impossibile caricare le misure consigliate",
-          );
-          setMeasures([]);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    void load();
-    return () => {
-      cancelled = true;
-    };
-    // Reset custom list when the band changes; re-add happens per-area.
-  }, [livello, areaIndex]);
+  // A selection saved before a change of level was handled, or made while the
+  // lists could not be loaded, can still name another level's measures. It is
+  // the assessor's saved data: flagged here, never rewritten by opening it.
+  const stale = useMemo(
+    () => (byLevel ? staleMeasures(value, livello, byLevel) : NO_MEASURES),
+    [byLevel, livello, value],
+  );
 
   const persistedSelection = useMemo(() => measureLines(value), [value]);
   const selected = useMemo(
@@ -140,9 +105,39 @@ export function IncendioMeasures({
         </p>
       )}
       {error && (
-        <p className="mt-2 text-13 text-destructive" role="alert">
-          {error}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="text-13 text-destructive" role="alert">
+            {error}
+          </p>
+          <Button type="button" variant="outline" onClick={catalogue.retry}>
+            Riprova
+          </Button>
+        </div>
+      )}
+
+      {stale.length > 0 && byLevel && (
+        <Callout
+          tone="warn"
+          role="alert"
+          className="mt-3"
+          title="Misure di un altro livello."
+          action={
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                const next = selectionForLevel(value, livello, byLevel);
+                if (next !== null) onChange(next);
+              }}
+            >
+              Usa le misure del livello {livello}
+            </Button>
+          }
+        >
+          {stale.length === 1
+            ? `Una delle misure selezionate è consigliata per un altro livello di rischio, non per il livello ${livello}: nel documento comparirebbe sotto il livello ${livello}.`
+            : `${stale.length} delle misure selezionate sono consigliate per un altro livello di rischio, non per il livello ${livello}: nel documento comparirebbero sotto il livello ${livello}.`}
+        </Callout>
       )}
 
       <ul className="mt-2 space-y-0.5">
@@ -188,6 +183,11 @@ export function IncendioMeasures({
                 >
                   {m}
                 </span>
+                {stale.includes(m) && (
+                  <span className="mt-0.5 shrink-0 text-13 text-muted-foreground">
+                    altro livello
+                  </span>
+                )}
               </button>
             </li>
           );
