@@ -55,6 +55,7 @@ import { useAziendaSelection } from "@/hooks/use-azienda-selection";
 import { EmptyStateCard } from "@/components/ui/empty-state";
 import { LoadError } from "@/components/ui/load-error";
 import { listPhase } from "@/lib/list-phase";
+import { clientHeaderActions } from "@/lib/azienda-actions";
 
 /**
  * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
@@ -302,6 +303,12 @@ function Documents() {
   }
 
   const selectedAzienda = aziende.find((a) => a.id === selectedAziendaId);
+  // The server refuses a batch until the survey has been handed in once. The
+  // rule is the client page's (lib/azienda-actions), so the two screens that
+  // start a batch cannot disagree about when it works. The cards keep their
+  // own "Genera": the server takes a single document at any survey status.
+  const batch = clientHeaderActions(selectedAzienda?.survey_status);
+  const batchBlocked = Boolean(selectedAzienda) && batch.generateBlocked;
 
   return (
     <div className="space-y-8">
@@ -312,7 +319,9 @@ function Documents() {
             {vocab.documentsLead}
           </p>
         </div>
-        {selectedAziendaId && canGenerate && (
+        {/* Hidden, not disabled, while the survey is not handed in: the
+            callout below says why and carries the button that works. */}
+        {selectedAziendaId && canGenerate && !batchBlocked && (
           <button
             type="button"
             onClick={handleGenerateAll}
@@ -371,6 +380,22 @@ function Documents() {
               aziende.length > 1 ? () => setSelectedAziendaId("") : undefined
             }
           />
+          {canGenerate && batchBlocked && (
+            <Callout
+              tone="info"
+              title="«Genera Tutti» non è ancora disponibile."
+              action={
+                <Link
+                  href={`/survey/${selectedAzienda.id}`}
+                  className={cn(buttonVariants({ size: "sm" }))}
+                >
+                  {batch.surveyLabel}
+                </Link>
+              }
+            >
+              Si attiva quando il sopralluogo è completato e firmato.
+            </Callout>
+          )}
           {generateError && (
             <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
               {generateError}
