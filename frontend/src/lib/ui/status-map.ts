@@ -57,9 +57,9 @@ export const SURVEY_STEPS = SURVEY_STEP_COUNT;
 const STEP_STATUS = /^step_(\d+)$/;
 
 /**
- * The step saved last, when the status is "step_N": what the API stores once
- * a step has been saved through `PUT /survey/step/N` (backend survey.py). Any
- * other status names no step.
+ * The furthest step saved, when the status is "step_N": what the API stores
+ * once the wizard has reported a step through `PUT /survey/step/N` (backend
+ * survey.py). Any other status names no step.
  */
 export function surveyStep(raw: string | undefined | null): number | null {
   const match = STEP_STATUS.exec(raw ?? "");

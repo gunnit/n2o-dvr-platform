@@ -1,5 +1,6 @@
 import base64
 import binascii
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -110,6 +111,28 @@ _AZIENDA_STEP_FIELDS: dict[int, list[str]] = {
 }
 
 
+# Statuses a survey has once it was handed in. Saving a step leaves them
+# alone: `documents.py` generates only for these, so overwriting one with
+# `step_N` would unsign a delivered survey and block its documents.
+_SUBMITTED_STATUSES: frozenset[str] = frozenset({"completed", "firmato", "in_revisione"})
+_STEP_STATUS = re.compile(r"^step_(\d+)$")
+
+
+def _status_after_step(current: str | None, step_number: int) -> str:
+    """The survey status once `step_number` has been saved.
+
+    A survey still being filled moves to `step_N`, where N is the furthest
+    step saved so far: the clients list shows it as "Passo N di 7" and as the
+    progress bar, and going back to correct an earlier step is not a step
+    backwards. A submitted survey keeps its status.
+    """
+    if current in _SUBMITTED_STATUSES:
+        return current
+    reached = _STEP_STATUS.match(current or "")
+    furthest = max(step_number, int(reached.group(1))) if reached else step_number
+    return f"step_{furthest}"
+
+
 @router.put(
     "/step/{step_number}",
     response_model=dict,
@@ -143,6 +166,8 @@ async def save_survey_step(
     For steps 2-6, data is managed through dedicated CRUD endpoints; this endpoint
     only updates the survey_status to track progress.
     Step 7 is the review step and triggers no data changes.
+
+    The status records how far the survey got, see `_status_after_step`.
     """
     if step_number < 1 or step_number > 7:
         raise BadRequestError("Step number must be between 1 and 7")
@@ -156,8 +181,7 @@ async def save_survey_step(
             if field in allowed:
                 setattr(azienda, field, value)
 
-    # Update survey status to track which step the user is on
-    azienda.survey_status = f"step_{step_number}"
+    azienda.survey_status = _status_after_step(azienda.survey_status, step_number)
     await db.commit()
 
     return {"message": f"Step {step_number} saved", "survey_status": azienda.survey_status}

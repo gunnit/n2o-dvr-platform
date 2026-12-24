@@ -9,6 +9,8 @@
  * Rischi was extracted out of the wizard on 2026-04-30: the valutazione
  * rischi is its own page at /assessments/risk/[aziendaId].
  */
+import { isSurveySubmitted } from "./next-steps.ts";
+
 export const SURVEY_STEP_LIST = [
   { key: "azienda", label: "Dati azienda", required: true },
   { key: "ambienti", label: "Ambienti", required: true },
@@ -113,4 +115,26 @@ export function stepPosition(currentStep: number): SurveyStepPosition {
     label: `Passo ${number} di ${total}`,
     percent: Math.round((number / total) * 100),
   };
+}
+
+/**
+ * The step the wizard reports to `PUT /survey/step/N` when the operator
+ * leaves `stepIndex` with "Avanti", or null when there is nothing to report.
+ *
+ * This is what moves a survey from "Bozza" to "In corso": the wizard saved
+ * every field as it went and never said how far it got, so a survey filled
+ * up to the signature still read as a draft on the dashboard and in the
+ * clients list.
+ *
+ * Nothing is reported for a survey already handed in (its status is not a
+ * step, and the server keeps it), or from the riepilogo, which has no Avanti.
+ */
+export function stepToReport(
+  stepIndex: number,
+  surveyStatus: string | null | undefined,
+): number | null {
+  if (isSurveySubmitted(surveyStatus)) return null;
+  if (!Number.isInteger(stepIndex)) return null;
+  if (stepIndex < 0 || stepIndex >= SURVEY_STEP_COUNT - 1) return null;
+  return stepIndex + 1;
 }

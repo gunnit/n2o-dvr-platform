@@ -7,6 +7,7 @@ import {
   SURVEY_STEP_LIST,
   stepPosition,
   stepRows,
+  stepToReport,
 } from "../src/lib/survey-steps.ts";
 import { SURVEY_STEPS } from "../src/lib/ui/status-map.ts";
 
@@ -130,4 +131,33 @@ test("position never leaves the list", () => {
   assert.equal(stepPosition(-2).label, "Passo 1 di 7");
   assert.equal(stepPosition(40).label, "Passo 7 di 7");
   assert.equal(stepPosition(40).percent, 100);
+});
+
+// --- the step reported to the server on "Avanti" ----------------------------
+
+test("leaving a step with Avanti reports that step, counted from 1 as the API does", () => {
+  assert.equal(stepToReport(STEP_INDEX.azienda, "draft"), 1);
+  assert.equal(stepToReport(STEP_INDEX.persone, "step_2"), 4);
+  assert.equal(stepToReport(STEP_INDEX.sostanze, "step_5"), 6);
+});
+
+test("a survey with no status yet reports like a draft", () => {
+  assert.equal(stepToReport(STEP_INDEX.azienda, undefined), 1);
+  assert.equal(stepToReport(STEP_INDEX.azienda, null), 1);
+});
+
+test("the riepilogo has no Avanti: nothing is reported from it", () => {
+  assert.equal(stepToReport(STEP_INDEX.riepilogo, "step_6"), null);
+});
+
+test("a survey already handed in reports nothing: its status is not a step", () => {
+  for (const status of ["firmato", "completed", "in_revisione"]) {
+    assert.equal(stepToReport(STEP_INDEX.ambienti, status), null, status);
+  }
+});
+
+test("an index outside the list reports nothing", () => {
+  assert.equal(stepToReport(-1, "draft"), null);
+  assert.equal(stepToReport(SURVEY_STEP_COUNT, "draft"), null);
+  assert.equal(stepToReport(1.5, "draft"), null);
 });
