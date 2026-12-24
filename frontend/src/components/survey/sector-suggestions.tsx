@@ -12,7 +12,7 @@
 // in their sector and decides what to add. Auto-application would have
 // to thread through every wizard step's setter; out of scope for v1.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useApi } from "@/hooks/use-api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Lightbulb, History, X } from "lucide-react";
+
+import { sectorBannerDismissed, sectorBannerKey } from "./sector-banner";
 
 interface SectorAttrezzatura {
   descrizione: string;
@@ -51,18 +53,32 @@ interface SectorSummary {
   top_sostanze: SectorSostanza[];
 }
 
-const dismissKey = (aziendaId: string) => `n2o:sector-banner-dismissed:${aziendaId}`;
+/** `null` on the server and in a browser that refuses storage. */
+function browserStorage(): Storage | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+// The dismissal changes only through `handleDismiss`, which re-renders the
+// banner itself: there is nothing to subscribe to.
+const subscribeToNothing = () => () => {};
 
 export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
   const { apiFetch } = useApi();
   const [summary, setSummary] = useState<SectorSummary | null>(null);
   const [open, setOpen] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setDismissed(window.localStorage.getItem(dismissKey(aziendaId)) === "1");
-  }, [aziendaId]);
+  // Read from the browser on every render (never on the server), so a banner
+  // dismissed for this company on an earlier visit stays closed.
+  const dismissedBefore = useSyncExternalStore(
+    subscribeToNothing,
+    () => sectorBannerDismissed(browserStorage(), aziendaId),
+    () => false,
+  );
+  const [dismissedNow, setDismissedNow] = useState<string | null>(null);
+  const dismissed = dismissedBefore || dismissedNow === aziendaId;
 
   useEffect(() => {
     let cancelled = false;
@@ -82,9 +98,11 @@ export function SectorSuggestions({ aziendaId }: { aziendaId: string }) {
   }, [apiFetch, aziendaId]);
 
   const handleDismiss = () => {
-    setDismissed(true);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(dismissKey(aziendaId), "1");
+    setDismissedNow(aziendaId);
+    try {
+      browserStorage()?.setItem(sectorBannerKey(aziendaId), "1");
+    } catch {
+      // Storage refused: the banner stays closed for this visit only.
     }
   };
 

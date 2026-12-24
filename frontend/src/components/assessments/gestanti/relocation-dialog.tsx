@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,25 +34,29 @@ interface Props {
  * Both fields require >= 10 non-whitespace characters (mirrors the backend
  * Pydantic validator in app/schemas/gestanti.py).
  */
-export function RelocationDialog({
+export function RelocationDialog({ match, action, ...rest }: Props) {
+  if (!match || !action) return null;
+  // One body per match and action: a fresh one starts with an empty text and
+  // no error, and closing the dialog throws the typed text away.
+  return (
+    <RelocationDialogBody
+      key={`${match.risk_key}:${action}`}
+      match={match}
+      action={action}
+      {...rest}
+    />
+  );
+}
+
+function RelocationDialogBody({
   match,
   action,
   onClose,
   onConfirm,
   busy = false,
-}: Props) {
+}: Props & { match: RiskMatch; action: "accept" | "reject" }) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-
-  // Reset text when a fresh match/action comes in.
-  useEffect(() => {
-    if (match && action) {
-      setText("");
-      setError(null);
-    }
-  }, [match, action]);
-
-  if (!match || !action) return null;
 
   const isAccept = action === "accept";
   const title = isAccept ? "Accetta riallocazione" : "Rifiuta riallocazione";

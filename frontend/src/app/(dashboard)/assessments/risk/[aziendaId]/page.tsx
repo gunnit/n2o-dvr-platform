@@ -24,16 +24,26 @@ export default function RiskAssessmentPage() {
   const router = useRouter();
   const { apiFetch, isAuthenticated } = useApi();
 
-  const [azienda, setAzienda] = useState<Azienda | null>(null);
-  const [ambienti, setAmbienti] = useState<Ambiente[]>([]);
-  const [attrezzature, setAttrezzature] = useState<Attrezzatura[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  // What was loaded, and what failed, is kept with the company it is about:
+  // a page that moves to another company shows "Caricamento…" until that
+  // one has arrived, never the data of the one before.
+  const [loaded, setLoaded] = useState<{
+    aziendaId: string;
+    azienda: Azienda;
+    ambienti: Ambiente[];
+    attrezzature: Attrezzatura[];
+  } | null>(null);
+  const [failed, setFailed] = useState<{
+    aziendaId: string;
+    message: string;
+  } | null>(null);
+  const current = loaded?.aziendaId === aziendaId ? loaded : null;
+  const loadError = failed?.aziendaId === aziendaId ? failed.message : null;
+  const azienda = current?.azienda ?? null;
 
   useEffect(() => {
     if (!isAuthenticated) return;
     let cancelled = false;
-    setLoading(true);
     Promise.all([
       apiFetch<Azienda>(`/api/v1/aziende/${aziendaId}`),
       apiFetch<Ambiente[]>(`/api/v1/aziende/${aziendaId}/ambienti`).catch(
@@ -45,18 +55,16 @@ export default function RiskAssessmentPage() {
     ])
       .then(([az, amb, att]) => {
         if (cancelled) return;
-        setAzienda(az);
-        setAmbienti(amb);
-        setAttrezzature(att);
+        setLoaded({ aziendaId, azienda: az, ambienti: amb, attrezzature: att });
+        setFailed(null);
       })
       .catch((err) => {
         if (cancelled) return;
-        setLoadError(
-          err instanceof Error ? err.message : "Errore nel caricamento",
-        );
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        setFailed({
+          aziendaId,
+          message:
+            err instanceof Error ? err.message : "Errore nel caricamento",
+        });
       });
     return () => {
       cancelled = true;
@@ -103,17 +111,17 @@ export default function RiskAssessmentPage() {
       </div>
 
       <div>
-        {loading ? (
-          <p className="text-sm text-muted-foreground">Caricamento…</p>
-        ) : loadError ? (
+        {loadError ? (
           <div className="rounded-md border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
             {loadError}
           </div>
+        ) : !current ? (
+          <p className="text-sm text-muted-foreground">Caricamento…</p>
         ) : (
           <RischiEditor
             aziendaId={aziendaId}
-            ambienti={ambienti}
-            attrezzature={attrezzature}
+            ambienti={current.ambienti}
+            attrezzature={current.attrezzature}
           />
         )}
       </div>
