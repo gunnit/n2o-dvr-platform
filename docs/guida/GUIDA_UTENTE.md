@@ -324,7 +324,7 @@ Da questo momento il wizard è bloccato in sola lettura. Per correggere dati dop
 
 ### Documenti
 
-L'area **Documenti** è dove generi i documenti di sicurezza veri e propri. Ci sono **17 tipi di documento** disponibili, divisi tra DVR, allegati e documenti complementari.
+L'area **Documenti** è dove generi i documenti di sicurezza veri e propri. Ci sono **18 tipi di documento** disponibili, divisi tra DVR, allegati e documenti complementari.
 
 **Due punti di accesso**
 

@@ -177,7 +177,9 @@ export function computeNextSteps(input: NextStepsInput): NextStep[] {
   } else if (docsCompleted.length === 0) {
     documenti = {
       status: "todo",
-      detail: "Pronto per generare DVR Master e fino a 16 allegati.",
+      // The count is checked against the catalogue in
+      // `tests/document-count.test.mjs`: 18 types, the DVR Master and 17 more.
+      detail: "Pronto per generare DVR Master e fino a 17 altri documenti.",
       cta: {
         label: input.generatingDocs ? "Avvio in corso..." : "Genera documenti",
         action: "generate-docs",

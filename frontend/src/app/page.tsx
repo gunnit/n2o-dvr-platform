@@ -501,7 +501,7 @@ export default async function Home() {
             <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-10">
               <Reveal>
                 <h2 className={`max-w-[500px] ${SECTION_H2} text-white`}>
-                  Diciassette documenti, un&apos;unica base dati.
+                  Diciotto documenti, un&apos;unica base dati.
                 </h2>
                 <p className={`mt-5 max-w-[470px] ${LEAD} text-white/72`}>
                   Ogni allegato riusa gli ambienti, le persone e le attrezzature del
