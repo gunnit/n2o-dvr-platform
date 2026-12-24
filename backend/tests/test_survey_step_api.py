@@ -216,6 +216,61 @@ def test_a_submitted_survey_keeps_its_status(status):
     assert stored == status
 
 
+async def _until_a_statement_waits_on_aziende(conn, timeout: float = 5.0) -> None:
+    """Return once another connection is blocked on a lock over `aziende`.
+
+    `conn` is inside a transaction, and Postgres answers `pg_stat_activity`
+    from a snapshot it keeps until the transaction ends: without the clear,
+    every poll would repeat the first answer.
+    """
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    while loop.time() < deadline:
+        await conn.execute(text("SELECT pg_stat_clear_snapshot()"))
+        waiting = await conn.execute(
+            text(
+                "SELECT count(*) FROM pg_stat_activity "
+                "WHERE datname = current_database() AND pid <> pg_backend_pid() "
+                "AND wait_event_type = 'Lock' AND query ILIKE '%aziende%'"
+            )
+        )
+        if waiting.scalar_one() > 0:
+            return
+        await asyncio.sleep(0.05)
+    raise AssertionError("the step request never reached the client's row")
+
+
+def test_a_step_that_crosses_the_signature_does_not_unsign_the_survey():
+    """The step reads the status and writes it back in two statements. The
+    wizard now sends a step on every "Avanti", so one can still be on its way
+    when the operator signs: a signature committed between the two statements
+    was overwritten with `step_N`, and the signed survey read as under way."""
+
+    async def body(client, headers, ids, read_status):
+        from sqlalchemy.ext.asyncio import create_async_engine
+
+        signer = create_async_engine(_URL)
+        try:
+            async with signer.connect() as conn:
+                # The signature: written, not committed yet.
+                await conn.execute(
+                    text("UPDATE aziende SET survey_status = 'firmato' WHERE id = :a"),
+                    {"a": ids[0]},
+                )
+                step = asyncio.create_task(_save_step(client, headers, ids[0], 6))
+                await _until_a_statement_waits_on_aziende(conn)
+                await conn.commit()
+            resp = await asyncio.wait_for(step, timeout=10)
+        finally:
+            await signer.dispose()
+        return resp, await read_status(ids[0])
+
+    resp, stored = _with_aziende(["step_5"], body)
+    assert resp.status_code == 200, resp.text
+    assert stored == "firmato"
+    assert resp.json()["survey_status"] == "firmato"
+
+
 def test_step_one_still_saves_the_company_fields_of_a_submitted_survey():
     """Only the status is protected; the step-1 payload is applied as before."""
 

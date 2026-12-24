@@ -31,10 +31,20 @@ from app.schemas.survey import (
 router = APIRouter(prefix="/aziende/{azienda_id}/survey", tags=["survey"])
 
 
-async def _get_azienda(azienda_id: uuid.UUID, org_id: uuid.UUID, db: AsyncSession) -> Azienda:
-    result = await db.execute(
-        select(Azienda).where(Azienda.id == azienda_id, Azienda.organization_id == org_id)
+async def _get_azienda(
+    azienda_id: uuid.UUID,
+    org_id: uuid.UUID,
+    db: AsyncSession,
+    *,
+    for_update: bool = False,
+) -> Azienda:
+    """Load the tenant's azienda; `for_update` also locks its row until commit."""
+    query = select(Azienda).where(
+        Azienda.id == azienda_id, Azienda.organization_id == org_id
     )
+    if for_update:
+        query = query.with_for_update(of=Azienda)
+    result = await db.execute(query)
     azienda = result.scalar_one_or_none()
     if not azienda:
         raise NotFoundError("Azienda not found")
@@ -172,7 +182,11 @@ async def save_survey_step(
     if step_number < 1 or step_number > 7:
         raise BadRequestError("Step number must be between 1 and 7")
 
-    azienda = await _get_azienda(azienda_id, org_id, db)
+    # The new status is worked out from the stored one, so the row stays locked
+    # from the read to the commit. The wizard sends a step on every "Avanti":
+    # one that was still on its way when the operator signed read `step_5`,
+    # waited for the signature to commit and then wrote `step_6` over it.
+    azienda = await _get_azienda(azienda_id, org_id, db, for_update=True)
 
     # Step 1: update azienda fields directly
     if step_number == 1:
