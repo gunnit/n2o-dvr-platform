@@ -67,7 +67,10 @@ export function SiteFooter() {
           ))}
         </div>
         <p className="mt-10 border-t border-border pt-6 text-[13px] text-muted-foreground sm:mt-12">
-          © {new Date().getFullYear()} N2O SRL · Conforme D.Lgs. 81/2008 · Powered by Niuexa
+          © {new Date().getFullYear()} N2O SRL · Conforme D.Lgs. 81/2008 ·{" "}
+          <a href="https://niuexa.ai/" className="whitespace-nowrap text-label underline underline-offset-4 hover:text-foreground">
+            Powered by Niuexa
+          </a>
         </p>
       </div>
     </footer>
