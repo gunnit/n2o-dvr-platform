@@ -114,7 +114,7 @@ def get_generator_for(
     raise ValueError(f"Unknown tipo_documento: {tipo_documento}")
 
 
-# The 18 document types exposed on the dashboard (17 documents + HACCP_FORMS bundle as one deliverable).
+# The 18 document types exposed on the dashboard (HACCP_FORMS, the 16 schede, counts as one deliverable).
 # ALLEGATO_RISCHIO_CHIMICO joined on N2O's request of 2026-12-15.
 ALL_DOCUMENT_TYPES: list[str] = [
     "DVR_MASTER",

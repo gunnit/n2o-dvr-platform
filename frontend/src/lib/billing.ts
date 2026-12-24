@@ -59,7 +59,7 @@ export type Entitlements = {
    * false once a subscription lapses — "attiva un piano" vs "rinnova".
    */
   subscribed: boolean;
-  /** null = all 17 document types. */
+  /** null = all 18 document types. */
   allowed_doc_types: string[] | null;
   seats: number;
   max_companies: number | null;

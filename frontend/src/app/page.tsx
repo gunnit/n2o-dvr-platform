@@ -24,7 +24,7 @@ export const metadata: Metadata = {
  * happens to my documents if I stop paying.
  */
 const FACTS = [
-  { title: "17 documenti", body: "DVR, allegati e piani da un'unica base dati" },
+  { title: "18 documenti", body: "DVR, allegati e piani da un'unica base dati" },
   { title: "7 metodi di calcolo", body: "Dichiarati e verificabili in ogni tabella" },
   {
     title: "Tutela dei dati",
@@ -83,7 +83,7 @@ const STEPS: Step[] = [
 
 type Doc = { code: string; title: string; norm: string };
 
-/** The 17 documents, in the order the fascicolo is assembled. */
+/** The 18 documents, in the order the fascicolo is assembled. */
 const DOCUMENT_GROUPS: { label: string; docs: Doc[] }[] = [
   {
     label: "Documento principale",
@@ -92,13 +92,14 @@ const DOCUMENT_GROUPS: { label: string; docs: Doc[] }[] = [
     ],
   },
   {
-    label: "Allegati di valutazione · 10",
+    label: "Allegati di valutazione · 11",
     docs: [
       { code: "MMC", title: "Movimentazione manuale dei carichi", norm: "UNI ISO 11228-1 · NIOSH" },
       { code: "VDT", title: "Videoterminali", norm: "D.Lgs. 81/2008 · Titolo VII" },
       { code: "STRESS", title: "Stress lavoro-correlato", norm: "Metodologia INAIL" },
       { code: "GESTANTI", title: "Tutela delle lavoratrici madri", norm: "D.Lgs. 151/2001" },
       { code: "INCENDIO", title: "Rischio incendio", norm: "D.M. 3 settembre 2021" },
+      { code: "CHIMICO", title: "Rischio chimico", norm: "D.Lgs. 81/2008 · Titolo IX · MoVaRisCh" },
       { code: "MICROCLIMA", title: "Comfort termico", norm: "UNI EN ISO 7730" },
       { code: "CALDO", title: "Ambienti severi caldi", norm: "UNI EN ISO 7933" },
       { code: "BIOLOGICO", title: "Rischio biologico · alimentare", norm: "D.Lgs. 81/2008 · Titolo X" },
@@ -188,7 +189,7 @@ const PERCORSI = [
     title: "Produci per tutto il tuo portafoglio clienti.",
     body: "Un ambiente multi-azienda con la tua carta intestata: logo, P.IVA e nominativo RSPP su ogni documento. Per il cliente finale, il lavoro resta firmato da te.",
     bullets: [
-      "Tutti i 17 documenti, su ogni piano",
+      "Tutti i 18 documenti, su ogni piano",
       "Da 15 aziende clienti attive fino a illimitate",
       "Migrazione dei tuoi template e API, dal piano Studio",
       "Portali self-service per i clienti, dal piano Network",
@@ -561,7 +562,7 @@ export default async function Home() {
               ))}
             </div>
             <p className="mt-10 max-w-[760px] text-[14px] leading-[1.6] text-white/66">
-              Nei piani per consulenti sono inclusi tutti e 17. Nei piani per
+              Nei piani per consulenti sono inclusi tutti e 18. Nei piani per
               aziende, POS e manuale HACCP passano da uno studio partner.
             </p>
           </div>

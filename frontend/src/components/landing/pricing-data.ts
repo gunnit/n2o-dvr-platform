@@ -45,7 +45,7 @@ export const PLANS: Record<Audience, PricingPlan[]> = {
       features: [
         "1 utente",
         "15 aziende clienti attive",
-        "Tutti e 17 i tipi di documento",
+        "Tutti e 18 i tipi di documento",
         "2.500 crediti AI l'anno",
         "Carta intestata white-label",
       ],
@@ -179,7 +179,7 @@ export const COMPARISON: Record<Audience, ComparisonTable> = {
       ["Onboarding una tantum", "€0", "€1.500", "€3.500", "su preventivo"],
       ["Utenti inclusi", "1", "5", "15", "40"],
       ["Aziende clienti attive", "15", "60", "200", "illimitate"],
-      ["Tipi di documento", "tutti 17", "tutti 17", "tutti 17", "tutti 17"],
+      ["Tipi di documento", "tutti 18", "tutti 18", "tutti 18", "tutti 18"],
       ["Crediti AI l'anno", "2.500", "9.000", "30.000", "a pool"],
       ["Carta intestata white-label", "Sì", "Sì", "Sì", "Sì"],
       ["Dominio proprio, marchio rimosso", "—", "add-on", "Sì", "Sì"],
