@@ -34,7 +34,26 @@ test("a row says which area it is, its name and its level out of nine", () => {
     name: "Magazzino vernici",
     level: "Medio · 6/9",
     issue: null,
+    note: null,
   });
+});
+
+test("an area whose saved measures belong to another level says so on its row", () => {
+  const row = areaRowView(area({ staleMeasures: 2 }));
+  assert.equal(row.note, "Misure da rivedere");
+  // A note, not an issue: it does not block the save.
+  assert.equal(row.issue, null);
+});
+
+test("no measure of another level, no note", () => {
+  assert.equal(areaRowView(area({ staleMeasures: 0 })).note, null);
+  assert.equal(areaRowView(area()).note, null);
+});
+
+test("an area that blocks the save says that first, not the note", () => {
+  const row = areaRowView(area({ valid: false, staleMeasures: 1 }));
+  assert.equal(row.issue, "Da correggere");
+  assert.equal(row.note, null);
 });
 
 test("an area without a name says so, and a blank name is no name", () => {

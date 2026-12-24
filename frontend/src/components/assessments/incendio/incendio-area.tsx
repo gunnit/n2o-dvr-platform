@@ -22,7 +22,7 @@ import {
   type FireScore,
   type IncendioFormValues,
 } from "./incendio-form";
-import { selectionForLevel } from "./incendio-measure-selection";
+import { selectionForLevel, staleMeasures } from "./incendio-measure-selection";
 import { IncendioMeasures } from "./incendio-measures";
 import { incendioAreaNameIsReadOnly } from "./incendio-roundtrip";
 import { useFireMeasures } from "./use-fire-measures";
@@ -246,12 +246,24 @@ export function IncendioArea({
     ? ambienti.find((amb) => amb.id === current.ambiente_id)
     : undefined;
 
+  // Counted here so that the row says it while the area is closed: a
+  // selection saved before the measures followed the level is found without
+  // opening every area.
+  const staleCount =
+    result?.livello && catalogue.byLevel
+      ? staleMeasures(
+          current?.misure_prevenzione ?? null,
+          result.livello,
+          catalogue.byLevel,
+        ).length
+      : 0;
   const row = areaRowView({
     index,
     nome: current?.nome ?? "",
     livello: result?.livello ?? null,
     totale: result?.totale ?? null,
     valid: result?.valid ?? false,
+    staleMeasures: staleCount,
   });
   // Said until the assessor edits the checklist or saves: after that the
   // selection is theirs again.
@@ -337,12 +349,15 @@ export function IncendioArea({
           {row.issue && (
             <span className={cn(CHIP, TONE_CHIP.warning)}>{row.issue}</span>
           )}
+          {row.note && (
+            <span className={cn(CHIP, TONE_CHIP.warning)}>{row.note}</span>
+          )}
           {row.level && result?.livello && (
             <span className={cn(CHIP, "tnum", FIRE_CHIP[result.livello])}>
               {row.level}
             </span>
           )}
-          {!row.issue && (
+          {!row.issue && !row.note && (
             <CheckCircle2
               role="img"
               aria-label="Compilata"

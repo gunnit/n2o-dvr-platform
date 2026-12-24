@@ -443,12 +443,17 @@ try {
   const staleWarning = mag.getByRole('alert').filter({ hasText: /altro livello/ }).first();
   check('stale.warning', await staleWarning.isVisible().catch(() => false), 'a saved selection with a measure of Basso at Medio is flagged: "' + (await staleWarning.innerText().catch(() => '(nothing)')).replace(/\s+/g, ' ').slice(0, 160) + '"');
   check('stale.saved.untouched', !(await dirtyBadge.isVisible()), 'opening the area does not change what was saved');
+  // The row says it too, so the area is found without opening every one.
+  const staleRow = await rowText(page, magIdx);
+  check('stale.row.note', /Misure da rivedere/.test(staleRow), 'the row of the area carries the note: ' + staleRow.slice(0, 90));
   await staleWarning.scrollIntoViewIfNeeded().catch(() => {}); // the checklist is below the fold
   await shot(page, '10b-stale-warning', false);
   await staleWarning.getByRole('button', { name: /Usa le misure del livello Medio/ }).click().catch(() => {});
   await page.waitForTimeout(300);
   const fixedStates = await statesOf(canon.Medio);
   check('stale.fixed', fixedStates.every((st) => st === 'true') && (await pressedOf(canon.Basso[0])) === null && (await pressedOf(OWN_MEASURE)) === 'true' && !(await staleWarning.isVisible().catch(() => false)), `after the button: Medio ${JSON.stringify(fixedStates)}, the Basso measure ${await pressedOf(canon.Basso[0])}, the assessor's own ${await pressedOf(OWN_MEASURE)}`);
+  const fixedRow = await rowText(page, magIdx);
+  check('stale.row.note.gone', !/Misure da rivedere/.test(fixedRow), 'once the selection is the level\'s own, the note leaves the row: ' + fixedRow.slice(0, 90));
 
   // Back to Alto, so the rest of the walkthrough finds the area as it was.
   await setScore(magIdx, 'pi', 3); await waitMeasures(page);
