@@ -56,6 +56,8 @@ import { EmptyStateCard } from "@/components/ui/empty-state";
 import { LoadError } from "@/components/ui/load-error";
 import { listPhase } from "@/lib/list-phase";
 import { clientHeaderActions } from "@/lib/azienda-actions";
+import { Select } from "@/components/ui/select";
+import { DVR_REVISION_REASONS } from "@/components/documents/dvr-revision-reasons";
 
 /**
  * The selected client lives in `?azienda=`; `useSearchParams` needs a Suspense
@@ -193,6 +195,10 @@ function Documents() {
     { code: "SA-16", title: "Riesame del piano HACCP" },
   ];
   const [haccpDialogOpen, setHaccpDialogOpen] = useState(false);
+  // The DVR asks why it is being issued: the answer goes in its Storico
+  // revisioni table.
+  const [dvrReasonOpen, setDvrReasonOpen] = useState(false);
+  const [dvrReason, setDvrReason] = useState<string>(DVR_REVISION_REASONS[0]);
   const [haccpSelected, setHaccpSelected] = useState<Set<string>>(
     new Set(HACCP_FORM_CODES.map((f) => f.code)),
   );
@@ -246,7 +252,17 @@ function Documents() {
       setHaccpDialogOpen(true);
       return;
     }
+    if (typeKey === "dvr_master") {
+      setDvrReason(dvrReady ? DVR_REVISION_REASONS[1] : DVR_REVISION_REASONS[0]);
+      setDvrReasonOpen(true);
+      return;
+    }
     await postGenerate(typeKey);
+  }
+
+  async function confirmDvrGenerate() {
+    setDvrReasonOpen(false);
+    await postGenerate("dvr_master", { motivazione_revisione: dvrReason });
   }
 
   function toggleHaccpForm(code: string) {
@@ -654,6 +670,35 @@ function Documents() {
           </div>
         </>
       )}
+
+      <Dialog open={dvrReasonOpen} onOpenChange={setDvrReasonOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Motivazione della revisione</DialogTitle>
+            <DialogDescription>
+              Compare nella tabella Storico revisioni del DVR, insieme alle
+              emissioni precedenti.
+            </DialogDescription>
+          </DialogHeader>
+          <Select
+            aria-label="Motivazione della revisione"
+            value={dvrReason}
+            onChange={(e) => setDvrReason(e.target.value)}
+          >
+            {DVR_REVISION_REASONS.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </Select>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDvrReasonOpen(false)}>
+              Annulla
+            </Button>
+            <Button onClick={confirmDvrGenerate}>Genera DVR</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* US-4.4: HACCP forms subset selection. Defaults to all 16 + index. */}
       <Dialog open={haccpDialogOpen} onOpenChange={setHaccpDialogOpen}>

@@ -40,6 +40,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Emu, Pt
 from docx.table import Table
 
+from app.data.dvr_revisioni import OPTION_KEY, default_motivazione
 from app.data.regional_regulations import get_regulations_for_comune
 from app.services.document_generator.base import BaseDocumentGenerator
 from app.services.document_generator.design import (
@@ -1276,6 +1277,7 @@ class DVRMasterGenerator(BaseDocumentGenerator):
         # and the footer can show it. Same value is used in the filename
         # below — single source of truth.
         version = await self._get_next_version()
+        revision_rows = await self._load_revision_history(version, data["generated_at"])
 
         doc = Document()
         self._setup_styles(doc)
@@ -1284,7 +1286,7 @@ class DVRMasterGenerator(BaseDocumentGenerator):
         add_art_cover(doc, "cover_dvr")                              # 1
         toc_anchors = self._add_table_of_contents(doc)               # 2
         self._add_premessa(doc)                                      # 3
-        self._add_pre_parte_i(doc, azienda, data["generated_at"], version)  # 4
+        self._add_pre_parte_i(doc, azienda, revision_rows)           # 4
         self._add_part_i(                                            # 5–14
             doc,
             azienda,
@@ -1769,13 +1771,14 @@ class DVRMasterGenerator(BaseDocumentGenerator):
     # ------------------------------------------------------------------
 
     def _add_pre_parte_i(
-        self, doc: Document, azienda, generated_at: datetime, version: int
+        self, doc: Document, azienda, revision_rows: list[list[str]]
     ) -> None:
         """The identity page before Parte I: the light identity strip, the
         revision history and the Timbro e Firma box.
 
-        ``version`` is the number the footer prints, passed down so the two
-        cannot contradict each other (see :func:`_revision_label`). N2O's
+        ``revision_rows`` come from :meth:`_load_revision_history`, numbered
+        through :func:`_revision_label` like the footer, so the two cannot
+        contradict each other. N2O's
         model dropped the "ex art. 17, comma 1, lettera a) …" line that used
         to sit under the title.
         """
@@ -1785,27 +1788,64 @@ class DVRMasterGenerator(BaseDocumentGenerator):
         self._add_azienda_header_table(doc, azienda)
         # The model spreads the three tables out, about 2 cm apart.
         _gap(doc, space_pt=24)
-        self._add_revision_history_table(doc, generated_at, version)
+        self._add_revision_history_table(doc, revision_rows)
         _gap(doc, space_pt=24)
         self._add_timbro_firma_table(doc)
 
-    def _add_revision_history_table(
-        self, doc: Document, generated_at: datetime, version: int
-    ) -> None:
-        """Template Table 1 — Rev. | Motivazione | Data under a navy header.
+    async def _load_revision_history(
+        self, version: int, generated_at: datetime
+    ) -> list[list[str]]:
+        """Rev. | Motivazione | Data rows: every earlier completed issue of
+        this azienda's DVR, then this one.
 
-        Emits a single row for the current emission, numbered from the same
-        source as the footer. It used to be hardcoded to "00 — Emissione",
-        so a regenerated DVR claimed to be a first issue no matter how many
-        times it had been reissued.
+        The reason is the one the operator picked when generating
+        (``options.motivazione_revisione``, N2O's list in
+        ``app.data.dvr_revisioni``); issues generated before that choice
+        existed fall back to "Emissione" / "Aggiornamento ex art. 29 c.3".
         """
-        rows = [[
+        from sqlalchemy import select
+
+        from app.models.documento_generato import DocumentoGenerato
+
+        rows: list[list[str]] = []
+        previous = []
+        # The DB-free generator harness runs with no session.
+        if self.db is not None:
+            result = await self.db.execute(
+                select(
+                    DocumentoGenerato.versione,
+                    DocumentoGenerato.options,
+                    DocumentoGenerato.generation_completed_at,
+                    DocumentoGenerato.created_at,
+                )
+                .where(
+                    DocumentoGenerato.azienda_id == self.azienda_id,
+                    DocumentoGenerato.tipo_documento.in_(["dvr_master", "DVR_MASTER"]),
+                    DocumentoGenerato.status == "completed",
+                    DocumentoGenerato.versione < version,
+                )
+                .order_by(DocumentoGenerato.versione)
+            )
+            previous = result.all()
+        for versione, options, completed_at, created_at in previous:
+            when = completed_at or created_at
+            rows.append([
+                _revision_label(versione),
+                (options or {}).get(OPTION_KEY) or default_motivazione(versione),
+                when.strftime("%d/%m/%Y") if when else "",
+            ])
+        rows.append([
             _revision_label(version),
-            # Art. 29 c.3 is what makes a DVR get reissued, so name it rather
-            # than repeating "Emissione" for a revision that isn't one.
-            "Emissione" if version <= 1 else "Aggiornamento ex art. 29 c.3",
+            self.options.get(OPTION_KEY) or default_motivazione(version),
             generated_at.strftime("%d/%m/%Y"),
-        ]]
+        ])
+        return rows
+
+    def _add_revision_history_table(
+        self, doc: Document, rows: list[list[str]]
+    ) -> None:
+        """Template Table 1 — Rev. | Motivazione | Data under a navy header,
+        one row per issue (see :meth:`_load_revision_history`)."""
         table = add_data_table(
             doc,
             ["Rev.", "Motivazione", "Data"],

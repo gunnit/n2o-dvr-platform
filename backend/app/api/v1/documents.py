@@ -27,8 +27,10 @@ from app.billing.metering import (
     record_activation_for_azienda,
 )
 from app.core.exceptions import BadRequestError, NotFoundError
-from app.db.session import get_db
 from app.core.permissions import DOCUMENTS_GENERATE
+from app.data.dvr_revisioni import MOTIVAZIONI_REVISIONE_DVR
+from app.data.dvr_revisioni import OPTION_KEY as MOTIVAZIONE_OPTION_KEY
+from app.db.session import get_db
 from app.dependencies import get_current_org, require_capability
 from app.models.ambiente import Ambiente
 from app.models.azienda import Azienda
@@ -363,6 +365,21 @@ async def _preflight_dvr_photo_transport(
     return await backfill_document_images_for_dvr(azienda_id, db)
 
 
+def _validate_motivazione_revisione(body: DocumentGenerateRequest) -> None:
+    """The DVR's Storico revisioni prints the reason picked at generation, so
+    it must be one of N2O's listed reasons, and only the DVR takes one."""
+    reason = (body.options or {}).get(MOTIVAZIONE_OPTION_KEY)
+    if reason is None:
+        return
+    if body.tipo_documento.upper() != "DVR_MASTER":
+        raise HTTPException(
+            status_code=422,
+            detail="La motivazione della revisione si indica solo per il DVR.",
+        )
+    if reason not in MOTIVAZIONI_REVISIONE_DVR:
+        raise HTTPException(status_code=422, detail="Motivazione della revisione non valida.")
+
+
 @router.post("/generate", response_model=DocumentResponse, status_code=202)
 async def generate_document(
     azienda_id: uuid.UUID,
@@ -393,6 +410,7 @@ async def generate_document(
     await _ensure_dvr_exists_for_dependent(azienda_id, body.tipo_documento, db)
 
     await _preflight_dvr_photo_transport(azienda_id, [body.tipo_documento], db)
+    _validate_motivazione_revisione(body)
 
     next_version = await _next_version(azienda_id, body.tipo_documento, db)
 
