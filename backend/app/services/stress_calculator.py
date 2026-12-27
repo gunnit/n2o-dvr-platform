@@ -53,7 +53,7 @@ INDICATORS: list[Indicator] = [
     # --- Area A — Indicatori Aziendali (10) ---
     {"id": "A.1",  "area": "A",  "scoring": "tripartite",   "note": "Se INALTERATO = 0 eventi, marcare DIMINUITO", "text": "Indici infortunistici"},
     {"id": "A.2",  "area": "A",  "scoring": "tripartite",   "note": "", "text": "Assenteismo (% ore assenza / ore lavorative)"},
-    {"id": "A.3",  "area": "A",  "scoring": "tripartite",   "note": "", "text": "Assenza per malattia (escluso maternita, allattamento, congedo matrimoniale)"},
+    {"id": "A.3",  "area": "A",  "scoring": "tripartite",   "note": "", "text": "Assenza per malattia (escluso maternità, allattamento, congedo matrimoniale)"},
     {"id": "A.4",  "area": "A",  "scoring": "tripartite",   "note": "", "text": "% Ferie non godute"},
     {"id": "A.5",  "area": "A",  "scoring": "tripartite",   "note": "", "text": "% Rotazione del personale non programmata"},
     {"id": "A.6",  "area": "A",  "scoring": "tripartite",   "note": "Se INALTERATO = 0 eventi, marcare DIMINUITO", "text": "Cessazione rapporti di lavoro / turnover"},
@@ -78,7 +78,7 @@ INDICATORS: list[Indicator] = [
     # --- B2 Ruolo nell'Ambito dell'Organizzazione (4) ---
     {"id": "B2.1", "area": "B2", "scoring": "binary",          "note": "", "text": "I lavoratori conoscono la linea gerarchica aziendale"},
     {"id": "B2.2", "area": "B2", "scoring": "binary",          "note": "", "text": "I ruoli sono chiaramente definiti"},
-    {"id": "B2.3", "area": "B2", "scoring": "binary_inverted", "note": "", "text": "Vi e una sovrapposizione di ruoli differenti sulle stesse persone"},
+    {"id": "B2.3", "area": "B2", "scoring": "binary_inverted", "note": "", "text": "Vi è una sovrapposizione di ruoli differenti sulle stesse persone"},
     {"id": "B2.4", "area": "B2", "scoring": "binary_inverted", "note": "", "text": "Accade di frequente che dirigenti / preposti forniscano informazioni contrastanti"},
 
     # --- B3 Evoluzione della Carriera (3) ---
@@ -94,24 +94,24 @@ INDICATORS: list[Indicator] = [
     {"id": "B4.5", "area": "B4", "scoring": "binary_inverted", "note": "", "text": "Sono presenti rigidi protocolli di supervisione sul lavoro svolto"},
 
     # --- B5 Rapporti Interpersonali sul Lavoro (3) ---
-    {"id": "B5.1", "area": "B5", "scoring": "binary",          "note": "", "text": "Possibilita di comunicare con i dirigenti di grado superiore"},
+    {"id": "B5.1", "area": "B5", "scoring": "binary",          "note": "", "text": "Possibilità di comunicare con i dirigenti di grado superiore"},
     {"id": "B5.2", "area": "B5", "scoring": "binary",          "note": "", "text": "Vengono gestiti eventuali comportamenti prevaricatori o illeciti"},
-    {"id": "B5.3", "area": "B5", "scoring": "binary_inverted", "note": "", "text": "Vi e la segnalazione frequente di conflitti / litigi"},
+    {"id": "B5.3", "area": "B5", "scoring": "binary_inverted", "note": "", "text": "Vi è la segnalazione frequente di conflitti / litigi"},
 
     # --- B6 Interfaccia Casa Lavoro / Conciliazione Vita-Lavoro (4) ---
-    {"id": "B6.1", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilita di effettuare la pausa pasto in luogo adeguato / mensa aziendale"},
-    {"id": "B6.2", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilita di orario flessibile"},
-    {"id": "B6.3", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilita di raggiungere il posto di lavoro con mezzi pubblici / navetta"},
-    {"id": "B6.4", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilita di svolgere lavoro part-time verticale / orizzontale"},
+    {"id": "B6.1", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilità di effettuare la pausa pasto in luogo adeguato / mensa aziendale"},
+    {"id": "B6.2", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilità di orario flessibile"},
+    {"id": "B6.3", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilità di raggiungere il posto di lavoro con mezzi pubblici / navetta"},
+    {"id": "B6.4", "area": "B6", "scoring": "binary", "note": "", "text": "Possibilità di svolgere lavoro part-time verticale / orizzontale"},
 
     # --- C1 Ambiente di Lavoro e Attrezzature (13) ---
     {"id": "C1.1",  "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Esposizione a rumore superiore al secondo livello d'azione"},
     {"id": "C1.2",  "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Inadeguato comfort acustico (ambiente non industriale)"},
     {"id": "C1.3",  "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Rischio cancerogeno / chimico non irrilevante"},
     {"id": "C1.4",  "area": "C1", "scoring": "binary",          "note": "", "text": "Microclima adeguato"},
-    {"id": "C1.5",  "area": "C1", "scoring": "binary",          "note": "", "text": "Adeguato illuminamento (specie per attivita ad elevato impegno visivo)"},
+    {"id": "C1.5",  "area": "C1", "scoring": "binary",          "note": "", "text": "Adeguato illuminamento (specie per attività ad elevato impegno visivo)"},
     {"id": "C1.6",  "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Rischio movimentazione manuale dei carichi"},
-    {"id": "C1.7",  "area": "C1", "scoring": "binary",          "note": "Se DPI non previsti, marcare SI", "text": "Disponibilita di adeguati e confortevoli DPI"},
+    {"id": "C1.7",  "area": "C1", "scoring": "binary",          "note": "Se DPI non previsti, marcare SI", "text": "Disponibilità di adeguati e confortevoli DPI"},
     {"id": "C1.8",  "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Lavoro a rischio di aggressione fisica / lavoro solitario"},
     {"id": "C1.9",  "area": "C1", "scoring": "binary",          "note": "", "text": "Segnaletica di sicurezza chiara, immediata e pertinente ai rischi"},
     {"id": "C1.10", "area": "C1", "scoring": "binary_inverted", "note": "", "text": "Esposizione a vibrazione superiore al limite d'azione"},
@@ -122,31 +122,31 @@ INDICATORS: list[Indicator] = [
     # --- C2 Pianificazione dei Compiti (6) ---
     {"id": "C2.1", "area": "C2", "scoring": "binary_inverted", "note": "", "text": "Il lavoro subisce frequenti interruzioni"},
     {"id": "C2.2", "area": "C2", "scoring": "binary",          "note": "", "text": "Adeguatezza delle risorse strumentali necessarie"},
-    {"id": "C2.3", "area": "C2", "scoring": "binary_inverted", "note": "", "text": "E presente un lavoro caratterizzato da alta monotonia"},
-    {"id": "C2.4", "area": "C2", "scoring": "binary_inverted", "note": "", "text": "Lo svolgimento della mansione richiede di eseguire piu compiti contemporaneamente"},
+    {"id": "C2.3", "area": "C2", "scoring": "binary_inverted", "note": "", "text": "È presente un lavoro caratterizzato da alta monotonia"},
+    {"id": "C2.4", "area": "C2", "scoring": "binary_inverted", "note": "", "text": "Lo svolgimento della mansione richiede di eseguire più compiti contemporaneamente"},
     {"id": "C2.5", "area": "C2", "scoring": "binary",          "note": "", "text": "Chiara definizione dei compiti"},
     {"id": "C2.6", "area": "C2", "scoring": "binary",          "note": "", "text": "Adeguatezza delle risorse umane necessarie"},
 
     # --- C3 Carico di Lavoro / Ritmo (9) ---
     {"id": "C3.1", "area": "C3", "scoring": "binary",          "note": "", "text": "I lavoratori hanno autonomia nella esecuzione dei compiti"},
-    {"id": "C3.2", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Ci sono variazioni imprevedibili della quantita di lavoro"},
-    {"id": "C3.3", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Vi e assenza di compiti per lunghi periodi nel turno lavorativo"},
-    {"id": "C3.4", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "E presente un lavoro caratterizzato da alta ripetitivita"},
-    {"id": "C3.5", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Il ritmo lavorativo per l'esecuzione del compito e prefissato"},
-    {"id": "C3.6", "area": "C3", "scoring": "binary_inverted", "note": "Se macchine non previste, marcare NO", "text": "Il lavoratore non puo agire sul ritmo della macchina"},
+    {"id": "C3.2", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Ci sono variazioni imprevedibili della quantità di lavoro"},
+    {"id": "C3.3", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Vi è assenza di compiti per lunghi periodi nel turno lavorativo"},
+    {"id": "C3.4", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "È presente un lavoro caratterizzato da alta ripetitività"},
+    {"id": "C3.5", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Il ritmo lavorativo per l'esecuzione del compito è prefissato"},
+    {"id": "C3.6", "area": "C3", "scoring": "binary_inverted", "note": "Se macchine non previste, marcare NO", "text": "Il lavoratore non può agire sul ritmo della macchina"},
     {"id": "C3.7", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "I lavoratori devono prendere decisioni rapide"},
     {"id": "C3.8", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Lavoro con utilizzo di macchine ed attrezzature ad alto rischio"},
-    {"id": "C3.9", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Lavoro con elevata responsabilita per terzi, impianti e produzione"},
+    {"id": "C3.9", "area": "C3", "scoring": "binary_inverted", "note": "", "text": "Lavoro con elevata responsabilità per terzi, impianti e produzione"},
 
     # --- C4 Orario di Lavoro (8) ---
-    {"id": "C4.1", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "E presente regolarmente un orario lavorativo superiore alle 8 ore"},
+    {"id": "C4.1", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "È presente regolarmente un orario lavorativo superiore alle 8 ore"},
     {"id": "C4.2", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "Viene abitualmente svolto lavoro straordinario"},
-    {"id": "C4.3", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "E presente orario di lavoro rigido (non flessibile)"},
+    {"id": "C4.3", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "È presente orario di lavoro rigido (non flessibile)"},
     {"id": "C4.4", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "La programmazione dell'orario varia frequentemente"},
     {"id": "C4.5", "area": "C4", "scoring": "binary",          "note": "", "text": "Le pause di lavoro non sono chiaramente definite"},
-    {"id": "C4.6", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "E presente il lavoro a turni"},
-    {"id": "C4.7", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "E presente il lavoro a turni notturni"},
-    {"id": "C4.8", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "E presente il turno notturno fisso o a rotazione"},
+    {"id": "C4.6", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "È presente il lavoro a turni"},
+    {"id": "C4.7", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "È presente il lavoro a turni notturni"},
+    {"id": "C4.8", "area": "C4", "scoring": "binary_inverted", "note": "", "text": "È presente il turno notturno fisso o a rotazione"},
 ]
 
 INDICATOR_BY_ID: dict[str, Indicator] = {ind["id"]: ind for ind in INDICATORS}

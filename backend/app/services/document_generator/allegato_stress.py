@@ -3,9 +3,7 @@
 import os
 
 from docx import Document
-from sqlalchemy import func, select
 
-from app.models.documento_generato import DocumentoGenerato
 from app.services.document_generator.base import BaseDocumentGenerator
 from app.services.document_generator.data_loader import load_stress_all
 from app.services.document_generator.design import (
@@ -33,13 +31,32 @@ from app.services.document_generator.donor_cover import (
 )
 from app.services.stress_calculator import (
     FINAL_THRESHOLDS,
+    INDICATORS,
     TOTALE_B_THRESHOLDS,
     TOTALE_C_THRESHOLDS,
     _area_a_converted,
     _azione_per_livello,
     _band,
+    _score_indicator,
     get_default_measures,
 )
+
+# One table per INAIL class, in checklist order, as N2O asked on 20 Oct 2026:
+# "tante tabelle quante sono le classi di valutazione (A - B.1 - B.2 ...)",
+# with each indicator's full wording rather than its number.
+AREA_TITLES: dict[str, str] = {
+    "A": "A - Indicatori aziendali",
+    "B1": "B.1 - Funzione e cultura organizzativa",
+    "B2": "B.2 - Ruolo nell'ambito dell'organizzazione",
+    "B3": "B.3 - Evoluzione della carriera",
+    "B4": "B.4 - Autonomia decisionale e controllo del lavoro",
+    "B5": "B.5 - Rapporti interpersonali sul lavoro",
+    "B6": "B.6 - Interfaccia casa-lavoro e conciliazione vita-lavoro",
+    "C1": "C.1 - Ambiente di lavoro e attrezzature",
+    "C2": "C.2 - Pianificazione dei compiti",
+    "C3": "C.3 - Carico di lavoro e ritmo",
+    "C4": "C.4 - Orario di lavoro",
+}
 
 TEMPLATE = TEMPLATES_DIR / "ALLEGATO STRESS DA LAVORO CORRELATO.docx"
 TIPO_DOC = "allegato_stress"
@@ -183,13 +200,43 @@ class AllegatoStressGenerator(BaseDocumentGenerator):
         return await self.resolve_version([TIPO_DOC, "ALLEGATO_STRESS"])
 
 
-def _area_detail(doc, title: str, payload: dict) -> None:
-    add_heading(doc, title, level=4)
-    if not payload:
+def _indicator_tables(doc, answers: dict) -> None:
+    """One table per INAIL class (A, B.1 ... C.4): full indicator text, the
+    answer given and the score it earns. Answers whose key is not in the
+    catalogue are listed last so nothing recorded is dropped."""
+    if not answers:
         add_paragraph(doc, "Nessun dato registrato.", italic=True, size=9)
         return
-    rows = [[str(k), str(v)] for k, v in payload.items()]
-    add_data_table(doc, ["Indicatore", "Risposta"], rows)
+    known = set()
+    for area, title in AREA_TITLES.items():
+        rows = []
+        for ind in INDICATORS:
+            if ind["area"] != area:
+                continue
+            known.add(ind["id"])
+            answer = answers.get(ind["id"])
+            if answer is None:
+                rows.append([ind["text"], "—", "—"])
+                continue
+            try:
+                score = str(_score_indicator(ind, str(answer)))
+            except (KeyError, ValueError):
+                score = "—"
+            rows.append([ind["text"], str(answer), score])
+        if all(r[1] == "—" for r in rows):
+            continue
+        add_heading(doc, title, level=4)
+        add_data_table(
+            doc,
+            ["Indicatore", "Risposta", "Punteggio"],
+            rows,
+            column_widths_cm=[11.0, 2.8, 2.7],
+            centred_columns=(1, 2),
+        )
+    extra = [[str(k), str(v)] for k, v in answers.items() if k not in known]
+    if extra:
+        add_heading(doc, "Altre risposte registrate", level=4)
+        add_data_table(doc, ["Voce", "Risposta"], extra)
 
 
 def _render_valutazione(doc, stress) -> None:
@@ -236,12 +283,13 @@ def _render_valutazione(doc, stress) -> None:
             add_paragraph(doc, f"• {m}")
 
     add_heading(doc, "Dettaglio indicatori per area", level=3)
-    # NB: model field names are swapped vs INAIL labels (area_b_contenuto_lavoro
-    # actually holds Contesto answers and vice versa). Show under the
-    # correct INAIL heading regardless of column name.
-    _area_detail(doc, "Area A - Indicatori Aziendali", stress.area_a_eventi_sentinella or {})
-    _area_detail(doc, "Area B - Contesto del lavoro", stress.area_b_contenuto_lavoro or {})
-    _area_detail(doc, "Area C - Contenuto del lavoro", stress.area_c_contesto_lavoro or {})
+    # The three JSON columns are just a split of one answer map (their names
+    # are swapped vs the INAIL labels); merge them and group by class.
+    _indicator_tables(doc, {
+        **(stress.area_a_eventi_sentinella or {}),
+        **(stress.area_b_contenuto_lavoro or {}),
+        **(stress.area_c_contesto_lavoro or {}),
+    })
 
 
 def _mansione_titolo(stress) -> str:
