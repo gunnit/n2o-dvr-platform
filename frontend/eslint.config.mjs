@@ -1,4 +1,8 @@
 import { defineConfig, globalIgnores } from "eslint/config";
+// eslint-config-next stays at 16.3.0 while `next` is 16.4.6, on purpose. The 16.4
+// config brings eslint-plugin-react-hooks 7.1, which reports 54 errors in code
+// that predates it (48 of them react-hooks/set-state-in-effect). Move the two
+// together with that clean-up, not before.
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
