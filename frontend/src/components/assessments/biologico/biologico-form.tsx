@@ -22,6 +22,7 @@ import {
   MalattieContraibiliCard,
   type AgenteBiologico,
 } from "./biologico-malattie-dpi";
+import { biologicoReady } from "./biologico-load";
 
 // ---------------------------------------------------------------------------
 // Types & constants — mirror backend/app/services/document_generator/
@@ -287,11 +288,11 @@ export interface BiologicoFormProps {
   initialSettore?: Settore;
   initialRisposte?: Record<string, Risposta>;
   initialProtocollo?: string;
-  /** Saved agenti/DPI per settore; seeding waits for `savedLoaded`. */
+  /** Saved agenti/DPI per settore, already read: see `loadBiologico`. */
   saved?: Partial<Record<Settore, BiologicoSaved>>;
-  savedLoaded?: boolean;
   onStateChange?: (state: BiologicoState) => void;
-  onResultChange?: (result: BiologicoResult) => void;
+  /** Null while the score cannot be saved (see `biologicoReady`). */
+  onResultChange?: (result: BiologicoResult | null) => void;
   onDirtyChange?: (dirty: boolean) => void;
 }
 
@@ -301,7 +302,6 @@ export function BiologicoForm({
   initialRisposte,
   initialProtocollo = "",
   saved,
-  savedLoaded = true,
   onStateChange,
   onResultChange,
   onDirtyChange,
@@ -312,6 +312,8 @@ export function BiologicoForm({
   const [items, setItems] = useState<ChecklistItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Bumped by "Riprova" to ask for the checklist again.
+  const [attempt, setAttempt] = useState(0);
   const [risposteBySettore, setRisposteBySettore] = useState<
     Record<Settore, Record<string, Risposta>>
   >({
@@ -426,12 +428,12 @@ export function BiologicoForm({
     return () => {
       cancelled = true;
     };
-  }, [settore]);
+  }, [settore, attempt]);
 
   // Seed agenti/DPI for the settore once its defaults and the saved
   // valutazioni are known; a draft entry, once present, is never replaced.
   useEffect(() => {
-    if (!hydrated || !savedLoaded) return;
+    if (!hydrated) return;
     const defaults = defaultsBySettore[settore];
     if (!defaults) return;
     const fromServer = saved?.[settore];
@@ -456,7 +458,7 @@ export function BiologicoForm({
       );
     }, 0);
     return () => clearTimeout(t);
-  }, [hydrated, savedLoaded, saved, settore, defaultsBySettore]);
+  }, [hydrated, saved, settore, defaultsBySettore]);
 
   const agenti = useMemo(
     () => agentiBySettore[settore] ?? [],
@@ -489,9 +491,16 @@ export function BiologicoForm({
     [items, risposte],
   );
 
+  const ready = biologicoReady({
+    loading,
+    failed: loadError !== null,
+    itemCount: items.length,
+    agenti: agentiBySettore[settore],
+    dpi: dpiBySettore[settore],
+  });
   useEffect(() => {
-    onResultChange?.(result);
-  }, [result, onResultChange]);
+    onResultChange?.(ready ? result : null);
+  }, [ready, result, onResultChange]);
 
   useEffect(() => {
     onStateChange?.({
@@ -673,9 +682,18 @@ export function BiologicoForm({
           {loadError && (
             <div
               role="alert"
-              className="rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] px-4 py-3 text-sm text-danger"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[rgba(199,42,58,0.28)] bg-[rgba(199,42,58,0.05)] px-4 py-3 text-sm text-danger"
             >
-              <strong className="font-medium">Errore:</strong> {loadError}
+              <span>
+                <strong className="font-medium">Errore:</strong> {loadError}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAttempt((n) => n + 1)}
+              >
+                Riprova
+              </Button>
             </div>
           )}
           {!loading && !loadError && items.length === 0 && (

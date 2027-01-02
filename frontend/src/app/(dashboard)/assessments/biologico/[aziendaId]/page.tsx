@@ -11,11 +11,15 @@ import { cn } from "@/lib/utils";
 import {
   BiologicoForm,
   type BiologicoResult,
-  type BiologicoSaved,
   type BiologicoState,
-  type Settore,
 } from "@/components/assessments/biologico/biologico-form";
-import type { Azienda } from "@/types";
+import {
+  loadBiologico,
+  type BiologicoLoaded,
+  type BiologicoSummary,
+} from "@/components/assessments/biologico/biologico-load";
+import { LoadError } from "@/components/ui/load-error";
+import { apiCall } from "@/lib/api-client";
 
 /**
  * Valutazione Rischio Biologico — settori alimentare / asilo / dentisti.
@@ -30,107 +34,45 @@ export default function BiologicoAssessmentPage({
 }) {
   const { aziendaId } = use(params);
 
-  const [azienda, setAzienda] = useState<Azienda | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  // The form stays closed until the saved valutazioni have been read: see
+  // `loadBiologico` for what a save would otherwise overwrite.
+  const [loaded, setLoaded] = useState<BiologicoLoaded | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  // Bumped by "Riprova" to run the load again.
+  const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<BiologicoState | null>(null);
   const [result, setResult] = useState<BiologicoResult | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [savedSummary, setSavedSummary] = useState<
-    { settore: string; livello: string | null; updated_at: string }[]
-  >([]);
-  // Saved agenti/DPI per settore, so the form reopens with what was saved.
-  const [savedExtras, setSavedExtras] = useState<
-    Partial<Record<Settore, BiologicoSaved>>
-  >({});
-  const [savedLoaded, setSavedLoaded] = useState(false);
+  const [savedSummary, setSavedSummary] = useState<BiologicoSummary[]>([]);
 
-  // --------------------------------------------------------------- Azienda
+  // --------------------------------------------------------------- Load
   useEffect(() => {
     let cancelled = false;
-    async function load() {
-      try {
-        const apiUrl =
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-        let token: string | null = null;
-        try {
-          const s = await fetch("/api/auth/session");
-          const session = await s.json();
-          token = session?.accessToken ?? null;
-        } catch {
-          /* noop */
-        }
-        const headers: Record<string, string> = token
-          ? {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            }
-          : { "Content-Type": "application/json" };
-        const [azRes, valRes] = await Promise.all([
-          fetch(`${apiUrl}/api/v1/aziende/${aziendaId}`, { headers }),
-          fetch(
-            `${apiUrl}/api/v1/aziende/${aziendaId}/biologico-valutazioni`,
-            { headers },
-          ),
-        ]);
-        if (!azRes.ok) throw new Error(`Errore ${azRes.status}`);
-        const data = (await azRes.json()) as Azienda;
-        if (!cancelled) setAzienda(data);
-        if (valRes.ok) {
-          const rows = (await valRes.json()) as Array<{
-            settore: string;
-            livello_rischio: string | null;
-            created_at: string;
-            agenti_identificati?: BiologicoSaved["agenti"];
-            dpi_richiesti?: { descrizione?: string }[];
-          }>;
-          if (!cancelled) {
-            setSavedExtras(
-              Object.fromEntries(
-                rows.map((r) => [
-                  r.settore,
-                  {
-                    agenti: r.agenti_identificati ?? [],
-                    dpi: (r.dpi_richiesti ?? [])
-                      .map((d) => d.descrizione ?? "")
-                      .filter(Boolean),
-                  },
-                ]),
-              ) as Partial<Record<Settore, BiologicoSaved>>,
-            );
-            setSavedSummary(
-              rows.map((r) => ({
-                settore: r.settore,
-                livello: r.livello_rischio,
-                updated_at: r.created_at,
-              })),
-            );
-          }
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setLoadError(
-            err instanceof Error
-              ? err.message
-              : "Impossibile caricare l'azienda",
-          );
-        }
-      } finally {
-        if (!cancelled) setSavedLoaded(true);
-      }
-    }
-    if (aziendaId) load();
+    loadBiologico(aziendaId, apiCall)
+      .then((data) => {
+        if (cancelled) return;
+        setLoaded(data);
+        setSavedSummary(data.summary);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [aziendaId]);
+  }, [aziendaId, attempt]);
+
+  const retry = () => {
+    setLoadFailed(false);
+    setAttempt((n) => n + 1);
+  };
 
   const pageSubtitle = useMemo(() => {
-    if (loadError) return `Azienda ${aziendaId} (metadati non disponibili)`;
-    if (azienda) return azienda.ragione_sociale ?? `Azienda ${aziendaId}`;
-    return "Caricamento…";
-  }, [azienda, aziendaId, loadError]);
+    if (loaded) return loaded.azienda.ragione_sociale ?? `Azienda ${aziendaId}`;
+    return loadFailed ? `Azienda ${aziendaId}` : "Caricamento…";
+  }, [loaded, aziendaId, loadFailed]);
 
   // --------------------------------------------------------------- Save
   const save = useCallback(async () => {
@@ -268,52 +210,59 @@ export default function BiologicoAssessmentPage({
         </Card>
       )}
 
-      <BiologicoForm
-        aziendaId={aziendaId}
-        saved={savedExtras}
-        savedLoaded={savedLoaded}
-        onStateChange={setState}
-        onResultChange={setResult}
-        onDirtyChange={setDirty}
-      />
+      {loadFailed && (
+        <LoadError what="le valutazioni archiviate" onRetry={retry} />
+      )}
 
-      <Card className="border-primary/30 bg-primary/5">
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-          <div>
-            <p className="text-sm font-medium">Salva valutazione</p>
-            <p className="text-13 text-muted-foreground">
-              {result
-                ? `Livello corrente: ${result.livello}. ${
-                    result.unanswered.length > 0
-                      ? `Controlli ancora senza risposta: ${result.unanswered.length}.`
-                      : "Tutti i controlli sono stati valutati."
-                  }`
-                : "Compila la checklist per attivare il salvataggio."}
-            </p>
-            {saveMessage && (
-              <p
-                className={cn(
-                  "mt-1 text-13",
-                  saveMessage.startsWith("Errore")
-                    ? "text-destructive"
-                    : "text-success-ink",
+      {loaded && (
+        <>
+          <BiologicoForm
+            aziendaId={aziendaId}
+            saved={loaded.extras}
+            onStateChange={setState}
+            onResultChange={setResult}
+            onDirtyChange={setDirty}
+          />
+
+          <Card className="border-primary/30 bg-primary/5">
+            <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+              <div>
+                <p className="text-sm font-medium">Salva valutazione</p>
+                <p className="text-13 text-muted-foreground">
+                  {result
+                    ? `Livello corrente: ${result.livello}. ${
+                        result.unanswered.length > 0
+                          ? `Controlli ancora senza risposta: ${result.unanswered.length}.`
+                          : "Tutti i controlli sono stati valutati."
+                      }`
+                    : "Compila la checklist per attivare il salvataggio."}
+                </p>
+                {saveMessage && (
+                  <p
+                    className={cn(
+                      "mt-1 text-13",
+                      saveMessage.startsWith("Errore")
+                        ? "text-destructive"
+                        : "text-success-ink",
+                    )}
+                  >
+                    {saveMessage}
+                  </p>
                 )}
-              >
-                {saveMessage}
-              </p>
-            )}
-          </div>
-          <div className="flex gap-2">
-            <Button disabled={!state || !result || saving} onClick={save}>
-              {saving ? "Salvataggio…" : "Salva valutazione"}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+              </div>
+              <div className="flex gap-2">
+                <Button disabled={!state || !result || saving} onClick={save}>
+                  {saving ? "Salvataggio…" : "Salva valutazione"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
-      <p className="text-13 text-muted-foreground">
-        Bozza salvata in locale (chiave: <code>biologico-draft-{aziendaId}</code>)
-      </p>
+          <p className="text-13 text-muted-foreground">
+            Bozza salvata in locale (chiave: <code>biologico-draft-{aziendaId}</code>)
+          </p>
+        </>
+      )}
     </div>
   );
 }
